@@ -9,7 +9,11 @@ public class testingModel
         return name;
     }
 
+<<<<<<< HEAD
     public void asdsadsa(String name) {
+=======
+    public void setNamexyz(String name) {
+>>>>>>> Develop/V0.1
         this.name = name;
     }
 
