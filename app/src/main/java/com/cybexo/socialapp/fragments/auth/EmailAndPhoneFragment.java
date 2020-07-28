@@ -54,18 +54,10 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     int screenStatus = 0;
     User user;
 
-
-
-    
-
-
     public EmailAndPhoneFragment() {
         // Required empty public constructor
     }
 
-
-
-    
 
     public static EmailAndPhoneFragment newInstance(User data) {
         EmailAndPhoneFragment fragment = new EmailAndPhoneFragment();
