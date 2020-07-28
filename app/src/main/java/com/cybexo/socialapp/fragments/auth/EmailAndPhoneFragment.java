@@ -55,6 +55,10 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     User user;
 
 
+
+    
+
+
     public EmailAndPhoneFragment() {
         // Required empty public constructor
     }
