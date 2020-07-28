@@ -26,12 +26,7 @@ public class AuthActivity extends AppCompatActivity {
     private void initUI() {
         Utils.showLoger(TAG);
         // Todo remove delay when functionality implemented
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                showAuthDialog();
-            }
-        }, 1000);
+        new Handler().postDelayed(() -> showAuthDialog(), 1000);
 
     }
 
