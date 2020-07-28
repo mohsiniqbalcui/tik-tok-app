@@ -64,6 +64,9 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     }
 
 
+
+    
+
     public static EmailAndPhoneFragment newInstance(User data) {
         EmailAndPhoneFragment fragment = new EmailAndPhoneFragment();
         Bundle args = new Bundle();
