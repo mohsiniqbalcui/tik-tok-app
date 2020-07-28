@@ -53,7 +53,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     Button btnResend;
     int screenStatus = 0;
     User user;
-    
+
     public EmailAndPhoneFragment() {
         // Required empty public constructor
     }
