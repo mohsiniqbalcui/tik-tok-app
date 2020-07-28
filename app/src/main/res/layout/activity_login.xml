@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -14,16 +13,13 @@
 
         <ImageView
             android:id="@+id/imgBack"
-            android:tint="@color/bottom_bar_color"
             style="@style/back_image_style" />
-
 
         <TextView
             android:id="@+id/screenTitle"
             style="@style/headingTextStyle"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/_25sdp"
-            android:textColor="@color/bottom_bar_color"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="@dimen/_25sdp"
             android:text="@string/login_screen_title" />
 
 
@@ -35,19 +31,6 @@
             android:textAllCaps="true"
             android:visibility="gone" />
 
-        <EditText
-            style="@style/authEditTextStyle"
-            android:visibility="gone" />
-
-        <frlgrd.animatededittext.AnimatedEditText
-            android:id="@+id/edEmail"
-
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_30sdp"
-            android:background="@color/transparent"
-            app:editTextInputType="phone"
-            app:hintText="PHONE NUMBER" />
 
         <TextView
             style="@style/mediumTextStyle_with_margin"
@@ -57,30 +40,73 @@
             android:textAllCaps="true"
             android:visibility="gone" />
 
-        <frlgrd.animatededittext.AnimatedEditText
-            android:id="@+id/edPassword"
+        <include layout="@layout/layout_country_code" />
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:background="@color/transparent"
-            app:editTextInputType="password"
-            app:hintText="PASSWORD" />
-        <!--        <EditText-->
-        <!--            android:id="@+id/edPassword"-->
-        <!--            style="@style/authEditTextStyle"-->
-        <!--            android:inputType="textPassword" />-->
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/smallTextStyle_regular"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:paddingStart="@dimen/_10sdp"
+                android:text="@string/password" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginLeft="@dimen/_25sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginRight="@dimen/_25sdp"
+                android:background="@drawable/edit_text_background"
+                android:minHeight="@dimen/_32sdp"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_10sdp">
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <EditText
+                        android:id="@+id/edPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="@dimen/_35sdp"
+                        android:background="@color/transparent"
+                        android:hint="@string/password"
+                        android:inputType="textPassword"
+                        android:singleLine="true"
+                        android:textColor="@color/white"
+                        android:textColorHint="@color/hintColor"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <CheckBox
+                        android:id="@+id/password_hider"
+                        android:layout_width="@dimen/_18sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:background="@drawable/ic_visibility_off_white"
+                        android:button="@null"
+                        android:focusable="true" />
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
 
 
         <TextView
             android:id="@+id/forgetPassword"
             style="@style/tineTextStyle"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="@dimen/_35sdp"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_20sdp"
             android:fontFamily="@font/montserrat_medium"
             android:text="forget password? get help signing in"
             android:textAllCaps="true"
-            android:textColor="@color/colorWhite"
+            android:textColor="@color/colorBlack"
             android:textSize="@dimen/_10sdp" />
 
 
@@ -90,31 +116,28 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_70sdp"
         android:layout_alignParentBottom="true"
-        android:orientation="horizontal"
-        android:visibility="visible">
-
+        android:orientation="horizontal">
 
         <TextView
             style="@style/mediumTextStyle_with_margin"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="@dimen/_35sdp"
+            android:layout_marginStart="@dimen/_30sdp"
             android:layout_marginTop="0dp"
             android:layout_weight="1"
             android:fontFamily="@font/montserrat_medium"
             android:text="@string/login_vis_phone_number"
-            android:textColor="@color/colorWhite" />
+            android:textColor="@color/text_blue"
+            android:visibility="invisible" />
 
         <ImageView
             android:id="@+id/imgLogin"
-
-            android:layout_width="@dimen/_45sdp"
-            android:layout_height="@dimen/_45sdp"
+            style="@style/authButtonStyle"
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
             android:layout_gravity="center_vertical"
-            android:layout_marginEnd="@dimen/_32sdp"
-
-            android:src="@drawable/ic_tick_green" />
+            android:layout_marginEnd="@dimen/_30sdp"
+            android:src="@drawable/ic_tick_gray" />
     </LinearLayout>
 
     <include layout="@layout/progressbar_layout" />
-
 </RelativeLayout>
