@@ -9,7 +9,7 @@ public class testingModel
         return name;
     }
 
-    public void setName(String name) {
+    public void setNamexyz(String name) {
         this.name = name;
     }
 
