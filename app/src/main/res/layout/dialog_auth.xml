@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/app_dialog_round_bg_gradient"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/mediumTextStyle_with_margin"
+        android:layout_margin="@dimen/_15sdp"
+        android:fontFamily="@font/montserrat_regular"
+        android:gravity="center"
+        android:text="@string/tem_text_short"
+        android:textColor="@color/colorWhite" />
+
+    <Button
+        android:id="@+id/btnSignUp"
+        style="@style/app_button_auth_dialog"
+        android:background="@drawable/app_button_round_app_color"
+        android:text="@string/Sign_up" />
+
+    <TextView
+        style="@style/smallTextStyle_bold"
+        android:layout_gravity="center"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/Sign_up_with_Social"
+        android:textColor="@color/colorWhite" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/_15sdp"
+        android:orientation="horizontal">
+
+        <ImageView
+            style="@style/auth_social_icon"
+            android:src="@drawable/ic_facebook" />
+
+        <ImageView
+            style="@style/auth_social_icon"
+            android:src="@drawable/ic_twitter" />
+
+        <ImageView
+            style="@style/auth_social_icon"
+            android:src="@drawable/ic_google_plus" />
+    </LinearLayout>
+
+
+    <Button
+        android:id="@+id/btnLogin"
+        style="@style/app_button_auth_dialog"
+        android:layout_marginBottom="@dimen/_25sdp"
+        android:background="@drawable/app_button_round_white"
+        android:text="@string/Already_have_account"
+        android:textAllCaps="false"
+        android:textColor="@color/colorBlack"
+        android:textSize="@dimen/_10sdp" />
+
+
+</LinearLayout>

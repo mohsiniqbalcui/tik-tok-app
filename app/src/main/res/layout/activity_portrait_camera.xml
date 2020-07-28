@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+
+    <com.cybexo.socialapp.videoEditingModule.widget.PortraitFrameLayout
+        android:id="@+id/wrap_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </com.cybexo.socialapp.videoEditingModule.widget.PortraitFrameLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+        <LinearLayout
+            android:id="@+id/toolsLayout"
+            style="@style/vertical_linear_layout"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="@dimen/_100sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:visibility="visible">
+
+            <Button
+                android:id="@+id/btn_switch_camera"
+                style="@style/video_recording_screen_icon_style"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@drawable/ic_camera_flip_" />
+
+            <Button
+                android:id="@+id/btn_flash"
+                style="@style/video_recording_screen_icon_style"
+                android:background="@drawable/ic_camra_flash_off" />
+
+            <Button
+                android:id="@+id/btn_Effect"
+                style="@style/video_recording_screen_icon_style"
+                android:background="@drawable/ic_video_filter" />
+
+            <Button
+                android:id="@+id/btn_Timer"
+                style="@style/video_recording_screen_icon_style"
+                android:background="@drawable/ic_video_speed" />
+
+            <Button
+                android:id="@+id/btn_live"
+                style="@style/video_recording_screen_icon_style_with_background_tin"
+                android:background="@drawable/ic_live_photo_icon"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_beauty"
+                style="@style/video_recording_screen_icon_style_with_background_tin"
+                android:background="@drawable/ic_woman"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_image_capture"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:background="@drawable/ic_refresh"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btn_back"
+            style="@style/back_image_style"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:src="@drawable/ic_close_white" />
+
+
+        <com.iammert.library.cameravideobuttonlib.CameraVideoButton
+            android:id="@+id/btn_animated_video_record"
+            android:layout_width="@dimen/_100sdp"
+            android:layout_height="@dimen/_100sdp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="@dimen/_35sdp"
+            android:outlineAmbientShadowColor="@color/colorAccent"
+            app:cvb_recording_color="@color/colorAccent" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="@dimen/_16sdp"
+            android:layout_marginBottom="@dimen/_60sdp"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imgOpenGallery"
+                android:layout_width="@dimen/_35sdp"
+                android:layout_height="@dimen/_35sdp"
+                android:elevation="@dimen/_5sdp"
+                android:scaleType="fitXY"
+                android:src="@drawable/placeholder" />
+            <TextView
+          android:layout_gravity="center_horizontal"
+                style="@style/tineTextStyle_regular"
+                android:text="upload"
+                android:textColor="@color/colorWhite" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtSound"
+            style="@style/mediumTextStyle_bold"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="@dimen/_45sdp"
+            android:drawableStart="@drawable/ic_music_"
+            android:drawablePadding="@dimen/_5sdp"
+            android:drawableTint="@color/colorWhite"
+            android:fontFamily="@font/montserrat_bold"
+            android:text="Sound"
+            android:textColor="@color/colorWhite" />
+
+        <LinearLayout
+            style="@style/vertical_linear_layout"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginEnd="@dimen/_16sdp">
+
+            <Button
+                android:id="@+id/btn_video_back"
+                style="@style/video_recording_screen_icon_style"
+                android:layout_height="@dimen/_16sdp"
+                android:background="@drawable/ic_video_part_cancel"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_Done"
+                style="@style/video_recording_screen_icon_style"
+                android:background="@drawable/ic_tick"
+
+                android:drawableTint="@color/colorWhite"
+                android:visibility="gone" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/timeLayout"
+            style="@style/horizental_linear_layout_width_match_parent"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/txt15"
+                style="@style/mediumTextStyle_bold"
+                android:layout_margin="@dimen/_10sdp"
+                android:text="15s"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/txt60"
+                style="@style/mediumTextStyle_bold"
+                android:layout_margin="@dimen/_10sdp"
+                android:text="60s"
+                android:textColor="@color/gray" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/videoProgressLayout"
+            style="@style/horizental_linear_layout_width_match_parent"
+            android:layout_height="@dimen/_3sdp"
+            android:layout_alignParentTop="true"
+            android:layout_margin="@dimen/_35sdp" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/filterRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:background="@color/bottom_bar_color"
+            android:elevation="2dp"
+            android:paddingTop="@dimen/_25sdp"
+            android:paddingBottom="@dimen/_25sdp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/videoSpeedTimeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_30sdp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            android:layout_marginBottom="@dimen/_140sdp"
+            android:background="@drawable/video_speed_time_selection_layout_bg"
+            android:elevation="3dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            android:weightSum="5">
+
+            <TextView
+                android:id="@+id/txtTime_0_3x"
+                style="@style/time_selection_textview_style"
+                android:text="0.3x" />
+
+            <TextView
+                android:id="@+id/txtTime_0_5x"
+                style="@style/time_selection_textview_style"
+                android:text="0.5x" />
+
+            <TextView
+                android:id="@+id/txtTime_1x"
+
+                style="@style/time_selection_textview_style"
+                android:text="1x" />
+
+            <TextView
+                android:id="@+id/txtTime_2x"
+                style="@style/time_selection_textview_style"
+                android:text="2x" />
+
+            <TextView
+                android:id="@+id/txtTime_3x"
+                style="@style/time_selection_textview_style"
+                android:text="3x" />
+        </LinearLayout>
+
+        <com.github.ybq.android.spinkit.SpinKitView
+            android:id="@+id/progressBar"
+            style="@style/SpinKitView.CubeGrid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:visibility="gone"
+            app:SpinKit_Color="@color/colorAccent" />
+
+    </RelativeLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

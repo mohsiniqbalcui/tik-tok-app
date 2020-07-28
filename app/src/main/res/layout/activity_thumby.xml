@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/btnCancel"
+        android:layout_width="@dimen/_15sdp"
+        android:layout_height="@dimen/_15sdp"
+        android:layout_margin="@dimen/_16sdp"
+        android:src="@drawable/ic_close"
+        android:text="Cancel" />
+
+    <org.buffer.android.thumby.CenterCropVideoView
+        android:id="@+id/view_thumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/btnCancel"
+        android:layout_marginBottom="@dimen/_48sdp" />
+
+    <org.buffer.android.thumby.ThumbnailTimeline
+        android:id="@+id/thumbs"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/frames_video_height"
+        android:layout_below="@+id/view_thumbnail"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center_horizontal" />
+
+    <Button
+        android:id="@+id/btnDone"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/app_button_round_green"
+        android:fontFamily="@font/montserrat_semibold"
+        android:text="Done"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/_12sdp" />
+</RelativeLayout>

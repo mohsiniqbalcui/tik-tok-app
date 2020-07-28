@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    android:background="@color/app_bg_white"
+    android:paddingTop="@dimen/_12sdp"
+    tools:context=".fragments.search.SearchFragment">
+
+    <include
+
+        android:id="@+id/searchBar"
+        layout="@layout/search_bar_layout" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/searchBar"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:orientation="vertical">
+
+
+        <TextView
+            style="@style/smallTextStyle_bold"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
+            android:text="@string/Live_Stream"
+            android:textColor="@color/text_blue" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/liveStreamRecyclerView"
+            style="@style/commonRecyclerViewStyle" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tagsRecyclerView"
+          style="@style/commonRecyclerViewStyle"
+            android:layout_marginTop="@dimen/_10sdp" />
+    </LinearLayout>
+
+
+</RelativeLayout>

@@ -1,0 +1,63 @@
+package com.cybexo.socialapp.handler;
+
+import android.content.Context;
+
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.interfaces.VideoCommentsResponseListener;
+import com.cybexo.socialapp.interfaces.VideoListResponseListener;
+import com.cybexo.socialapp.model.common.VideoCommentResponse;
+import com.cybexo.socialapp.model.response.VideoListResponse;
+import com.cybexo.socialapp.volley.GetDataFromServerVolley;
+import com.cybexo.socialapp.volley.VolleyUtils;
+
+import org.json.JSONObject;
+
+
+public class VideoApiHandler {
+    private static VideoListResponseListener videoListResponseListener;
+    private static VideoCommentsResponseListener videoCommentsResponseListener;
+
+    public static void videoListData(final Context context, int method, String Url, JSONObject jsonObject) {
+        new GetDataFromServerVolley(context, Url, new JSONObject(), method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
+            VideoListResponse response = null;
+            if (!isError && !isTimeOutError) {
+                response = VolleyUtils.getVideoListResponse(thisResponse);
+            }
+            if (response == null) {
+                response = new VideoListResponse();
+                if (isTimeOutError) {
+                    response.setStatus(Constants.SERVER_RESPONSE_CODE_TIME_OUT);
+                } else {
+                    response.setStatus(Constants.SERVER_RESPONSE_CODE_ERROR);
+                }
+            }
+            videoListResponseListener.onVideoListResponseListener(response);
+        });
+    }
+   public static void videoCommentListData(final Context context, int method, String Url, JSONObject jsonObject) {
+        new GetDataFromServerVolley(context, Url, jsonObject, method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
+            VideoCommentResponse response = null;
+            if (!isError && !isTimeOutError) {
+                response = VolleyUtils.getVideoCommentResponse(thisResponse);
+            }
+            if (response == null) {
+                response = new VideoCommentResponse();
+                if (isTimeOutError) {
+                    response.setStatus(Constants.SERVER_RESPONSE_CODE_TIME_OUT);
+                } else {
+                    response.setStatus(Constants.SERVER_RESPONSE_CODE_ERROR);
+                }
+            }
+            videoCommentsResponseListener.onVideoCommentsResponseListener(response);
+        });
+    }
+
+    public static void setVideoListData(VideoListResponseListener responseListener) {
+        VideoApiHandler.videoListResponseListener = responseListener;
+    }
+
+    public static void setVideoCommentsData(VideoCommentsResponseListener responseListener) {
+        VideoApiHandler.videoCommentsResponseListener = responseListener;
+    }
+}
+

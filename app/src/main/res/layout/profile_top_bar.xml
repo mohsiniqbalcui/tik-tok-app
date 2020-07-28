@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_35sdp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardBackgroundColor="@color/colorWhite"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:paddingStart="@dimen/_12sdp"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:paddingEnd="@dimen/_12sdp"
+        android:layout_height="@dimen/_35sdp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/findUser"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:src="@drawable/ic_add_user" />
+
+        <TextView
+            android:id="@+id/txtDisplayName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="center"
+            android:textColor="@color/colorBlack"
+            android:textSize="@dimen/_12sdp" />
+
+        <ImageView
+            android:id="@+id/imgMore"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:src="@drawable/ic_more"
+            android:tint="@color/app_color_2" />
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

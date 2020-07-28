@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "816571325193",
+    "firebase_url": "https://exo-social-media.firebaseio.com",
+    "project_id": "exo-social-media",
+    "storage_bucket": "exo-social-media.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:816571325193:android:cad0241dd1bf2bf7fd91d8",
+        "android_client_info": {
+          "package_name": "com.cybexo.socialapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "816571325193-lba4ekbqp16o3t8pnes7lnn7a445lsvt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cybexo.socialapp",
+            "certificate_hash": "426a9a82108b56f0e6594cbd727523f0bbf1b152"
+          }
+        },
+        {
+          "client_id": "816571325193-qrur2j1e2fn9358gm4m40ir3hvvi9tim.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVSophlUpP_O2eSF0pmRJmO0o8hHYRG_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "816571325193-qrur2j1e2fn9358gm4m40ir3hvvi9tim.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

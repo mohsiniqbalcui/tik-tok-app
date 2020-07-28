@@ -1,0 +1,67 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg_white">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:background="@color/colorBlack"
+            android:id="@+id/container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/bottom_bar" />
+
+        <LinearLayout
+            android:id="@+id/bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/bottom_bar_bg"
+            android:weightSum="5">
+
+            <FrameLayout style="@style/bottom_bar_frame_style">
+
+                <ImageView
+                    android:id="@+id/imgBottomHome"
+                    style="@style/bottom_bar_image_style"
+                    android:src="@drawable/ic_home_inactive" />
+            </FrameLayout>
+
+            <FrameLayout style="@style/bottom_bar_frame_style">
+                <ImageView
+                    android:id="@+id/imgBottomSearch"
+                    style="@style/bottom_bar_image_style"
+                    android:src="@drawable/ic_search_inactive" />
+            </FrameLayout>
+
+            <FrameLayout style="@style/bottom_bar_frame_style">
+                <ImageView
+                    android:id="@+id/imgBottomVideo"
+                    style="@style/bottom_bar_image_style"
+                    android:src="@drawable/ic_vedio_inactive" />
+            </FrameLayout>
+
+            <FrameLayout style="@style/bottom_bar_frame_style">
+                <ImageView
+                    android:id="@+id/imgBottomNotification"
+                    style="@style/bottom_bar_image_style"
+                    android:src="@drawable/ic_notification_inactive" />
+            </FrameLayout>
+
+
+            <FrameLayout style="@style/bottom_bar_frame_style">
+                <ImageView
+                    android:id="@+id/imgBottomProfile"
+                    style="@style/bottom_bar_image_style"
+                    android:src="@drawable/ic_profile_active" />
+            </FrameLayout>
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

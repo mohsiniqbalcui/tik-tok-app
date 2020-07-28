@@ -1,0 +1,235 @@
+package com.cybexo.socialapp.fragments.auth;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.fragment.app.FragmentActivity;
+
+import com.android.volley.Request;
+import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.home.HomeActivity;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.fragments.BaseFragment;
+import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.interfaces.UserResponseListener;
+import com.cybexo.socialapp.model.user.User;
+import com.cybexo.socialapp.utils.Utils;
+import com.google.android.material.textfield.TextInputEditText;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+
+public class PasswordFragment extends BaseFragment implements View.OnClickListener {
+    FragmentActivity mActivity;
+    private String TAG = " PasswordFragment ";
+    ImageView imgDone, imgBack;
+    TextInputEditText edPassword,edConfirmPassword;
+    TextView txtPasswordStrength;
+    boolean isEmail;
+    User user;
+
+
+    public PasswordFragment() {
+
+    }
+
+
+    public static PasswordFragment newInstance(User user, boolean isEmail) {
+        PasswordFragment fragment = new PasswordFragment();
+        Bundle args = new Bundle();
+        args.putSerializable(Constants.ARG_PARAM1, user);
+        args.putBoolean(Constants.ARG_PARAM2, isEmail);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            user = (User) getArguments().getSerializable(Constants.ARG_PARAM1);
+            isEmail = getArguments().getBoolean(Constants.ARG_PARAM2);
+        }
+
+    }
+
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_password, container, false);
+        getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+        intiUI(view);
+        return view;
+    }
+
+    private void intiUI(View view) {
+        mActivity = getActivity();
+        Utils.showLoger(TAG + "isEmail : " + isEmail);
+        imgDone = view.findViewById(R.id.imgDone);
+        imgBack = view.findViewById(R.id.imgBack);
+        edPassword = view.findViewById(R.id.edPassword);
+        edConfirmPassword = view.findViewById(R.id.edConfirmPassword);
+        txtPasswordStrength = view.findViewById(R.id.txtPasswordStrength);
+        initClickListener();
+
+
+    }
+
+    private void initClickListener() {
+        imgDone.setOnClickListener(this);
+        imgBack.setOnClickListener(this);
+        edPassword.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (edPassword.getText().toString().length() == 0) {
+                    txtPasswordStrength.setText(getString(R.string.password_enter_label));
+                    imgDone.setEnabled(false);
+                } else if (edPassword.getText().toString().length() > 5) {
+                    imgDone.setImageResource(R.drawable.ic_tick);
+                    txtPasswordStrength.setText("");
+                    imgDone.setEnabled(true);
+                } else {
+                    imgDone.setImageResource(R.drawable.ic_tick_gray);
+                    txtPasswordStrength.setText(getString(R.string.Password_too_short));
+                    imgDone.setEnabled(false);
+                }
+            }
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        edConfirmPassword.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (edConfirmPassword.getText().toString().length() == 0) {
+                    txtPasswordStrength.setText(getString(R.string.password_enter_label));
+                    imgDone.setEnabled(false);
+                } else if (edPassword.getText().toString().length() > 5 && edPassword.getText().toString().length() > 5) {
+                    imgDone.setImageResource(R.drawable.ic_tick);
+                    txtPasswordStrength.setText("");
+                    imgDone.setEnabled(true);
+                } else {
+                    imgDone.setImageResource(R.drawable.ic_tick_gray);
+                    txtPasswordStrength.setText(getString(R.string.Password_too_short));
+                    imgDone.setEnabled(false);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+        });
+
+    }
+
+    @Override
+    public void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.imgDone:
+                if (edPassword.getText().toString().length() > 5) {
+                    if (edPassword.getText().toString().trim().equals(edConfirmPassword.getEditableText().toString().trim())){
+                        registerUser(edPassword.getText().toString().trim());
+                    }else {
+                        edConfirmPassword.setError("Password not match");
+                        txtPasswordStrength.setText("Password not match");
+                    }
+
+                } else {
+                    txtPasswordStrength.setText(getString(R.string.Password_too_short));
+                }
+                break;
+        }
+    }
+
+    private void registerUser(String password) {
+        Utils.showLoger(TAG + "registerUser");
+        Utils.hideKeyboardFrom(mActivity);
+        showProgressDialog(true);
+        imgDone.setEnabled(false);
+        try {
+            UsersHandler.setUserProfile(new UserResponseListener() {
+                @Override
+                public void onUserResponseListener(User.UserResponse userResponse) {
+                    showProgressDialog(false);
+                    imgDone.setEnabled(true);
+                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                        if (userResponse.getData() != null) {
+                            if (userResponse.getData().getId() != null) {
+
+                                Utils.showLoger("user id : " + userResponse.getData().getId());
+                                Utils.showLoger("user token : " + userResponse.getToken());
+                                Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
+                                        userResponse.getData().getId().toString());
+                                Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
+                                        userResponse.getToken());
+                                startActivity(new Intent(mActivity, HomeActivity.class));
+                                mActivity.finish();
+                            }
+                        }
+                    } else {
+                        if (userResponse.getMessage() != null) {
+                            Utils.showToast(mActivity, mActivity.getString(R.string.Error) + userResponse.getMessage());
+                        } else {
+                            Utils.showToast(mActivity, mActivity.getString(R.string.Error) + Constants.Connection_Error);
+                        }
+                    }
+                }
+            });
+            JSONObject object = new JSONObject();
+            if (isEmail) {
+            } else {
+            }
+
+            object.put("phone", user.getPhone());
+            object.put("user_id", user.getId());
+            object.put("username", user.getUsername());
+            object.put("user_firebase_id", user.getUser_firebase_id());
+            object.put("date_of_birth", user.getDate_of_birth());
+            object.put("password", password);
+            object.put("is_email", 0);
+            object.put("device_id", Utils.getDiviceId(mActivity));
+            object.put("device_type", 1);
+            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    @Override
+    protected void populateData() {
+
+    }
+
+    @Override
+    protected void loadData() {
+
+    }
+
+    @Override
+    protected void fragmentBackPressed() {
+
+    }
+
+}

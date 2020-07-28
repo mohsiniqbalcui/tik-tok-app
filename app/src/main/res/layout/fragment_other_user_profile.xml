@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/myProfileParentLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg_white">
+
+    <include
+        android:id="@+id/topbar"
+        layout="@layout/top_bar_with_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/topbar"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <hb.xvideoplayer.MxVideoPlayerWidget
+                android:id="@+id/mpw_video_player"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_120sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_16sdp"
+                    android:orientation="horizontal"
+                    android:weightSum="5">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:layout_weight="5"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/imgUserProfile"
+                            android:layout_width="@dimen/_75sdp"
+                            android:layout_height="@dimen/_75sdp"
+                            android:src="@drawable/ic_user_profile_orange" />
+
+                        <TextView
+                            android:id="@+id/txtUserName"
+                            android:text="@string/tem_userName"
+                            android:singleLine="true"
+                            android:maxLines="1"
+                            style="@style/smallTextStyle_semibold"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:textColor="@color/app_color_1" />
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="@dimen/_10sdp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtFollowingCount"
+                            style="@style/mediumTextStyle_semibold"
+                            android:text="25.6k"
+                            android:textColor="@color/app_color_1" />
+
+                        <TextView
+                            style="@style/smallTextStyle_regular"
+                            android:text="@string/Following"
+                            android:textColor="@color/colorBlack" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtFollowerCount"
+                            style="@style/mediumTextStyle_semibold"
+                            android:text="13.5k"
+                            android:textColor="@color/app_color_1" />
+
+                        <TextView
+                            style="@style/smallTextStyle_regular"
+                            android:text="@string/Follow"
+                            android:textColor="@color/colorBlack" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtLikesCount"
+                            style="@style/mediumTextStyle_semibold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="256k"
+                            android:textColor="@color/app_color_1" />
+
+                        <TextView
+                            style="@style/smallTextStyle_regular"
+                            android:layout_height="wrap_content"
+                            android:text="@string/Likes"
+                            android:textColor="@color/colorBlack" />
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:gravity="center">
+
+                    <Button
+                        android:id="@+id/btnMessage"
+                        android:layout_width="@dimen/_90sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:layout_marginEnd="@dimen/_5sdp"
+                        android:background="@drawable/app_button_round_transparent"
+                        android:gravity="center"
+                        android:text="@string/Message"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <RelativeLayout
+                        android:id="@+id/layoutFollowStatus"
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_25sdp"
+                        android:background="@drawable/app_button_round_transparent">
+
+                        <ImageView
+                            android:id="@+id/imgFollowStatus"
+                            android:layout_width="@dimen/_13sdp"
+                            android:layout_height="@dimen/_13sdp"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/ic_following_user" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtBio"
+                    style="@style/smallTextStyle_regular"
+                    android:layout_marginStart="@dimen/_30sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_30sdp"
+                    android:gravity="center"
+                    android:text="@string/tem_text_short"
+                    android:textColor="@color/colorBlack" />
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                style="@style/commonRecyclerViewStyle"
+                android:layout_marginTop="@dimen/_10sdp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include layout="@layout/progressbar_layout" />
+
+</RelativeLayout>

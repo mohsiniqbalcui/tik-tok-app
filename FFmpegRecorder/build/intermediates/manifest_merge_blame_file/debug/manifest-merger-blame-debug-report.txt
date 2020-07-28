@@ -1,0 +1,62 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.github.crazyorr.ffmpegrecorder"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+8-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml
+9        android:targetSdkVersion="30" />
+9-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml
+10
+11    <uses-permission android:name="android.permission.CAMERA" />
+11-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:4:5-65
+11-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:4:22-62
+12    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+12-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:5:5-71
+12-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:5:22-68
+13    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+13-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:6:5-81
+13-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:6:22-78
+14
+15    <uses-feature android:name="android.hardware.camera" />
+15-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:8:5-60
+15-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:8:19-57
+16
+17    <application
+17-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:10:5-25:19
+18        android:allowBackup="true"
+18-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:11:9-35
+19        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+19-->[androidx.core:core:1.0.0] C:\Users\waleed.ali\.gradle\caches\transforms-2\files-2.1\7162e60636da360fd670aad70bf9109f\core-1.0.0\AndroidManifest.xml:22:18-86
+20        android:debuggable="true"
+21        android:icon="@mipmap/ic_launcher"
+21-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:12:9-43
+22        android:label="@string/app_name"
+22-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:13:9-41
+23        android:supportsRtl="true"
+23-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:14:9-35
+24        android:testOnly="true"
+25        android:theme="@style/AppTheme" >
+25-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:15:9-40
+26        <activity android:name="com.github.crazyorr.ffmpegrecorder.FFmpegRecordActivity" >
+26-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:17:9-23:20
+26-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:17:19-55
+27            <intent-filter>
+27-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:18:13-22:29
+28                <action android:name="android.intent.action.MAIN" />
+28-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:19:17-69
+28-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:19:25-66
+29
+30                <category android:name="android.intent.category.LAUNCHER" />
+30-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:21:17-77
+30-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:21:27-74
+31            </intent-filter>
+32        </activity>
+33        <activity android:name="com.github.crazyorr.ffmpegrecorder.PlaybackActivity" />
+33-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:24:9-54
+33-->D:\SocialApp\FFmpegRecorder\src\main\AndroidManifest.xml:24:19-51
+34    </application>
+35
+36</manifest>
