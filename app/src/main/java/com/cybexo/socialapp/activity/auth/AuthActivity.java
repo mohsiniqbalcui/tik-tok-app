@@ -24,6 +24,5 @@ public class AuthActivity extends AppCompatActivity {
         new Handler().postDelayed(() -> Utils.showAuthDialog(this, false), 1000);
 
     }
-
-
+    
 }
