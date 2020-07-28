@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="animation_time">500</integer>
+    <integer name="animation_repeat_count">0</integer>
+    <integer name="video_cameraWidth">1280</integer>
+    <integer name="video_cameraHeight">720</integer>
+    <integer name="videoWidth">720</integer>
+    <integer name="videoHeight">720</integer>
+
+
+
+</resources>

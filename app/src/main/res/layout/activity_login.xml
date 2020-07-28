@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/app_bg_gradient"
+    tools:context=".activity.auth.LoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/imgBack"
+            android:tint="@color/bottom_bar_color"
+            style="@style/back_image_style" />
+
+
+        <TextView
+            android:id="@+id/screenTitle"
+            style="@style/headingTextStyle"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:textColor="@color/bottom_bar_color"
+            android:text="@string/login_screen_title" />
+
+
+        <TextView
+            style="@style/mediumTextStyle_with_margin"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_35sdp"
+            android:text="@string/usernameAndEmail"
+            android:textAllCaps="true"
+            android:visibility="gone" />
+
+        <EditText
+            style="@style/authEditTextStyle"
+            android:visibility="gone" />
+
+        <frlgrd.animatededittext.AnimatedEditText
+            android:id="@+id/edEmail"
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:background="@color/transparent"
+            app:editTextInputType="phone"
+            app:hintText="PHONE NUMBER" />
+
+        <TextView
+            style="@style/mediumTextStyle_with_margin"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:text="@string/password"
+            android:textAllCaps="true"
+            android:visibility="gone" />
+
+        <frlgrd.animatededittext.AnimatedEditText
+            android:id="@+id/edPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@color/transparent"
+            app:editTextInputType="password"
+            app:hintText="PASSWORD" />
+        <!--        <EditText-->
+        <!--            android:id="@+id/edPassword"-->
+        <!--            style="@style/authEditTextStyle"-->
+        <!--            android:inputType="textPassword" />-->
+
+
+        <TextView
+            android:id="@+id/forgetPassword"
+            style="@style/tineTextStyle"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_35sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:fontFamily="@font/montserrat_medium"
+            android:text="forget password? get help signing in"
+            android:textAllCaps="true"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_10sdp" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_70sdp"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:visibility="visible">
+
+
+        <TextView
+            style="@style/mediumTextStyle_with_margin"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/_35sdp"
+            android:layout_marginTop="0dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/montserrat_medium"
+            android:text="@string/login_vis_phone_number"
+            android:textColor="@color/colorWhite" />
+
+        <ImageView
+            android:id="@+id/imgLogin"
+
+            android:layout_width="@dimen/_45sdp"
+            android:layout_height="@dimen/_45sdp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="@dimen/_32sdp"
+
+            android:src="@drawable/ic_tick_green" />
+    </LinearLayout>
+
+    <include layout="@layout/progressbar_layout" />
+
+</RelativeLayout>

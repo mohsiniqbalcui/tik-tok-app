@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--App color-->
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#FF9458</color>
+    <color name="colorAccent">#F56666</color>
+
+    <!--App color-->
+    <color name="app_color_1">#F56666</color>
+    <color name="app_color_2">#FF9458</color>
+    <color name="app_color_3">#33F55A</color>
+    <color name="app_color_4">#FF0000</color>
+    <color name="app_color_5">#186AA5</color>
+    <color name="app_color_6">#80186AA5</color>
+
+    <!--common color -->
+    <color name="colorWhite">#ffffff</color>
+    <color name="colorBlack">#000000</color>
+    <color name="colorGray">#828282</color>
+    <color name="hintColor">#F56666</color>
+    <color name="colorRed">#FF0000</color>
+
+    <!--text color -->
+    <color name="text_black">#333333</color>
+    <color name="text_darker">#333333</color>
+    <color name="text_lighter">#707070</color>
+    <color name="text_blue">#186AA5</color>
+
+    <!--background colors -->
+    <color name="app_bg_white">#ffffff</color>
+    <color name="picker_bg">#EFEFF4F0</color>
+    <color name="transparent">#00F6F6F6</color>
+
+    <!--App divider color-->
+    <color name="divider_line_gray">#59707070</color>
+
+    <!--App gradient color-->
+    <color name="app_gradient_one">#FF9458</color>
+    <color name="app_gradient_two">#FF9358</color>
+    <color name="app_gradient_three">#F56666</color>
+    <color name="bottom_bar_color">#0B1B5E</color>
+    <color name="black_overlay">#66000000</color>
+
+
+
+    <!-- add text on video text color -->
+    <color name="blue_color_picker">#0066FF</color>
+    <color name="brown_color_picker">#AF593E</color>
+    <color name="green_color_picker">#01A368</color>
+    <color name="orange_color_picker">#FF861F</color>
+    <color name="red_color_picker">#ED0A3F</color>
+    <color name="red_orange_color_picker">#FF3F34</color>
+    <color name="sky_blue_color_picker">#76D7EA</color>
+    <color name="violet_color_picker">#8359A3</color>
+    <color name="yellow_color_picker">#FBE870</color>
+    <color name="yellow_green_color_picker">#C5E17A</color>
+    <color name="tool_bg">#151414</color>
+    <color name="black_trasp">#99000000</color>
+</resources>

@@ -1,0 +1,2 @@
+include ':app', ':gpuv',':thumby'
+rootProject.name = "SocialApp"

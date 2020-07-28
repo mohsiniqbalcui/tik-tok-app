@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/app_bg_gradient"
+    android:orientation="vertical"
+    tools:context=".fragments.auth.EmailAndPhoneFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/imgBack"
+            style="@style/back_image_style" />
+
+
+        <TextView
+            android:id="@+id/screenTitle"
+            style="@style/headingTextStyle"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:text="@string/Enter_Username" />
+
+
+        <TextView
+            android:id="@+id/label"
+            style="@style/mediumTextStyle_with_margin"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:text="@string/username_enter_label"
+            android:layout_marginEnd="@dimen/_30sdp" />
+
+
+        <EditText
+            android:id="@+id/edUsername"
+            style="@style/authEditTextStyle"
+            android:maxLines="26"
+            android:inputType="textEmailAddress" />
+        <TextView
+            android:id="@+id/txtUserNameErrorMessage"
+            style="@style/mediumTextStyle_with_margin"
+            android:textColor="@color/colorRed"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:text=""
+            android:layout_marginEnd="@dimen/_30sdp" />
+
+        <TextView
+            style="@style/mediumTextStyle_with_margin"
+            android:layout_margin="@dimen/_30sdp"
+            android:text="@string/tem_text" />
+
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgDone"
+        style="@style/authButtonStyle" />
+    <include layout="@layout/progressbar_layout"/>
+</RelativeLayout>

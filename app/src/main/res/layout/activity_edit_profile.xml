@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:gif_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+android:id="@+id/editProfileLayout"
+    android:background="@color/app_bg_white"
+    tools:context=".activity.profileandsettings.EditProfileActivity">
+
+    <include
+        android:id="@+id/topbar"
+        layout="@layout/top_bar_with_title" />
+
+    <ScrollView
+        android:layout_above="@+id/btnUpdate"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/topbar"
+        android:layout_marginTop="@dimen/_10sdp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:orientation="vertical">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_10sdp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/userProfileImage"
+                        android:layout_width="@dimen/_90sdp"
+                        android:layout_height="@dimen/_90sdp"
+                        android:src="@drawable/ic_user_profile"
+                        app:civ_border_color="@color/app_color_1"
+                        app:civ_border_overlay="true"
+                        app:civ_border_width="@dimen/_2sdp" />
+
+                    <TextView
+                        android:id="@+id/txtChangeProfileImage"
+                        style="@style/mediumTextStyle_bold"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="@string/change_photo"
+                        android:textColor="@color/text_blue" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+<!--                    <com.whygraphics.gifview.gif.GIFView-->
+<!--                        android:id="@+id/main_activity_gif_vie"-->
+<!--                        android:layout_width="@dimen/_90sdp"-->
+<!--                        android:layout_height="@dimen/_90sdp"-->
+
+<!--                        gif_view:gif_src="url:https://66.media.tumblr.com/d648f3b2e0839fede7ddb33ca881acf1/34e0086cd97d9ce5-c3/s250x400/c1af4801df9e3ab36a9768ab1acf630a0fdb6758.gifv" />-->
+
+                    <TextView
+                        android:id="@+id/txtChangeProfileVideo"
+                        style="@style/mediumTextStyle_bold"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:text="@string/change_video"
+                        android:textColor="@color/text_blue" />
+
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtLabelName"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Name" />
+
+                <TextView
+                    android:id="@+id/displayName"
+                    style="@style/editProfileTextViewStyle"
+                    android:text="@string/tem_userName" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtLabelEmail"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="Email" />
+
+                <TextView
+                    android:id="@+id/txtEmail"
+                    style="@style/editProfileTextViewStyle"
+                    android:hint="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtLabelBio"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Bio" />
+
+                <TextView
+                    android:id="@+id/txtBio"
+                    style="@style/editProfileTextViewStyle"
+                    android:text="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtLabelWeb"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Website" />
+
+                <TextView
+                    android:id="@+id/txtWebsite"
+                    style="@style/editProfileTextViewStyle"
+                    android:text="" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtLabelFacebook"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Facebook" />
+
+                <TextView
+                    android:id="@+id/txtFacebookLink"
+                    style="@style/editProfileTextViewStyle"
+                    android:text="https://www.facebook.com" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtLabelInstagram"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Instagram" />
+
+                <TextView
+                    android:id="@+id/txtInstagramLink"
+                    style="@style/editProfileTextViewStyle"
+                    android:text="https://www.instagram.com" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    android:id="@+id/txtChangePassword"
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Change_Password" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_16sdp">
+
+                <TextView
+                    style="@style/editProfileLabelTextViewStyle"
+                    android:text="@string/Feedback" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnUpdate"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="@dimen/_25sdp"
+        android:background="@drawable/app_button_round_app_color"
+        android:fontFamily="@font/montserrat_semibold"
+        android:text="Update"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/_12sdp" />
+    <include layout="@layout/progressbar_layout"/>
+   
+</RelativeLayout>
