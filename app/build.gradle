@@ -121,6 +121,7 @@ dependencies {
 
     // image picker
     implementation 'com.kbeanie:multipicker:1.6@aar'
-
+    //country code picker
+    implementation 'com.github.joielechong:countrycodepicker:2.4.2'
 
 }

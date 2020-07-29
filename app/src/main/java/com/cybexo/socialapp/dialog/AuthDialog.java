@@ -51,8 +51,10 @@ public class AuthDialog extends Dialog implements View.OnClickListener {
         switch (v.getId()) {
             case R.id.btnLogin:
                 mActivity.startActivity(new Intent(mActivity, LoginActivity.class));
+                dismiss();
                 break;
             case R.id.btnSignUp:
+                dismiss();
                 mActivity.startActivity(new Intent(mActivity, SignUpActivity.class));
                 break;
         }

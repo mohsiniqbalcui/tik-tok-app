@@ -2,6 +2,7 @@ package com.cybexo.socialapp.fragments.auth;
 
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,20 +20,24 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.regex.Pattern;
+
 
 public class UsernameFragment extends BaseFragment implements View.OnClickListener {
     String TAG = " UsernameFragment  ";
-    FragmentActivity mActivity;
     EditText edUsername;
+    FragmentActivity mActivity;
     ImageView imgDone, imgBack;
     TextView txtUserNameErrorMessage;
+    Pattern pattern = Pattern.compile("[A-Za-z0-9_]+");
+
+// username my be username so it will be filterless in starting username
 
     public UsernameFragment() {
     }
@@ -88,8 +93,18 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                edUsername.setFilters(Utils.isValidUserName()); // special character filter
+                if ((pattern.matcher(edUsername.getText().toString()).matches())
+                        && (edUsername.getText().toString().length() > 3)) {
 
-                if (edUsername.getText().toString().length() > 3) {
+                    edUsername.getText().setFilters(new InputFilter[]{new InputFilter.LengthFilter(20)});
+                    edUsername.setFilters(Utils.isValidUserName());
+
+                    if ((edUsername.getText().toString().trim().length() > 3) && (edUsername.getText().toString().length() > 13)) {
+
+                        edUsername.getText().setFilters(new InputFilter[]{new InputFilter.LengthFilter(20)});
+                        imgDone.setImageResource(R.drawable.ic_tick);
+                    }
                     imgDone.setImageResource(R.drawable.ic_tick);
                 } else {
                     imgDone.setImageResource(R.drawable.ic_tick_gray);
@@ -126,18 +141,20 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
 
         switch (v.getId()) {
             case R.id.imgDone:
-                if (!edUsername.getText().toString().isEmpty()){
-                    if (edUsername.getText().toString().trim().length() > 2) {
+                if (!edUsername.getText().toString().isEmpty()) {
+
+                    edUsername.setFilters(Utils.isValidUserName());
+                    if (edUsername.getText().toString().trim().length() < 4) {
+                        txtUserNameErrorMessage.setText(R.string.username_too_small);
+                    }
+
+                    if ((edUsername.getText().toString().trim().length() > 3) && (edUsername.getText().toString().trim().length() <= 20)) {
                         Utils.hideKeyboardFrom(mActivity);
                         checkUsernameAvalibale();
-                    } else {
-                        Utils.showToast(mActivity, "username too short");
                     }
-                }else {
-                    Utils.showToast(mActivity, "username required");
-                    edUsername.setError("username required");
+                } else {
+                    txtUserNameErrorMessage.setText(R.string.username_required);
                 }
-
                 break;
             case R.id.imgBack:
                 mActivity.finish();
@@ -150,26 +167,25 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
         imgDone.setEnabled(false);
         edUsername.setEnabled(false);
         imgBack.setEnabled(false);
+        imgBack.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse response) {
-                    showProgressDialog(false);
-                    imgDone.setEnabled(true);
-                    edUsername.setEnabled(true);
-                    imgBack.setEnabled(true);
-                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        if (response.getData() != null) {
-                            Utils.switchToFragmentUsingAnimation(mActivity, EmailAndPhoneFragment.newInstance(response.getData()), true, "", true);
-                        }
+            UsersHandler.setUserProfile(response -> {
+                showProgressDialog(false);
+                imgDone.setEnabled(true);
+                edUsername.setEnabled(true);
+                imgBack.setEnabled(true);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getData() != null) {
+                        Utils.switchToFragmentUsingAnimation(mActivity,
+                                EmailAndPhoneFragment.newInstance(response.getData()), true, "", true);
+                    }
+                } else {
+                    if (response.getMessage() != null) {
+                        txtUserNameErrorMessage.setText(R.string.Username_already_registered);
+                        txtUserNameErrorMessage.setTextColor(Utils.getColor(mActivity, R.color.red));
+                        Utils.showToast(mActivity, R.string.Error + response.getMessage());
                     } else {
-                        if (response.getMessage() != null) {
-                            txtUserNameErrorMessage.setText("Username already registered ");
-                            txtUserNameErrorMessage.setTextColor(Utils.getColor(mActivity, R.color.red));
-                            Utils.showToast(mActivity, "Error " + response.getMessage());
-                        } else {
-                            Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                        }
+                        Utils.showToast(mActivity, R.string.Error + Constants.Connection_Error);
                     }
                 }
             });
@@ -184,7 +200,5 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
         } catch (JSONException e) {
             e.printStackTrace();
         }
-
-
     }
 }
