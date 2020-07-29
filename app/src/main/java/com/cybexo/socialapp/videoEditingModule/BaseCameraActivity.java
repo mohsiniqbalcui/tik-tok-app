@@ -505,13 +505,16 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     protected void onResume() {
         super.onResume();
         setUpCamera();
-        btn_video_back.setVisibility(View.VISIBLE);
-        btn_Done.setVisibility(View.VISIBLE);
-        btn_animated_video_record.setVisibility(View.VISIBLE);
-        progressBar.setVisibility(View.GONE);
-        if (GPUCameraRecorder != null) {
-            if (selectedGlFilter != null) {
-                GPUCameraRecorder.setFilter(selectedGlFilter);
+        if (btn_video_back!=null) {
+            btn_video_back.setVisibility(View.VISIBLE);
+            btn_Done.setVisibility(View.VISIBLE);
+            btn_animated_video_record.setVisibility(View.VISIBLE);
+            progressBar.setVisibility(View.GONE);
+            if (GPUCameraRecorder != null) {
+
+                if (selectedGlFilter != null) {
+                    GPUCameraRecorder.setFilter(selectedGlFilter);
+                }
             }
         }
     }

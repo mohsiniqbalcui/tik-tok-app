@@ -7,6 +7,8 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import android.provider.Settings;
 import android.text.Html;
+import android.text.InputFilter;
+import android.text.Spanned;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -155,9 +157,11 @@ public class Utils {
     public static boolean isUserLogin(Context context) {
         if (!Utils.retrieveValuesFromSharedPreferences(context, Constants.USERTOKEN).isEmpty()
                 && !Utils.retrieveValuesFromSharedPreferences(context, Constants.USERID).isEmpty()) {
+            Utils.showLoger(" isUserLogin  "+ true);
         return  true;
         } else {
-            return  true;
+            Utils.showLoger(" isUserLogin  "+ false);
+            return  false;
         }
 
     }
@@ -178,7 +182,6 @@ public class Utils {
 
 
     public static void setProgressBarInterFace(ProgressBarInterFace interFace) {
-
         Utils.progressBarInterFace = interFace;
     }
 
@@ -228,7 +231,7 @@ public class Utils {
                 .with(mActivity)
                 .load(url)
                 .centerCrop()
-                .placeholder(R.drawable.ic_user_profile)
+                .placeholder(R.drawable.prf)
                 .into(imageView);
     }
 
@@ -260,5 +263,36 @@ public class Utils {
                 .duration(Constants.VIEW_ANIMATION_TIME)
                 .repeat(0)
                 .playOn(viewById);
+    }
+
+    public static InputFilter[] isValidUserName()
+    {
+        InputFilter EMOJI_FILTER = new InputFilter() {
+            private String blockCharacterSet = "~#^|$%&*!";
+
+            @Override
+            public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+                for (int index = start; index < end; index++) {
+
+                    int type = Character.getType(source.charAt(index));
+
+                    if (type == Character.SURROGATE || type==Character.NON_SPACING_MARK
+                            || type==Character.OTHER_SYMBOL||type==Character.CURRENCY_SYMBOL
+                            ||type==Character.MATH_SYMBOL||blockCharacterSet.contains(("" + source.charAt(index)))) {
+                        //Toast.makeText(get, "", Toast.LENGTH_SHORT).show();
+
+                        return "";
+                    }
+                    if (!Character.isLetterOrDigit(source.charAt(index))) {
+                        return "";
+                    }
+
+                }
+
+                return null;
+            }
+
+        };
+        return new InputFilter[]{EMOJI_FILTER};
     }
 }
