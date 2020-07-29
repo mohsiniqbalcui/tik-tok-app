@@ -1,11 +1,13 @@
 package com.cybexo.socialapp.videoEditingModule;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.media.AudioManager;
@@ -504,16 +506,23 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     @Override
     protected void onResume() {
         super.onResume();
-        setUpCamera();
-        if (btn_video_back!=null) {
-            btn_video_back.setVisibility(View.VISIBLE);
-            btn_Done.setVisibility(View.VISIBLE);
-            btn_animated_video_record.setVisibility(View.VISIBLE);
-            progressBar.setVisibility(View.GONE);
-            if (GPUCameraRecorder != null) {
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 88888);
+        } else {
+            setUpCamera();
+            if (btn_video_back!=null) {
+                btn_video_back.setVisibility(View.VISIBLE);
+                btn_Done.setVisibility(View.VISIBLE);
+                btn_animated_video_record.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.GONE);
+                if (GPUCameraRecorder != null) {
 
-                if (selectedGlFilter != null) {
-                    GPUCameraRecorder.setFilter(selectedGlFilter);
+                    if (selectedGlFilter != null) {
+                        GPUCameraRecorder.setFilter(selectedGlFilter);
+                    }
                 }
             }
         }

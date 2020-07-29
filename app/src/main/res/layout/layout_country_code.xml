@@ -32,7 +32,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_gravity="center"
-            app:ccp_setCountryByTimeZone="true"
+            app:ccp_setCountryByTimeZone="false"
             app:ccp_arrowSize="@dimen/_25sdp"
             android:gravity="center_vertical"
             app:ccp_dialogTextColor="@color/app_bg_white"
@@ -52,7 +52,7 @@
             android:inputType="numberSigned|numberDecimal"
             android:digits="0123456789"
             android:textColor="@color/white"
-            android:textColorHint="@color/hintColor"
+            android:textColorHint="@color/colorHint"
             android:textSize="@dimen/_13sdp" />
 
     </LinearLayout>
