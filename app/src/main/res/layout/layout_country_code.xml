@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/label"
+        style="@style/smallTextStyle_regular"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text="@string/PHONE_NUMBER"
+        android:paddingStart="@dimen/_10sdp"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginLeft="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginRight="@dimen/_25sdp"
+        android:minHeight="@dimen/_35sdp"
+        android:background="@drawable/edit_text_background"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_12sdp"
+        >
+
+
+        <com.rilixtech.widget.countrycodepicker.CountryCodePicker
+            android:id="@+id/countCodePicker"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            app:ccp_setCountryByTimeZone="true"
+            app:ccp_arrowSize="@dimen/_25sdp"
+            android:gravity="center_vertical"
+            app:ccp_dialogTextColor="@color/app_bg_white"
+            app:ccp_selectionDialogShowSearch="true"
+            app:ccp_textColor="@color/app_bg_white"
+            app:ccp_textSize="@dimen/_11sdp" />
+
+
+        <EditText
+            android:id="@+id/edPhone"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/transparent"
+            android:maxLength="11"
+            android:singleLine="true"
+            android:hint="03354903910"
+            android:inputType="numberSigned|numberDecimal"
+            android:digits="0123456789"
+            android:textColor="@color/white"
+            android:textColorHint="@color/hintColor"
+            android:textSize="@dimen/_13sdp" />
+
+    </LinearLayout>
+
+</LinearLayout>

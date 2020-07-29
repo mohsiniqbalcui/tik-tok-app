@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.fragments.auth;
+package com.cybexo.socialapp.fragments;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -11,7 +11,6 @@ import android.widget.EditText;
 import androidx.fragment.app.FragmentActivity;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.fragments.BaseFragment;
 
 
 public class ForgetFragment extends BaseFragment implements View.OnClickListener {

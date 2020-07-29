@@ -79,8 +79,9 @@
     <string name="New_Password">New Password</string>
     <string name="phone_hint">+923354903910</string>
     <string name="Forget_Password">Forget Password</string>
-    <string name="PHONE_NUMBER">PHONE NUMBER</string>
+    <string name="PHONE_NUMBER">Phone Number</string>
     <string name="OTP">OTP</string>
+    <string name="intro_username">Once you create a username, you can change it after a month.</string>
 
 
     <string name="video_length_validation">Video should be of minimum 3 seconds</string>
@@ -535,5 +536,8 @@
     <string name="downloadFailed">Download Failed…</string>
     <string name="downloadAgain">Download Again</string>
     <string name="see_all">See All</string>
-
+    <string name="username_too_small">username too small</string>
+    <string name="username_required">username required</string>
+    <string name="Username_already_registered" >Username already registered</string>
+    <string name="confirm_password">Confirm Password</string>
 </resources>

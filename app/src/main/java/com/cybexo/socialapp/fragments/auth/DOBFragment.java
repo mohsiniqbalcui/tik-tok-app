@@ -92,6 +92,8 @@ public class DOBFragment extends BaseFragment implements View.OnClickListener {
         imgDone = view.findViewById(R.id.imgDone);
         datePicker = view.findViewById(R.id.datePicker);
         datePicker.setMaxDate((System.currentTimeMillis()));// one day
+        datePicker.setDescendantFocusability(DatePicker.FOCUS_BLOCK_DESCENDANTS);
+
 
     }
 
