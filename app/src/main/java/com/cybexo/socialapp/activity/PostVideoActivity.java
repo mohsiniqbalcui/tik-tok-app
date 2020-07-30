@@ -69,6 +69,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     String temTagsString = "";
     String temDescription = "";
     Uri videoThumbUri;
+    ArrayList<String> tags;
 
     // 0 for public
     //1 for friends
@@ -225,7 +226,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         temDescription = txtDescription.getText().toString().trim();
 
         String[] splitDescription = temDescription.split("\\s+");
-        ArrayList<String> tags = new ArrayList<>();
+       tags = new ArrayList<>();
 
         temDescription = "";
 
@@ -236,12 +237,10 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 tags.add(splitDescription[i]);
                 temTagsString = temTagsString + " " + splitDescription[i];
             } else {
-                temDescription = temDescription + " " + tags.add(splitDescription[i]);
+                temDescription = temDescription + " " + splitDescription[i];
             }
         }
-        if (temDescription.isEmpty()) {
-            temDescription = this.getString(R.string.tem_text_short);
-        }
+
         videoObj.setDescription(temDescription);
         if (switch_allow_comment.isChecked()) {
             videoObj.setAllow_comments(1);
@@ -373,7 +372,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 OkHttpClient client = new OkHttpClient().newBuilder().build();
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
                 builder.addFormDataPart("description", temDescription);
-                builder.addFormDataPart("tags", temTagsString);
+                builder.addFormDataPart("tags", String.valueOf(tags));
 
                 builder.addFormDataPart("privacy", "0");
                 builder.addFormDataPart("allow_comments", "1");
@@ -382,12 +381,14 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 builder.addFormDataPart("device_type", "1");
 
                 if (postVideoFile != null) {
-//                    builder.addFormDataPart("thumb", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
+                    builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
 
                     builder.addFormDataPart("video", "video.mp4", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoFile));
                 }
                 RequestBody body = builder.build();
                 Utils.showLoger("RequestBody " + body.toString());
+                Utils.showLoger("RequestBody " + builder);
+                Utils.showLoger("RequestBody " + builder.build().toString());
 
                 Request request = new Request.Builder().url(AppURL.UPLOAD_VIDEO).method("POST", body).addHeader("Authorization", "Bearer " + Utils.retrieveValuesFromSharedPreferences(PostVideoActivity.this, Constants.USERTOKEN)).build();
                 okhttp3.Response response = client.newCall(request).execute();

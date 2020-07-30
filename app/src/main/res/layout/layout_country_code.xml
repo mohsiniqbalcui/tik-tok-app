@@ -52,7 +52,7 @@
             android:inputType="numberSigned|numberDecimal"
             android:digits="0123456789"
             android:textColor="@color/white"
-            android:textColorHint="@color/colorHint"
+            android:textColorHint="@color/hintColor"
             android:textSize="@dimen/_13sdp" />
 
     </LinearLayout>
