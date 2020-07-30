@@ -7,6 +7,8 @@ import android.net.NetworkInfo;
 import android.os.Build;
 import android.provider.Settings;
 import android.text.Html;
+import android.text.InputFilter;
+import android.text.Spanned;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -155,14 +157,16 @@ public class Utils {
     public static boolean isUserLogin(Context context) {
         if (!Utils.retrieveValuesFromSharedPreferences(context, Constants.USERTOKEN).isEmpty()
                 && !Utils.retrieveValuesFromSharedPreferences(context, Constants.USERID).isEmpty()) {
-        return  true;
+            Utils.showLoger(" isUserLogin  " + true);
+            return true;
         } else {
-            return  true;
+            Utils.showLoger(" isUserLogin  " + false);
+            return false;
         }
 
     }
 
-    public static void showAuthDialog(Context  context,boolean isFromVideoPost) {
+    public static void showAuthDialog(Context context, boolean isFromVideoPost) {
         Constants.IS_FROM_POST = isFromVideoPost;
         AuthDialog authDialog = new AuthDialog(context);
         Window window = authDialog.getWindow();
@@ -178,7 +182,6 @@ public class Utils {
 
 
     public static void setProgressBarInterFace(ProgressBarInterFace interFace) {
-
         Utils.progressBarInterFace = interFace;
     }
 
@@ -228,7 +231,7 @@ public class Utils {
                 .with(mActivity)
                 .load(url)
                 .centerCrop()
-                .placeholder(R.drawable.ic_user_profile)
+                .placeholder(R.drawable.prf)
                 .into(imageView);
     }
 
@@ -260,5 +263,143 @@ public class Utils {
                 .duration(Constants.VIEW_ANIMATION_TIME)
                 .repeat(0)
                 .playOn(viewById);
+    }
+
+    public static InputFilter[] isValidUserName() {
+        InputFilter EMOJI_FILTER = new InputFilter() {
+            private String blockCharacterSet = "~#^|$%&*!";
+
+            @Override
+            public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
+                for (int index = start; index < end; index++) {
+
+                    int type = Character.getType(source.charAt(index));
+
+                    if (type == Character.SURROGATE || type == Character.NON_SPACING_MARK
+                            || type == Character.OTHER_SYMBOL || type == Character.CURRENCY_SYMBOL
+                            || type == Character.MATH_SYMBOL || blockCharacterSet.contains(("" + source.charAt(index)))) {
+                        //Toast.makeText(get, "", Toast.LENGTH_SHORT).show();
+
+                        return "";
+                    }
+                    if (!Character.isLetterOrDigit(source.charAt(index))) {
+                        return "";
+                    }
+
+                }
+
+                return null;
+            }
+
+        };
+        return new InputFilter[]{EMOJI_FILTER};
+    }
+
+    public static int filterImageId(int position) {
+        int imgId;
+        switch (position) {
+            case 0:
+                imgId= R.drawable.e0;
+                break;
+            case 1:
+                imgId= R.drawable.e1;
+                break;
+            case 2:
+                imgId= R.drawable.e2;
+                break;
+            case 3:
+                imgId= R.drawable.e3;
+                break;
+            case 4:
+                imgId= R.drawable.e4;
+                break;
+            case 5:
+                imgId= R.drawable.e5;
+                break;
+            case 6:
+                imgId= R.drawable.e6;
+                break;
+            case 7:
+                imgId= R.drawable.e7;
+                break;
+            case 8:
+                imgId= R.drawable.e8;
+                break;
+            case 9:
+                imgId= R.drawable.e9;
+                break;
+            case 10:
+                imgId= R.drawable.e10;
+                break;
+            case 11:
+                imgId= R.drawable.e11;
+                break;
+            case 12:
+                imgId= R.drawable.e12;
+                break;
+            case 13:
+                imgId= R.drawable.e13;
+                break;
+            case 14:
+                imgId= R.drawable.e14;
+                break;
+            case 15:
+                break;
+            case 16:
+                break;
+            case 17:
+                break;
+            case 18:
+                break;
+            case 19:
+                break;
+            case 20:
+                break;
+            case 21:
+                break;
+            case 22:
+                break;
+            case 23:
+                break;
+            case 24:
+                break;
+            case 25:
+                break;
+            case 26:
+                break;
+            case 27:
+                break;
+            case 28:
+                break;
+            case 29:
+                break;
+            case 30:
+                break;
+            case 31:
+                break;
+            case 32:
+                break;
+            case 33:
+                break;
+            case 34:
+                break;
+            case 35:
+                break;
+            case 36:
+                break;
+            case 37:
+                break;
+            case 38:
+                break;
+            case 39:
+                break;
+            case 40:
+                break;
+            case 41:
+                break;
+
+
+        }
+        return 0;
     }
 }
