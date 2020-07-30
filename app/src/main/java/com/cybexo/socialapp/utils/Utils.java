@@ -344,60 +344,86 @@ public class Utils {
                 imgId= R.drawable.e14;
                 break;
             case 15:
+                imgId= R.drawable.e15;
                 break;
             case 16:
+                imgId= R.drawable.e16;
                 break;
             case 17:
+                imgId= R.drawable.e17;
                 break;
             case 18:
+                imgId= R.drawable.e18;
                 break;
             case 19:
+                imgId= R.drawable.e19;
                 break;
             case 20:
+                imgId= R.drawable.e20;
                 break;
             case 21:
+                imgId= R.drawable.e21;
                 break;
             case 22:
+                imgId= R.drawable.e22;
                 break;
             case 23:
+                imgId= R.drawable.e23;
                 break;
             case 24:
+                imgId= R.drawable.e24;
                 break;
             case 25:
+                imgId= R.drawable.e25;
                 break;
             case 26:
+                imgId= R.drawable.e26;
                 break;
             case 27:
+                imgId= R.drawable.e27;
                 break;
             case 28:
+                imgId= R.drawable.e28;
                 break;
             case 29:
+                imgId= R.drawable.e29;
                 break;
             case 30:
+                imgId= R.drawable.e30;
                 break;
             case 31:
+                imgId= R.drawable.e31;
                 break;
             case 32:
+                imgId= R.drawable.e32;
                 break;
             case 33:
+                imgId= R.drawable.e33;
                 break;
             case 34:
+                imgId= R.drawable.e34;
                 break;
             case 35:
+                imgId= R.drawable.e35;
                 break;
             case 36:
+                imgId= R.drawable.e36;
                 break;
             case 37:
+                imgId= R.drawable.e37;
                 break;
             case 38:
+                imgId= R.drawable.e38;
                 break;
             case 39:
+                imgId= R.drawable.e39;
                 break;
             case 40:
+                imgId= R.drawable.e40;
                 break;
             case 41:
+                imgId= R.drawable.e41;
                 break;
-
 
         }
         return 0;
