@@ -367,7 +367,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 File postVideoFile = null;
                 if (!filePath.isEmpty()) {
                     postVideoFile = new File(filePath);
-                    postVideoThumbFile = new File(String.valueOf(videoThumbUri));
+//                    postVideoThumbFile = new File(String.valueOf(videoThumbUri));
                 }
                 OkHttpClient client = new OkHttpClient().newBuilder().build();
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
@@ -381,7 +381,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 builder.addFormDataPart("device_type", "1");
 
                 if (postVideoFile != null) {
-                    builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
+//                    builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
 
                     builder.addFormDataPart("video", "video.mp4", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoFile));
                 }
@@ -429,7 +429,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             } catch (JSONException e) {
                 e.printStackTrace();
             }
-
 
         }
     }

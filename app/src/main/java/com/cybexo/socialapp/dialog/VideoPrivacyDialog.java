@@ -2,17 +2,12 @@ package com.cybexo.socialapp.dialog;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
-import android.widget.Button;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.auth.LoginActivity;
-import com.cybexo.socialapp.activity.auth.SignUpActivity;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.utils.Utils;
 
 
 public class VideoPrivacyDialog extends Dialog implements View.OnClickListener {
@@ -20,7 +15,7 @@ public class VideoPrivacyDialog extends Dialog implements View.OnClickListener {
     CommonTwoValueListener commonTwoValueListener;
 
 
-    public VideoPrivacyDialog(Context activity,CommonTwoValueListener listener) {
+    public VideoPrivacyDialog(Context activity, CommonTwoValueListener listener) {
         super(activity);
         this.mActivity = activity;
         this.commonTwoValueListener = listener;
