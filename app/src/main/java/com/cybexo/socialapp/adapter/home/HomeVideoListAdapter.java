@@ -24,8 +24,6 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoCommentsDialog;
 import com.cybexo.socialapp.handler.CommonApiHandler;
-import com.cybexo.socialapp.interfaces.CommonResponseListener;
-import com.cybexo.socialapp.model.common.CommonResponse;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
 import com.like.LikeButton;
@@ -74,7 +72,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        TextView songName, txtUserName, txtVideoDescription, txtTags;
+        TextView songName, txtUserName, txtVideoDescription, txtTags,
+                txtComentCount, txtLikesCount, txtShareCount;
         MxVideoPlayerWidget videoPlayerWidget;
         CircleImageView userProfileImage;
         ImageView imgShare, imgComment;
@@ -92,6 +91,9 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.topLayer = mView.findViewById(R.id.topLayer);
             this.imgComment = mView.findViewById(R.id.imgComment);
             this.txtUserName = mView.findViewById(R.id.txtUserName);
+            this.txtShareCount = mView.findViewById(R.id.txtShareCount);
+            this.txtLikesCount = mView.findViewById(R.id.txtLikesCount);
+            this.txtComentCount = mView.findViewById(R.id.txtComentCount);
             this.userProfileImage = mView.findViewById(R.id.userProfileImage);
             this.videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
@@ -105,6 +107,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
 
     private void clickListener(MyViewHolder holder, int position) {
+
         holder.imgShare.setOnClickListener(v -> shareVideo(dataList.get(position)));
 
         holder.btnLike.setOnLikeListener(new OnLikeListener() {
@@ -112,12 +115,18 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             public void liked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 1);
                 dataList.get(position).setIs_like(1);
+                int likeCount = dataList.get(position).getTotal_likes() + 1;
+                dataList.get(position).setTotal_likes(likeCount);
+                holder.txtLikesCount.setText(likeCount + "");
             }
 
             @Override
             public void unLiked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 0);
                 dataList.get(position).setIs_like(0);
+                int likeCount1 = dataList.get(position).getTotal_likes() - 1;
+                dataList.get(position).setTotal_likes(likeCount1);
+                holder.txtLikesCount.setText(likeCount1 + "");
             }
         });
 
@@ -173,17 +182,20 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
 
+        holder.txtComentCount.setText(dataList.get(position).getTotal_comments() + "");
+        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
+        holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
+
         if (dataList.get(position).getUser() != null) {
             holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
         }
 
         holder.txtVideoDescription.setText(dataList.get(position).getDescription());
-           Utils.showLoger("txtVideoDescription "+dataList.get(position).getDescription());
+        Utils.showLoger("txtVideoDescription " + dataList.get(position).getDescription());
         holder.txtTags.setText(dataList.get(position).getTags());
         holder.songName.setSelected(true);
         holder.songName.setSingleLine(true);
-
-
+        holder.btnLike.setLiked(false);
         if (dataList.get(position).getIs_like() == 1) {
             holder.btnLike.setLiked(true);
         } else {
@@ -201,6 +213,21 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             object.put("video_id", videoID);
             object.put("type", isLike);
             CommonApiHandler.commonResponse(mActivity, object, AppURL.LIKE_UNLIKE_VIDEO, Request.Method.POST);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void shareVideoApi(Integer videoID) {
+        // 1 for like
+        // 0 for unlike
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+            });
+            JSONObject object = new JSONObject();
+            object.put("video_id", videoID);
+            CommonApiHandler.commonResponse(mActivity, object, AppURL.SHARE_VIDEO, Request.Method.POST);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -227,6 +254,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     private void shareVideo(VideoModel videoModel) {
         try {
+            shareVideoApi(videoModel.getId());
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");
