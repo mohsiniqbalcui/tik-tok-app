@@ -67,7 +67,6 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     CheckBox passwordHider1;
 
 
-
     public EmailAndPhoneFragment() {
         // Required empty public constructor
     }

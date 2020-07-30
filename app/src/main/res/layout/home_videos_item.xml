@@ -132,7 +132,7 @@
                 style="@style/smallTextStyle_semibold"
                 android:layout_marginBottom="@dimen/_3sdp"
                 android:gravity="end"
-                android:text="ddvsdvdsv"
+
                 android:textColor="@color/colorWhite" />
 
             <TextView

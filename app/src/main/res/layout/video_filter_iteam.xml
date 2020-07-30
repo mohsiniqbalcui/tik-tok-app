@@ -8,7 +8,7 @@
     android:gravity="center"
     android:orientation="vertical">
 
-    <de.hdodenhof.circleimageview.CircleImageView
+    <ImageView
         android:id="@+id/effectImage"
         android:layout_width="@dimen/_50sdp"
         android:layout_height="@dimen/_50sdp"

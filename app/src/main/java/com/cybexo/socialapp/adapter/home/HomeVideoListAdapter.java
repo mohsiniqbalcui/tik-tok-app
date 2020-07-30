@@ -178,6 +178,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         }
 
         holder.txtVideoDescription.setText(dataList.get(position).getDescription());
+           Utils.showLoger("txtVideoDescription "+dataList.get(position).getDescription());
         holder.txtTags.setText(dataList.get(position).getTags());
         holder.songName.setSelected(true);
         holder.songName.setSingleLine(true);
