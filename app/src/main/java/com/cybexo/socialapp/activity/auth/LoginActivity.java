@@ -158,8 +158,13 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                                     userResponse.getData().getId().toString());
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
                                     userResponse.getToken());
-                            startActivity(new Intent(LoginActivity.this, HomeActivity.class));
-                            finish();
+                            if (Constants.IS_FROM_POST){
+                                finish();
+                            }else {
+                                startActivity(new Intent(LoginActivity.this, HomeActivity.class));
+                                finish();
+                            }
+
                         }
                     } else {
                         if (userResponse.getMessage() != null) {

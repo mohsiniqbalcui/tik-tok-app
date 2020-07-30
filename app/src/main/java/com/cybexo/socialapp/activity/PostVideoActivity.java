@@ -28,7 +28,6 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.dialog.AuthDialog;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.VideoModel;
@@ -36,6 +35,8 @@ import com.cybexo.socialapp.utils.Utils;
 
 import org.buffer.android.thumby.ThumbyActivity;
 import org.buffer.android.thumby.util.ThumbyUtils;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -67,6 +68,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     VideoModel videoObj;
     String temTagsString = "";
     String temDescription = "";
+    Uri videoThumbUri;
+    ArrayList<String> tags;
 
     // 0 for public
     //1 for friends
@@ -158,11 +161,11 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 101) {
-            Uri uri = data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI");
+            videoThumbUri = data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI");
             long position = data.getLongExtra("org.buffer.android.thumby.EXTRA_THUMBNAIL_POSITION", 0);
-            Utils.showLoger("uri " + uri);
-            imgThumb.setImageURI(uri);
-            Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, uri, position,
+            Utils.showLoger("videoThumbUri " + videoThumbUri);
+            imgThumb.setImageURI(videoThumbUri);
+            Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, videoThumbUri, position,
                     200, 200);
             imgThumb.setImageBitmap(bitmap);
         }
@@ -194,7 +197,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 if (Utils.isUserLogin(this)) {
                     checkVideoPostData();
                 } else {
-                    Utils.showAuthDialog(this,true);
+                    Utils.showAuthDialog(this, true);
                 }
                 break;
             case R.id.layout_video_privicy:
@@ -223,7 +226,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         temDescription = txtDescription.getText().toString().trim();
 
         String[] splitDescription = temDescription.split("\\s+");
-        ArrayList<String> tags = new ArrayList<>();
+       tags = new ArrayList<>();
 
         temDescription = "";
 
@@ -234,7 +237,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 tags.add(splitDescription[i]);
                 temTagsString = temTagsString + " " + splitDescription[i];
             } else {
-                temDescription = temDescription + " " + tags.add(splitDescription[i]);
+                temDescription = temDescription + " " + splitDescription[i];
             }
         }
 
@@ -343,8 +346,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
 
-
-
     class ImageUploadTask extends AsyncTask<String, Void, String> {
         String sResponse = null;
         String review = "";
@@ -362,28 +363,32 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         protected String doInBackground(String... params) {
             try {
                 Utils.showLoger("doInBackground   videoFilePath  " + filePath);
-                File userIageFile = null;
+                File postVideoThumbFile = null;
                 File postVideoFile = null;
                 if (!filePath.isEmpty()) {
                     postVideoFile = new File(filePath);
+                    postVideoThumbFile = new File(String.valueOf(videoThumbUri));
                 }
                 OkHttpClient client = new OkHttpClient().newBuilder().build();
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
                 builder.addFormDataPart("description", temDescription);
-                builder.addFormDataPart("tags", temTagsString);
+                builder.addFormDataPart("tags", String.valueOf(tags));
+
                 builder.addFormDataPart("privacy", "0");
                 builder.addFormDataPart("allow_comments", "1");
                 builder.addFormDataPart("allow_duet_and_read", "1");
                 builder.addFormDataPart("device_id", Utils.getDiviceId(PostVideoActivity.this));
                 builder.addFormDataPart("device_type", "1");
-                if (userIageFile != null) {
-                    builder.addFormDataPart("profile_image", "product.png", RequestBody.create(MediaType.parse("application/octet-stream"), userIageFile));
-                }
+
                 if (postVideoFile != null) {
+                    builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
+
                     builder.addFormDataPart("video", "video.mp4", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoFile));
                 }
                 RequestBody body = builder.build();
                 Utils.showLoger("RequestBody " + body.toString());
+                Utils.showLoger("RequestBody " + builder);
+                Utils.showLoger("RequestBody " + builder.build().toString());
 
                 Request request = new Request.Builder().url(AppURL.UPLOAD_VIDEO).method("POST", body).addHeader("Authorization", "Bearer " + Utils.retrieveValuesFromSharedPreferences(PostVideoActivity.this, Constants.USERTOKEN)).build();
                 okhttp3.Response response = client.newCall(request).execute();
@@ -406,10 +411,26 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             Utils.showLoger("onPostExecute ...... " + sResponse);
             progressBar1.setVisibility(View.GONE);
 
-            Intent i = new Intent(PostVideoActivity.this, HomeActivity.class);
-// set the new task and clear flags
-            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(i);
+            try {
+                JSONObject jsonResponse = new JSONObject(sResponse);
+                String status = jsonResponse.getString("status");
+                String message = jsonResponse.getString("message");
+                if (status.equals("Success")) {
+                    Utils.showLoger(message);
+                    Utils.showToast(PostVideoActivity.this, message);
+                    Intent i = new Intent(PostVideoActivity.this, HomeActivity.class);
+                    i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(i);
+                } else {
+                    Utils.showLoger(message);
+                    Utils.showToast(PostVideoActivity.this, message);
+                }
+                Utils.showLoger("status    " + status);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+
         }
     }
 
