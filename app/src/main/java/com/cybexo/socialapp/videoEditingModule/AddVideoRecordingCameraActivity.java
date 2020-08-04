@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -30,12 +29,7 @@ public class AddVideoRecordingCameraActivity extends BaseCameraActivity {
 
     private void intiUi() {
         checkPermission();
-        findViewById(R.id.btn_back).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        findViewById(R.id.btn_back).setOnClickListener(view -> finish());
     }
 
     private void checkPermission() {

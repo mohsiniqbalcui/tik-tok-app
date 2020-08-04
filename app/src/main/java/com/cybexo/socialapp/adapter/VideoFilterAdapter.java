@@ -51,7 +51,8 @@ public class VideoFilterAdapter extends RecyclerView.Adapter<VideoFilterAdapter.
         });
 
         holder.effectImage.setImageResource(Utils.filterImageId(position));
-        holder.effectName.setText("E "+position);
+        holder.effectName.setText("E2" +
+                " "+position);
 
     }
 

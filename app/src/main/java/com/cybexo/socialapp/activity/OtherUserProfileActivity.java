@@ -18,7 +18,7 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -43,15 +43,17 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     CircleImageView imgUserProfile;
     RecyclerView recyclerView;
     Button btnMessage;
-    ArrayList<TemModel> videosDataList;
+    ArrayList<VideoModel> videosDataList;
     private int userID;
     User user;
 
+
+    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_other_user_profile);
-        userID = getIntent().getIntExtra(Constants.ARG_PARAM1,0);
+        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
         intiUi();
 
 
@@ -59,7 +61,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     private void intiUi() {
         Utils.showLoger(TAG);
-        Utils.showLoger("user id "+userID);
+        Utils.showLoger("user id " + userID);
         initView();
         loadData();
     }
@@ -174,14 +176,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
-
-
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            videosDataList.add(temModel);
+        if (user.getVideos() != null) {
+            videosDataList = user.getVideos();
+            populateData();
         }
-        populateData();
+
+
     }
 
 

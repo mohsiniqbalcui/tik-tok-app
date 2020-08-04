@@ -26,4 +26,6 @@ public class AppURL {
     public static final String LIKE_UNLIKE_VIDEO = BASEURL + "user/video-like-unlike";
     public static final String POST_COMMENT = BASEURL + "user/post-comment";
     public static final String POST_COMMENT_LIST = BASEURL + "user/list-comment";
+    public static final String SHARE_VIDEO = BASEURL + "user/share-video";
+    public static final String FOLLOW_UNFOLLOW_USER = BASEURL + "user/follow-unfollow";
 }

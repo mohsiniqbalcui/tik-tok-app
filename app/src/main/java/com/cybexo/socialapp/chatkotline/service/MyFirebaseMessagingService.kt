@@ -1,4 +1,4 @@
-package com.example.chatkotline.service
+package com.cybexo.socialapp.chatkotline.service
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

@@ -1,11 +1,8 @@
-package com.example.chatkotline.service
+package com.cybexo.socialapp.chatkotline.service
 
-import android.content.ContentValues.TAG
-import android.util.Log
-import com.example.chatkotline.util.FirestoreUtil
+import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.iid.FirebaseInstanceId
-import com.google.firebase.messaging.FirebaseMessagingService
 
 
 class MyFirebaseInstanceIDService {

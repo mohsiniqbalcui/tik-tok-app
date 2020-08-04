@@ -72,7 +72,6 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
             dataList.add(temModel);
         }
         populateData();
-
     }
 
     @Override

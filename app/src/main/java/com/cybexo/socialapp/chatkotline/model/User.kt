@@ -1,4 +1,4 @@
-package com.example.chatkotline.model
+package com.cybexo.socialapp.chatkotline.model
 
 data class  User(val name: String,
                 val bio: String,

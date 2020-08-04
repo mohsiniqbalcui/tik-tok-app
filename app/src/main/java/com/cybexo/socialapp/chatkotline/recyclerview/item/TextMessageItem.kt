@@ -1,10 +1,11 @@
-package com.resocoder.firemessage.recyclerview.item
+package com.cybexo.socialapp.chatkotline.recyclerview.item
 
 import android.content.Context
 import com.cybexo.socialapp.R
-import com.example.chatkotline.model.TextMessage
+import com.cybexo.socialapp.chatkotline.model.TextMessage
+import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.FontPickerAdapter
 import com.xwray.groupie.kotlinandroidextensions.ViewHolder
-import kotlinx.android.synthetic.main.item_text_messag_test.*
+import kotlinx.android.synthetic.main.item_text_message.*
 
 
 class TextMessageItem(val message: TextMessage, val context: Context) : MessageItem(message) {
@@ -12,8 +13,14 @@ class TextMessageItem(val message: TextMessage, val context: Context) : MessageI
     override fun bind(viewHolder: ViewHolder, position: Int) {
         viewHolder.textView_message_text.text = message.text
         super.bind(viewHolder, position)
-    }
 
+    }
+    /*
+    override fun bind(viewHolder: FontPickerAdapter.ViewHolder, position: Int) {
+        viewHolder.textView_message_text.text = message.text
+        super.bind(viewHolder, position)
+    }
+*/
     override fun getLayout() = R.layout.item_text_message
 
     override fun isSameAs(other: com.xwray.groupie.Item<*>?): Boolean {
@@ -25,7 +32,7 @@ class TextMessageItem(val message: TextMessage, val context: Context) : MessageI
     }
 
     override fun equals(other: Any?): Boolean {
-       return isSameAs(other as? TextMessageItem)
+        return isSameAs(other as? TextMessageItem)
     }
 
     override fun hashCode(): Int {
