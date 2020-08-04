@@ -1,6 +1,9 @@
 package com.cybexo.socialapp.model.user;
 
+import com.cybexo.socialapp.model.common.VideoModel;
+
 import java.io.Serializable;
+import java.util.ArrayList;
 
 public class User implements Serializable {
     private Integer id;
@@ -26,6 +29,15 @@ public class User implements Serializable {
     private Integer following_count;
     private Integer followers_count;
     private Integer likes_count;
+    private ArrayList<VideoModel> videos;
+
+    public ArrayList<VideoModel> getVideos() {
+        return videos;
+    }
+
+    public void setVideos(ArrayList<VideoModel> videos) {
+        this.videos = videos;
+    }
 
     public Integer getId() {
         return id;
@@ -258,6 +270,8 @@ public class User implements Serializable {
         public void setToken(String token) {
             this.token = token;
         }
+
+
 
 
     }
