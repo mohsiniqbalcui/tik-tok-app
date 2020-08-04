@@ -1,20 +1,19 @@
-package com.example.chatkotline.fragment
+package com.cybexo.socialapp.chatkotline.fragment
 
 
 import android.os.Bundle
-
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cybexo.socialapp.R
-import com.google.firebase.firestore.ListenerRegistration
-import com.example.chatkotline.AppConstants
-import com.example.chatkotline.ChatActivity
+import com.cybexo.socialapp.chatkotline.AppConstants
+import com.cybexo.socialapp.chatkotline.ChatActivity
+import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
 
-import com.resocoder.firemessage.recyclerview.item.PersonItem
-import com.example.chatkotline.util.FirestoreUtil
+import com.google.firebase.firestore.ListenerRegistration
+import com.cybexo.socialapp.chatkotline.recyclerview.item.PersonItem
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.OnItemClickListener
 import com.xwray.groupie.Section

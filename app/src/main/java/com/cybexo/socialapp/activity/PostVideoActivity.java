@@ -1,6 +1,8 @@
 package com.cybexo.socialapp.activity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.media.ThumbnailUtils;
 import android.net.Uri;
@@ -13,7 +15,6 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -38,6 +39,7 @@ import org.buffer.android.thumby.util.ThumbyUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -68,6 +70,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     VideoModel videoObj;
     String temTagsString = "";
     String temDescription = "";
+    String videoThumbpath;
     Uri videoThumbUri;
     ArrayList<String> tags;
 
@@ -127,24 +130,18 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         btnSaveInDraft.setOnClickListener(this);
         switch_allow_comment.setOnClickListener(this);
         layout_video_privicy.setOnClickListener(this);
-        switch_duet_react.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    Utils.showLoger("switch_duet_react on");
-                } else {
-                    Utils.showLoger("switch_duet_react off");
-                }
+        switch_duet_react.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                Utils.showLoger("switch_duet_react on");
+            } else {
+                Utils.showLoger("switch_duet_react off");
             }
         });
-        switch_allow_comment.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    Utils.showLoger("switch_allow_comment on");
-                } else {
-                    Utils.showLoger("switch_allow_comment off");
-                }
+        switch_allow_comment.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                Utils.showLoger("switch_allow_comment on");
+            } else {
+                Utils.showLoger("switch_allow_comment off");
             }
         });
 
@@ -155,7 +152,24 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         txtPageTitle.setText("Post");
         Bitmap bitmap2 = ThumbnailUtils.createVideoThumbnail(filePath, MediaStore.Images.Thumbnails.MINI_KIND);
         imgThumb.setImageBitmap(bitmap2);
+        videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap2));
     }
+
+    public String getRealPathFromURI(Uri contentUri) {
+        String[] proj = {MediaStore.Audio.Media.DATA};
+        Cursor cursor = managedQuery(contentUri, proj, null, null, null);
+        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATA);
+        cursor.moveToFirst();
+        return cursor.getString(column_index);
+    }
+
+    public Uri getImageUri(Context inContext, Bitmap inImage) {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);
+        return Uri.parse(path);
+    }
+
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -163,11 +177,12 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         if (requestCode == 101) {
             videoThumbUri = data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI");
             long position = data.getLongExtra("org.buffer.android.thumby.EXTRA_THUMBNAIL_POSITION", 0);
-            Utils.showLoger("videoThumbUri " + videoThumbUri);
             imgThumb.setImageURI(videoThumbUri);
             Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, videoThumbUri, position,
                     200, 200);
             imgThumb.setImageBitmap(bitmap);
+            videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap));
+            ;
         }
     }
 
@@ -216,9 +231,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void checkVideoPostData() {
-        Utils.showLoger("checkVideoPostData");
         videoObj = new VideoModel();
-
         if (txtDescription.getText().toString().isEmpty()) {
             Utils.showToast(PostVideoActivity.this, "Video Description Required");
             return;
@@ -226,7 +239,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         temDescription = txtDescription.getText().toString().trim();
 
         String[] splitDescription = temDescription.split("\\s+");
-       tags = new ArrayList<>();
+        tags = new ArrayList<>();
 
         temDescription = "";
 
@@ -286,9 +299,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     public void copyFileOrDirectory(String srcDir, String dstDir) {
-        Utils.showLoger("copyFileOrDirectory srcDir " + srcDir);
-        Utils.showLoger("copyFileOrDirectory dstDir " + dstDir);
-
         try {
             File src = new File(srcDir);
             File dst = new File(dstDir, src.getName());
@@ -367,7 +377,11 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 File postVideoFile = null;
                 if (!filePath.isEmpty()) {
                     postVideoFile = new File(filePath);
-//                    postVideoThumbFile = new File(String.valueOf(videoThumbUri));
+                    Utils.showLoger("postVideoFile " + postVideoFile);
+                }
+                if (!videoThumbpath.isEmpty()) {
+                    postVideoThumbFile = new File(String.valueOf(videoThumbpath));
+                    Utils.showLoger("videoThumbpath postVideoThumbFile " + postVideoThumbFile);
                 }
                 OkHttpClient client = new OkHttpClient().newBuilder().build();
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
@@ -381,8 +395,9 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 builder.addFormDataPart("device_type", "1");
 
                 if (postVideoFile != null) {
-//                    builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
-
+                    if (postVideoThumbFile != null) {
+                        builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
+                    }
                     builder.addFormDataPart("video", "video.mp4", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoFile));
                 }
                 RequestBody body = builder.build();
@@ -398,7 +413,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 if (response.body() != null) {
                     sResponse = response.body().string();
                     Utils.showLoger("sResponse " + sResponse);
-
                 }
             } catch (Exception e) {
                 Utils.showLoger("Exception " + e.getMessage());
@@ -410,26 +424,31 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         protected void onPostExecute(String sResponse) {
             Utils.showLoger("onPostExecute ...... " + sResponse);
             progressBar1.setVisibility(View.GONE);
+            if (sResponse != null) {
+                try {
+                    JSONObject jsonResponse = new JSONObject(sResponse);
 
-            try {
-                JSONObject jsonResponse = new JSONObject(sResponse);
-                String status = jsonResponse.getString("status");
-                String message = jsonResponse.getString("message");
-                if (status.equals("Success")) {
-                    Utils.showLoger(message);
-                    Utils.showToast(PostVideoActivity.this, message);
-                    Intent i = new Intent(PostVideoActivity.this, HomeActivity.class);
-                    i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(i);
-                } else {
-                    Utils.showLoger(message);
-                    Utils.showToast(PostVideoActivity.this, message);
+                    String status = jsonResponse.getString("status");
+                    String message = jsonResponse.getString("message");
+                    if (status.equals("Success")) {
+                        Utils.showLoger(message);
+                        Utils.showToast(PostVideoActivity.this, message);
+                        Intent i = new Intent(PostVideoActivity.this, HomeActivity.class);
+                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(i);
+                    } else {
+                        Utils.showLoger(message);
+                        Utils.showToast(PostVideoActivity.this, message);
+                    }
+                    Utils.showLoger("status    " + status);
+                } catch (JSONException e) {
+                    e.printStackTrace();
                 }
-                Utils.showLoger("status    " + status);
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
 
+
+            }else {
+                Utils.showToast(PostVideoActivity.this, "Failed to upload video ! ");
+            }
         }
     }
 

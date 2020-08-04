@@ -14,6 +14,7 @@ import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 
 import java.util.ArrayList;
 
@@ -22,7 +23,7 @@ public class TopSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerViewTags, recyclerViewVideo;
     ArrayList<TemModel> hashTagDataList;
-    ArrayList<TemModel> videoDataList;
+    ArrayList<VideoModel> videoDataList;
 
 
     public TopSearchFragment() {
@@ -65,7 +66,7 @@ public class TopSearchFragment extends BaseFragment {
         hashTagDataList = new ArrayList<>();
         videoDataList = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
-            TemModel temModel = new TemModel();
+            VideoModel temModel = new VideoModel();
             videoDataList.add(temModel);
         }
         for (int i = 0; i < 5; i++) {

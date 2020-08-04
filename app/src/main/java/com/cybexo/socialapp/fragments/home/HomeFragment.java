@@ -73,6 +73,8 @@ public class HomeFragment extends BaseFragment {
 
     private void initView(View view) {
         discreteScrollView = view.findViewById(R.id.discreteScrollView);
+        discreteScrollView.getCurrentItem(); //returns adapter position of the currently selected item or -1 if adapter is empty.
+
         loadData();
     }
 

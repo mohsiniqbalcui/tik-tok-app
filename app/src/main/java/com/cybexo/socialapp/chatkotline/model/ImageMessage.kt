@@ -1,4 +1,4 @@
-package com.example.chatkotline.model
+package com.cybexo.socialapp.chatkotline.model
 
 import java.util.*
 
@@ -8,6 +8,6 @@ data class ImageMessage(val imagePath: String,
                         override val senderId: String,
                         override val recipientId: String,
                         override val senderName: String,
-                        override val type: String = MessageType.IMAGE) :Message {
+                        override val type: String = MessageType.IMAGE) : Message {
     constructor(): this("",Date(0),"","","")
 }
