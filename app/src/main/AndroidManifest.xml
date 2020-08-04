@@ -155,13 +155,15 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_fire_emoji" />
-        <service android:name=".MyFirebaseMessagingService"
+
+        <!--firebase otification handling classes -->
+        <service android:name="com.cybexo.socialapp.chatkotline.service.MyFirebaseMessagingService"
             tools:ignore="Instantiatable">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <service android:name=".MyFirebaseInstanceIDService"
+        <service android:name="com.cybexo.socialapp.chatkotline.service.MyFirebaseInstanceIDService"
             tools:ignore="Instantiatable">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
