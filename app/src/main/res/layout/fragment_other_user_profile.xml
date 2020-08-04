@@ -83,7 +83,7 @@
                         <TextView
                             android:id="@+id/txtFollowingCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="25.6k"
+                            android:text="0"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
@@ -103,7 +103,7 @@
                         <TextView
                             android:id="@+id/txtFollowerCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="13.5k"
+                            android:text="0"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
@@ -125,7 +125,7 @@
                             style="@style/mediumTextStyle_semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="256k"
+                            android:text="0"
                             android:textColor="@color/app_color_1" />
 
                         <TextView

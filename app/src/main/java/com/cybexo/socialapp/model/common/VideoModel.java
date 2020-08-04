@@ -7,6 +7,7 @@ public class VideoModel {
     private Integer user_id;
     private String video_url;
     private String description;
+    private String video_thumbnail;
     private String tags;
     private Integer privacy;
     private Integer allow_comments;
@@ -119,5 +120,13 @@ public class VideoModel {
 
     public void setTotal_shares(Integer total_shares) {
         this.total_shares = total_shares;
+    }
+
+    public String getVideo_thumbnail() {
+        return video_thumbnail;
+    }
+
+    public void setVideo_thumbnail(String video_thumbnail) {
+        this.video_thumbnail = video_thumbnail;
     }
 }
