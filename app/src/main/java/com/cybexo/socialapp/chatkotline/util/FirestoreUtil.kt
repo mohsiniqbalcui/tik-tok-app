@@ -1,19 +1,15 @@
-package com.example.chatkotline.util
+package com.cybexo.socialapp.chatkotline.util
 
 import android.content.Context
 import android.util.Log
-import androidx.annotation.NonNull
-import com.example.chatkotline.model.*
-import com.google.android.gms.tasks.Task
+import com.cybexo.socialapp.chatkotline.model.*
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
-import com.google.firebase.firestore.QuerySnapshot
-import com.resocoder.firemessage.recyclerview.item.ImageMessageItem
-import com.resocoder.firemessage.recyclerview.item.PersonItem
-import com.resocoder.firemessage.recyclerview.item.TextMessageItem
+import com.cybexo.socialapp.chatkotline.recyclerview.item.ImageMessageItem
+import com.cybexo.socialapp.chatkotline.recyclerview.item.PersonItem
+import com.cybexo.socialapp.chatkotline.recyclerview.item.TextMessageItem
 import com.xwray.groupie.kotlinandroidextensions.Item
 
 

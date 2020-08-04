@@ -1,4 +1,4 @@
-package com.example.chatkotline.util
+package com.cybexo.socialapp.chatkotline.util
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.storage.FirebaseStorage
@@ -9,9 +9,7 @@ import java.util.*
 
 object StorageUtil {
     private val storageInstance: FirebaseStorage by lazy { FirebaseStorage.getInstance() }
-    private val currentUserRef: StorageReference
-        get() = storageInstance.reference
-            .child(FirebaseAuth.getInstance().currentUser?.uid ?:
+    private val currentUserRef: StorageReference get() = storageInstance.reference.child(FirebaseAuth.getInstance().currentUser?.uid ?:
             throw NullPointerException("UID is null."))
 
     fun uploadProfilePhoto(imageBytes: ByteArray, onSuccess: (imagePath: String) -> Unit)
@@ -31,4 +29,5 @@ object StorageUtil {
     }
 
     fun pathToReference(path: String) = storageInstance.getReference(path)
+
 }

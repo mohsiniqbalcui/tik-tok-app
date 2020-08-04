@@ -1,4 +1,4 @@
-package com.example.chatkotline.glide
+package com.cybexo.socialapp.chatkotline.glide
 
 import android.content.Context
 import com.bumptech.glide.Glide

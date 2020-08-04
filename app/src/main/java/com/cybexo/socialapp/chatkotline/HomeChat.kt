@@ -1,13 +1,11 @@
-package com.example.chatkotline
+package com.cybexo.socialapp.chatkotline
 
 import android.os.Bundle
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.cybexo.socialapp.R
-import com.example.chatkotline.fragment.MyAccountFragment
-import com.example.chatkotline.fragment.PeopleFragment
-import kotlinx.android.synthetic.main.activity_main.*
+import com.cybexo.socialapp.chatkotline.fragment.PeopleFragment
 
 class HomeChat : AppCompatActivity() {
 
@@ -15,7 +13,8 @@ class HomeChat : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.home_chat)
 
-        replaceFragment(PeopleFragment())
+      //  replaceFragment(PeopleFragment())
+       // replaceFragment()
     }
 
     private fun replaceFragment(fragment: Fragment) {

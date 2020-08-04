@@ -1,11 +1,11 @@
-package com.resocoder.firemessage.recyclerview.item
+package com.cybexo.socialapp.chatkotline.recyclerview.item
 
 import android.content.Context
 import android.util.Log
 import com.bumptech.glide.Glide
 import com.cybexo.socialapp.R
-import com.example.chatkotline.model.ImageMessage
-import com.example.chatkotline.util.StorageUtil
+import com.cybexo.socialapp.chatkotline.model.ImageMessage
+import com.cybexo.socialapp.chatkotline.util.StorageUtil
 import com.xwray.groupie.Item
 import com.xwray.groupie.kotlinandroidextensions.ViewHolder
 import kotlinx.android.synthetic.main.item_image_message.*
@@ -21,7 +21,6 @@ class ImageMessageItem(val message: ImageMessage, val context: Context) : Messag
         Glide.with(context).asBitmap()
                 .load(StorageUtil.pathToReference(message.imagePath))
                 .into(viewHolder.messageImageView)
-
     }
 
     override fun getLayout() = R.layout.item_image_message

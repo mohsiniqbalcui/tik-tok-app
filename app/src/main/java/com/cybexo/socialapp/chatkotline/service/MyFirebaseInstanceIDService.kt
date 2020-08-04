@@ -1,6 +1,6 @@
 package com.cybexo.socialapp.chatkotline.service
 
-import com.example.chatkotline.util.FirestoreUtil
+import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.iid.FirebaseInstanceId
 

@@ -146,6 +146,8 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
+        <activity android:name=".chatkotline.HomeChat" />
+        <activity android:name=".chatkotline.ChatActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
@@ -156,7 +158,7 @@
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_fire_emoji" />
 
-        <!--firebase otification handling classes -->
+        <!--firebase notification handling classes -->
         <service android:name="com.cybexo.socialapp.chatkotline.service.MyFirebaseMessagingService"
             tools:ignore="Instantiatable">
             <intent-filter>
