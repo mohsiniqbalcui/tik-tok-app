@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -14,11 +15,13 @@ import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
+import com.cybexo.socialapp.chatkotline.AppConstants;
+import com.cybexo.socialapp.chatkotline.ChatActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -43,7 +46,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     CircleImageView imgUserProfile;
     RecyclerView recyclerView;
     Button btnMessage;
-    ArrayList<TemModel> videosDataList;
+    ArrayList<VideoModel> videosDataList;
     private int userID;
     User user;
 
@@ -51,7 +54,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_other_user_profile);
-        userID = getIntent().getIntExtra(Constants.ARG_PARAM1,0);
+        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
         intiUi();
 
 
@@ -59,7 +62,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     private void intiUi() {
         Utils.showLoger(TAG);
-        Utils.showLoger("user id "+userID);
+        Utils.showLoger("user id " + userID);
         initView();
         loadData();
     }
@@ -99,6 +102,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 overridePendingTransition(R.anim.dialog_slide_bottom, R.anim.dialog_slide_bottom);
                 break;
             case R.id.btnMessage:
+                Intent intent = new Intent(OtherUserProfileActivity.this, ChatActivity.class);
+                startActivity(intent);
+                intent.putExtra(AppConstants.USER_NAME,user.getName());
+                intent.putExtra(AppConstants.USER_ID,user.getUser_firebase_id());
+                intent.putExtra(Constants.USERNAME,Utils.retrieveIntValuesFromSharedPreferences(this,Constants.USERNAME));
+                intent.putExtra(Constants.USERID,Utils.retrieveIntValuesFromSharedPreferences(this,Constants.USERID));
                 break;
             case R.id.layoutFollowStatus:
                 break;
@@ -174,14 +183,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
-
-
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            videosDataList.add(temModel);
+        if (user.getVideos() != null) {
+            videosDataList = user.getVideos();
+            populateData();
         }
-        populateData();
+
+
     }
 
 

@@ -58,7 +58,12 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-
+        holder.btnLike.setLiked(false);
+        if (dataList.get(position).getIs_like() == 1) {
+            holder.btnLike.setLiked(true);
+        } else {
+            holder.btnLike.setLiked(false);
+        }
         setVideoData(holder, position);
         clickListener(holder, position);
     }
@@ -165,6 +170,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.userProfileImage.setOnClickListener(v -> {
             if (dataList.get(position).getUser() != null) {
+
                 Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
                 intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
                 mActivity.startActivity(intent);
@@ -178,6 +184,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     private void setVideoData(MyViewHolder holder, int position) {
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
+        Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail());
 
         holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
@@ -195,12 +202,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         holder.txtTags.setText(dataList.get(position).getTags());
         holder.songName.setSelected(true);
         holder.songName.setSingleLine(true);
-        holder.btnLike.setLiked(false);
-        if (dataList.get(position).getIs_like() == 1) {
-            holder.btnLike.setLiked(true);
-        } else {
-            holder.btnLike.setLiked(false);
-        }
+
     }
 
     private void likeAndUnlikeVideo(Integer videoID, int isLike) {
@@ -259,7 +261,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");
             String shareMessage = "\n" + videoModel.getDescription() + "\n";
-            shareMessage = shareMessage + "http://cybexo.net/ticktok/social_media_app_tiktok/storage/app/" + videoModel.getVideo_url();
+            shareMessage = shareMessage + AppURL.STORAGE_BASEURL + videoModel.getVideo_url();
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
             mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
         } catch (Exception e) {

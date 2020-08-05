@@ -542,4 +542,5 @@
     <string name="confirm_password">Confirm Password</string>
     <string name="notifications_admin_channel_name">social media</string>
     <string name="notifications_admin_channel_description">push notification</string>
+    <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
 </resources>

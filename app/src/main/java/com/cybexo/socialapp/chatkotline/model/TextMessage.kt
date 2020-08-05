@@ -1,7 +1,5 @@
-package com.example.chatkotline.model
+package com.cybexo.socialapp.chatkotline.model
 
-import com.example.chatkotline.model.Message
-import com.example.chatkotline.model.MessageType
 import java.util.*
 
 

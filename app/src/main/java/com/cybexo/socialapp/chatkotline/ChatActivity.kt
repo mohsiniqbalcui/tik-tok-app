@@ -1,4 +1,4 @@
-package com.example.chatkotline
+package com.cybexo.socialapp.chatkotline
 
 import android.app.Activity
 import android.content.Intent
@@ -13,11 +13,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cybexo.socialapp.R
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
-import com.example.chatkotline.model.ImageMessage
-import com.example.chatkotline.model.TextMessage
-import com.example.chatkotline.model.User
-import com.example.chatkotline.util.FirestoreUtil
-import com.example.chatkotline.util.StorageUtil
+import com.cybexo.socialapp.chatkotline.model.ImageMessage
+import com.cybexo.socialapp.chatkotline.model.TextMessage
+import com.cybexo.socialapp.chatkotline.model.User
+import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
+import com.cybexo.socialapp.chatkotline.util.StorageUtil
+import com.cybexo.socialapp.constants.Constants
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.Section
 import com.xwray.groupie.kotlinandroidextensions.Item
@@ -33,6 +34,9 @@ class ChatActivity : AppCompatActivity() {
     private lateinit var currentChannelId: String
     private lateinit var currentUser: User
     private lateinit var otherUserId: String
+    private lateinit var otherUserName: String
+    private lateinit var currentUserID: String
+    private lateinit var currentUserName: String
 
     private lateinit var messagesListenerRegistration: ListenerRegistration
     private var shouldInitRecyclerView = true
@@ -45,11 +49,16 @@ class ChatActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = intent.getStringExtra(AppConstants.USER_NAME)
 
-        FirestoreUtil.getCurrentUser {
-            currentUser = it
-        }
-
         otherUserId = intent.getStringExtra(AppConstants.USER_ID).toString()
+        otherUserName = intent.getStringExtra(AppConstants.USER_NAME).toString()
+        currentUserID = intent.getStringExtra(Constants.USERID).toString()
+        currentUserName = intent.getStringExtra(Constants.USERNAME).toString()
+
+/*        FirestoreUtil.getCurrentUser {
+            currentUser = it
+        }*/
+
+
         FirestoreUtil.getOrCreateChatChannel(otherUserId) { channelId ->
             currentChannelId = channelId
 

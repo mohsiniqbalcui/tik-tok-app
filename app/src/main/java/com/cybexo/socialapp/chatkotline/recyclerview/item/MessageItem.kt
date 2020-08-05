@@ -1,13 +1,13 @@
-package com.resocoder.firemessage.recyclerview.item
+package com.cybexo.socialapp.chatkotline.recyclerview.item
 
 import android.view.Gravity
 import android.widget.FrameLayout
 import com.cybexo.socialapp.R
 import com.google.firebase.auth.FirebaseAuth
-import com.example.chatkotline.model.Message
+import com.cybexo.socialapp.chatkotline.model.Message
 import com.xwray.groupie.kotlinandroidextensions.Item
 import com.xwray.groupie.kotlinandroidextensions.ViewHolder
-import kotlinx.android.synthetic.main.item_text_messag_test.*
+import kotlinx.android.synthetic.main.item_text_message.*
 import org.jetbrains.anko.backgroundResource
 import org.jetbrains.anko.wrapContent
 import java.text.SimpleDateFormat
