@@ -50,10 +50,10 @@ object FirestoreUtil {
         currentUserDocRef.update(userFieldMap)
     }
 
-    fun getCurrentUser(onComplete: (User) -> Unit) {
+    fun getCurrentUser(onComplete: (com.cybexo.socialapp.model.user.User) -> Unit) {
         currentUserDocRef.get()
             .addOnSuccessListener {
-                onComplete(it.toObject(User::class.java)!!)
+                onComplete(it.toObject(com.cybexo.socialapp.model.user.User::class.java)!!)
             }
     }
 
