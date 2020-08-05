@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -14,6 +15,8 @@ import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
+import com.cybexo.socialapp.chatkotline.AppConstants;
+import com.cybexo.socialapp.chatkotline.ChatActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.UsersHandler;
@@ -47,8 +50,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     private int userID;
     User user;
 
-
-    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -101,6 +102,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 overridePendingTransition(R.anim.dialog_slide_bottom, R.anim.dialog_slide_bottom);
                 break;
             case R.id.btnMessage:
+                Intent intent = new Intent(OtherUserProfileActivity.this, ChatActivity.class);
+                startActivity(intent);
+                intent.putExtra(AppConstants.USER_NAME,user.getName());
+                intent.putExtra(AppConstants.USER_ID,user.getUser_firebase_id());
+                intent.putExtra(Constants.USERNAME,Utils.retrieveIntValuesFromSharedPreferences(this,Constants.USERNAME));
+                intent.putExtra(Constants.USERID,Utils.retrieveIntValuesFromSharedPreferences(this,Constants.USERID));
                 break;
             case R.id.layoutFollowStatus:
                 break;
