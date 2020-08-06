@@ -32,7 +32,7 @@ private const val RC_SELECT_IMAGE = 2
 class ChatActivity : AppCompatActivity() {
 
     private lateinit var currentChannelId: String
-    private lateinit var currentUser: User
+
 
 
     private lateinit var otherUserId: String
@@ -57,34 +57,34 @@ class ChatActivity : AppCompatActivity() {
         currentUserName = intent.getStringExtra(Constants.USERNAME).toString()
 
 
-        FirestoreUtil.getCurrentUser {
-            currentUser =it
+        if (currentUserID>otherUserId){
+            currentChannelId = currentUserID+"_"+otherUserId;
+        }else if (otherUserId>currentUserID){
+            currentChannelId = otherUserId+"_"+currentUserID;
+        }else{
+            currentChannelId = currentUserID+"_"+otherUserId;
         }
 
-        FirestoreUtil.getOrCreateChatChannel(otherUserId)
-        {
-            channelId -> currentChannelId = channelId
+        messagesListenerRegistration = FirestoreUtil.addChatMessagesListener(currentChannelId, this, this::updateRecyclerView)
+        imageView_send.setOnClickListener {
+            val messageToSend =
+                    TextMessage(editText_message.text.toString(), Calendar.getInstance().time,
+                            currentUserID,
+                            otherUserId, currentUserName)
 
-            messagesListenerRegistration = FirestoreUtil.addChatMessagesListener(channelId, this, this::updateRecyclerView)
-
-            imageView_send.setOnClickListener {
-                val messageToSend =
-                        TextMessage(editText_message.text.toString(), Calendar.getInstance().time,
-                                FirebaseAuth.getInstance().currentUser!!.uid,
-                                otherUserId, currentUser.name)
-                editText_message.setText("")
-                FirestoreUtil.sendMessage(messageToSend, channelId)
-            }
-
-            fab_send_image.setOnClickListener {
-                val intent = Intent().apply {
-                    type = "image/*"
-                    action = Intent.ACTION_GET_CONTENT
-                    putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/jpeg", "image/png"))
-                }
-                startActivityForResult(Intent.createChooser(intent, "Select Image"), RC_SELECT_IMAGE)
-            }
+            editText_message.setText("")
+            FirestoreUtil.sendMessage(messageToSend, currentChannelId)
         }
+
+        fab_send_image.setOnClickListener {
+            val intent = Intent().apply {
+                type = "image/*"
+                action = Intent.ACTION_GET_CONTENT
+                putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/jpeg", "image/png"))
+            }
+            startActivityForResult(Intent.createChooser(intent, "Select Image"), RC_SELECT_IMAGE)
+        }
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -119,7 +119,7 @@ class ChatActivity : AppCompatActivity() {
 
             StorageUtil.uploadMessageImage(selectedImageBytes) { imagePath ->
                 val messageToSend = ImageMessage(imagePath, Calendar.getInstance().time,
-                                FirebaseAuth.getInstance().currentUser!!.uid, otherUserId, currentUser.name)
+                        currentUserID, otherUserId, currentUserName)
                 FirestoreUtil.sendMessage(messageToSend, currentChannelId)
             }
         }
