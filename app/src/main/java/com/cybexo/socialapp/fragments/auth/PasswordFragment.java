@@ -223,6 +223,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
                     }
                 }
             });
+
             JSONObject object = new JSONObject();
             object.put("phone", user.getPhone());
             object.put("user_id", user.getId());

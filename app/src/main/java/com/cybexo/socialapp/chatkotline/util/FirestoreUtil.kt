@@ -14,16 +14,16 @@ import com.xwray.groupie.kotlinandroidextensions.Item
 
 
 object FirestoreUtil {
+    // fetch the users current user before calling this
     private val firestoreInstance: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
-
-    private val currentUserDocRef: DocumentReference
-        get() = firestoreInstance.document(
+// THIS GET FIREBASE USER ID
+    private val currentUserDocRef: DocumentReference get() = firestoreInstance.document(
             "users/${FirebaseAuth.getInstance()
-                .currentUser?.uid ?: throw NullPointerException("UID is null.")}"
-        )
+                    .currentUser?.uid ?: throw NullPointerException("UID is null.")}")
 
+// CREATE CHANNEL IN FIRESTORE NAME chatChannels
     private val chatChannelsCollectionRef = firestoreInstance.collection("chatChannels")
-
+//
     fun initCurrentUserIfFirstTime(onComplete: () -> Unit) {
         currentUserDocRef.get().addOnSuccessListener { documentSnapshot ->
             if (!documentSnapshot.exists()) {
@@ -31,8 +31,7 @@ object FirestoreUtil {
                     FirebaseAuth.getInstance().currentUser?.displayName ?: "",
                     "",
                     null,
-                    mutableListOf()
-                )
+                    mutableListOf())
                 currentUserDocRef.set(newUser).addOnSuccessListener {
                     onComplete()
                 }
@@ -42,18 +41,20 @@ object FirestoreUtil {
     }
 
     fun updateCurrentUser(name: String = "", bio: String = "", profilePicturePath: String? = null) {
+
         val userFieldMap = mutableMapOf<String, Any>()
         if (name.isNotBlank()) userFieldMap["name"] = name
         if (bio.isNotBlank()) userFieldMap["bio"] = bio
         if (profilePicturePath != null)
             userFieldMap["profilePicturePath"] = profilePicturePath
         currentUserDocRef.update(userFieldMap)
+
     }
 
-    fun getCurrentUser(onComplete: (com.cybexo.socialapp.model.user.User) -> Unit) {
+    fun getCurrentUser(onComplete: (User) -> Unit) {
         currentUserDocRef.get()
             .addOnSuccessListener {
-                onComplete(it.toObject(com.cybexo.socialapp.model.user.User::class.java)!!)
+                onComplete(it.toObject(User::class.java)!!)
             }
     }
 
@@ -75,7 +76,7 @@ object FirestoreUtil {
     }
 
     fun removeListener(registration: ListenerRegistration) = registration.remove()
-
+// create chat channel that will create
     fun getOrCreateChatChannel(otherUserId: String, onComplete: (channelId: String) -> Unit) {
         currentUserDocRef.collection("engagedChatChannels")
             .document(otherUserId).get().addOnSuccessListener {
@@ -108,7 +109,7 @@ object FirestoreUtil {
         return chatChannelsCollectionRef.document(channelId).collection("messages")
             .orderBy("time")
             .addSnapshotListener { querySnapshot, firebaseFirestoreException ->
-                if (firebaseFirestoreException != null) {
+                    if (firebaseFirestoreException != null) {
                     Log.e("FIRESTORE", "ChatMessagesListener error.", firebaseFirestoreException)
                     return@addSnapshotListener
                 }
