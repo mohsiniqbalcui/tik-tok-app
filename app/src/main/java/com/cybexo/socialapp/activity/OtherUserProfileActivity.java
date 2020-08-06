@@ -107,11 +107,11 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 break;
             case R.id.btnMessage:
                 Intent intent = new Intent(OtherUserProfileActivity.this, ChatActivity.class);
+                intent.putExtra(AppConstants.USER_NAME,user.getName());
+                intent.putExtra(AppConstants.USER_ID,user.getUser_firebase_id());
+                intent.putExtra(Constants.USERNAME,Utils.retrieveValuesFromSharedPreferences(this,Constants.USERNAME));
+                intent.putExtra(Constants.USERID,Utils.retrieveValuesFromSharedPreferences(this,Constants.USERID));
                 startActivity(intent);
-                intent.putExtra(AppConstants.USER_NAME, user.getName());
-                intent.putExtra(AppConstants.USER_ID, user.getUser_firebase_id());
-                intent.putExtra(Constants.USERNAME, Utils.retrieveIntValuesFromSharedPreferences(this, Constants.USERNAME));
-                intent.putExtra(Constants.USERID, Utils.retrieveIntValuesFromSharedPreferences(this, Constants.USERID));
                 break;
             case R.id.layoutFollowStatus:
                 if (Utils.isUserLogin(this)) {

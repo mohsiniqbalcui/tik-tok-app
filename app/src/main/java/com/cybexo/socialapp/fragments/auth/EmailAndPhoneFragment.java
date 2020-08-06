@@ -391,6 +391,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         String smsCode = edOtp.getText().toString();
 
         firebaseAuth = FirebaseAuth.getInstance();
+
         FirebaseAuthSettings firebaseAuthSettings = firebaseAuth.getFirebaseAuthSettings();
         firebaseAuthSettings.setAutoRetrievedSmsCodeForPhoneNumber(phoneNum, smsCode);
 

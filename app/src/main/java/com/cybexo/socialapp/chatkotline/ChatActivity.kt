@@ -33,6 +33,8 @@ class ChatActivity : AppCompatActivity() {
 
     private lateinit var currentChannelId: String
     private lateinit var currentUser: User
+
+
     private lateinit var otherUserId: String
     private lateinit var otherUserName: String
     private lateinit var currentUserID: String
@@ -54,13 +56,14 @@ class ChatActivity : AppCompatActivity() {
         currentUserID = intent.getStringExtra(Constants.USERID).toString()
         currentUserName = intent.getStringExtra(Constants.USERNAME).toString()
 
-/*        FirestoreUtil.getCurrentUser {
-            currentUser = it
-        }*/
 
+        FirestoreUtil.getCurrentUser {
+            currentUser =it
+        }
 
-        FirestoreUtil.getOrCreateChatChannel(otherUserId) { channelId ->
-            currentChannelId = channelId
+        FirestoreUtil.getOrCreateChatChannel(otherUserId)
+        {
+            channelId -> currentChannelId = channelId
 
             messagesListenerRegistration = FirestoreUtil.addChatMessagesListener(channelId, this, this::updateRecyclerView)
 
@@ -115,10 +118,8 @@ class ChatActivity : AppCompatActivity() {
             val selectedImageBytes = outputStream.toByteArray()
 
             StorageUtil.uploadMessageImage(selectedImageBytes) { imagePath ->
-                val messageToSend =
-                        ImageMessage(imagePath, Calendar.getInstance().time,
-                                FirebaseAuth.getInstance().currentUser!!.uid,
-                                otherUserId, currentUser.name)
+                val messageToSend = ImageMessage(imagePath, Calendar.getInstance().time,
+                                FirebaseAuth.getInstance().currentUser!!.uid, otherUserId, currentUser.name)
                 FirestoreUtil.sendMessage(messageToSend, currentChannelId)
             }
         }
