@@ -11,16 +11,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.user.FollowerAndFollowing;
+import com.cybexo.socialapp.model.user.User;
 
 import java.util.ArrayList;
 
 
 public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<FollowersAndFollowingListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<FollowerAndFollowing> dataList;
     public FragmentActivity mActivity;
     public boolean isFollowing;
 
-    public FollowersAndFollowingListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity, boolean isFollowing) {
+    public FollowersAndFollowingListAdapter(ArrayList<FollowerAndFollowing> dataList, FragmentActivity mActivity, boolean isFollowing) {
         this.dataList = dataList;
         this.mActivity = mActivity;
         this.isFollowing = isFollowing;
@@ -36,7 +38,6 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-//        holder.measurementName.setText(capitalize(dataList.get(position).getMeasurement_item().replace("_", " ")));
         if (isFollowing) {
             holder.btnFollowing.setVisibility(View.VISIBLE);
             holder.btnMessage.setVisibility(View.GONE);

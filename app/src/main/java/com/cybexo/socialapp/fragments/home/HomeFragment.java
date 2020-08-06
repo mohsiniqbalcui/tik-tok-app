@@ -10,7 +10,6 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -42,7 +41,6 @@ public class HomeFragment extends BaseFragment {
     public static HomeFragment newInstance() {
         HomeFragment fragment = new HomeFragment();
         Bundle args = new Bundle();
-
         fragment.setArguments(args);
         return fragment;
     }
@@ -50,7 +48,6 @@ public class HomeFragment extends BaseFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
     }
 
 
@@ -74,7 +71,6 @@ public class HomeFragment extends BaseFragment {
     private void initView(View view) {
         discreteScrollView = view.findViewById(R.id.discreteScrollView);
         discreteScrollView.getCurrentItem(); //returns adapter position of the currently selected item or -1 if adapter is empty.
-
         loadData();
     }
 
@@ -85,7 +81,6 @@ public class HomeFragment extends BaseFragment {
         VideoApiHandler.setVideoListData(new VideoListResponseListener() {
             @Override
             public void onVideoListResponseListener(VideoListResponse response) {
-
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getData() != null) {
                         dataList = response.getData();
@@ -102,29 +97,47 @@ public class HomeFragment extends BaseFragment {
                 }
             }
         });
-        if (!Utils.retrieveValuesFromSharedPreferences(mActivity ,Constants.USERTOKEN).isEmpty()
-                && !Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID).isEmpty()) {
-            // if user login
+        if (Utils.isUserLogin(mActivity)) {
             VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, new JSONObject());
-        }else {
-            // visiting user
+        } else {
             VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, new JSONObject());
         }
-
-
     }
 
 
     @Override
     protected void populateData() {
-        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity);
+        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity,true);
         discreteScrollView.setAdapter(adapter);
     }
 
     @Override
     protected void fragmentBackPressed() {
-
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        Utils.showLoger(TAG + " onResume ");
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        Utils.showLoger(TAG + " onPause");
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        Utils.showLoger(TAG + " onDestroyView");
+        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        Utils.showLoger(TAG + " onStop");
+    }
 
 }

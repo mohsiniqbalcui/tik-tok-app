@@ -5,28 +5,42 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
+
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.FollowersAndFollowingListAdapter;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.interfaces.FollowerAndFollowingListResponseListener;
+import com.cybexo.socialapp.model.response.FollowerAndFollowingResponse;
+import com.cybexo.socialapp.model.user.FollowerAndFollowing;
 import com.cybexo.socialapp.utils.Utils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 
 
-public class FollowersAndFollowingListActivity extends AppCompatActivity implements View.OnClickListener {
+public class FollowersAndFollowingListActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " FollowersListActivity ";
     TextView btnFollowing, btnFollowers, txtPageTitle;
     ImageView addUser, imgBack;
     RecyclerView recyclerView;
     boolean isFollowing;
-    ArrayList<TemModel> dataList;
+    private String userID;
+    ArrayList<FollowerAndFollowing> dataList;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        userID= getIntent().getStringExtra(Constants.ARG_PARAM1);
         setContentView(R.layout.activity_followers_list);
         intiUI();
     }
@@ -47,6 +61,7 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
         addUser = findViewById(R.id.adduser);
         imgBack = findViewById(R.id.imgBack);
     }
+
     private void clickListners() {
         btnFollowing.setOnClickListener(this);
         btnFollowers.setOnClickListener(this);
@@ -66,12 +81,46 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
 
 
     private void loadData() {
-        dataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            dataList.add(temModel);
+        showProgressDialog(true);
+        try {
+            UsersHandler.setFollowerAndFollowingList(new FollowerAndFollowingListResponseListener() {
+                @Override
+                public void onFollowerAndFollowingListResponseListener(FollowerAndFollowingResponse response) {
+                    showProgressDialog(false);
+                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                        if (response.getData() != null) {
+                            dataList = response.getData();
+                            if (isFollowing){
+                                btnFollowing.setText("Following "+dataList.size());
+                            }else {
+                                btnFollowers.setText("Followers "+dataList.size());
+                            }
+                            populateData();
+                        }
+                    } else {
+                        if (response.getMessage() != null) {
+                            Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + response.getMessage());
+                        } else {
+                            Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + Constants.Connection_Error);
+                        }
+                    }
+
+                }
+            });
+            JSONObject object = new JSONObject();
+            if (isFollowing) {
+                object.put("follower", 1);
+            } else {
+                object.put("follower", 0);
+            }
+            object.put("user_id", userID);
+//            object.put("device_id", Utils.getDiviceId(this));
+//            object.put("device_type", 1);
+            UsersHandler.FollowerAndFollowingList(FollowersAndFollowingListActivity.this, Request.Method.POST, AppURL.LIST_FOLLOW_UNFOLLOW_USER, object);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
-        populateData();
     }
 
     @Override
