@@ -10,7 +10,7 @@
         android:id="@+id/discreteScrollView"
         app:dsv_orientation="vertical"
         android:layout_width="match_parent"
-        android:paddingBottom="0dp"
+        android:paddingBottom="@dimen/_50sdp"
         android:layout_height="match_parent" />
 
 </RelativeLayout>

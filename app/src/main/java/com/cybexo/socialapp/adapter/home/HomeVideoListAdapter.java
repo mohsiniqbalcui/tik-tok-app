@@ -43,11 +43,13 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
     public static MxVideoPlayerWidget videoPlayerWidget;
+    private boolean isFromProfile;
 
 
-    public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
+    public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity, boolean isFromProfile) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        this.isFromProfile = isFromProfile;
     }
 
     @NonNull
@@ -172,11 +174,12 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.userProfileImage.setOnClickListener(v -> {
             if (dataList.get(position).getUser() != null) {
+                if (isFromProfile){
+                    openOtherUserActivity(dataList.get(position).getUser().getId());
+                }else {
+                    mActivity.finish();
+                }
 
-                Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
-                mActivity.startActivity(intent);
-                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
             }
 
         });
@@ -184,15 +187,23 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     }
 
+    private void openOtherUserActivity(Integer userID) {
+        Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+        intent.putExtra(Constants.ARG_PARAM1, userID);
+        mActivity.startActivity(intent);
+        mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+
+    }
+
     private void setVideoData(MyViewHolder holder, int position) {
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail());
 
-       videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+        videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         videoPlayerWidget.mBackButton.setVisibility(View.GONE);
 
         holder.txtComentCount.setText(dataList.get(position).getTotal_comments() + "");
-        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
+        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes()+"");
         holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
 
         if (dataList.get(position).getUser() != null) {

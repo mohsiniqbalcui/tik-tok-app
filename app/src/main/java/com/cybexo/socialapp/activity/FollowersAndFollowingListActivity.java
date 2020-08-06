@@ -33,12 +33,14 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     ImageView addUser, imgBack;
     RecyclerView recyclerView;
     boolean isFollowing;
+    private String userID;
     ArrayList<FollowerAndFollowing> dataList;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        userID= getIntent().getStringExtra(Constants.ARG_PARAM1);
         setContentView(R.layout.activity_followers_list);
         intiUI();
     }
@@ -107,10 +109,11 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
             });
             JSONObject object = new JSONObject();
             if (isFollowing) {
-                object.put("follower", 0);
-            } else {
                 object.put("follower", 1);
+            } else {
+                object.put("follower", 0);
             }
+            object.put("user_id", userID);
 //            object.put("device_id", Utils.getDiviceId(this));
 //            object.put("device_type", 1);
             UsersHandler.FollowerAndFollowingList(FollowersAndFollowingListActivity.this, Request.Method.POST, AppURL.LIST_FOLLOW_UNFOLLOW_USER, object);
