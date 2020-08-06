@@ -22,7 +22,7 @@ object FirestoreUtil {
                     .currentUser?.uid ?: throw NullPointerException("UID is null.")}")
 
 // CREATE CHANNEL IN FIRESTORE NAME chatChannels
-    private val chatChannelsCollectionRef = firestoreInstance.collection("chatChannels")
+    private val chatChannelsCollectionRef = firestoreInstance.collection("chat")
 //
     fun initCurrentUserIfFirstTime(onComplete: () -> Unit) {
         currentUserDocRef.get().addOnSuccessListener { documentSnapshot ->
