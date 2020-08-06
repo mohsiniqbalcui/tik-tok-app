@@ -19,8 +19,11 @@ import com.cybexo.socialapp.chatkotline.AppConstants;
 import com.cybexo.socialapp.chatkotline.ChatActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.interfaces.CommonResponseListener;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
+import com.cybexo.socialapp.model.common.CommonResponse;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -46,6 +49,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     CircleImageView imgUserProfile;
     RecyclerView recyclerView;
     Button btnMessage;
+    ImageView imgFollowStatus;
     ArrayList<VideoModel> videosDataList;
     private int userID;
     User user;
@@ -77,7 +81,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         recyclerView = findViewById(R.id.recyclerView);
         txtLikesCount = findViewById(R.id.txtLikesCount);
         imgUserProfile = findViewById(R.id.imgUserProfile);
-
+        imgFollowStatus = findViewById(R.id.imgFollowStatus);
         txtFollowerCount = findViewById(R.id.txtFollowerCount);
         txtFollowingCount = findViewById(R.id.txtFollowingCount);
         layoutFollowStatus = findViewById(R.id.layoutFollowStatus);
@@ -104,13 +108,55 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
             case R.id.btnMessage:
                 Intent intent = new Intent(OtherUserProfileActivity.this, ChatActivity.class);
                 startActivity(intent);
-                intent.putExtra(AppConstants.USER_NAME,user.getName());
-                intent.putExtra(AppConstants.USER_ID,user.getUser_firebase_id());
-                intent.putExtra(Constants.USERNAME,Utils.retrieveIntValuesFromSharedPreferences(this,Constants.USERNAME));
-                intent.putExtra(Constants.USERID,Utils.retrieveIntValuesFromSharedPreferences(this,Constants.USERID));
+                intent.putExtra(AppConstants.USER_NAME, user.getName());
+                intent.putExtra(AppConstants.USER_ID, user.getUser_firebase_id());
+                intent.putExtra(Constants.USERNAME, Utils.retrieveIntValuesFromSharedPreferences(this, Constants.USERNAME));
+                intent.putExtra(Constants.USERID, Utils.retrieveIntValuesFromSharedPreferences(this, Constants.USERID));
                 break;
             case R.id.layoutFollowStatus:
+                if (Utils.isUserLogin(this)) {
+                    follow_unFollowUser();
+                } else {
+                    Utils.showAuthDialog(this, false);
+                }
                 break;
+        }
+    }
+
+
+
+    private void follow_unFollowUser() {
+        try {
+            CommonApiHandler.setCommonResponse(new CommonResponseListener() {
+                @Override
+                public void onCommonResponseListener(CommonResponse response) {
+                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                        if (user.getIs_follow()==1){
+                            imgFollowStatus.setImageResource(R.drawable.ic_add_user);
+                            user.setIs_follow(0);
+                        }else {
+                            imgFollowStatus.setImageResource(R.drawable.ic_following_user);
+                            user.setIs_follow(1);
+                        }
+                    } else {
+                        if (response.getMessage() != null) {
+                            Utils.showToast(OtherUserProfileActivity.this, "Error " + response.getMessage());
+                        } else {
+                            Utils.showToast(OtherUserProfileActivity.this, "Error " + Constants.Connection_Error);
+                        }
+                    }
+                }
+            });
+            JSONObject object = new JSONObject();
+            object.put("user_id", user.getId());
+            if (user.getIs_follow() == 1) {
+                object.put("status", 0);
+            } else {
+                object.put("status", 1);
+            }
+            CommonApiHandler.commonResponse(OtherUserProfileActivity.this, object, AppURL.FOLLOW_UNFOLLOW_USER, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
     }
 
@@ -175,6 +221,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
         if (user.getLikes_count() != null)
             txtLikesCount.setText(user.getLikes_count());
+
+        if (user.getIs_follow() == 1) {
+            imgFollowStatus.setImageResource(R.drawable.ic_following_user);
+        } else {
+            imgFollowStatus.setImageResource(R.drawable.ic_add_user);
+        }
 
         Glide
                 .with(this)
