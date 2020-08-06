@@ -538,7 +538,7 @@
     <string name="see_all">See All</string>
     <string name="username_too_small">username too small</string>
     <string name="username_required">username required</string>
-    <string name="Username_already_registered" >Username already registered</string>
+    <string name="Username_already_registered">Username already registered</string>
     <string name="confirm_password">Confirm Password</string>
     <string name="notifications_admin_channel_name">social media</string>
     <string name="notifications_admin_channel_description">push notification</string>

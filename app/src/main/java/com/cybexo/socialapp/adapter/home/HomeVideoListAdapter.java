@@ -42,6 +42,8 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdapter.MyViewHolder> {
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
+    public static MxVideoPlayerWidget videoPlayerWidget;
+
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
@@ -79,7 +81,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView songName, txtUserName, txtVideoDescription, txtTags,
                 txtComentCount, txtLikesCount, txtShareCount;
-        MxVideoPlayerWidget videoPlayerWidget;
+
         CircleImageView userProfileImage;
         ImageView imgShare, imgComment;
         LikeButton btnLike;
@@ -100,7 +102,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.txtLikesCount = mView.findViewById(R.id.txtLikesCount);
             this.txtComentCount = mView.findViewById(R.id.txtComentCount);
             this.userProfileImage = mView.findViewById(R.id.userProfileImage);
-            this.videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
+            videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
         }
     }
@@ -186,8 +188,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail());
 
-        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
-        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+       videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+        videoPlayerWidget.mBackButton.setVisibility(View.GONE);
 
         holder.txtComentCount.setText(dataList.get(position).getTotal_comments() + "");
         holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
@@ -267,6 +269,10 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         } catch (Exception e) {
             //e.toString();
         }
+    }
+
+    public static void stopMedia() {
+
     }
 
 

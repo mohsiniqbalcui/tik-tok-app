@@ -2,7 +2,9 @@ package com.cybexo.socialapp.model.common;
 
 import com.cybexo.socialapp.model.user.User;
 
-public class VideoModel {
+import java.io.Serializable;
+
+public class VideoModel implements Serializable {
     private Integer id;
     private Integer user_id;
     private String video_url;
