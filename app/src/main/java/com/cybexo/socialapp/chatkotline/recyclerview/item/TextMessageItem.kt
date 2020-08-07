@@ -3,17 +3,15 @@ package com.cybexo.socialapp.chatkotline.recyclerview.item
 import android.content.Context
 import com.cybexo.socialapp.R
 import com.cybexo.socialapp.chatkotline.model.TextMessage
-import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.FontPickerAdapter
 import com.xwray.groupie.kotlinandroidextensions.ViewHolder
 import kotlinx.android.synthetic.main.item_text_message.*
 
 
-class TextMessageItem(val message: TextMessage, val context: Context) : MessageItem(message) {
+class TextMessageItem(val message: TextMessage, val context: Context) : MessageItem(message, context) {
 
     override fun bind(viewHolder: ViewHolder, position: Int) {
         viewHolder.textView_message_text.text = message.text
         super.bind(viewHolder, position)
-
     }
     /*
     override fun bind(viewHolder: FontPickerAdapter.ViewHolder, position: Int) {
