@@ -250,14 +250,13 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         Utils.showLoger("url  .. " + url);
         videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         videoPlayerWidget.mBackButton.setVisibility(View.INVISIBLE);
-
     }
 
-
+    
     private void openChatActivity() {
         Intent intent = new Intent(OtherUserProfileActivity.this, ChatActivity.class);
         intent.putExtra(AppConstants.USER_NAME, user.getName());
-        intent.putExtra(AppConstants.USER_ID, user.getUser_firebase_id());
+        intent.putExtra(AppConstants.USER_ID, user.getId());// other user firebase
         intent.putExtra(Constants.USERNAME, Utils.retrieveValuesFromSharedPreferences(this, Constants.USERNAME));
         intent.putExtra(Constants.USERID, Utils.retrieveValuesFromSharedPreferences(this, Constants.USERID));
         startActivity(intent);
