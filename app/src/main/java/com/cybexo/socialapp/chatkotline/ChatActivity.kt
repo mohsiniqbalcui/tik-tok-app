@@ -8,17 +8,17 @@ import android.graphics.ImageDecoder
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cybexo.socialapp.R
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.ListenerRegistration
 import com.cybexo.socialapp.chatkotline.model.ImageMessage
 import com.cybexo.socialapp.chatkotline.model.TextMessage
-import com.cybexo.socialapp.chatkotline.model.User
 import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
 import com.cybexo.socialapp.chatkotline.util.StorageUtil
 import com.cybexo.socialapp.constants.Constants
+import com.cybexo.socialapp.utils.Utils
+import com.google.firebase.firestore.ListenerRegistration
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.Section
 import com.xwray.groupie.kotlinandroidextensions.Item
@@ -56,25 +56,32 @@ class ChatActivity : AppCompatActivity() {
         currentUserID = intent.getStringExtra(Constants.USERID).toString()
         currentUserName = intent.getStringExtra(Constants.USERNAME).toString()
 
+        Utils.showToast(applicationContext,"other user id "+otherUserId)
+        Utils.showToast(applicationContext,"currentUserID" +currentUserID)
 
         if (currentUserID>otherUserId){
-            currentChannelId = currentUserID+"_"+otherUserId;
+            currentChannelId = currentUserID+"_"+otherUserId
         }else if (otherUserId>currentUserID){
-            currentChannelId = otherUserId+"_"+currentUserID;
+            currentChannelId = otherUserId+"_"+currentUserID
         }else{
-            currentChannelId = currentUserID+"_"+otherUserId;
+            currentChannelId = currentUserID+"_"+otherUserId
         }
 
         messagesListenerRegistration = FirestoreUtil.addChatMessagesListener(currentChannelId, this, this::updateRecyclerView)
-        imageView_send.setOnClickListener {
-            val messageToSend =
-                    TextMessage(editText_message.text.toString(), Calendar.getInstance().time,
-                            currentUserID,
-                            otherUserId, currentUserName)
 
-            editText_message.setText("")
-            FirestoreUtil.sendMessage(messageToSend, currentChannelId)
-        }
+            imageView_send.setOnClickListener {
+                if (editText_message.text.toString()!=""){
+                val messageToSend =
+                        TextMessage(editText_message.text.toString(), Calendar.getInstance().time,
+                                currentUserID,
+                                otherUserId, currentUserName)
+
+                editText_message.setText("")
+                FirestoreUtil.sendMessage(messageToSend, currentChannelId)
+                recycler_view_messages.smoothScrollToPosition(recycler_view_messages.bottom)
+
+            }
+                }
 
         fab_send_image.setOnClickListener {
             val intent = Intent().apply {
@@ -94,7 +101,7 @@ class ChatActivity : AppCompatActivity() {
                 data != null && data.data != null) {
 
             val selectedImagePath = data.data
-            var selectedImageBmp = BitmapFactory.decodeResource(getResources(), R.drawable.common_full_open_on_phone)
+            var selectedImageBmp = BitmapFactory.decodeResource(resources, R.drawable.common_full_open_on_phone)
 
             try {
                 selectedImagePath?.let {
@@ -140,9 +147,11 @@ class ChatActivity : AppCompatActivity() {
         fun updateItems() = messagesSection.update(messages)
         if (shouldInitRecyclerView)
             init()
-        else
+        else{
             updateItems()
+            recycler_view_messages.scrollToPosition((recycler_view_messages.adapter?.itemCount ?: - 1) )
+        }
+        recycler_view_messages.smoothScrollToPosition(recycler_view_messages.bottom)
 
-        recycler_view_messages.scrollToPosition((recycler_view_messages.adapter?.itemCount ?: - 1) )
     }
 }
