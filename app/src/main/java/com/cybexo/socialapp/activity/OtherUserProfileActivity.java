@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -50,6 +51,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     RecyclerView recyclerView;
     private int userID;
     Button btnMessage;
+    LinearLayout layoutFollowers, layoutFollowing, layoutTotalLikes;
     User user;
 
     @Override
@@ -77,6 +79,9 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         txtLikesCount = findViewById(R.id.txtLikesCount);
         imgUserProfile = findViewById(R.id.imgUserProfile);
         imgFollowStatus = findViewById(R.id.imgFollowStatus);
+        layoutFollowers = findViewById(R.id.layoutFollowers);
+        layoutFollowing = findViewById(R.id.layoutFollowing);
+        layoutTotalLikes = findViewById(R.id.layoutTotalLikes);
         txtFollowerCount = findViewById(R.id.txtFollowerCount);
         videoPlayerWidget = findViewById(R.id.mpw_video_player);
         txtFollowingCount = findViewById(R.id.txtFollowingCount);
@@ -88,6 +93,8 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     private void intiClickListener() {
         imgBack.setOnClickListener(this);
         btnMessage.setOnClickListener(this);
+        layoutFollowing.setOnClickListener(this);
+        layoutFollowers.setOnClickListener(this);
         layoutFollowStatus.setOnClickListener(this);
     }
 
@@ -111,6 +118,14 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 } else {
                     Utils.showAuthDialog(this, false);
                 }
+                break;
+            case R.id.layoutFollowing:
+
+                startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, String.valueOf(userID)).putExtra(Constants.ARG_PARAM2, true));
+                break;
+            case R.id.layoutFollowers:
+                startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, String.valueOf(userID)).putExtra(Constants.ARG_PARAM2, false));
+
                 break;
         }
     }
@@ -198,7 +213,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     private void setUserData(User user) {
 
         if (user.getCover_video() != null)
-            playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
+            playProfileVideo(AppURL.STORAGE_BASEURL + user.getCover_video());
 
         if (user.getUsername() != null)
             txtUserName.setText(user.getUsername());
@@ -223,7 +238,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
         Glide
                 .with(this)
-                .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                 .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
@@ -237,6 +252,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     }
 
     protected void populateData() {
+        Utils.showLoger("videosDataList "+videosDataList.size());
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
         VideosAdapter adapter = new VideosAdapter(videosDataList, this);

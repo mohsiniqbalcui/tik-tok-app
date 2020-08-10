@@ -24,13 +24,22 @@ import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.home.HomeActivity;
+import com.cybexo.socialapp.adapter.TagsListAdapter;
+import com.cybexo.socialapp.adapter.sound.SoundCategoryListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
+import com.cybexo.socialapp.handler.MusicApiHandler;
+import com.cybexo.socialapp.handler.TagsApiHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
+import com.cybexo.socialapp.interfaces.TagsListResponseListener;
+import com.cybexo.socialapp.model.common.TagListResponse;
+import com.cybexo.socialapp.model.common.TagModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -58,21 +67,22 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private String TAG = " PostVideoActivity ";
     private String SAVE_IN_PHONE_PATH = "Exo_Social_Save_Video";
     private String SAVE_IN_DRAFT_PATH = ".Exo_Social_Draft_Video";
+
+    LinearLayout layout_video_privicy, layout_public, layout_friends, layout_only_me;
+    String videoThumbpath, temTagsString = "", temDescription = "";
+    Button btnSaveInDraft, btnSaveInPhone, btnPublish, btnHash;
+    RadioButton radio_public, radio_friends, radio_only_me;
+    Switch switch_duet_react, switch_allow_comment;
+    TextView txtPageTitle, imgChangeThumb;
     public static String filePath = "";
     ImageView imgThumb, imgBack;
-    TextView txtPageTitle, imgChangeThumb;
-    EditText txtDescription;
-    Button btnSaveInDraft, btnSaveInPhone, btnPublish, btnHash;
-    LinearLayout layout_video_privicy, layout_public, layout_friends, layout_only_me;
-    Switch switch_duet_react, switch_allow_comment;
-    RadioButton radio_public, radio_friends, radio_only_me;
     ProgressBar progressBar1;
+    EditText txtDescription;
     VideoModel videoObj;
-    String temTagsString = "";
-    String temDescription = "";
-    String videoThumbpath;
     Uri videoThumbUri;
     ArrayList<String> tags;
+    RecyclerView recyclerView;
+    ArrayList<TagModel> dataList;
 
     // 0 for public
     //1 for friends
@@ -93,6 +103,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         intView();
         setData();
         clickListener();
+        loadData();
     }
 
     private void intView() {
@@ -101,13 +112,14 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         imgThumb = findViewById(R.id.imgThumb);
         btnPublish = findViewById(R.id.btnPublish);
         progressBar1 = findViewById(R.id.progressBar1);
-        radio_friends = findViewById(R.id.radio_friends);
         radio_public = findViewById(R.id.radio_public);
+        recyclerView = findViewById(R.id.recyclerView);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         layout_public = findViewById(R.id.layout_public);
         layout_only_me = findViewById(R.id.layout_only_me);
         layout_friends = findViewById(R.id.layout_friends);
         radio_only_me = findViewById(R.id.radio_only_me);
+        radio_friends = findViewById(R.id.radio_friends);
         btnSaveInPhone = findViewById(R.id.btnSaveInPhone);
         imgChangeThumb = findViewById(R.id.imgChangeThumb);
         btnSaveInDraft = findViewById(R.id.btnSaveInDraft);
@@ -154,6 +166,45 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         imgThumb.setImageBitmap(bitmap2);
         videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap2));
     }
+
+
+    private void loadData() {
+        showProgressDialog(true);
+        dataList = new ArrayList<>();
+        TagsApiHandler.setTagsListResponseData(new TagsListResponseListener() {
+            @Override
+            public void onTagsListResponseListener(TagListResponse response) {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getData() != null) {
+                        dataList = response.getData();
+                        if (dataList != null) {
+                            populateData(dataList);
+                        }
+                    }
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(PostVideoActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(PostVideoActivity.this, "Error " + Constants.Connection_Error);
+                    }
+                }
+            }
+        });
+        MusicApiHandler.MusicCategoryListData(PostVideoActivity.this, com.android.volley.Request.Method.POST, AppURL.TAGS_LIST);
+
+    }
+
+    private void populateData(ArrayList<TagModel> dataList) {
+        Utils.showLoger("populateData " + dataList.size());
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(PostVideoActivity.this, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        TagsListAdapter adapter = new TagsListAdapter(dataList, PostVideoActivity.this);
+        recyclerView.setAdapter(adapter);
+
+
+    }
+
 
     public String getRealPathFromURI(Uri contentUri) {
         String[] proj = {MediaStore.Audio.Media.DATA};
@@ -219,6 +270,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 showVideoPrivicyDialog();
                 break;
             case R.id.btnHash:
+                recyclerView.setVisibility(View.VISIBLE);
                 txtDescription.setText(txtDescription.getText().toString() + " #");
                 txtDescription.setSelection(txtDescription.getText().length());
                 break;
@@ -446,7 +498,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 }
 
 
-            }else {
+            } else {
                 Utils.showToast(PostVideoActivity.this, "Failed to upload video ! ");
             }
         }

@@ -174,14 +174,22 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.userProfileImage.setOnClickListener(v -> {
             if (dataList.get(position).getUser() != null) {
-                if (isFromProfile){
+                if (isFromProfile) {
                     openOtherUserActivity(dataList.get(position).getUser().getId());
-                }else {
+                } else {
                     mActivity.finish();
                 }
-
             }
-
+        });
+        holder.txtUserName.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (isFromProfile) {
+                    openOtherUserActivity(dataList.get(position).getUser().getId());
+                } else {
+                    mActivity.finish();
+                }
+            }
         });
 
 
@@ -203,7 +211,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         videoPlayerWidget.mBackButton.setVisibility(View.GONE);
 
         holder.txtComentCount.setText(dataList.get(position).getTotal_comments() + "");
-        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes()+"");
+        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
         holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
 
         if (dataList.get(position).getUser() != null) {

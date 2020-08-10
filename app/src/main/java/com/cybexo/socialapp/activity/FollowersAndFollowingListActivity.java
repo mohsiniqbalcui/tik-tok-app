@@ -40,7 +40,8 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        userID= getIntent().getStringExtra(Constants.ARG_PARAM1);
+        userID = getIntent().getStringExtra(Constants.ARG_PARAM1);
+        isFollowing = getIntent().getBooleanExtra(Constants.ARG_PARAM2, true);
         setContentView(R.layout.activity_followers_list);
         intiUI();
     }
@@ -50,7 +51,12 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
         initView();
         clickListners();
         addUser.setVisibility(View.VISIBLE);
-        setFollowingButtonProperty();
+        if (isFollowing) {
+            setFollowingButtonProperty();
+        } else {
+            setFollowersButtonProperty();
+        }
+
     }
 
     private void initView() {
@@ -83,29 +89,26 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     private void loadData() {
         showProgressDialog(true);
         try {
-            UsersHandler.setFollowerAndFollowingList(new FollowerAndFollowingListResponseListener() {
-                @Override
-                public void onFollowerAndFollowingListResponseListener(FollowerAndFollowingResponse response) {
-                    showProgressDialog(false);
-                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        if (response.getData() != null) {
-                            dataList = response.getData();
-                            if (isFollowing){
-                                btnFollowing.setText("Following "+dataList.size());
-                            }else {
-                                btnFollowers.setText("Followers "+dataList.size());
-                            }
-                            populateData();
-                        }
-                    } else {
-                        if (response.getMessage() != null) {
-                            Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + response.getMessage());
+            UsersHandler.setFollowerAndFollowingList(response -> {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getData() != null) {
+                        dataList = response.getData();
+                        if (isFollowing) {
+                            btnFollowing.setText("Following " + dataList.size());
                         } else {
-                            Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + Constants.Connection_Error);
+                            btnFollowers.setText("Followers " + dataList.size());
                         }
+                        populateData();
                     }
-
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + Constants.Connection_Error);
+                    }
                 }
+
             });
             JSONObject object = new JSONObject();
             if (isFollowing) {
