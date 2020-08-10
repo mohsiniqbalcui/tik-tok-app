@@ -29,6 +29,7 @@ class PeopleFragment : Fragment() {
     private var shouldInitRecyclerView = true
     private lateinit var peopleSection: Section
 
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
 

@@ -41,7 +41,8 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     private String TAG = " OtherUserProfileActivity ";
 
     TextView txtPageTitle, txtUserName, txtFollowingCount,
-            txtFollowerCount, txtLikesCount, txtBio;
+             txtFollowerCount, txtLikesCount, txtBio;
+
     MxVideoPlayerWidget videoPlayerWidget;
     ArrayList<VideoModel> videosDataList;
     ImageView imgFollowStatus, imgBack;
@@ -252,7 +253,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         videoPlayerWidget.mBackButton.setVisibility(View.INVISIBLE);
     }
 
-    
+
     private void openChatActivity() {
         Intent intent = new Intent(OtherUserProfileActivity.this, ChatActivity.class);
         intent.putExtra(AppConstants.USER_NAME, user.getName());
