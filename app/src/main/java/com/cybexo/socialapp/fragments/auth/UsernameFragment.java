@@ -19,7 +19,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -169,7 +169,7 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
         imgBack.setEnabled(false);
         imgBack.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(response -> {
+            UserApiHandler.setUserProfile(response -> {
                 showProgressDialog(false);
                 imgDone.setEnabled(true);
                 edUsername.setEnabled(true);
@@ -195,7 +195,7 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
             object.put("username", edUsername.getText().toString().trim());
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_USERNAME, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_USERNAME, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

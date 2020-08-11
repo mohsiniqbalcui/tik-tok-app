@@ -19,17 +19,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.activity.auth.AuthActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
-import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
-import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -150,7 +149,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         Utils.enableDisableView(myProfileParentLayout, false);
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -171,7 +170,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             });
             JSONObject object = new JSONObject();
             object.put("id", myId);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -194,7 +193,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.layoutFollowers:
-                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1,Utils.retrieveValuesFromSharedPreferences(mActivity,Constants.USERID)));
+                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID)).putExtra(Constants.ARG_PARAM2, true));
                 break;
             case R.id.findUser:
                 mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
@@ -216,7 +215,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     private void logoutUser() {
         Utils.clearAppCache(mActivity);
-        Utils.showToast(mActivity,"LOGOUT");
+        Utils.showToast(mActivity, "LOGOUT");
         FirebaseAuth.getInstance().signOut();
         mActivity.startActivity(new Intent(mActivity, AuthActivity.class));
         mActivity.finish();
@@ -226,7 +225,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private void setUserData(User user) {
 
         if (user.getCover_video() != null)
-            playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
+            playProfileVideo(AppURL.STORAGE_BASEURL + user.getCover_video());
 
         if (user.getUsername() != null)
             txtuserName.setText(user.getUsername());
@@ -242,10 +241,10 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
         if (user.getLikes_count() != null)
             txtLikesCount.setText(user.getLikes_count());
-
+        Utils.showLoger(AppURL.STORAGE_BASEURL + user.getProfile_image());
         Glide
                 .with(mActivity)
-                .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                 .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
@@ -254,11 +253,8 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             txtDisplayName.setText(user.getName());
         else txtDisplayName.setText(user.getUsername());
 
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            VideoModel temModel = new VideoModel();
-            videosDataList.add(temModel);
-        }
+        videosDataList = user.getVideos();
+
         populateData();
     }
 

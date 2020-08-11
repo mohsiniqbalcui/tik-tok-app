@@ -28,10 +28,10 @@ import java.util.ArrayList;
 
 public class MusicCategoryActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " MusicCategoryActivity ";
+    ArrayList<MusicCategory> dataList;
     RecyclerView recyclerView;
     ImageView imgBack;
     TextView txtPageTitle;
-    ArrayList<MusicCategory> dataList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,23 +61,20 @@ public class MusicCategoryActivity extends BaseActivity implements View.OnClickL
 
     private void loadData() {
         showProgressDialog(true);
-        MusicApiHandler.setMusicCategoryListData(new MusicCategoryListResponseListener() {
-            @Override
-            public void onMusicCategoryListResponseListener(MusicCategoryResponse response) {
-                showProgressDialog(false);
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (response.getData() != null) {
-                        dataList = response.getData();
-                        if (dataList != null){
-                            populateData(dataList);
-                        }
+        MusicApiHandler.setMusicCategoryListData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    if (dataList != null){
+                        populateData(dataList);
                     }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(MusicCategoryActivity.this, "Error " + response.getMessage());
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(MusicCategoryActivity.this, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(MusicCategoryActivity.this, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(MusicCategoryActivity.this, "Error " + Constants.Connection_Error);
                 }
             }
         });
@@ -86,12 +83,12 @@ public class MusicCategoryActivity extends BaseActivity implements View.OnClickL
     }
 
     private void populateData(ArrayList<MusicCategory> dataList) {
-        Utils.showLoger("populateData "+dataList.size());
+            Utils.showLoger("populateData "+dataList.size());
 
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(MusicCategoryActivity.this, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryListAdapter adapter = new SoundCategoryListAdapter(dataList, MusicCategoryActivity.this);
-        recyclerView.setAdapter(adapter);
+            GridLayoutManager gridLayoutManager = new GridLayoutManager(MusicCategoryActivity.this, 1);
+            recyclerView.setLayoutManager(gridLayoutManager);
+            SoundCategoryListAdapter adapter = new SoundCategoryListAdapter(dataList, MusicCategoryActivity.this);
+            recyclerView.setAdapter(adapter);
 
     }
 

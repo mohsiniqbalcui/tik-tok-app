@@ -29,12 +29,15 @@
             <TextView
                 android:id="@+id/txtFollowing"
                 style="@style/smallTextStyle_regular"
+                android:layout_height="match_parent"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:text="Following" />
 
             <View
+                android:id="@+id/followingLineView"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_1sdp"
+                android:visibility="gone"
                 android:background="@drawable/app_bg_gradient" />
         </LinearLayout>
 
@@ -52,10 +55,11 @@
                 android:text="For You" />
 
             <View
+                android:id="@+id/followerLineView"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_2sdp"
                 android:background="@drawable/app_bg_gradient"
-                android:visibility="gone" />
+                android:visibility="visible" />
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

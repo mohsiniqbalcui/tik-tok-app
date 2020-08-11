@@ -26,11 +26,12 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
-public class HomeFragment extends BaseFragment {
+public class HomeFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " HomeFragment ";
     private FragmentActivity mActivity;
     ArrayList<VideoModel> dataList;
     DiscreteScrollView discreteScrollView;
+    View followerLineView, followingLineView;
 
 
     public HomeFragment() {
@@ -65,13 +66,36 @@ public class HomeFragment extends BaseFragment {
         Utils.showLoger(TAG);
         mActivity = getActivity();
         initView(view);
+        intiClickListener();
+
+        loadData();
+    }
+
+
+    private void initView(View view) {
+        followerLineView = view.findViewById(R.id.followerLineView);
+        followingLineView = view.findViewById(R.id.followingLineView);
+        discreteScrollView = view.findViewById(R.id.discreteScrollView);
+        discreteScrollView.getCurrentItem(); //returns adapter position of the currently selected item or -1 if adapter is empty.
+        discreteScrollView.scrollToPosition(0); //position becomes selected
+        discreteScrollView.smoothScrollToPosition(0); //position becomes selected with animated scroll
 
     }
 
-    private void initView(View view) {
-        discreteScrollView = view.findViewById(R.id.discreteScrollView);
-        discreteScrollView.getCurrentItem(); //returns adapter position of the currently selected item or -1 if adapter is empty.
-        loadData();
+    private void intiClickListener() {
+        discreteScrollView.setOnClickListener(this);
+        followerLineView.setOnClickListener(this);
+
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()){
+            case R.id.followerLineView:
+                break;
+            case R.id.followingLineView:
+                break;
+        }
     }
 
     @Override
@@ -107,7 +131,7 @@ public class HomeFragment extends BaseFragment {
 
     @Override
     protected void populateData() {
-        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity,true);
+        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity, true);
         discreteScrollView.setAdapter(adapter);
     }
 
@@ -125,6 +149,7 @@ public class HomeFragment extends BaseFragment {
     public void onPause() {
         super.onPause();
         Utils.showLoger(TAG + " onPause");
+        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
     }
 
     @Override
@@ -138,6 +163,8 @@ public class HomeFragment extends BaseFragment {
     public void onStop() {
         super.onStop();
         Utils.showLoger(TAG + " onStop");
+        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
     }
+
 
 }

@@ -29,4 +29,6 @@ public class AppURL {
     public static final String SHARE_VIDEO = BASEURL + "user/share-video";
     public static final String FOLLOW_UNFOLLOW_USER = BASEURL + "user/follow-unfollow";
     public static final String LIST_FOLLOW_UNFOLLOW_USER = BASEURL + "user/list-follow-unfollow";
+    public static final String TAGS_LIST = BASEURL + "user/tag-list";
+
 }
