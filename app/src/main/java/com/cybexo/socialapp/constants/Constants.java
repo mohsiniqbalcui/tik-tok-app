@@ -4,6 +4,7 @@ public class Constants {
 
     public static final String DEBUG_KEY = "DEBUG_KEY";
     public static final String USERTOKEN = "USERTOKEN";
+    public static final String USERNAME = "USERNAME";
     public static final String USERID = "USERID";
     public static String TEST = "";
     public static boolean IS_FROM_POST = false;

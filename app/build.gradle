@@ -1,8 +1,10 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-android-extensions'
 
-
+//kotlin annotation processor
+apply plugin: 'kotlin-kapt'
 android {
     compileSdkVersion 30
     buildToolsVersion "29.0.3"
@@ -54,6 +56,16 @@ dependencies {
     // google firebase auth
     implementation 'com.google.firebase:firebase-auth:19.3.2'
     implementation 'com.google.android.gms:play-services-auth:18.1.0'
+
+    // google firebase auth
+    //firebase
+    implementation 'com.google.firebase:firebase-core:17.4.4'
+    implementation 'com.google.firebase:firebase-firestore:21.5.0'
+    implementation 'com.firebaseui:firebase-ui-auth:6.2.0'
+    implementation 'com.google.firebase:firebase-storage:19.1.1'
+    implementation 'com.firebaseui:firebase-ui-storage:3.3.1'
+    implementation 'com.google.firebase:firebase-messaging:20.2.4'
+
     // design
     implementation 'com.google.android.material:material:1.1.0'
     // like animation
@@ -116,7 +128,8 @@ dependencies {
 
     implementation 'life.knowledge4:k4l-video-trimmer:1.0'
 
-    //
+    //    //country code picker
+        implementation 'com.github.joielechong:countrycodepicker:2.4.2'
     implementation 'com.github.MasayukiSuda:Mp4Composer-android:v0.4.0'
 
     // image picker
@@ -124,4 +137,36 @@ dependencies {
     //country code picker
     implementation 'com.github.joielechong:countrycodepicker:2.4.2'
 
+
+
+    //anko
+    implementation "org.jetbrains.anko:anko:$anko_version"
+    implementation "org.jetbrains.anko:anko-design:$anko_version"
+    implementation "org.jetbrains.anko:anko-coroutines:$anko_version"
+
+// Circle Image View
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+    // Image Picker
+    implementation 'com.github.dhaval2404:imagepicker-support:1.7.1'
+
+    //glide
+    // duptlicate glide import for kotline glide loader class
+    kapt 'com.github.bumptech.glide:compiler:4.11.0'
+
+    //groupie
+    implementation 'com.xwray:groupie:2.0.3'
+    implementation 'com.xwray:groupie-kotlin-android-extensions:2.0.3'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
+
+
+
+    kotlin {
+        experimental {
+            coroutines "enable"
+        }
+    }
+    androidExtensions {
+        experimental = true
+    }
 }

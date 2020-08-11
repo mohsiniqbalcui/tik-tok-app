@@ -17,7 +17,10 @@
     <permission
         android:name="android.permission.FLASHLIGHT"
         android:permissionGroup="android.permission-group.HARDWARE_CONTROLS"
-        android:protectionLevel="normal" />
+        android:protectionLevel="normal" /> <!-- firebase notification channel id -->
+    <meta-data
+        android:name="com.google.firebase.messaging.default_notification_channel_id"
+        android:value="@string/default_notification_channel_id" />
 
     <application
         android:allowBackup="true"
@@ -30,7 +33,18 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".activity.VideoCommentsActivity"></activity>
+        <activity android:name=".activity.VideoGridActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".activity.UserVideoPlayActivity" />
+        <activity android:name=".activity.VideoCommentsActivity" />
         <activity android:name=".activity.OtherUserProfileActivity" />
         <activity android:name=".downloadMusic.MainActivity" />
         <activity
@@ -81,9 +95,7 @@
             android:name=".activity.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize">
-
-        </activity>
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.chat.DirectMessageActivity"
             android:screenOrientation="portrait"
@@ -123,11 +135,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="stateUnchanged">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".activity.auth.LoginActivity"
@@ -146,10 +154,29 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
+        <activity android:name=".chatkotline.HomeChat" />
+        <activity android:name=".chatkotline.ChatActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
-            android:required="false" />
+            android:required="false" /> <!-- FCM -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_fire_emoji" /> <!-- firebase notification handling classes -->
+        <service
+            android:name=".chatkotline.service.MyFirebaseMessagingService"
+            tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".chatkotline.service.MyFirebaseInstanceIDService"
+            tools:ignore="Instantiatable">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

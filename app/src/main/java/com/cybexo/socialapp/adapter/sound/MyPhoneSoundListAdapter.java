@@ -57,95 +57,49 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         Utils.showLoger("MyPhoneSoundListAdapter ");
-
-
-//        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-//            @Override
-//            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-//                if (isChecked) {
-//                    new DownloadTask(mActivity, holder.loader, com.cybexo.socialapp.downloadMusic.Utils.downloadMp3Url);
-//                    if (prePosition != -1) {
-//                        dataList.get(prePosition).setPlaySound(false);
-//                        prePosition = position;
-//                        dataList.get(position).setPlaySound(true);
-//
-//                    }
-//                    prePosition = position;
-//                    if (isLocalMusic) {
-//                        Utils.showLoger("in adapter " + dataList.get(position).getPath());
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStart", dataList.get(position).getPath());
-//                    } else {
-//                        // todo send music url
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStart", "https://www.hrupin.com/wp-content/uploads/mp3/testsong_20_sec.mp3");
-//                    }
-//                    notifyDataSetChanged();
-//
-//                } else {
-//                    holder.btn_Done.setVisibility(View.GONE);
-//                    if (isLocalMusic) {
-//                        Utils.showLoger("in adapter " + dataList.get(position).getPath());
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStop", dataList.get(position).getPath());
-//                    } else {
-//                        // todo send music url
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStop", "https://www.hrupin.com/wp-content/uploads/mp3/testsong_20_sec.mp3");
-//                    }
-//                }
-//
-//            }
-//
-//        });
-
-        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
+        holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                dataList.get(position).setPlaySound(true);
+                try {
+                    mPlayer.reset();
+                    Uri myUri1 = Uri.parse(dataList.get(position).getPath());
+                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                    mPlayer.setDataSource(mActivity, myUri1);
+                    mPlayer.prepare();
                     dataList.get(position).setPlaySound(true);
-                    try {
-                        mPlayer.reset();
-                        Uri myUri1 = Uri.parse(dataList.get(position).getPath());
-                        mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                        mPlayer.setDataSource(mActivity, myUri1);
-                        mPlayer.prepare();
-                        dataList.get(position).setPlaySound(true);
-                        mPlayer.start();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                    if (prePosition != -1 && prePosition != position) {
-                        dataList.get(prePosition).setPlaySound(false);
-                        holder.btn_Done.setVisibility(View.GONE);
-                    }
-                    holder.btn_Done.setVisibility(View.VISIBLE);
-                    YoYo.with(Techniques.BounceInRight)
-                            .duration(500)
-                            .repeat(0)
-                            .playOn(holder.btn_Done);
-                } else {
+                    mPlayer.start();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                if (prePosition != -1 && prePosition != position) {
+                    dataList.get(prePosition).setPlaySound(false);
                     holder.btn_Done.setVisibility(View.GONE);
-                    if (prePosition == position) {
-                        if (mPlayer.isPlaying()) {
-                            mPlayer.stop();
-                            dataList.get(position).setPlaySound(false);
-                        }
-                    } else {
-                        dataList.get(prePosition).setPlaySound(false);
+                }
+                holder.btn_Done.setVisibility(View.VISIBLE);
+                YoYo.with(Techniques.BounceInRight)
+                        .duration(500)
+                        .repeat(0)
+                        .playOn(holder.btn_Done);
+            } else {
+                holder.btn_Done.setVisibility(View.GONE);
+                if (prePosition == position) {
+                    if (mPlayer.isPlaying()) {
+                        mPlayer.stop();
+                        dataList.get(position).setPlaySound(false);
                     }
+                } else {
+                    dataList.get(prePosition).setPlaySound(false);
                 }
-                if (prePosition != -1) {
-                    notifyItemChanged(prePosition);
-                }
-                prePosition = position;
             }
-
-
+            if (prePosition != -1) {
+                notifyItemChanged(prePosition);
+            }
+            prePosition = position;
         });
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
-        holder.btn_Done.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                mPlayer.stop();
-                commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
-            }
+        holder.btn_Done.setOnClickListener(v -> {
+            mPlayer.stop();
+            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
         });
 
         holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
