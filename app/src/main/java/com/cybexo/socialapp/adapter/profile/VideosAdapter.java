@@ -1,15 +1,21 @@
 package com.cybexo.socialapp.adapter.profile;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.activity.UserVideoPlayActivity;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;
 
 import java.util.ArrayList;
@@ -37,21 +43,23 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+        holder.mView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(mActivity, UserVideoPlayActivity.class);
+                intent.putExtra(Constants.ARG_PARAM1, dataList);
+                mActivity.startActivity(intent);
+                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+            }
+        });
 
-        int int_random = rand.nextInt(10);
-        if (int_random % 2 == 0) {
-//            holder.mGifView.setGifResource("url:https://66.media.tumblr.com/00ba49bb9e8a0f00c66e70322fae3c41/tumblr_pa5rk4M9Y71qhu3vxo2_r2_1280.gifv");
-        } else {
-//            holder.mGifView.setGifResource("url:https://66.media.tumblr.com/00ba49bb9e8a0f00c66e70322fae3c41/tumblr_pa5rk4M9Y71qhu3vxo2_r2_1280.gifv");
 
-        }
-//        holder.mGifView.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class));
-//                MxVideoPlayerWidget.startFullscreen(mActivity, MxVideoPlayerWidget.class, mActivity.getString(R.string.test_videoUrl), "video name");
-//            }
-//        });
+        Glide
+                .with(mActivity)
+                .load(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail())
+                .centerCrop()
+                .placeholder(R.drawable.placeholder)
+                .into(holder.imgVideoThumb);
 
     }
 
@@ -64,12 +72,14 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-//        GIFView mGifView;
+
         View mView;
+        ImageView imgVideoThumb;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
 //            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
         }
     }

@@ -12,8 +12,8 @@
     <string name="error_msg_invalid_email">Invalid email! Please try again with correct email</string>
     <string name="error_msg_invalid_email_password">Login failure! Please Enter Valid Email Password!</string>
 
+    <string name="lorem_ipsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</string>
 
-    >
     <string name="dob_title">When\'s your birthday?</string>
     <string name="email_lable">email</string>
     <string name="phone_lable">Phone Number</string>
@@ -32,7 +32,7 @@
     <string name="All_Activities">All Activities</string>
     <string name="followers_count_following_count">13.3k Followers . 680 Vidoes</string>
     <string name="Following">Following</string>
-    <string name="Follow">Follow</string>
+    <string name="Follow">Followers</string>
     <string name="Likes">Likes</string>
     <string name="display_username">\@waleedali</string>
     <string name="change_photo">Change Photo</string>
@@ -538,6 +538,9 @@
     <string name="see_all">See All</string>
     <string name="username_too_small">username too small</string>
     <string name="username_required">username required</string>
-    <string name="Username_already_registered" >Username already registered</string>
+    <string name="Username_already_registered">Username already registered</string>
     <string name="confirm_password">Confirm Password</string>
+    <string name="notifications_admin_channel_name">social media</string>
+    <string name="notifications_admin_channel_description">push notification</string>
+    <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
 </resources>

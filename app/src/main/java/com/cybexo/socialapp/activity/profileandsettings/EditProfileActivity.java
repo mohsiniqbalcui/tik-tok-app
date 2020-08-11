@@ -154,7 +154,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         if (userProfilefileUri == null) {
             Glide
                     .with(this)
-                    .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                    .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                     .centerCrop()
                     .placeholder(R.drawable.ic_user_profile_orange)
                     .into(userProfileImage);

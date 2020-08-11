@@ -6,6 +6,7 @@ import android.os.Handler;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -29,6 +30,7 @@ import org.json.JSONObject;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

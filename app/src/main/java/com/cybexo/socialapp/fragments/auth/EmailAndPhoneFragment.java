@@ -49,8 +49,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     private String TAG = " EmailAndPhoneFragment ";
     TextView btnEmail, btnPhone, screenTitle;
     String mVerificationId = "", userFirebaseID = "";
-    EditText  edPhone;
-    EditText edOtp;
+    EditText  edPhone,edOtp;
     FragmentActivity mActivity;
     ImageView imgBack, imgDone;
     FirebaseAuth firebaseAuth;
@@ -391,6 +390,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         String smsCode = edOtp.getText().toString();
 
         firebaseAuth = FirebaseAuth.getInstance();
+
         FirebaseAuthSettings firebaseAuthSettings = firebaseAuth.getFirebaseAuthSettings();
         firebaseAuthSettings.setAutoRetrievedSmsCodeForPhoneNumber(phoneNum, smsCode);
 

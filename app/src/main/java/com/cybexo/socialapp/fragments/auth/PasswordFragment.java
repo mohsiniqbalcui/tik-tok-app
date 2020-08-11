@@ -19,6 +19,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.auth.LoginActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -201,6 +202,8 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
                             Utils.showLoger("user token : " + userResponse.getData().getId());
                             Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
                                     userResponse.getData().getId().toString());
+                            Utils.storeValuesInSharedPreferences(mActivity, Constants.USERNAME,
+                                    userResponse.getData().getUsername());
                             Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
                                     userResponse.getToken());
                             if (Constants.IS_FROM_POST) {
@@ -220,6 +223,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
                     }
                 }
             });
+
             JSONObject object = new JSONObject();
             object.put("phone", user.getPhone());
             object.put("user_id", user.getId());

@@ -34,12 +34,12 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
-    RecyclerView recyclerView;
-    ArrayList<MusicCategory> dataList;
     ArrayList<SlideModel> bannerDataList;
-    ImageView imgBack;
+    ArrayList<MusicCategory> dataList;
     private ImageSlider imageSlider;
+    RecyclerView recyclerView;
     TextView txtMySound;
+    ImageView imgBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

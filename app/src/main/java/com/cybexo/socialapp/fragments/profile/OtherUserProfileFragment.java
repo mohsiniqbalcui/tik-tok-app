@@ -163,7 +163,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
     private void setUserData(User user) {
 
         if (user.getCover_video() != null)
-            playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
+            playProfileVideo(AppURL.STORAGE_BASEURL + user.getCover_video());
 
         if (user.getUsername() != null)
             txtuserName.setText(user.getUsername());
@@ -182,7 +182,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
 
         Glide
                 .with(mActivity)
-                .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                 .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);

@@ -156,8 +156,11 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                             Utils.showLoger("user token : " + userResponse.getData().getId());
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERID,
                                     userResponse.getData().getId().toString());
+                            Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERNAME,
+                                    userResponse.getData().getUsername());
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
                                     userResponse.getToken());
+
                             if (Constants.IS_FROM_POST){
                                 finish();
                             }else {

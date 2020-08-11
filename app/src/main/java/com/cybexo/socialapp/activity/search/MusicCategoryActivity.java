@@ -86,12 +86,12 @@ public class MusicCategoryActivity extends BaseActivity implements View.OnClickL
     }
 
     private void populateData(ArrayList<MusicCategory> dataList) {
-        Utils.showLoger("populateData "+dataList.size());
+            Utils.showLoger("populateData "+dataList.size());
 
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(MusicCategoryActivity.this, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryListAdapter adapter = new SoundCategoryListAdapter(dataList, MusicCategoryActivity.this);
-        recyclerView.setAdapter(adapter);
+            GridLayoutManager gridLayoutManager = new GridLayoutManager(MusicCategoryActivity.this, 1);
+            recyclerView.setLayoutManager(gridLayoutManager);
+            SoundCategoryListAdapter adapter = new SoundCategoryListAdapter(dataList, MusicCategoryActivity.this);
+            recyclerView.setAdapter(adapter);
 
     }
 

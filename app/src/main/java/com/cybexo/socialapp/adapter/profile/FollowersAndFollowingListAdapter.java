@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.profile;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,17 +11,21 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.user.FollowerAndFollowing;
+import com.cybexo.socialapp.model.user.User;
 
 import java.util.ArrayList;
 
 
 public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<FollowersAndFollowingListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<FollowerAndFollowing> dataList;
     public FragmentActivity mActivity;
     public boolean isFollowing;
 
-    public FollowersAndFollowingListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity, boolean isFollowing) {
+    public FollowersAndFollowingListAdapter(ArrayList<FollowerAndFollowing> dataList, FragmentActivity mActivity, boolean isFollowing) {
         this.dataList = dataList;
         this.mActivity = mActivity;
         this.isFollowing = isFollowing;
@@ -36,7 +41,6 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-//        holder.measurementName.setText(capitalize(dataList.get(position).getMeasurement_item().replace("_", " ")));
         if (isFollowing) {
             holder.btnFollowing.setVisibility(View.VISIBLE);
             holder.btnMessage.setVisibility(View.GONE);
@@ -44,6 +48,13 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
             holder.btnFollowing.setVisibility(View.GONE);
             holder.btnMessage.setVisibility(View.VISIBLE);
         }
+
+        holder.mView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openOtherUserActivity(dataList.get(position).getUser().getId());
+            }
+        });
     }
 
     @Override
@@ -69,6 +80,15 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
     @Override
     public int getItemViewType(int position) {
         return position;
+    }
+
+
+    private void openOtherUserActivity(Integer userID) {
+        Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+        intent.putExtra(Constants.ARG_PARAM1, userID);
+        mActivity.startActivity(intent);
+        mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+
     }
 }
 

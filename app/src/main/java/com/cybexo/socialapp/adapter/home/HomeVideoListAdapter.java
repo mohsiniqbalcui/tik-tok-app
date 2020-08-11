@@ -42,10 +42,14 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdapter.MyViewHolder> {
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
+    public static MxVideoPlayerWidget videoPlayerWidget;
+    private boolean isFromProfile;
 
-    public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
+
+    public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity, boolean isFromProfile) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        this.isFromProfile = isFromProfile;
     }
 
     @NonNull
@@ -79,7 +83,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView songName, txtUserName, txtVideoDescription, txtTags,
                 txtComentCount, txtLikesCount, txtShareCount;
-        MxVideoPlayerWidget videoPlayerWidget;
+
         CircleImageView userProfileImage;
         ImageView imgShare, imgComment;
         LikeButton btnLike;
@@ -100,7 +104,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.txtLikesCount = mView.findViewById(R.id.txtLikesCount);
             this.txtComentCount = mView.findViewById(R.id.txtComentCount);
             this.userProfileImage = mView.findViewById(R.id.userProfileImage);
-            this.videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
+            videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
         }
     }
@@ -170,15 +174,32 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.userProfileImage.setOnClickListener(v -> {
             if (dataList.get(position).getUser() != null) {
-
-                Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
-                mActivity.startActivity(intent);
-                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+                if (isFromProfile) {
+                    openOtherUserActivity(dataList.get(position).getUser().getId());
+                } else {
+                    mActivity.finish();
+                }
             }
-
+        });
+        holder.txtUserName.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (isFromProfile) {
+                    openOtherUserActivity(dataList.get(position).getUser().getId());
+                } else {
+                    mActivity.finish();
+                }
+            }
         });
 
+
+    }
+
+    private void openOtherUserActivity(Integer userID) {
+        Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+        intent.putExtra(Constants.ARG_PARAM1, userID);
+        mActivity.startActivity(intent);
+        mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
 
     }
 
@@ -186,8 +207,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail());
 
-        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
-        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+        videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+        videoPlayerWidget.mBackButton.setVisibility(View.GONE);
 
         holder.txtComentCount.setText(dataList.get(position).getTotal_comments() + "");
         holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
@@ -267,6 +288,10 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         } catch (Exception e) {
             //e.toString();
         }
+    }
+
+    public static void stopMedia() {
+
     }
 
 
