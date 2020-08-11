@@ -33,6 +33,7 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
+
         <activity android:name=".activity.VideoGridActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
@@ -43,6 +44,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".activity.CommonWebViewActivity"></activity>
+        <activity android:name=".activity.ManageMyAccountActivity" />
+        <activity android:name=".activity.AppBalanceActivity" />
+
         <activity android:name=".activity.UserVideoPlayActivity" />
         <activity android:name=".activity.VideoCommentsActivity" />
         <activity android:name=".activity.OtherUserProfileActivity" />
@@ -156,6 +162,11 @@
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
         <activity android:name=".chatkotline.HomeChat" />
         <activity android:name=".chatkotline.ChatActivity" />
+        <activity
+            android:name=".activity.PrivacySettingActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
 
         <uses-library
             android:name="org.apache.http.legacy"

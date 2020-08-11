@@ -88,8 +88,12 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                         imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
                         imageSlider.setImageList(imageList, true);
 
+<<<<<<< HEAD
 
 
+=======
+                        }
+>>>>>>> feature/Chat
                     }
                 }
             } else {

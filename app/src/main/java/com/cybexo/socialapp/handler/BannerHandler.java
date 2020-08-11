@@ -17,6 +17,7 @@ public class BannerHandler {
     public static void bannerResponseData(final Context context, int method, String Url) {
         new GetDataFromServerVolley(context, Url, new JSONObject(), method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             BannerResponse response = null;
+
             if (!isError && !isTimeOutError) {
                 response = VolleyUtils.getBannerResponse(thisResponse);
             }

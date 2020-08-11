@@ -19,8 +19,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+<<<<<<< HEAD
 import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
+=======
+import com.cybexo.socialapp.activity.PrivacySettingActivity;
+>>>>>>> feature/Chat
 import com.cybexo.socialapp.activity.auth.AuthActivity;
+
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
@@ -56,6 +61,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     ImageView findUser, imgMore;
     String myId = "";
     User user;
+    Intent intent;
     RelativeLayout myProfileParentLayout;
     TextView txtuserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount,
@@ -176,7 +182,6 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             e.printStackTrace();
         }
 
-
     }
 
     @Override
@@ -202,14 +207,17 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 btnEditProfile.setEnabled(false);
                 layoutFollowers.setEnabled(false);
 
-                Intent intent = new Intent(mActivity, EditProfileActivity.class);
+             Intent  intent = new Intent(mActivity, EditProfileActivity.class);
                 intent.putExtra(Constants.ARG_PARAM1, user);
                 mActivity.startActivity(intent);
                 break;
             case R.id.imgMore:
+                Utils.showLoger("imgMore");
                 // TODO temporary logout
-                logoutUser();
+//                logoutUser();
+                mActivity.startActivity(new Intent(mActivity, PrivacySettingActivity.class));
                 break;
+
         }
     }
 

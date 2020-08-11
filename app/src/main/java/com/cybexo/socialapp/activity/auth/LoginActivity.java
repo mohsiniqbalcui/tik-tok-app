@@ -153,10 +153,10 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                         if (userResponse.getData() != null) {
                             Utils.showLoger("user id : " + userResponse.getData().getId());
-                            Utils.showLoger("user token : " + userResponse.getData().getId());
+                            Utils.showLoger("user token : " + userResponse.getToken());
 
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERID,
-                                    userResponse.getData().getUser_firebase_id().toString());
+                                    userResponse.getData().getId().toString());
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERNAME,
                                     userResponse.getData().getUsername());
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
