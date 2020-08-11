@@ -11,7 +11,7 @@ import com.xwray.groupie.kotlinandroidextensions.ViewHolder
 import kotlinx.android.synthetic.main.item_image_message.*
 
 
-class ImageMessageItem(val message: ImageMessage, val context: Context) : MessageItem(message) {
+class ImageMessageItem(val message: ImageMessage, val context: Context) : MessageItem(message,context) {
 
     override fun bind(viewHolder: ViewHolder, position: Int) {
         super.bind(viewHolder, position)

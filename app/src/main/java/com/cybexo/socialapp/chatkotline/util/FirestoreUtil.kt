@@ -14,16 +14,17 @@ import com.xwray.groupie.kotlinandroidextensions.Item
 
 
 object FirestoreUtil {
+
     // fetch the users current user before calling this
     private val firestoreInstance: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
-// THIS GET FIREBASE USER ID
+    // THIS GET FIREBASE USER ID
     private val currentUserDocRef: DocumentReference get() = firestoreInstance.document(
             "users/${FirebaseAuth.getInstance()
                     .currentUser?.uid ?: throw NullPointerException("UID is null.")}")
 
-// CREATE CHANNEL IN FIRESTORE NAME chatChannels
-    private val chatChannelsCollectionRef = firestoreInstance.collection("chatChannels")
-//
+        // CREATE CHANNEL IN FIRESTORE NAME chatChannels
+    private val chatChannelsCollectionRef = firestoreInstance.collection("chat")
+
     fun initCurrentUserIfFirstTime(onComplete: () -> Unit) {
         currentUserDocRef.get().addOnSuccessListener { documentSnapshot ->
             if (!documentSnapshot.exists()) {
@@ -58,6 +59,7 @@ object FirestoreUtil {
             }
     }
 
+// will update the list of Users who chat with this user
     fun addUsersListener(context: Context, onListen: (List<Item>) -> Unit): ListenerRegistration {
         return firestoreInstance.collection("users")
             .addSnapshotListener { querySnapshot, firebaseFirestoreException ->
@@ -75,7 +77,9 @@ object FirestoreUtil {
             }
     }
 
+    //inline fun
     fun removeListener(registration: ListenerRegistration) = registration.remove()
+
 // create chat channel that will create
     fun getOrCreateChatChannel(otherUserId: String, onComplete: (channelId: String) -> Unit) {
         currentUserDocRef.collection("engagedChatChannels")
@@ -104,30 +108,28 @@ object FirestoreUtil {
             }
     }
 
-    fun addChatMessagesListener(
-        channelId: String, context: Context, onListen: (List<Item>) -> Unit): ListenerRegistration {
+    //load privous chat messages
+    fun addChatMessagesListener(channelId: String, context: Context, onListen: (List<Item>) -> Unit): ListenerRegistration {
         return chatChannelsCollectionRef.document(channelId).collection("messages")
             .orderBy("time")
             .addSnapshotListener { querySnapshot, firebaseFirestoreException ->
                     if (firebaseFirestoreException != null) {
+                        //firebase exception in loading messages
                     Log.e("FIRESTORE", "ChatMessagesListener error.", firebaseFirestoreException)
                     return@addSnapshotListener
                 }
 
                 val items = mutableListOf<Item>()
                 querySnapshot!!.documents.forEach {
+                    //load text message
                     if (it["type"] == MessageType.TEXT)
                         items.add(TextMessageItem(it.toObject(TextMessage::class.java)!!, context))
                     else
-                        items.add(
-                            ImageMessageItem(
-                                it.toObject(ImageMessage::class.java)!!,
-                                context
-                            )
-                        )
+                        //load image message
+                        items.add(ImageMessageItem(it.toObject(ImageMessage::class.java)!!, context))
                     return@forEach
                 }
-                onListen(items)
+                onListen(items)// callback to return the updated message list
             }
     }
 
