@@ -27,7 +27,6 @@ abstract class MessageItem(private val message: Message, private val context: Co
         val dateFormat = SimpleDateFormat
                 .getDateTimeInstance(SimpleDateFormat.SHORT, SimpleDateFormat.SHORT)
         viewHolder.textView_message_time.text = dateFormat.format(message.time)
-
     }
 
     private fun setMessageRootGravity(viewHolder: ViewHolder) {
