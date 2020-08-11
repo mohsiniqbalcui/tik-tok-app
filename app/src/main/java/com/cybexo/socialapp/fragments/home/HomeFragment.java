@@ -21,6 +21,7 @@ import com.cybexo.socialapp.model.response.VideoListResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.yarolegovich.discretescrollview.DiscreteScrollView;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -78,30 +79,36 @@ public class HomeFragment extends BaseFragment {
     protected void loadData() {
         Utils.showLoger(TAG + " loadData");
 
-        VideoApiHandler.setVideoListData(new VideoListResponseListener() {
-            @Override
-            public void onVideoListResponseListener(VideoListResponse response) {
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (response.getData() != null) {
-                        dataList = response.getData();
-                        if (dataList != null) {
-                            populateData();
-                        }
+        VideoApiHandler.setVideoListData(response -> {
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    if (dataList != null) {
+                        populateData();
                     }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(mActivity, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
                 }
             }
         });
-        if (Utils.isUserLogin(mActivity)) {
-            VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, new JSONObject());
-        } else {
-            VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, new JSONObject());
+        try {
+            if (Utils.isUserLogin(mActivity)) {
+                JSONObject object = new JSONObject();
+                object.put("follower_type", 1);
+                VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, new JSONObject());
+            } else {
+                VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, new JSONObject());
+            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
+
+
     }
 
 
