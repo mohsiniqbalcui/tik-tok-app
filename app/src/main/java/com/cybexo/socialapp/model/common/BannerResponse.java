@@ -5,6 +5,7 @@ import com.denzcoskun.imageslider.models.SlideModel;
 import java.util.ArrayList;
 
 public class BannerResponse {
+
     private String status;
     private String message;
     private Integer response_code;

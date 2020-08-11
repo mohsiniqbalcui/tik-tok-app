@@ -57,7 +57,7 @@ class ChatActivity : AppCompatActivity() {
         currentUserName = intent.getStringExtra(Constants.USERNAME).toString()
 
         Utils.showToast(applicationContext,"other user id "+otherUserId)
-        Utils.showToast(applicationContext,"currentUserID" +currentUserID)
+        Utils.showToast(applicationContext,"currentUserID " +currentUserID)
 
         if (currentUserID>otherUserId){
             currentChannelId = currentUserID+"_"+otherUserId
@@ -91,7 +91,6 @@ class ChatActivity : AppCompatActivity() {
             }
             startActivityForResult(Intent.createChooser(intent, "Select Image"), RC_SELECT_IMAGE)
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
