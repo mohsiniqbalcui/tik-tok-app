@@ -27,7 +27,7 @@ import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
@@ -149,7 +149,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         Utils.enableDisableView(myProfileParentLayout, false);
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -170,7 +170,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             });
             JSONObject object = new JSONObject();
             object.put("id", myId);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

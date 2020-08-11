@@ -21,7 +21,7 @@ import com.cybexo.socialapp.chatkotline.ChatActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.CommonResponseListener;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.common.CommonResponse;
@@ -177,7 +177,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     protected void loadData() {
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -203,7 +203,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
             });
             JSONObject object = new JSONObject();
             object.put("id", userID);
-            UsersHandler.UserProfile(OtherUserProfileActivity.this, Request.Method.POST, AppURL.USER_PROFILE, object);
+            UserApiHandler.UserProfile(OtherUserProfileActivity.this, Request.Method.POST, AppURL.USER_PROFILE, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

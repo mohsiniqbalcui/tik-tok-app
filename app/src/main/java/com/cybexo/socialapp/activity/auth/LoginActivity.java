@@ -19,7 +19,7 @@ import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -144,7 +144,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         imgLogin.setEnabled(false);
         Utils.hideKeyboardFrom(LoginActivity.this);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -185,7 +185,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
             object.put("password", pass);
             object.put("device_id", Utils.getDiviceId(this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
+            UserApiHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

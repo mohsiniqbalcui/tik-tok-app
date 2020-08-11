@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.activity.VideoGridActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoCommentsDialog;
@@ -40,9 +41,9 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 
 
 public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdapter.MyViewHolder> {
+    public static MxVideoPlayerWidget videoPlayerWidget;
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
-    public static MxVideoPlayerWidget videoPlayerWidget;
     private boolean isFromProfile;
 
 
@@ -181,18 +182,15 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                 }
             }
         });
-        holder.txtUserName.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (isFromProfile) {
-                    openOtherUserActivity(dataList.get(position).getUser().getId());
-                } else {
-                    mActivity.finish();
-                }
+        holder.txtUserName.setOnClickListener(view -> {
+            if (isFromProfile) {
+                openOtherUserActivity(dataList.get(position).getUser().getId());
+            } else {
+                mActivity.finish();
             }
         });
 
-
+holder.songName.setOnClickListener(view -> mActivity.startActivity(new Intent(mActivity, VideoGridActivity.class)));
     }
 
     private void openOtherUserActivity(Integer userID) {
@@ -289,11 +287,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             //e.toString();
         }
     }
-
-    public static void stopMedia() {
-
-    }
-
 
 }
 

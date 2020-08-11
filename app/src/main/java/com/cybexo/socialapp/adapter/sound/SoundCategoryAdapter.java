@@ -42,14 +42,11 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         populateData(position, holder.recyclerView);
         holder.txtSoundCategoryType.setText(dataList.get(position).getName());
-        holder.txtSoundCategoryAll.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(mActivity, SpecificCategoryMusicListActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getName());
-                intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getId());
-                mActivity.startActivity(intent);
-            }
+        holder.txtSoundCategoryAll.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, SpecificCategoryMusicListActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getName());
+            intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getId());
+            mActivity.startActivity(intent);
         });
     }
 

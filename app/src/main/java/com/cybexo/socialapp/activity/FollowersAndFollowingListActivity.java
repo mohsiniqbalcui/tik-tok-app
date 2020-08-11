@@ -15,9 +15,7 @@ import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.FollowersAndFollowingListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.FollowerAndFollowingListResponseListener;
-import com.cybexo.socialapp.model.response.FollowerAndFollowingResponse;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.model.user.FollowerAndFollowing;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -89,7 +87,7 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     private void loadData() {
         showProgressDialog(true);
         try {
-            UsersHandler.setFollowerAndFollowingList(response -> {
+            UserApiHandler.setFollowerAndFollowingList(response -> {
                 showProgressDialog(false);
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getData() != null) {
@@ -119,7 +117,7 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
             object.put("user_id", userID);
 //            object.put("device_id", Utils.getDiviceId(this));
 //            object.put("device_type", 1);
-            UsersHandler.FollowerAndFollowingList(FollowersAndFollowingListActivity.this, Request.Method.POST, AppURL.LIST_FOLLOW_UNFOLLOW_USER, object);
+            UserApiHandler.FollowerAndFollowingList(FollowersAndFollowingListActivity.this, Request.Method.POST, AppURL.LIST_FOLLOW_UNFOLLOW_USER, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

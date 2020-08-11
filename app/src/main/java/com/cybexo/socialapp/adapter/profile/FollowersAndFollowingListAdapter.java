@@ -49,12 +49,7 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
             holder.btnMessage.setVisibility(View.VISIBLE);
         }
 
-        holder.mView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openOtherUserActivity(dataList.get(position).getUser().getId());
-            }
-        });
+        holder.mView.setOnClickListener(view -> openOtherUserActivity(dataList.get(position).getUser().getId()));
     }
 
     @Override

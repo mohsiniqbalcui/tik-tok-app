@@ -10,7 +10,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_above="@+id/btnLayout"
         android:layout_below="@+id/topBar">
 
@@ -103,11 +103,17 @@
 
             </LinearLayout>
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
             <LinearLayout
+                android:id="@+id/videoPostPrivacyLayout"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:visibility="gone">
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -181,47 +187,51 @@
         </LinearLayout>
     </ScrollView>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
 
     <LinearLayout
-        android:id="@+id/btnLayout"
+        android:id="@+id/bottom_button_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/btnPublish"
-        android:layout_margin="@dimen/_16sdp"
-
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btnSaveInDraft"
-            style="@style/app_button"
-            android:layout_marginEnd="@dimen/_5sdp"
-            android:layout_weight="1"
-            android:background="@drawable/app_button_round_blue"
-
-            android:text="Draft"
-            android:textSize="@dimen/_10sdp" />
-
-        <Button
-            android:id="@+id/btnSaveInPhone"
-            style="@style/app_button"
-            android:layout_marginEnd="@dimen/_5sdp"
-            android:layout_weight="1"
-            android:background="@drawable/app_button_round_red"
-            android:text="Save" />
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/btnPublish"
-
-        style="@style/app_button"
-        android:layout_height="@dimen/_40sdp"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/app_button_round_green"
-        android:text="PUBLISH" />
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/btnLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/btnPublish"
+            android:layout_margin="@dimen/_16sdp"
+
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnSaveInDraft"
+                style="@style/app_button"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_weight="1"
+                android:background="@drawable/app_button_round_blue"
+
+                android:text="Draft"
+                android:textSize="@dimen/_10sdp" />
+
+            <Button
+                android:id="@+id/btnSaveInPhone"
+                style="@style/app_button"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_weight="1"
+                android:background="@drawable/app_button_round_red"
+                android:text="Save" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPublish"
+
+            style="@style/app_button"
+            android:layout_height="@dimen/_40sdp"
+
+            android:background="@drawable/app_button_round_green"
+            android:text="PUBLISH" />
+    </LinearLayout>
 
     <ProgressBar
         android:id="@+id/progressBar1"

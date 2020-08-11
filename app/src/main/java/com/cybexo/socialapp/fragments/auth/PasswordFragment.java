@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -19,13 +18,11 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.auth.LoginActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -192,7 +189,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
         showProgressDialog(true);
         imgDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
+            UserApiHandler.setUserProfile(userResponse -> {
                 showProgressDialog(false);
                 imgDone.setEnabled(true);
                 if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -234,7 +231,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
             object.put("is_email", 0);
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

@@ -59,27 +59,23 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
         Utils.showLoger("ApiSoundListAdapter ");
 
 
-        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                Utils.showLoger(" holder.toggle_audio ");
-                if (isChecked) {
-                    new DownloadTask(mActivity, holder.loader, com.cybexo.socialapp.downloadMusic.Utils.downloadMp3Url);
-                    if (prePosition != -1) {
-                        dataList.get(prePosition).setPlaySound(false);
-                        prePosition = position;
-                        dataList.get(position).setPlaySound(true);
-
-                    }
+        holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Utils.showLoger(" holder.toggle_audio ");
+            if (isChecked) {
+                new DownloadTask(mActivity, holder.loader, com.cybexo.socialapp.downloadMusic.Utils.downloadMp3Url);
+                if (prePosition != -1) {
+                    dataList.get(prePosition).setPlaySound(false);
                     prePosition = position;
-                    commonTwoValueListener.onCommonTwoValueListener("musicStart", AppURL.MEDIA_BASEURL+dataList.get(position).getSong_url());
-                    notifyDataSetChanged();
+                    dataList.get(position).setPlaySound(true);
 
-                } else {
-                    holder.btn_Done.setVisibility(View.GONE);
-                    commonTwoValueListener.onCommonTwoValueListener("musicStop", dataList.get(position).getSong_url());
                 }
+                prePosition = position;
+                commonTwoValueListener.onCommonTwoValueListener("musicStart", AppURL.MEDIA_BASEURL+dataList.get(position).getSong_url());
+                notifyDataSetChanged();
 
+            } else {
+                holder.btn_Done.setVisibility(View.GONE);
+                commonTwoValueListener.onCommonTwoValueListener("musicStop", dataList.get(position).getSong_url());
             }
 
         });
@@ -122,12 +118,7 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
 //
 //        });
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
-        holder.btn_Done.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getSong_url());
-            }
-        });
+        holder.btn_Done.setOnClickListener(v -> commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getSong_url()));
 
         holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
         holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());

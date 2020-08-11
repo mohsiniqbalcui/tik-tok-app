@@ -43,14 +43,11 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        holder.mView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(mActivity, UserVideoPlayActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList);
-                mActivity.startActivity(intent);
-                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-            }
+        holder.mView.setOnClickListener(view -> {
+            Intent intent = new Intent(mActivity, UserVideoPlayActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList);
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });
 
 
