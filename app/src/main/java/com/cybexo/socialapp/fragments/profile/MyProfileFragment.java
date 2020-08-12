@@ -20,6 +20,7 @@ import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
+import com.cybexo.socialapp.activity.PrivacySettingActivity;
 import com.cybexo.socialapp.activity.auth.AuthActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
@@ -56,6 +57,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     ImageView findUser, imgMore;
     String myId = "";
     User user;
+    Intent intent;
     RelativeLayout myProfileParentLayout;
     TextView txtuserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount,
@@ -176,7 +178,6 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             e.printStackTrace();
         }
 
-
     }
 
     @Override
@@ -207,9 +208,12 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 mActivity.startActivity(intent);
                 break;
             case R.id.imgMore:
+                Utils.showLoger("imgMore");
                 // TODO temporary logout
-                logoutUser();
+//                logoutUser();
+                mActivity.startActivity(new Intent(mActivity, PrivacySettingActivity.class));
                 break;
+
         }
     }
 
@@ -252,9 +256,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         if (user.getName() != null)
             txtDisplayName.setText(user.getName());
         else txtDisplayName.setText(user.getUsername());
-
         videosDataList = user.getVideos();
-
         populateData();
     }
 

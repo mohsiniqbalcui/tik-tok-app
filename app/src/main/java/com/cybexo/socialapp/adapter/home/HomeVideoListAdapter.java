@@ -203,7 +203,7 @@ holder.songName.setOnClickListener(view -> mActivity.startActivity(new Intent(mA
 
     private void setVideoData(MyViewHolder holder, int position) {
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
-        Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail());
+
 
         videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         videoPlayerWidget.mBackButton.setVisibility(View.GONE);

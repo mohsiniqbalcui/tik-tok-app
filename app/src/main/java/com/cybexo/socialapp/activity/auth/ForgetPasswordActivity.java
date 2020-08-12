@@ -66,9 +66,6 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
     // for 1 otp send but not verified
     // for 2 otp verified but reset api not call
 
-    //CountryCodePicker
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -107,7 +104,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         txtScreenTitle = findViewById(R.id.txtScreenTitle);
         edConfirmPassword = findViewById(R.id.edConfirmPassword);
         forgetPasswordLayout = findViewById(R.id.forgetPasswordLayout);
-        countCodePicker = (CountryCodePicker) findViewById(R.id.countCodePicker);
+        countCodePicker =  findViewById(R.id.countCodePicker);
     }
 
     private void initClickListener() {
@@ -255,7 +252,6 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
                     if (response.getMessage().equalsIgnoreCase(Constants.Message_number_available)) {
                         sendOtpFromFirebase();
                     } else {
-//                            Utils.showToast(getApplicationContext(), number + response.getMessage().toString());
                         Utils.showToast(getApplicationContext(), number + " "+"Phone not registered");
                     }
                 } else {
