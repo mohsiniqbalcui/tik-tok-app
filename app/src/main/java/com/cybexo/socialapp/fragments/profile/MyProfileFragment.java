@@ -19,13 +19,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-<<<<<<< HEAD
 import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
-=======
 import com.cybexo.socialapp.activity.PrivacySettingActivity;
->>>>>>> feature/Chat
 import com.cybexo.socialapp.activity.auth.AuthActivity;
-
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
@@ -207,7 +203,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 btnEditProfile.setEnabled(false);
                 layoutFollowers.setEnabled(false);
 
-             Intent  intent = new Intent(mActivity, EditProfileActivity.class);
+                Intent intent = new Intent(mActivity, EditProfileActivity.class);
                 intent.putExtra(Constants.ARG_PARAM1, user);
                 mActivity.startActivity(intent);
                 break;
@@ -260,9 +256,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         if (user.getName() != null)
             txtDisplayName.setText(user.getName());
         else txtDisplayName.setText(user.getUsername());
-
         videosDataList = user.getVideos();
-
         populateData();
     }
 

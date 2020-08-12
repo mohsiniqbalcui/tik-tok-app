@@ -98,9 +98,9 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     TextView txtTime_0_3x, txtTime_0_5x, txtTime_1x, txtTime_2x, txtTime_3x, txtSound,txt15, txt60;
     private boolean isVideoTimeSelectionShow, isFlashOn,toggleClick,isEffetShow,is15_sec_selected;
-    protected int cameraWidth = 720, cameraHeight = 1450, videoWidth = 720, videoHeight = 1450, videoCount = 0;
+    protected int cameraWidth = 750, cameraHeight = 1450, videoWidth = 750, videoHeight = 1450, videoCount = 0;
     public long startTime, endTime, currentVideoTime, remainingTime = Constants.VIDEO_TIME_ONE;
-    private String VIDEO_SAVING_FOLDER_NAME = "/cybexo_app/";
+    private String VIDEO_SAVING_FOLDER_NAME = "/                                                                                                                                 /";
     private static final String FILEPATH = "filepath";
     private String filePath,VIDEO_SAVING_FILE_NAME = null;
     private SampleCameraGLView sampleGLView;
@@ -123,6 +123,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     Uri musicURI;
     int VIDEO_SPEED = 0;
     Button btn_flash;
+
 
     protected void onCreateActivity() {
         intiView();

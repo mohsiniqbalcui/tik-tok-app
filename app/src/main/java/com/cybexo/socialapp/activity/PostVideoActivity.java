@@ -37,10 +37,6 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
 import com.cybexo.socialapp.handler.TagsApiHandler;
-import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.interfaces.SingleValueListener;
-import com.cybexo.socialapp.interfaces.TagsListResponseListener;
-import com.cybexo.socialapp.model.common.TagListResponse;
 import com.cybexo.socialapp.model.common.TagModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
@@ -179,6 +175,10 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     Utils.showLoger("onTextChanged # found");
                     showTagListLayout(true);
                 }
+                if (String.valueOf(s).equals(" ")) {
+                    Utils.showLoger("  space  found");
+                    showTagListLayout(false);
+                }
             }
 
             @Override
@@ -187,8 +187,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             }
         });
 
-        privacyRadioGroup.setOnCheckedChangeListener((RadioGroup.OnCheckedChangeListener) (group, checkedId) -> {
-            RadioButton checkedRadioButton = (RadioButton) group.findViewById(checkedId);
+        privacyRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            RadioButton checkedRadioButton = group.findViewById(checkedId);
             boolean isChecked = checkedRadioButton.isChecked();
             // 0 for public
             //1 for friends
@@ -207,7 +207,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void setData() {
-        txtPageTitle.setText("Post");
+        txtPageTitle.setText( "Post");
         Bitmap bitmap2 = ThumbnailUtils.createVideoThumbnail(filePath, MediaStore.Images.Thumbnails.MINI_KIND);
         imgThumb.setImageBitmap(bitmap2);
         videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap2));
@@ -216,23 +216,20 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private void loadData() {
         showProgressDialog(true);
         dataList = new ArrayList<>();
-        TagsApiHandler.setTagsListResponseData(new TagsListResponseListener() {
-            @Override
-            public void onTagsListResponseListener(TagListResponse response) {
-                showProgressDialog(false);
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (response.getData() != null) {
-                        dataList = response.getData();
-                        if (dataList != null) {
-                            populateData(dataList);
-                        }
+        TagsApiHandler.setTagsListResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    if (dataList != null) {
+                        populateData(dataList);
                     }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(PostVideoActivity.this, "Error " + response.getMessage());
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(PostVideoActivity.this, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(PostVideoActivity.this, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(PostVideoActivity.this, "Error " + Constants.Connection_Error);
                 }
             }
         });
@@ -255,14 +252,11 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private void populateData(ArrayList<TagModel> dataList) {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(PostVideoActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        TagsListAdapter adapter = new TagsListAdapter(dataList, PostVideoActivity.this, new SingleValueListener() {
-            @Override
-            public void onSingleValueListener(String value) {
-                String temText = txtDescription.getText().toString();
-                txtDescription.setText(temText + value);
-                txtDescription.setSelection(txtDescription.getText().length());
-                showTagListLayout(false);
-            }
+        TagsListAdapter adapter = new TagsListAdapter(dataList, PostVideoActivity.this, value -> {
+            String temText = txtDescription.getText().toString();
+            txtDescription.setText(temText + value);
+            txtDescription.setSelection(txtDescription.getText().length());
+            showTagListLayout(false);
         });
         recyclerView.setAdapter(adapter);
     }
@@ -394,10 +388,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void showVideoPrivacyDialog() {
-        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
-            }
+        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, (valueOne, valueTwo) -> {
         });
         Window window = videoPrivacyDialog.getWindow();
         WindowManager.LayoutParams wlp = window.getAttributes();
@@ -498,6 +489,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
                 builder.addFormDataPart("description", temDescription);
                 builder.addFormDataPart("tags", String.valueOf(tags));
+//                builder.addFormDataPart("song_id", String.valueOf(1));
 
                 builder.addFormDataPart("privacy", String.valueOf(videoPrivacy));
                 if (switch_duet_react.isChecked()) {
