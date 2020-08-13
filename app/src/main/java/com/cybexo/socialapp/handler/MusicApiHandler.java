@@ -58,6 +58,7 @@ public class MusicApiHandler {
             specificCategoryMusicListResponseListener.onMusicCategoryListResponseListener(response);
         });
     }
+
     public static void soundMainCategoryData(final Context context, int method, String Url, JSONObject object) {
         new GetDataFromServerVolley(context, Url, object, method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             SoundMainCategoryResponse response = null;

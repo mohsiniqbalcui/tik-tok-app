@@ -4,14 +4,17 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.UserVideoPlayActivity;
+import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;
 
@@ -40,15 +43,20 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        holder.mView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(mActivity, UserVideoPlayActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList);
-                mActivity.startActivity(intent);
-                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-            }
+        holder.mView.setOnClickListener(view -> {
+            Intent intent = new Intent(mActivity, UserVideoPlayActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList);
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });
+
+
+        Glide
+                .with(mActivity)
+                .load(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail())
+                .centerCrop()
+                .placeholder(R.drawable.placeholder)
+                .into(holder.imgVideoThumb);
 
     }
 
@@ -63,10 +71,12 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
         View mView;
+        ImageView imgVideoThumb;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
 //            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
         }
     }

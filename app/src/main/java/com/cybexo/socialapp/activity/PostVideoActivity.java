@@ -10,6 +10,8 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -20,17 +22,22 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.home.HomeActivity;
+import com.cybexo.socialapp.adapter.TagsListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
-import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
+import com.cybexo.socialapp.handler.TagsApiHandler;
+import com.cybexo.socialapp.model.common.TagModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -58,21 +65,25 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private String TAG = " PostVideoActivity ";
     private String SAVE_IN_PHONE_PATH = "Exo_Social_Save_Video";
     private String SAVE_IN_DRAFT_PATH = ".Exo_Social_Draft_Video";
-    public static String filePath = "";
-    ImageView imgThumb, imgBack;
-    TextView txtPageTitle, imgChangeThumb;
-    EditText txtDescription;
+
+    LinearLayout layout_video_privicy, layout_public, layout_friends,
+            layout_only_me, videoPostPrivacyLayout, bottom_button_layout;
+    String videoThumbpath, temTagsString = "", temDescription = "";
     Button btnSaveInDraft, btnSaveInPhone, btnPublish, btnHash;
-    LinearLayout layout_video_privicy, layout_public, layout_friends, layout_only_me;
-    Switch switch_duet_react, switch_allow_comment;
     RadioButton radio_public, radio_friends, radio_only_me;
+    Switch switch_duet_react, switch_allow_comment;
+    TextView txtPageTitle, imgChangeThumb;
+    public static String filePath = "";
+    RadioGroup privacyRadioGroup;
+    ArrayList<TagModel> dataList;
+    ImageView imgThumb, imgBack;
+    RecyclerView recyclerView;
     ProgressBar progressBar1;
-    VideoModel videoObj;
-    String temTagsString = "";
-    String temDescription = "";
-    String videoThumbpath;
-    Uri videoThumbUri;
+    EditText txtDescription;
     ArrayList<String> tags;
+    VideoModel videoObj;
+    Uri videoThumbUri;
+    int videoPrivacy = 0;
 
     // 0 for public
     //1 for friends
@@ -84,6 +95,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_post_video);
         filePath = getIntent().getStringExtra(Constants.ARG_PARAM1);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         intUi();
 
     }
@@ -93,6 +105,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         intView();
         setData();
         clickListener();
+        loadData();
     }
 
     private void intView() {
@@ -101,20 +114,24 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         imgThumb = findViewById(R.id.imgThumb);
         btnPublish = findViewById(R.id.btnPublish);
         progressBar1 = findViewById(R.id.progressBar1);
-        radio_friends = findViewById(R.id.radio_friends);
         radio_public = findViewById(R.id.radio_public);
+        recyclerView = findViewById(R.id.recyclerView);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         layout_public = findViewById(R.id.layout_public);
         layout_only_me = findViewById(R.id.layout_only_me);
         layout_friends = findViewById(R.id.layout_friends);
         radio_only_me = findViewById(R.id.radio_only_me);
+        radio_friends = findViewById(R.id.radio_friends);
         btnSaveInPhone = findViewById(R.id.btnSaveInPhone);
         imgChangeThumb = findViewById(R.id.imgChangeThumb);
         btnSaveInDraft = findViewById(R.id.btnSaveInDraft);
         txtDescription = findViewById(R.id.txtDescription);
+        privacyRadioGroup = findViewById(R.id.privacyRadioGroup);
         switch_duet_react = findViewById(R.id.switch_duet_react);
+        bottom_button_layout = findViewById(R.id.bottom_button_layout);
         switch_allow_comment = findViewById(R.id.switch_allow_comment);
         layout_video_privicy = findViewById(R.id.layout_video_privicy);
+        videoPostPrivacyLayout = findViewById(R.id.videoPostPrivacyLayout);
     }
 
     private void clickListener() {
@@ -145,14 +162,103 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             }
         });
 
+        txtDescription.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+                if (String.valueOf(s).equals("#")) {
+                    Utils.showLoger("onTextChanged # found");
+                    showTagListLayout(true);
+                }
+                if (String.valueOf(s).equals(" ")) {
+                    Utils.showLoger("  space  found");
+                    showTagListLayout(false);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+        });
+
+        privacyRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            RadioButton checkedRadioButton = group.findViewById(checkedId);
+            boolean isChecked = checkedRadioButton.isChecked();
+            // 0 for public
+            //1 for friends
+            //2 for only me
+            if (isChecked) {
+                if (checkedRadioButton.getTag().equals("public")) {
+                    videoPrivacy = 0;
+                } else if (checkedRadioButton.getTag().equals("friends")) {
+                    videoPrivacy = 1;
+                } else {
+                    videoPrivacy = 2;
+                }
+            }
+        });
 
     }
 
     private void setData() {
-        txtPageTitle.setText("Post");
+        txtPageTitle.setText( "Post");
         Bitmap bitmap2 = ThumbnailUtils.createVideoThumbnail(filePath, MediaStore.Images.Thumbnails.MINI_KIND);
         imgThumb.setImageBitmap(bitmap2);
         videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap2));
+    }
+
+    private void loadData() {
+        showProgressDialog(true);
+        dataList = new ArrayList<>();
+        TagsApiHandler.setTagsListResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    if (dataList != null) {
+                        populateData(dataList);
+                    }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(PostVideoActivity.this, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(PostVideoActivity.this, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+        TagsApiHandler.tagsListResponseData(PostVideoActivity.this, com.android.volley.Request.Method.POST, AppURL.TAGS_LIST);
+
+    }
+
+    private void showTagListLayout(boolean isShow) {
+        if (isShow) {
+            recyclerView.setVisibility(View.VISIBLE);
+            videoPostPrivacyLayout.setVisibility(View.GONE);
+            bottom_button_layout.setVisibility(View.GONE);
+        } else {
+            recyclerView.setVisibility(View.GONE);
+            videoPostPrivacyLayout.setVisibility(View.VISIBLE);
+            bottom_button_layout.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void populateData(ArrayList<TagModel> dataList) {
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(PostVideoActivity.this, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        TagsListAdapter adapter = new TagsListAdapter(dataList, PostVideoActivity.this, value -> {
+            String temText = txtDescription.getText().toString();
+            txtDescription.setText(temText + value);
+            txtDescription.setSelection(txtDescription.getText().length());
+            showTagListLayout(false);
+        });
+        recyclerView.setAdapter(adapter);
     }
 
     public String getRealPathFromURI(Uri contentUri) {
@@ -170,7 +276,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         return Uri.parse(path);
     }
 
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -182,7 +287,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     200, 200);
             imgThumb.setImageBitmap(bitmap);
             videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap));
-            ;
+
         }
     }
 
@@ -216,9 +321,10 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 }
                 break;
             case R.id.layout_video_privicy:
-                showVideoPrivicyDialog();
+                showVideoPrivacyDialog();
                 break;
             case R.id.btnHash:
+                showTagListLayout(true);
                 txtDescription.setText(txtDescription.getText().toString() + " #");
                 txtDescription.setSelection(txtDescription.getText().length());
                 break;
@@ -281,11 +387,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         new ImageUploadTask().execute();
     }
 
-    private void showVideoPrivicyDialog() {
-        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
-            }
+    private void showVideoPrivacyDialog() {
+        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, (valueOne, valueTwo) -> {
         });
         Window window = videoPrivacyDialog.getWindow();
         WindowManager.LayoutParams wlp = window.getAttributes();
@@ -355,7 +458,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         }
     }
 
-
     class ImageUploadTask extends AsyncTask<String, Void, String> {
         String sResponse = null;
         String review = "";
@@ -387,13 +489,23 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
                 builder.addFormDataPart("description", temDescription);
                 builder.addFormDataPart("tags", String.valueOf(tags));
+//                builder.addFormDataPart("song_id", String.valueOf(1));
 
-                builder.addFormDataPart("privacy", "0");
-                builder.addFormDataPart("allow_comments", "1");
-                builder.addFormDataPart("allow_duet_and_read", "1");
+                builder.addFormDataPart("privacy", String.valueOf(videoPrivacy));
+                if (switch_duet_react.isChecked()) {
+                    builder.addFormDataPart("allow_duet_and_read", "1");
+                } else {
+                    builder.addFormDataPart("allow_duet_and_read", "0");
+                }
+
+                if (switch_allow_comment.isChecked()) {
+                    builder.addFormDataPart("allow_comments", "1");
+                } else {
+                    builder.addFormDataPart("allow_comments", "0");
+                }
+
                 builder.addFormDataPart("device_id", Utils.getDiviceId(PostVideoActivity.this));
                 builder.addFormDataPart("device_type", "1");
-
                 if (postVideoFile != null) {
                     if (postVideoThumbFile != null) {
                         builder.addFormDataPart("video_thumbnail", "thumb.png", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoThumbFile));
@@ -446,7 +558,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 }
 
 
-            }else {
+            } else {
                 Utils.showToast(PostVideoActivity.this, "Failed to upload video ! ");
             }
         }

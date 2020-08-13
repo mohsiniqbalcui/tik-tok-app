@@ -18,7 +18,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.auth.DOBFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -97,27 +97,7 @@ public class OtpFragment extends BaseFragment implements View.OnClickListener {
         imgDone.setOnClickListener(this);
         imgBack.setOnClickListener(this);
 
-        edOPT.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
 
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-                if (edOPT.getText().toString().length() > 3) {
-                    imgDone.setImageResource(R.drawable.ic_tick);
-                    imgDone.setEnabled(true);
-                } else {
-                    imgDone.setImageResource(R.drawable.ic_tick_gray);
-                    imgDone.setEnabled(true);
-                }
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
     }
 
     @Override
@@ -178,7 +158,7 @@ public class OtpFragment extends BaseFragment implements View.OnClickListener {
         showProgressDialog(true);
         imgDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse response) {
                     showProgressDialog(false);
@@ -201,7 +181,7 @@ public class OtpFragment extends BaseFragment implements View.OnClickListener {
             object.put("otp", otp);
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_OTP, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_OTP, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

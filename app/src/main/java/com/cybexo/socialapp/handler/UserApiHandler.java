@@ -13,7 +13,7 @@ import com.cybexo.socialapp.volley.VolleyUtils;
 import org.json.JSONObject;
 
 
-public class UsersHandler {
+public class UserApiHandler {
     private static UserResponseListener userResponseListener;
     private static FollowerAndFollowingListResponseListener followerAndFollowingListResponseListener;
 
@@ -54,12 +54,11 @@ public class UsersHandler {
     }
 
     public static void setUserProfile(UserResponseListener userResponseListener) {
-
-        UsersHandler.userResponseListener = userResponseListener;
+        UserApiHandler.userResponseListener = userResponseListener;
     }
 
     public static void setFollowerAndFollowingList(FollowerAndFollowingListResponseListener followerAndFollowingListResponseListener) {
-        UsersHandler.followerAndFollowingListResponseListener = followerAndFollowingListResponseListener;
+        UserApiHandler.followerAndFollowingListResponseListener = followerAndFollowingListResponseListener;
     }
 }
 

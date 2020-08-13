@@ -23,7 +23,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -49,8 +49,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     private String TAG = " EmailAndPhoneFragment ";
     TextView btnEmail, btnPhone, screenTitle;
     String mVerificationId = "", userFirebaseID = "";
-    EditText  edPhone;
-    EditText edOtp;
+    EditText  edPhone,edOtp;
     FragmentActivity mActivity;
     ImageView imgBack, imgDone;
     FirebaseAuth firebaseAuth;
@@ -247,7 +246,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         showProgressDialog(true);
         imgDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse response) {
                     showProgressDialog(false);
@@ -273,7 +272,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
             object.put("phone", number);
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
