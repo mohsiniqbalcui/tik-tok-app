@@ -579,4 +579,6 @@
     <string name="share_profile">Share Profile</string>
     <string name="account">Account</string>
     <string name="version_1_00_0">Version 1.00.0</string>
+    <string name="link">link</string>
+    <string name="title">title</string>
 </resources>

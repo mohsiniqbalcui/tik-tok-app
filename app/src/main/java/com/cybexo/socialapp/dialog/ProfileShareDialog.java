@@ -21,14 +21,13 @@ import java.util.ArrayList;
 /* this class to link with dialog class ui lining and toch evernt listner */
 public class ProfileShareDialog extends Dialog implements View.OnClickListener {
 
-    ArrayList<TemModel> userProfileDataList;
-
-    private String TAG = "ProfileShareDialogue ";
-  //  private FragmentActivity mActivity;
-    RecyclerView shareuserprofile;
-    LinearLayout layoutReport,layoutNotInterested,layoutSave,layoutDuet;
-
     public Context mActivity;
+    ArrayList<TemModel> userProfileDataList;
+    //  private FragmentActivity mActivity;
+    RecyclerView shareuserprofile;
+    LinearLayout layoutReport, layoutNotInterested, layoutSave, layoutDuet;
+    private String TAG = "ProfileShareDialogue ";
+
     public ProfileShareDialog(Context activity) {
         super(activity);
         this.mActivity = activity;
@@ -76,7 +75,6 @@ public class ProfileShareDialog extends Dialog implements View.OnClickListener {
         }
     }
 
-    
 
     protected void loadData() {
         userProfileDataList = new ArrayList<>();

@@ -36,7 +36,7 @@ public class ShareProfileToUserAdapter extends RecyclerView.Adapter<ShareProfile
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        holder.txtUserName.setTextColor(Utils.getColor(mActivity, R.color.white));
+        holder.userName.setTextColor(Utils.getColor(mActivity,R.color.colorWhite));
     }
 
     @Override
@@ -49,12 +49,12 @@ public class ShareProfileToUserAdapter extends RecyclerView.Adapter<ShareProfile
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
-        TextView txtUserName;
+        TextView userName;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
-            this.txtUserName = view.findViewById(R.id.txtUserName);
+            this.userName = view.findViewById(R.id.userName);
         }
     }
 
