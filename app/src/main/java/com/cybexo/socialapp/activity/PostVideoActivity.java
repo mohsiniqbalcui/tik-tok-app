@@ -422,7 +422,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             }
         } catch (Exception e) {
             showProgressDialog(false);
-            Utils.showToast(this, "Try Again");
+//            Utils.showToast(this, "Try Again");
             e.printStackTrace();
         }
     }
@@ -452,7 +452,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             }
             if (destination != null) {
                 showProgressDialog(false);
-                Utils.showToast(this, "Try Again");
+//                Utils.showToast(this, "Try Again");
                 destination.close();
             }
         }

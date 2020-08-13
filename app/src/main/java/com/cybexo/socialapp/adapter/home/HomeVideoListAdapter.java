@@ -86,7 +86,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                 txtComentCount, txtLikesCount, txtShareCount;
 
         CircleImageView userProfileImage;
-        ImageView imgShare, imgComment;
+        ImageView imgShare, imgComment,imgSong;
         LikeButton btnLike;
         View topLayer;
         View mView;
@@ -95,6 +95,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             super(view);
             this.mView = view;
             this.txtTags = mView.findViewById(R.id.txtTags);
+            this.imgSong = mView.findViewById(R.id.imgSong);
             this.btnLike = mView.findViewById(R.id.btnLike);
             this.songName = mView.findViewById(R.id.songName);
             this.imgShare = mView.findViewById(R.id.imgShare);
@@ -191,6 +192,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         });
 
 holder.songName.setOnClickListener(view -> mActivity.startActivity(new Intent(mActivity, VideoGridActivity.class)));
+holder.imgSong.setOnClickListener(view -> mActivity.startActivity(new Intent(mActivity, VideoGridActivity.class)));
     }
 
     private void openOtherUserActivity(Integer userID) {
