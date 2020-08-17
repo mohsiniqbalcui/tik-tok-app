@@ -33,19 +33,64 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
+
         <activity android:name=".activity.AudioPreviewActivity"></activity>
+
         <activity
-            android:name=".activity.VideoGridActivity"
+            android:name=".activity.ReportProblemActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize"></activity>
-        <activity android:name=".activity.CommonWebViewActivity" />
-        <activity android:name=".activity.ManageMyAccountActivity" />
-        <activity android:name=".activity.AppBalanceActivity" />
-        <activity android:name=".activity.UserVideoPlayActivity" />
-        <activity android:name=".activity.VideoCommentsActivity" />
-        <activity android:name=".activity.OtherUserProfileActivity" />
-        <activity android:name=".downloadMusic.MainActivity" />
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.ChangeAppLanguage"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.CommonWebViewActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.ManageMyAccountActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.AppBalanceActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.UserVideoPlayActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.VideoCommentsActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.OtherUserProfileActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".downloadMusic.MainActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity android:name=".activity.VideoGridActivity"
+
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize"/>
+
+
+
         <activity
             android:name=".activity.search.SpecificCategoryMusicListActivity"
             android:screenOrientation="portrait"
