@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -15,33 +16,31 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.auth.AuthActivity;
-import com.cybexo.socialapp.activity.auth.SignUpActivity;
 import com.cybexo.socialapp.dialog.ProfileShareDialog;
-
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class PrivacySettingActivity extends AppCompatActivity implements View.OnClickListener {
+    TextView titleText;
+    ImageView imgBack;
+    String titleString = "Privacy And Setting";
+    //these are the views that are on the linear layout n privancy screen
+    LinearLayout view_MyAccount, view_balance, view_shareProfile, view_Language, view_reportProbolem, view_termsCondiations, view_SafteyCenter;
+    LinearLayout view_privacyPolicy, view_copyrightPolicy, view_freeupSpace, view_logout;
     private String TAG = " Privacy_setting ";
     private FragmentActivity mActivity;
-    TextView titleText;
-    String titleString="Privacy And Setting";
-    //these are the views that are on the linear layout n privancy screen
-    LinearLayout view_MyAccount,view_balance,view_shareProfile,view_Language,view_reportProbolem, view_termsCondiations, view_SafteyCenter;
-           LinearLayout view_privacyPolicy,view_copyrightPolicy, view_freeupSpace, view_logout;
+    Intent intent;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_privacy_setting);
-        //getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
-      //  getActionBar().hide();
         initUI();
     }
 
 
     private void initUI() {
-        mActivity =this;
+        mActivity = this;
         Utils.showLoger(TAG);
         initView();
         initClicklisteners();
@@ -49,8 +48,9 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 
     private void initView() {
         Utils.showLoger(TAG);
-        titleText.setText(titleString);
         titleText = findViewById(R.id.txtPageTitle);
+        imgBack =findViewById(R.id.imgBack);
+        titleText.setText(titleString);
         view_MyAccount = findViewById(R.id.layout_MyAccount);
         view_balance = findViewById(R.id.layout_balance);
         view_shareProfile = findViewById(R.id.layout_share_profile);
@@ -66,7 +66,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
     }
 
     private void initClicklisteners() {
-
+        imgBack.setOnClickListener(this);
         view_MyAccount.setOnClickListener(this);
         view_balance.setOnClickListener(this);
         view_shareProfile.setOnClickListener(this);
@@ -88,7 +88,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_balance:
-                startActivity(new Intent( PrivacySettingActivity.this, AppBalanceActivity.class));
+                startActivity(new Intent(PrivacySettingActivity.this, AppBalanceActivity.class));
                 break;
 
             case R.id.layout_share_profile:
@@ -96,46 +96,59 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_change_language:
-                 startActivity(new Intent( PrivacySettingActivity.this, SignUpActivity.class));
+                startActivity(new Intent(PrivacySettingActivity.this, ChangeAppLanguage.class));
                 break;
 
             case R.id.layout_report_problem:
-                 startActivity(new Intent( PrivacySettingActivity.this, SignUpActivity.class));
+                startActivity(new Intent(PrivacySettingActivity.this, ReportProblemActivity.class));
                 break;
 
             case R.id.layout_terms_conditions:
-                 startActivity(new Intent( PrivacySettingActivity.this, SignUpActivity.class));
+                intent = new Intent(this,CommonWebViewActivity.class);
+                intent.putExtra(getString(R.string.link), "https://cybexo.com/terms-and-conditions/");
+                intent.putExtra(getString(R.string.title), "Terms And Condition");
+                startActivity(intent);
                 break;
 
             case R.id.layout_privacy_policy:
-                //todo layout_privacy_policy
-
-                startActivity(new Intent( PrivacySettingActivity.this, SignUpActivity.class));
+                intent = new Intent(this,CommonWebViewActivity.class);
+                intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
+                intent.putExtra(getString(R.string.title), "Privacy Policy");
+                startActivity(intent);
                 break;
 
             case R.id.layout_safty_center:
-                 startActivity(new Intent( PrivacySettingActivity.this, SignUpActivity.class));
+                intent = new Intent(this,CommonWebViewActivity.class);
+                intent.putExtra(getString(R.string.link), "https://cybexo.com/");
+                intent.putExtra(getString(R.string.title), "Safety Center");
+                startActivity(intent);
                 break;
-
 
             case R.id.layout_copyright_policy:
                 //todo layout_copyright_policy
-
-                startActivity(new Intent( PrivacySettingActivity.this, SignUpActivity.class));
+                intent = new Intent(this,CommonWebViewActivity.class);
+                intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
+                intent.putExtra(getString(R.string.title), "Copy Right");
+                startActivity(intent);
                 break;
+
             case R.id.layout_FreeSpace:
                 Utils.clearAppCache(PrivacySettingActivity.this);
                 break;
+
             case R.id.layout_logout:
                 logoutUser();
                 break;
 
+            case R.id.imgBack:
+                finish();
+                break;
         }
     }
 
     private void logoutUser() {
         Utils.clearAppCache(PrivacySettingActivity.this);
-        Utils.showToast(PrivacySettingActivity.this,"LOGOUT");
+        Utils.showToast(PrivacySettingActivity.this, "LOGOUT");
         FirebaseAuth.getInstance().signOut();
         startActivity(new Intent(PrivacySettingActivity.this, AuthActivity.class));
         finish();
@@ -166,6 +179,4 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         shareDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         shareDialog.show();
     }
-
-
 }

@@ -103,26 +103,26 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private String VIDEO_SAVING_FOLDER_NAME = "/                                                                                                                                 /";
     private static final String FILEPATH = "filepath";
     private String filePath,VIDEO_SAVING_FILE_NAME = null;
-    private SampleCameraGLView sampleGLView;
-    public GPUCameraRecorder GPUCameraRecorder;
     private ArrayList<RecordingVideo> videoPartsPathList;
     protected LensFacing lensFacing = LensFacing.BACK;
     LinearLayout videoSpeedTimeLayout, toolsLayout;
     private boolean isSlowOrFastPLayAdded = true;
     LinearLayout videoProgressLayout, timeLayout;
     CameraVideoButton btn_animated_video_record;
-    RecyclerView filterRecyclerView;
+    public GPUCameraRecorder GPUCameraRecorder;
+    private SampleCameraGLView sampleGLView;
     Button btn_Done, btn_video_back;
+    RecyclerView filterRecyclerView;
     private Uri selectedVideoUri;
     FileChannel mergeVideoPath;
+    GlFilter selectedGlFilter;
+    ImageView imgOpenGallery;
     SpinKitView progressBar;
     private FFmpeg ffmpeg;
-    ImageView imgOpenGallery;
-    GlFilter selectedGlFilter;
     MediaPlayer mPlayer;
-    Uri musicURI;
     int VIDEO_SPEED = 0;
     Button btn_flash;
+    Uri musicURI;
 
 
     protected void onCreateActivity() {

@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-android:background="@color/white"
+    android:background="@color/white"
     tools:context=".activity.PrivacySettingActivity">
 
     <include layout="@layout/top_bar_with_title" />
@@ -32,16 +32,16 @@ android:background="@color/white"
 
                     <TextView
                         style="@style/privacy_scren_heading_text_view_style"
-                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_20sdp"
                         android:text="@string/account" />
 
                 </LinearLayout>
-<!--click listner on view click and opening specfic view regarding user click-->
+                <!--click listner on view click and opening specfic view regarding user click-->
                 <LinearLayout
                     android:id="@+id/layout_MyAccount"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
                     android:orientation="vertical"
                     android:paddingEnd="@dimen/_7sdp">
 
@@ -249,7 +249,6 @@ android:background="@color/white"
                         android:text="@string/safty_center" />
 
 
-
                 </LinearLayout>
 
                 <LinearLayout
@@ -269,6 +268,7 @@ android:background="@color/white"
                         android:text="@string/privacy" />
 
                 </LinearLayout>
+
                 <LinearLayout
                     android:id="@+id/layout_copyright_policy"
 
@@ -338,24 +338,24 @@ android:background="@color/white"
                         android:text="@string/Log_out" />
 
 
-
                 </LinearLayout>
+
                 <LinearLayout
                     android:id="@+id/layout_version"
-                    android:layout_marginTop="@dimen/_15sdp"
                     android:layout_width="match_parent"
-                    android:orientation="vertical"
-                    android:layout_height="match_parent">
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_30sdp"
                         android:layout_gravity="center|center_horizontal"
                         android:layout_marginBottom="@dimen/_10sdp"
                         android:drawableTint="#555353"
-                        android:textColor="@color/colorGray"
-                        android:text="@string/version_1_00_0"
                         android:gravity="center_vertical"
-                        android:layout_height="@dimen/_30sdp" />
+                        android:text="@string/version_1_00_0"
+                        android:textColor="@color/colorGray" />
                 </LinearLayout>
 
             </LinearLayout>
