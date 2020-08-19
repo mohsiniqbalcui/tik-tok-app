@@ -23,11 +23,11 @@ import com.google.firebase.auth.FirebaseAuth;
 public class PrivacySettingActivity extends AppCompatActivity implements View.OnClickListener {
     TextView titleText;
     ImageView imgBack;
-    String titleString = "Privacy And Setting";
-    //these are the views that are on the linear layout n privancy screen
+    String titleString = "Setting and Privacy";
+
     LinearLayout view_MyAccount, view_balance, view_shareProfile, view_Language, view_reportProbolem, view_termsCondiations, view_SafteyCenter;
     LinearLayout view_privacyPolicy, view_copyrightPolicy, view_freeupSpace, view_logout;
-    private String TAG = " Privacy_setting ";
+    private String TAG = "Privacy_setting ";
     private FragmentActivity mActivity;
     Intent intent;
 
@@ -125,7 +125,6 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_copyright_policy:
-                //todo layout_copyright_policy
                 intent = new Intent(this,CommonWebViewActivity.class);
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
                 intent.putExtra(getString(R.string.title), "Copy Right");
@@ -156,7 +155,6 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 
     private void calldialog() {
         Utils.showLoger(TAG);
-        // Todo remove delay when functionality implemented
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
