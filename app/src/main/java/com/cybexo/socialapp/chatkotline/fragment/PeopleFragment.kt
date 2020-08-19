@@ -10,10 +10,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.cybexo.socialapp.R
 import com.cybexo.socialapp.chatkotline.AppConstants
 import com.cybexo.socialapp.chatkotline.ChatActivity
-import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
-
-import com.google.firebase.firestore.ListenerRegistration
 import com.cybexo.socialapp.chatkotline.recyclerview.item.PersonItem
+import com.cybexo.socialapp.chatkotline.util.FirestoreUtil
+import com.google.firebase.firestore.ListenerRegistration
 import com.xwray.groupie.GroupAdapter
 import com.xwray.groupie.OnItemClickListener
 import com.xwray.groupie.Section
