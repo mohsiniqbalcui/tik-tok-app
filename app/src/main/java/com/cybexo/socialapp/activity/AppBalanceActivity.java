@@ -22,7 +22,7 @@ public class AppBalanceActivity extends AppCompatActivity implements View.OnClic
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_report_problem);
+        setContentView(R.layout.activity_app_balance);
         initUI();
     }
 

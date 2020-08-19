@@ -53,7 +53,6 @@ public class ReportProblemActivity extends AppCompatActivity implements View.OnC
         view_profile = findViewById(R.id.view_profile);
         view_suggestion = findViewById(R.id.view_suggestion);
         imgReportProblem = findViewById(R.id.imgComplain);
-
         titleText.setText(titleString);
 
     }
@@ -85,7 +84,7 @@ public class ReportProblemActivity extends AppCompatActivity implements View.OnC
                 break;
                 case R.id.imgComplain:
                 Utils.showLoger("opening complain form");
-                    startActivity(new Intent(this, fill_complain.class));
+                    startActivity(new Intent(this, FillComplaintActivity.class));
                 break;
             case R.id.view_already_registed:
                 Utils.showLoger("account already registed");

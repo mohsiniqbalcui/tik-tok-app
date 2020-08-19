@@ -27,7 +27,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 
     LinearLayout view_MyAccount, view_balance, view_shareProfile, view_Language, view_reportProbolem, view_termsCondiations, view_SafteyCenter;
     LinearLayout view_privacyPolicy, view_copyrightPolicy, view_freeupSpace, view_logout;
-    private String TAG = "Privacy_setting ";
+    private String TAG = "Privacy Setting ";
     private FragmentActivity mActivity;
     Intent intent;
 
@@ -100,7 +100,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_report_problem:
-                startActivity(new Intent(PrivacySettingActivity.this, ReportProblemActivity.class));
+                startActivity(new Intent(PrivacySettingActivity.this, FillComplaintActivity.class));
                 break;
 
             case R.id.layout_terms_conditions:
@@ -133,6 +133,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 
             case R.id.layout_FreeSpace:
                 Utils.clearAppCache(PrivacySettingActivity.this);
+                Utils.showToast(this,"Cache cleared");
                 break;
 
             case R.id.layout_logout:

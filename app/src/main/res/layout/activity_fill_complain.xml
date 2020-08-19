@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
-    tools:context=".activity.fill_complain">
+    android:background="@color/white"
+    tools:context=".activity.FillComplaintActivity">
 
     <LinearLayout
 
@@ -48,7 +48,7 @@
     <Button
         android:layout_alignParentBottom="true"
         android:id="@+id/btnSignUp"
-        android:layout_marginBottom="@dimen/_200sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
         style="@style/app_button_auth_dialog"
         android:background="@drawable/app_button_round_app_color"
         android:text="@string/submit" />
