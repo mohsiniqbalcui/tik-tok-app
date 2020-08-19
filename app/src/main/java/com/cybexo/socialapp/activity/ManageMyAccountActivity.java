@@ -19,7 +19,7 @@ public class ManageMyAccountActivity extends BaseActivity implements View.OnClic
 
     TextView titleText;
     private String TAG = " ManageMyAccountActivity ";
-
+    String titleString = "My Account";
     ImageView imgBack;
 
     @Override
@@ -38,13 +38,15 @@ public class ManageMyAccountActivity extends BaseActivity implements View.OnClic
 
     private void initView() {
         Utils.showLoger(TAG);
+        titleText = findViewById(R.id.txtPageTitle);
+        titleText.setText(titleString);
         imgBack =findViewById(R.id.imgBack);
     }
-
 
     private void initClicklisteners() {
         imgBack.setOnClickListener(this);
     }
+
     @Override
     public void onClick(View v) {
         switch (v.getId()) {

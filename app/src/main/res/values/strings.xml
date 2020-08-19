@@ -87,7 +87,7 @@
     <string name="report_Problem">Report a Problem</string>
     <string name="languages">Language</string>
     <string name="safty_center">Safety Center</string>
-    <string name="terms">Terms and condition</string>
+    <string name="terms">Terms and Condition</string>
     <string name="privacy">Privacy Policy</string>
     <string name="copyright">Copyright Policy</string>
     <string name="free_up_space">Free up space</string>
@@ -581,4 +581,5 @@
     <string name="version_1_00_0">Version 1.00.0</string>
     <string name="link">link</string>
     <string name="title">title</string>
+    <string name="submit">Submit</string>
 </resources>

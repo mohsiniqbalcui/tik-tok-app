@@ -34,7 +34,15 @@
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
 
-        <activity android:name=".activity.AudioPreviewActivity"></activity>
+        <activity
+            android:name=".activity.FillComplaintActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity android:name=".activity.AudioPreviewActivity"/>
+
 
         <activity
             android:name=".activity.ReportProblemActivity"
@@ -83,13 +91,12 @@
             android:windowSoftInputMode="adjustResize" />
 
 
-        <activity android:name=".activity.VideoGridActivity"
+        <activity
+            android:name=".activity.VideoGridActivity"
 
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize"/>
-
-
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".activity.search.SpecificCategoryMusicListActivity"
@@ -202,8 +209,16 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
-        <activity android:name=".chatkotline.HomeChat" />
-        <activity android:name=".chatkotline.ChatActivity" />
+        <activity
+            android:name=".chatkotline.HomeChat"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".chatkotline.ChatActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.PrivacySettingActivity"
             android:screenOrientation="portrait"

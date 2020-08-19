@@ -39,6 +39,7 @@
                         android:drawableRight="@drawable/ic_next"
                         android:text="@string/Phone_number" />
                 </LinearLayout>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -99,7 +100,7 @@
                         style="@style/privacy_scren_text_view_style"
                         android:layout_width="match_parent"
                         android:drawableRight="@drawable/ic_next"
-                        android:text="@string/SaveLoginInfo"></TextView>
+                        android:text="@string/SaveLoginInfo" />
                 </LinearLayout>
 
                 <LinearLayout

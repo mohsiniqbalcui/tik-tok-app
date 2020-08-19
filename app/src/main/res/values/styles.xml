@@ -360,4 +360,7 @@
         <item name="android:weightSum">4</item>
     </style>
 
+    <style name="report_heading_text_view_style" parent="mediumTextStyle_medium">
+        <item name="android:textColor">@color/text_blue</item>
+    </style>
 </resources>

@@ -194,12 +194,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.layoutFollowers:
-<<<<<<< HEAD
-                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class)
-                        .putExtra(Constants.ARG_PARAM1,Utils.retrieveValuesFromSharedPreferences(mActivity,Constants.USERID)));
-=======
-                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID)).putExtra(Constants.ARG_PARAM2, true));
->>>>>>> origin/Develop/V0.1
+
                 break;
             case R.id.findUser:
                 mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
