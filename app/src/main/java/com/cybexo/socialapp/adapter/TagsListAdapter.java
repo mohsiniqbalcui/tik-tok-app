@@ -17,6 +17,7 @@ import java.util.ArrayList;
 
 
 public class TagsListAdapter extends RecyclerView.Adapter<TagsListAdapter.MyViewHolder> {
+
     private ArrayList<TagModel> dataList;
     public FragmentActivity mActivity;
     private SingleValueListener singleValueListener;
@@ -30,7 +31,8 @@ public class TagsListAdapter extends RecyclerView.Adapter<TagsListAdapter.MyView
 
     @NonNull
     @Override
-    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
+    {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.simple_text_item, parent, false);
         return new MyViewHolder(view);
@@ -40,7 +42,12 @@ public class TagsListAdapter extends RecyclerView.Adapter<TagsListAdapter.MyView
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 //        todo change image view into audio player
         holder.tagText.setText("#" + dataList.get(position).getName());
-        holder.mView.setOnClickListener(view -> singleValueListener.onSingleValueListener(dataList.get(position).getName()));
+        holder.mView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                singleValueListener.onSingleValueListener(dataList.get(position).getName());
+            }
+        });
 
     }
 

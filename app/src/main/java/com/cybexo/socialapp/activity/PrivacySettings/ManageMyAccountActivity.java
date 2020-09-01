@@ -1,28 +1,29 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.utils.Utils;
 
-public class AppBalanceActivity extends AppCompatActivity implements View.OnClickListener {
 
+public class ManageMyAccountActivity extends BaseActivity implements View.OnClickListener {
 
     TextView titleText;
-    private String TAG = "User Balance";
-    String titleString = "User Balance";
+    private String TAG = " ManageMyAccountActivity ";
+    String titleString = "My Account";
     ImageView imgBack;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_app_balance);
+        setContentView(R.layout.activity_manage_my_account);
         initUI();
     }
 
@@ -36,14 +37,14 @@ public class AppBalanceActivity extends AppCompatActivity implements View.OnClic
     private void initView() {
         Utils.showLoger(TAG);
         titleText = findViewById(R.id.txtPageTitle);
-        imgBack =findViewById(R.id.imgBack);
         titleText.setText(titleString);
+        imgBack =findViewById(R.id.imgBack);
     }
-
 
     private void initClicklisteners() {
         imgBack.setOnClickListener(this);
     }
+
     @Override
     public void onClick(View v) {
         switch (v.getId()) {

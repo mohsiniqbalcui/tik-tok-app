@@ -27,6 +27,7 @@ VolleyUtils {
         }
         return response;
     }
+
     public static FollowerAndFollowingResponse getFollowerAndFollowingResponse(String thisResponse) {
         FollowerAndFollowingResponse response = null;
         try {
@@ -37,6 +38,7 @@ VolleyUtils {
         }
         return response;
     }
+
     public static MusicCategoryResponse getMusicCategoryResponse(String thisResponse) {
         MusicCategoryResponse response = null;
         try {
@@ -112,6 +114,7 @@ VolleyUtils {
         }
         return response;
     }
+
     public static TagListResponse getTagListResponse(String thisResponse) {
         TagListResponse response = null;
         try {

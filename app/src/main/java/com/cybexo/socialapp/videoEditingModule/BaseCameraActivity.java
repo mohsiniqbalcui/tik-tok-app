@@ -37,7 +37,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.anilokcun.uwmediapicker.UwMediaPicker;
 import com.blackbox.ffmpeg.examples.callback.FFMpegCallback;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.activity.search.SoundSearchActivity;
 import com.cybexo.socialapp.adapter.VideoFilterAdapter;
 import com.cybexo.socialapp.constants.Constants;

@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -24,8 +24,11 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
     TextView titleText;
     ImageView imgBack;
     String titleString = "Setting and Privacy";
+    int click =0;
+    ProfileShareDialog shareDialog;
 
-    LinearLayout view_MyAccount, view_balance, view_shareProfile, view_Language, view_reportProbolem, view_termsCondiations, view_SafteyCenter;
+    LinearLayout view_MyAccount, view_balance, view_shareProfile, view_Language, view_reportProbolem,
+            view_termsCondiations, view_SafteyCenter;
     LinearLayout view_privacyPolicy, view_copyrightPolicy, view_freeupSpace, view_logout;
     private String TAG = "Privacy Setting ";
     private FragmentActivity mActivity;
@@ -79,35 +82,62 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         view_freeupSpace.setOnClickListener(this);
         view_logout.setOnClickListener(this);
     }
-
     @Override
+    public void onResume() {
+        super.onResume();
+        view_MyAccount.setClickable(true);
+        view_balance.setClickable(true);
+        view_shareProfile.setClickable(true);
+        view_Language.setClickable(true);
+        view_reportProbolem.setClickable(true);
+        view_termsCondiations.setClickable(true);
+        view_SafteyCenter.setClickable(true);
+        view_privacyPolicy.setClickable(true);
+        view_copyrightPolicy.setClickable(true);
+        view_freeupSpace.setClickable(true);
+        view_logout.setClickable(true);
+    }
+        @Override
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.layout_MyAccount:
                 startActivity(new Intent(PrivacySettingActivity.this, ManageMyAccountActivity.class));
+                view_MyAccount.setClickable(false);
                 break;
 
             case R.id.layout_balance:
                 startActivity(new Intent(PrivacySettingActivity.this, AppBalanceActivity.class));
+                view_balance.setClickable(false);
                 break;
 
             case R.id.layout_share_profile:
-                calldialog();
+                view_shareProfile.setClickable(false);
+                    calldialog();
+                    /*wait 3 sec to renable the dialogue*/
+                Handler handler = new Handler();
+                handler.postDelayed(new Runnable() {
+                    public void run() {
+                        view_shareProfile.setClickable(true);
+                    }
+                }, 1000);
                 break;
 
             case R.id.layout_change_language:
                 startActivity(new Intent(PrivacySettingActivity.this, ChangeAppLanguage.class));
+                view_Language.setClickable(false);
                 break;
 
             case R.id.layout_report_problem:
-                startActivity(new Intent(PrivacySettingActivity.this, FillComplaintActivity.class));
+                startActivity(new Intent(PrivacySettingActivity.this, ComplaintActivity.class));
+                view_reportProbolem.setClickable(false);
                 break;
 
             case R.id.layout_terms_conditions:
-                intent = new Intent(this,CommonWebViewActivity.class);
+                intent = new Intent(this, CommonWebViewActivity.class);
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/terms-and-conditions/");
                 intent.putExtra(getString(R.string.title), "Terms And Condition");
                 startActivity(intent);
+                view_termsCondiations.setClickable(false);
                 break;
 
             case R.id.layout_privacy_policy:
@@ -115,6 +145,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
                 intent.putExtra(getString(R.string.title), "Privacy Policy");
                 startActivity(intent);
+                view_privacyPolicy.setClickable(false);
                 break;
 
             case R.id.layout_safty_center:
@@ -122,6 +153,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/");
                 intent.putExtra(getString(R.string.title), "Safety Center");
                 startActivity(intent);
+                view_SafteyCenter.setClickable(false);
                 break;
 
             case R.id.layout_copyright_policy:
@@ -129,11 +161,13 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
                 intent.putExtra(getString(R.string.title), "Copy Right");
                 startActivity(intent);
+                view_copyrightPolicy.setClickable(false);
                 break;
 
             case R.id.layout_FreeSpace:
                 Utils.clearAppCache(PrivacySettingActivity.this);
                 Utils.showToast(this,"Cache cleared");
+                view_freeupSpace.setClickable(false);
                 break;
 
             case R.id.layout_logout:
@@ -161,12 +195,13 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
             public void run() {
                 showShareDialog();
             }
-        }, 100);
+        }, 1);
+
 
     }
 
     private void showShareDialog() {
-        ProfileShareDialog shareDialog = new ProfileShareDialog(this);
+         shareDialog = new ProfileShareDialog(this);
         Window window = shareDialog.getWindow();
         WindowManager.LayoutParams wlp = window.getAttributes();
         shareDialog.setCanceledOnTouchOutside(false);

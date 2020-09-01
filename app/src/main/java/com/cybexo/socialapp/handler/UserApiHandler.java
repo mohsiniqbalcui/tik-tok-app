@@ -2,8 +2,10 @@ package com.cybexo.socialapp.handler;
 
 import android.content.Context;
 
+import com.android.volley.VolleyError;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.interfaces.FollowerAndFollowingListResponseListener;
+import com.cybexo.socialapp.interfaces.ServerResponseListener;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.response.FollowerAndFollowingResponse;
 import com.cybexo.socialapp.model.user.User;
@@ -18,20 +20,23 @@ public class UserApiHandler {
     private static FollowerAndFollowingListResponseListener followerAndFollowingListResponseListener;
 
     public static void UserProfile(final Context context, int method, String Url, JSONObject jsonObject) {
-        new GetDataFromServerVolley(context, Url, jsonObject, method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
-            User.UserResponse userResponse = null;
-            if (!isError && !isTimeOutError) {
-                userResponse = VolleyUtils.getSingleUserResponseData(thisResponse);
-            }
-            if (userResponse == null) {
-                userResponse = new User.UserResponse();
-                if (isTimeOutError) {
-                    userResponse.setStatus(Constants.SERVER_RESPONSE_CODE_TIME_OUT);
-                } else {
-                    userResponse.setStatus(Constants.SERVER_RESPONSE_CODE_ERROR);
+        new GetDataFromServerVolley(context, Url, jsonObject, method, new ServerResponseListener() {
+            @Override
+            public void onResponse(boolean isTimeOutError, boolean isError, String msg, String thisResponse, VolleyError volleyError) {
+                User.UserResponse userResponse = null;
+                if (!isError && !isTimeOutError) {
+                    userResponse = VolleyUtils.getSingleUserResponseData(thisResponse);
                 }
+                if (userResponse == null) {
+                    userResponse = new User.UserResponse();
+                    if (isTimeOutError) {
+                        userResponse.setStatus(Constants.SERVER_RESPONSE_CODE_TIME_OUT);
+                    } else {
+                        userResponse.setStatus(Constants.SERVER_RESPONSE_CODE_ERROR);
+                    }
+                }
+                userResponseListener.onUserResponseListener(userResponse);
             }
-            userResponseListener.onUserResponseListener(userResponse);
         });
     }
 

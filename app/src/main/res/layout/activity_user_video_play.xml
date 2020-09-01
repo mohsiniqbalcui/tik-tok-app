@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:background="@color/colorBlack"
     android:layout_height="match_parent"
-    tools:context=".activity.UserVideoPlayActivity">
+    tools:context=".activity.videos.UserVideoPlayActivity">
     <com.yarolegovich.discretescrollview.DiscreteScrollView
         android:id="@+id/discreteScrollView"
         app:dsv_orientation="vertical"

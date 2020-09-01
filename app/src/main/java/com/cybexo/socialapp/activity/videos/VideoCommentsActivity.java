@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.videos;
 
 import android.os.Bundle;
 import android.view.View;

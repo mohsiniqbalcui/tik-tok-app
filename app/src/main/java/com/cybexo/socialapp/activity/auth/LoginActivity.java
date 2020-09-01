@@ -15,7 +15,7 @@ import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -62,7 +62,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         forgetPassword = findViewById(R.id.forgetPassword);
         passwordHider = findViewById(R.id.password_hider);
         countCodePicker =  findViewById(R.id.countCodePicker);
-
     }
 
     private void initclickListeners() {
@@ -141,6 +140,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
 
     private void loginUser(String email_or_number, String pass, int i) {
         showProgressDialog(true);
+
         imgLogin.setEnabled(false);
         Utils.hideKeyboardFrom(LoginActivity.this);
         try {
@@ -181,6 +181,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
 
                 }
             });
+
             JSONObject object = new JSONObject();
             object.put("email", email_or_number);//TODO change email with number chang in api
             object.put("password", pass);
@@ -205,7 +206,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
             passwordHider.setVisibility(View.VISIBLE);
         } else {
             passwordHider.setVisibility(View.INVISIBLE);
-
         }
     }
 

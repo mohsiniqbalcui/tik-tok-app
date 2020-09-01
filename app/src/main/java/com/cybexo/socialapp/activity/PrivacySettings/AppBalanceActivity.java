@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,18 +11,18 @@ import android.widget.TextView;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.utils.Utils;
 
-public class FillComplaintActivity extends AppCompatActivity implements View.OnClickListener{
+public class AppBalanceActivity extends AppCompatActivity implements View.OnClickListener {
+
 
     TextView titleText;
-    private String TAG = "FillComplaintActivity";
-    String titleString = "Complaints";
-
+    private String TAG = "User Balance";
+    String titleString = "User Balance";
     ImageView imgBack;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_fill_complain);
+        setContentView(R.layout.activity_app_balance);
         initUI();
     }
 
@@ -39,6 +39,7 @@ public class FillComplaintActivity extends AppCompatActivity implements View.OnC
         imgBack =findViewById(R.id.imgBack);
         titleText.setText(titleString);
     }
+
 
     private void initClicklisteners() {
         imgBack.setOnClickListener(this);

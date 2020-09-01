@@ -9,7 +9,6 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -21,24 +20,20 @@ import androidx.annotation.NonNull;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.FirebaseException;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthSettings;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.PhoneAuthCredential;
 import com.google.firebase.auth.PhoneAuthProvider;
-import com.rilixtech.widget.countrycodepicker.Country;
 import com.rilixtech.widget.countrycodepicker.CountryCodePicker;
 
 import org.json.JSONException;
@@ -93,7 +88,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         imgDone = findViewById(R.id.imgDone);
         imgBack = findViewById(R.id.imgBack);
 
-        txtScreenTitle.setText(screenTitle);
+
         layoutOtp =findViewById(R.id.layoutOtp);
         layoutPassword =findViewById(R.id.layoutPassword);
         layoutConfirmPassword =findViewById(R.id.LayoutconfirmPassword);
@@ -105,6 +100,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         edConfirmPassword = findViewById(R.id.edConfirmPassword);
         forgetPasswordLayout = findViewById(R.id.forgetPasswordLayout);
         countCodePicker =  findViewById(R.id.countCodePicker);
+        txtScreenTitle.setText(screenTitle);
     }
 
     private void initClickListener() {

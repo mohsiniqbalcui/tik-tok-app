@@ -51,7 +51,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_above="@+id/btnPublish"
-
                         android:orientation="horizontal">
 
                         <Button
@@ -152,9 +151,7 @@
                         android:id="@+id/switch_allow_comment"
                         style="@style/SCBSwitch"
                         android:layout_width="wrap_content"
-
                         android:layout_height="wrap_content"
-
                         android:colorControlActivated="@color/green"
                         android:colorForeground="@color/colorGray"
                         android:thumbTint="@color/app_color_1" />
@@ -210,7 +207,6 @@
                 android:layout_marginEnd="@dimen/_5sdp"
                 android:layout_weight="1"
                 android:background="@drawable/app_button_round_blue"
-
                 android:text="Draft"
                 android:textSize="@dimen/_10sdp" />
 
@@ -225,10 +221,8 @@
 
         <Button
             android:id="@+id/btnPublish"
-
             style="@style/app_button"
             android:layout_height="@dimen/_40sdp"
-
             android:background="@drawable/app_button_round_green"
             android:text="PUBLISH" />
     </LinearLayout>

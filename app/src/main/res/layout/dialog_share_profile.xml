@@ -13,7 +13,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-
         <TextView
             style="@style/mediumTextStyle_semibold"
             android:layout_gravity="center"
@@ -126,7 +125,7 @@
 
         </LinearLayout>
         <Button
-            android:id="@+id/btnLogin"
+            android:id="@+id/btnCancel"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginStart="@dimen/_25sdp"

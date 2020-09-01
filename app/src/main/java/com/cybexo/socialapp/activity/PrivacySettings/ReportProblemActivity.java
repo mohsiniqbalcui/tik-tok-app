@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -84,7 +84,7 @@ public class ReportProblemActivity extends AppCompatActivity implements View.OnC
                 break;
                 case R.id.imgComplain:
                 Utils.showLoger("opening complain form");
-                    startActivity(new Intent(this, FillComplaintActivity.class));
+                    startActivity(new Intent(this, ComplaintActivity.class));
                 break;
             case R.id.view_already_registed:
                 Utils.showLoger("account already registed");

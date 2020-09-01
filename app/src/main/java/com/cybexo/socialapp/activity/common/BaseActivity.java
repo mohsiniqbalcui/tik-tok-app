@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.common;
 
 import android.os.Bundle;
 
@@ -24,6 +24,7 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     protected void showProgressDialog(boolean show) {
+        Utils.showLoger("showProgressDialog "+show);
         if (findViewById(R.id.progressBar) != null) {
             if (show){
                 findViewById(R.id.progressBar).setVisibility(View.VISIBLE);
@@ -43,9 +44,9 @@ public class BaseActivity extends AppCompatActivity {
         setTitle("");
     }
 
-
     protected void hideErrorMsg() {
         if (txtErrorMsg != null)
             txtErrorMsg.setVisibility(View.GONE);
     }
+
 }

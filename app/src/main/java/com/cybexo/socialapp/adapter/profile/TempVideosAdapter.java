@@ -1,6 +1,5 @@
 package com.cybexo.socialapp.adapter.profile;
 
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,11 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.UserVideoPlayActivity;
-import com.cybexo.socialapp.constants.AppURL;
-import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;
 
 import java.util.ArrayList;

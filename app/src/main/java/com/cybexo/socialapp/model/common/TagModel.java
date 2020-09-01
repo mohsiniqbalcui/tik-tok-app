@@ -1,6 +1,7 @@
 package com.cybexo.socialapp.model.common;
 
 public class TagModel {
+
     private Integer id;
     private String name;
 

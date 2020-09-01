@@ -12,8 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.OtherUserProfileActivity;
-import com.cybexo.socialapp.activity.UserVideoPlayActivity;
+import com.cybexo.socialapp.activity.videos.UserVideoPlayActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;

@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import android.widget.Button;
 import android.widget.LinearLayout;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -26,6 +27,7 @@ public class ProfileShareDialog extends Dialog implements View.OnClickListener {
     //  private FragmentActivity mActivity;
     RecyclerView shareuserprofile;
     LinearLayout layoutReport, layoutNotInterested, layoutSave, layoutDuet;
+    Button cancel;
     private String TAG = "ProfileShareDialogue ";
 
     public ProfileShareDialog(Context activity) {
@@ -47,7 +49,7 @@ public class ProfileShareDialog extends Dialog implements View.OnClickListener {
         layoutSave = findViewById(R.id.btnSave);
         layoutNotInterested = findViewById(R.id.btnNotInterested);
         shareuserprofile = findViewById(R.id.shareUserProfileRecyclerView);
-
+        cancel = findViewById(R.id.btnCancel);
         initClicklisteners();
         loadData();
     }
@@ -58,12 +60,16 @@ public class ProfileShareDialog extends Dialog implements View.OnClickListener {
         layoutDuet.setOnClickListener(this);
         layoutReport.setOnClickListener(this);
         shareuserprofile.setOnClickListener(this);
+        cancel.setOnClickListener(this);
     }
 
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.btnSave:
+                break;
+                case R.id.btnCancel:
+                    dismiss();
                 break;
             case R.id.btnDuet:
                 break;

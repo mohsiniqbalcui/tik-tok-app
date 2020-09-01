@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
 import android.content.Context;
 import android.content.Intent;
@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.adapter.TagsListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
@@ -147,6 +148,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         btnSaveInDraft.setOnClickListener(this);
         switch_allow_comment.setOnClickListener(this);
         layout_video_privicy.setOnClickListener(this);
+
         switch_duet_react.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 Utils.showLoger("switch_duet_react on");
@@ -287,7 +289,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     200, 200);
             imgThumb.setImageBitmap(bitmap);
             videoThumbpath = getRealPathFromURI(getImageUri(this, bitmap));
-
         }
     }
 
@@ -517,7 +518,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 Utils.showLoger("RequestBody " + builder);
                 Utils.showLoger("RequestBody " + builder.build().toString());
 
-                Request request = new Request.Builder().url(AppURL.UPLOAD_VIDEO).method("POST", body).addHeader("Authorization", "Bearer " + Utils.retrieveValuesFromSharedPreferences(PostVideoActivity.this, Constants.USERTOKEN)).build();
+                Request request = new Request.Builder().url(AppURL.UPLOAD_VIDEO).
+                        method("POST", body).addHeader("Authorization", "Bearer " + Utils.retrieveValuesFromSharedPreferences(PostVideoActivity.this, Constants.USERTOKEN)).build();
                 okhttp3.Response response = client.newCall(request).execute();
                 Utils.showLoger("response " + response.body());
 
@@ -539,7 +541,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             if (sResponse != null) {
                 try {
                     JSONObject jsonResponse = new JSONObject(sResponse);
-
                     String status = jsonResponse.getString("status");
                     String message = jsonResponse.getString("message");
                     if (status.equals("Success")) {

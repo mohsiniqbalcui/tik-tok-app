@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.auth.AuthActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -35,12 +34,14 @@ public class SplashActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+
         android_id = Utils.getDiviceId(this);
         logo = findViewById(R.id.logo);
         YoYo.with(Techniques.ZoomIn)
                 .duration(500)
                 .repeat(0)
                 .playOn(logo);
+
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -105,6 +106,7 @@ public class SplashActivity extends AppCompatActivity {
                     }
                 }
             });
+
             JSONObject object = new JSONObject();
             object.put("device_id", android_id);
             CommonApiHandler.commonResponse(SplashActivity.this, object, AppURL.CHECK_LOGIN, Request.Method.POST);

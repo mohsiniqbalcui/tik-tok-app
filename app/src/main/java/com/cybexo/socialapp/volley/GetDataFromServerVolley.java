@@ -46,7 +46,8 @@ public class GetDataFromServerVolley {
     }
 
     // for JSONObject
-    private void getData(final Context context, String url, JSONObject jsonObject, int method, ServerResponseListener responseListener) {
+    private void getData(final Context context, String url, JSONObject jsonObject, int method, ServerResponseListener responseListener)
+    {
         this.responseListener = responseListener;
         if (Utils.isNetworkAvailable(context)) {
             Utils.showToast(context, context.getString(R.string.error_msg_internet));
@@ -54,21 +55,22 @@ public class GetDataFromServerVolley {
             return;
         }
 
-
         RequestQueue queue = Volley.newRequestQueue(context);
-
         JsonObjectRequest req = new JsonObjectRequest(method, url, jsonObject,
-                response -> {
-                    try {
-                        Utils.showLoger(response.toString());
-                        isError = false;
-                        isTimeOutError = false;
-                        msg = "";
-                        thisResponse = response.toString();
-                        returnResponse();
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        try {
+                            Utils.showLoger(response.toString());
+                            isError = false;
+                            isTimeOutError = false;
+                            msg = "";
+                            thisResponse = response.toString();
+                            GetDataFromServerVolley.this.returnResponse();
 
-                    } catch (Exception e) {
-                        e.printStackTrace();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
                     }
                 }, error -> {
             isError = true;
@@ -104,10 +106,15 @@ public class GetDataFromServerVolley {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+
             responseListener.onResponse(isTimeOutError, isError, msg, thisResponse, volleyError);
             responseListener = null;
         }
     }
+
+
+
+
 //...........................................................................................................................//
 
     // for ContentValues
@@ -136,7 +143,7 @@ public class GetDataFromServerVolley {
             msg = "";
             thisResponse = response;
             returnResponse();
-        }, error -> {
+        }, (VolleyError error) -> {
             isError = true;
             isTimeOutError = true;
             volleyError = error;

@@ -1,10 +1,11 @@
-package com.cybexo.socialapp.activity;
+package com.cybexo.socialapp.activity.videos;
 
 import android.os.Bundle;
 
 import androidx.fragment.app.FragmentActivity;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;

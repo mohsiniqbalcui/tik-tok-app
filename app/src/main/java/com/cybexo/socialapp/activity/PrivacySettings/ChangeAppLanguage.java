@@ -1,31 +1,28 @@
-package com.cybexo.socialapp.activity;
-
-
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.View;
-import android.webkit.WebView;
-import android.widget.ImageView;
-import android.widget.TextView;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
 import androidx.annotation.Nullable;
-import androidx.fragment.app.FragmentActivity;
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.utils.Utils;
 
+public class ChangeAppLanguage extends AppCompatActivity implements View.OnClickListener {
 
-public class ManageMyAccountActivity extends BaseActivity implements View.OnClickListener {
 
     TextView titleText;
-    private String TAG = " ManageMyAccountActivity ";
-    String titleString = "My Account";
+    private String TAG = "Change Language";
+    String titleString = TAG;
     ImageView imgBack;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_manage_my_account);
+        setContentView(R.layout.activity_change_language);
         initUI();
     }
 
@@ -39,14 +36,14 @@ public class ManageMyAccountActivity extends BaseActivity implements View.OnClic
     private void initView() {
         Utils.showLoger(TAG);
         titleText = findViewById(R.id.txtPageTitle);
-        titleText.setText(titleString);
         imgBack =findViewById(R.id.imgBack);
+        titleText.setText(titleString);
     }
+
 
     private void initClicklisteners() {
         imgBack.setOnClickListener(this);
     }
-
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
@@ -57,4 +54,5 @@ public class ManageMyAccountActivity extends BaseActivity implements View.OnClic
 
         }
     }
+
 }

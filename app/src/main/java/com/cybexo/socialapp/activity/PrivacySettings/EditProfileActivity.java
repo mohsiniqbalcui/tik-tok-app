@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.activity.profileandsettings;
+package com.cybexo.socialapp.activity.PrivacySettings;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -20,7 +20,7 @@ import androidx.annotation.Nullable;
 import com.anilokcun.uwmediapicker.UwMediaPicker;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.activity.auth.ForgetPasswordActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;

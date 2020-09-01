@@ -15,6 +15,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.common.BaseActivity;
+import com.cybexo.socialapp.activity.PrivacySettings.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.chatkotline.AppConstants;
 import com.cybexo.socialapp.chatkotline.ChatActivity;

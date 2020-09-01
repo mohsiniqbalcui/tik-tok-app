@@ -363,4 +363,7 @@
     <style name="report_heading_text_view_style" parent="mediumTextStyle_medium">
         <item name="android:textColor">@color/text_blue</item>
     </style>
+    <style name="report_heading_text_view_style_bold" parent="mediumTextStyle_bold">
+        <item name="android:textColor">@color/text_blue</item>
+    </style>
 </resources>

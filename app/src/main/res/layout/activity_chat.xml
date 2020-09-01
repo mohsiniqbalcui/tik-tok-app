@@ -6,8 +6,11 @@
     android:layout_height="match_parent"
     android:background="#EEEEEE">
 
+    <include layout="@layout/top_bar_with_title"> </include>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view_messages"
+        android:layout_marginTop="@dimen/_35sdp"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@id/relativeLayout_message"
@@ -35,6 +38,7 @@
             android:layout_marginStart="8dp"
             android:tint="?attr/colorPrimaryDark"
             app:fabSize="mini"
+            android:backgroundTint="@color/app_color_1"
             app:srcCompat="@drawable/ic_image_black_24dp" />
 
         <com.google.android.material.textfield.TextInputEditText
@@ -46,6 +50,7 @@
             android:layout_toEndOf="@id/fab_send_image"
             android:background="@drawable/rect_oval_white"
             android:elevation="2dp"
+            android:textColor="@color/black"
             android:hint="Fire your message "
             android:paddingLeft="@dimen/_15sdp"
             android:paddingRight="@dimen/_35sdp"

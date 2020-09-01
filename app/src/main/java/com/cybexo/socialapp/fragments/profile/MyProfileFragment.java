@@ -19,10 +19,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
-import com.cybexo.socialapp.activity.PrivacySettingActivity;
+import com.cybexo.socialapp.activity.PrivacySettings.FollowersAndFollowingListActivity;
+import com.cybexo.socialapp.activity.PrivacySettings.PrivacySettingActivity;
 import com.cybexo.socialapp.activity.auth.AuthActivity;
-import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
+import com.cybexo.socialapp.activity.PrivacySettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
@@ -194,7 +194,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.layoutFollowers:
-
+                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID)).putExtra(Constants.ARG_PARAM2, true));
                 break;
             case R.id.findUser:
                 mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));

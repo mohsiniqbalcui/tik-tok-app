@@ -29,7 +29,6 @@ public class AppURL {
     public static final String CHECK_OTP = BASEURL + "user/check-otp";
     public static final String TAGS_LIST = BASEURL + "user/tag-list";
     public static final String CHECK_LOGIN = BASEURL + "user/login";
-
-
+    public static final String SUBMIT_FEEDBACK_COMPLAINTS = BASEURL + "user/app_feedback_complaints";
 
 }

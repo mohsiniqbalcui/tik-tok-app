@@ -15,16 +15,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.adapter.sound.ApiSoundListAdapter;
-import com.cybexo.socialapp.adapter.sound.MyPhoneSoundListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.MusicApiHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.interfaces.SpecificCategoryMusicListResponseListener;
 import com.cybexo.socialapp.model.common.AudioModel;
-import com.cybexo.socialapp.model.common.SpecificCategoryResponse;
 import com.cybexo.socialapp.utils.Utils;
 
 import org.json.JSONException;

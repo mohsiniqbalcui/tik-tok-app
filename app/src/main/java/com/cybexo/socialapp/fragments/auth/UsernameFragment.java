@@ -174,6 +174,7 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
                 imgDone.setEnabled(true);
                 edUsername.setEnabled(true);
                 imgBack.setEnabled(true);
+
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getData() != null) {
                         Utils.switchToFragmentUsingAnimation(mActivity,
@@ -183,7 +184,7 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
                     if (response.getMessage() != null) {
                         txtUserNameErrorMessage.setText(R.string.Username_already_registered);
                         txtUserNameErrorMessage.setTextColor(Utils.getColor(mActivity, R.color.red));
-                        Utils.showToast(mActivity, R.string.Error + response.getMessage());
+                        Utils.showToast(mActivity,   response.getMessage());
                     } else {
                         Utils.showToast(mActivity, R.string.Error + Constants.Connection_Error);
                     }
@@ -196,7 +197,6 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
             UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_USERNAME, object);
-
         } catch (JSONException e) {
             e.printStackTrace();
         }
