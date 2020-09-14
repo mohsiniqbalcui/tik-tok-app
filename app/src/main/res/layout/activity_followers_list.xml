@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/app_bg_white"
-    tools:context=".activity.FollowersAndFollowingListActivity">
+    tools:context=".activity.PrivacySettings.FollowersAndFollowingListActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -34,7 +34,7 @@
                 android:paddingEnd="@dimen/_15sdp"
                 android:paddingBottom="@dimen/_5sdp"
                 android:paddingStart="@dimen/_15sdp"
-                android:text="Following 118"
+                android:text="Following"
                 android:textAllCaps="true"
                 android:textSize="@dimen/_10sdp"
                 android:textColor="@color/colorBlack"
@@ -51,7 +51,7 @@
                 android:paddingTop="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_15sdp"
                 android:paddingBottom="@dimen/_5sdp"
-                android:text="Followers 10"
+                android:text="Followers"
                 android:textSize="@dimen/_10sdp"
                 android:textAllCaps="true"
                 android:textColor="@color/colorWhite" />
@@ -63,5 +63,5 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
     </LinearLayout>
-
+<include layout="@layout/progressbar_layout"/>
 </RelativeLayout>

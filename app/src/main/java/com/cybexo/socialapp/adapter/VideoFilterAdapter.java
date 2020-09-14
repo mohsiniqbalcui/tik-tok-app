@@ -43,12 +43,7 @@ public class VideoFilterAdapter extends RecyclerView.Adapter<VideoFilterAdapter.
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
-        holder.mView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                filterValueListener.onCommonSingleValueListener(position);
-            }
-        });
+        holder.mView.setOnClickListener(view -> filterValueListener.onCommonSingleValueListener(position));
 
         holder.effectImage.setImageResource(Utils.filterImageId(position));
         holder.effectName.setText("E2" +

@@ -21,10 +21,9 @@ import com.cybexo.socialapp.videoEditingModule.filter.FilterAdjuster;
 import com.cybexo.socialapp.videoEditingModule.filter.FilterType;
 import com.cybexo.socialapp.videoEditingModule.widget.MovieWrapperView;
 import com.cybexo.socialapp.videoEditingModule.widget.PlayerTimer;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.adapter.VideoFilterAdapter;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.interfaces.VideoFilterValueListener;
 import com.daasuu.gpuv.egl.filter.GlFilter;
 import com.daasuu.gpuv.player.GPUPlayerView;
 import com.google.android.exoplayer2.ExoPlayerFactory;
@@ -44,6 +43,7 @@ import java.io.File;
 import java.util.List;
 
 public class PlayerActivity extends BaseActivity implements FFMpegCallback, View.OnClickListener {
+    Button btn_Effect, btn_Video_BackgroundMusic, btn_Video_Trimer;
     private GPUPlayerView gpuPlayerView;
     private SimpleExoPlayer player;
     private SeekBar timeSeekBar;
@@ -51,7 +51,6 @@ public class PlayerActivity extends BaseActivity implements FFMpegCallback, View
     private PlayerTimer playerTimer;
     private GlFilter filter;
     private FilterAdjuster adjuster;
-    Button btn_Effect, btn_Video_BackgroundMusic, btn_Video_Trimer;
 
     String STREAM_URI_MP4_VOD;
 
@@ -147,14 +146,11 @@ public class PlayerActivity extends BaseActivity implements FFMpegCallback, View
     private void populateVideoFilterList() {
         RecyclerView filterRecyclerView = findViewById(R.id.filterRecyclerView);
         final List<FilterType> filterTypes = FilterType.createFilterList();
-        VideoFilterAdapter adapter = new VideoFilterAdapter(filterTypes, getApplicationContext(), new VideoFilterValueListener() {
-            @Override
-            public void onCommonSingleValueListener(int position) {
-                filter = FilterType.createGlFilter(filterTypes.get(position), getApplicationContext());
-                adjuster = FilterType.createFilterAdjuster(filterTypes.get(position));
-                findViewById(R.id.filterSeekBarLayout).setVisibility(adjuster != null ? View.VISIBLE : View.GONE);
-                gpuPlayerView.setGlFilter(filter);
-            }
+        VideoFilterAdapter adapter = new VideoFilterAdapter(filterTypes, getApplicationContext(), position -> {
+            filter = FilterType.createGlFilter(filterTypes.get(position), getApplicationContext());
+            adjuster = FilterType.createFilterAdjuster(filterTypes.get(position));
+            findViewById(R.id.filterSeekBarLayout).setVisibility(adjuster != null ? View.VISIBLE : View.GONE);
+            gpuPlayerView.setGlFilter(filter);
         });
         LinearLayoutManager horizontalLayoutManagaer
                 = new LinearLayoutManager(getApplicationContext(), LinearLayoutManager.HORIZONTAL, false);

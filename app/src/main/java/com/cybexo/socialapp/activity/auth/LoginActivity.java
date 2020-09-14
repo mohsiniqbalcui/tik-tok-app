@@ -15,11 +15,11 @@ import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -62,7 +62,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         forgetPassword = findViewById(R.id.forgetPassword);
         passwordHider = findViewById(R.id.password_hider);
         countCodePicker =  findViewById(R.id.countCodePicker);
-
     }
 
     private void initclickListeners() {
@@ -141,10 +140,11 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
 
     private void loginUser(String email_or_number, String pass, int i) {
         showProgressDialog(true);
+
         imgLogin.setEnabled(false);
         Utils.hideKeyboardFrom(LoginActivity.this);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -153,11 +153,15 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                         if (userResponse.getData() != null) {
                             Utils.showLoger("user id : " + userResponse.getData().getId());
-                            Utils.showLoger("user token : " + userResponse.getData().getId());
+                            Utils.showLoger("user token : " + userResponse.getToken());
+
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERID,
                                     userResponse.getData().getId().toString());
+                            Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERNAME,
+                                    userResponse.getData().getUsername());
                             Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
                                     userResponse.getToken());
+
                             if (Constants.IS_FROM_POST){
                                 finish();
                             }else {
@@ -177,12 +181,13 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
 
                 }
             });
+
             JSONObject object = new JSONObject();
             object.put("email", email_or_number);//TODO change email with number chang in api
             object.put("password", pass);
             object.put("device_id", Utils.getDiviceId(this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
+            UserApiHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -201,7 +206,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
             passwordHider.setVisibility(View.VISIBLE);
         } else {
             passwordHider.setVisibility(View.INVISIBLE);
-
         }
     }
 

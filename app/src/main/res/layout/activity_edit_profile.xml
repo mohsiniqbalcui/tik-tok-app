@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
 android:id="@+id/editProfileLayout"
     android:background="@color/app_bg_white"
-    tools:context=".activity.profileandsettings.EditProfileActivity">
+    tools:context=".activity.PrivacySettings.EditProfileActivity">
 
     <include
         android:id="@+id/topbar"

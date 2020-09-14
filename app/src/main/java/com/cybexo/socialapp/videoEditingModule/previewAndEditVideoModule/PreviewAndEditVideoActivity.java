@@ -1,7 +1,6 @@
 package com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule;
 
 import android.content.Intent;
-import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -14,12 +13,11 @@ import androidx.annotation.Nullable;
 
 import com.blackbox.ffmpeg.examples.callback.FFMpegCallback;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
-import com.cybexo.socialapp.activity.PostVideoActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
+import com.cybexo.socialapp.activity.PrivacySettings.PostVideoActivity;
 import com.cybexo.socialapp.activity.search.MyMusicActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.utils.Utils;
-import com.cybexo.socialapp.videoEditingModule.VideoSettingActivity;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.audioVideoMerge.AudioVideoMerger;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity;
@@ -71,12 +69,7 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
         videoView = findViewById(R.id.videoView);
         videoView.setVideoURI(Uri.parse(filePath));
         videoView.start();
-        videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-            @Override
-            public void onPrepared(MediaPlayer mp) {
-                mp.setLooping(true);
-            }
-        });
+        videoView.setOnPreparedListener(mp -> mp.setLooping(true));
     }
 
     @Override
