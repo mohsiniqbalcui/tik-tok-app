@@ -21,7 +21,7 @@ public class MusicApiHandler {
     private static MusicCategoryListResponseListener musicCategoryListResponseListener;
     private static SpecificCategoryMusicListResponseListener specificCategoryMusicListResponseListener;
     private static SoundMainCategoryResponseListener soundMainCategoryResponseListener;
-
+// api cal
     public static void MusicCategoryListData(final Context context, int method, String Url) {
         new GetDataFromServerVolley(context, Url, new JSONObject(), method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             MusicCategoryResponse response = null;
@@ -57,6 +57,7 @@ public class MusicApiHandler {
             specificCategoryMusicListResponseListener.onMusicCategoryListResponseListener(response);
         });
     }
+
     public static void soundMainCategoryData(final Context context, int method, String Url, JSONObject object) {
         new GetDataFromServerVolley(context, Url, object, method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             SoundMainCategoryResponse response = null;
@@ -75,6 +76,9 @@ public class MusicApiHandler {
         });
     }
 
+
+
+    // response interface
     public static void setSoundMainCategoryData(SoundMainCategoryResponseListener soundMainCategoryResponseListener) {
         MusicApiHandler.soundMainCategoryResponseListener = soundMainCategoryResponseListener;
     }
@@ -82,6 +86,7 @@ public class MusicApiHandler {
     public static void setMusicCategoryListData(MusicCategoryListResponseListener musicCategoryListResponseListener) {
         MusicApiHandler.musicCategoryListResponseListener = musicCategoryListResponseListener;
     }
+
     public static void setSpecificCategoryMusicListData(SpecificCategoryMusicListResponseListener specificCategoryMusicListResponseListener) {
         MusicApiHandler.specificCategoryMusicListResponseListener = specificCategoryMusicListResponseListener;
     }

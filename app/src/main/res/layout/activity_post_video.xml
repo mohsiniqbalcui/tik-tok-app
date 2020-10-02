@@ -37,7 +37,7 @@
 
                     <EditText
                         android:id="@+id/txtDescription"
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:lineSpacingExtra="2dp"
                         android:layout_width="match_parent"
                         android:layout_marginBottom="@dimen/_10sdp"
@@ -112,7 +112,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_weight="1"
                     android:text="Duet and React on this video?"
                     android:textColor="@color/colorBlack" />
@@ -132,7 +132,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_weight="1"
                     android:text="Comment on this video?"
                     android:textColor="@color/colorBlack" />
@@ -162,13 +162,13 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_weight="1"
                     android:text="@string/video_privicy_title"
                     android:textColor="@color/gray" />
 
                 <TextView
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:text="@string/Public"
                     android:textColor="@color/black" />
             </LinearLayout>

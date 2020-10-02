@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/app_bg_gradient"
+    android:background="@color/app_color_1"
     android:orientation="vertical"
     tools:context=".fragments.auth.EmailAndPhoneFragment">
 
@@ -24,8 +24,8 @@
 
             <TextView
                 android:id="@+id/btnPhone"
-                style="@style/smallTextStyle_regular"
-                android:background="@drawable/phone_inactive_round_bg"
+                style="@style/smallTextStyle_regular_text_white"
+                android:background="@drawable/left_round_white_bg"
                 android:paddingStart="@dimen/_15sdp"
                 android:paddingTop="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_15sdp"
@@ -36,8 +36,8 @@
 
             <TextView
                 android:id="@+id/btnEmail"
-                style="@style/smallTextStyle_regular"
-                android:background="@drawable/email_active_round_bg"
+                style="@style/smallTextStyle_regular_text_white"
+                android:background="@drawable/right_round_darker_bg"
                 android:paddingStart="@dimen/_15sdp"
                 android:paddingTop="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_15sdp"

@@ -54,7 +54,6 @@ public class GetDataFromServerVolley {
             return;
         }
 
-
         RequestQueue queue = Volley.newRequestQueue(context);
 
         JsonObjectRequest req = new JsonObjectRequest(method, url, jsonObject,
@@ -108,6 +107,10 @@ public class GetDataFromServerVolley {
             responseListener = null;
         }
     }
+
+
+
+
 //...........................................................................................................................//
 
     // for ContentValues
@@ -115,6 +118,7 @@ public class GetDataFromServerVolley {
         this.context = context;
         getData(context, url, contentValues, method, ServerResponseListener);
     }
+
     private void getData(final Context context, String url, final ContentValues contentValues, int method, ServerResponseListener ServerResponseListener) {
 
         Utils.showLoger(url);

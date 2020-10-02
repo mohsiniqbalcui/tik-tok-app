@@ -21,6 +21,7 @@
             android:orientation="vertical">
 
             <hb.xvideoplayer.MxVideoPlayerWidget
+                android:visibility="gone"
                 android:id="@+id/mpw_video_player"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_120sdp" />
@@ -87,7 +88,7 @@
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:text="@string/Following"
                             android:textColor="@color/colorBlack" />
 
@@ -107,7 +108,7 @@
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:text="@string/Follow"
                             android:textColor="@color/colorBlack" />
 
@@ -129,7 +130,7 @@
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:layout_height="wrap_content"
                             android:text="@string/Likes"
                             android:textColor="@color/colorBlack" />
@@ -175,7 +176,7 @@
 
                 <TextView
                     android:id="@+id/txtBio"
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_marginStart="@dimen/_30sdp"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_30sdp"

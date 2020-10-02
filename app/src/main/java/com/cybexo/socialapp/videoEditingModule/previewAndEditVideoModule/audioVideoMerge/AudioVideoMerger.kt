@@ -10,9 +10,7 @@ import com.github.hiteshsondhi88.libffmpeg.exceptions.FFmpegCommandAlreadyRunnin
 import java.io.File
 import java.io.IOException
 
-/**
- * Created by Umair_Adil on 19/09/2016.
- */
+
 
 class AudioVideoMerger public constructor(private val context: Context) {
 

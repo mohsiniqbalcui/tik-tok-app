@@ -46,7 +46,7 @@
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/Anyone_on_Exo_social"
                         android:textColor="@color/colorGray" />
@@ -68,7 +68,7 @@
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/Followers_on_Exo_social"
                         android:textColor="@color/colorGray" />
@@ -90,7 +90,7 @@
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/visible_to_me_only"
                         android:textColor="@color/colorGray" />

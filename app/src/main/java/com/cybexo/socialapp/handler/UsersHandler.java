@@ -13,8 +13,9 @@ import org.json.JSONObject;
 
 public class UsersHandler {
     private static UserResponseListener userResponseListener;
-
+// api call
     public static void UserProfile(final Context context, int method, String Url, JSONObject jsonObject) {
+
         new GetDataFromServerVolley(context, Url, jsonObject, method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             User.UserResponse userResponse = null;
             if (!isError && !isTimeOutError) {

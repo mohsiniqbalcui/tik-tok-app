@@ -7,7 +7,7 @@ public class AppURL {
     public static final String MEDIA_BASEURL = "https://cybexo.net/tiktok/storage/app/";//  live
     public static final String USER_REGISTER = BASEURL + "user/register";
     public static final String CHECK_USERNAME = BASEURL + "user/check-username";
-    public static final String SEND_EMAIL_FOR_OPT = BASEURL + "user/check-email";
+    public static final String CHECK_EAIL = BASEURL + "user/check-email";
     public static final String CHECK_PHONENUMBER = BASEURL + "user/check-phone";
     public static final String CHECK_OTP = BASEURL + "user/check-otp";
     public static final String CHECK_LOGIN = BASEURL + "user/login";
@@ -26,4 +26,13 @@ public class AppURL {
     public static final String LIKE_UNLIKE_VIDEO = BASEURL + "user/video-like-unlike";
     public static final String POST_COMMENT = BASEURL + "user/post-comment";
     public static final String POST_COMMENT_LIST = BASEURL + "user/list-comment";
+    public static final String SOCIAL_LOGIN = BASEURL + "user/check-username-social-login";
+    public static final String FORGET_PASSWORD_VIA_PHONE = BASEURL + "user/forget-password-phone";
+    public static final String FORGET_PASSWORD_VIA_EMAIL = BASEURL + "user/forget-password";
+    public static final String VERIFY_OTP_VIA_EMAIL = BASEURL + "user/verify-otp-forget-password-email";
+    public static final String VERIFY_OTP_VIA_NUMBER = BASEURL + "user/verify-otp-forget-password-phone";
+    public static final String RESET_PASSWORD_VIA_EAIL = BASEURL + "user/reset-password";
+    public static final String RESET_PASSWORD_VIA_NUMBER = BASEURL + "user/reset-password-phone";
+
+
 }

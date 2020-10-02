@@ -28,14 +28,14 @@
 
             <TextView
                 android:id="@+id/txtFollowing"
-                style="@style/smallTextStyle_regular"
+                style="@style/smallTextStyle_regular_text_white"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:text="Following" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_1sdp"
-                android:background="@drawable/app_bg_gradient" />
+                android:background="@color/app_bg_white" />
         </LinearLayout>
 
 
@@ -47,14 +47,14 @@
 
             <TextView
                 android:id="@+id/txtForYou"
-                style="@style/smallTextStyle_regular"
+                style="@style/smallTextStyle_regular_text_white"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:text="For You" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_2sdp"
-                android:background="@drawable/app_bg_gradient"
+                android:background="@color/app_bg_white"
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
