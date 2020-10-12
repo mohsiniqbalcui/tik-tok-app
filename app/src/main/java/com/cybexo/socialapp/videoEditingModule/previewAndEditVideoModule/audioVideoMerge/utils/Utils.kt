@@ -14,7 +14,7 @@ object Utils {
 
     val outputPath: String
         get() {
-            val path = Environment.getExternalStorageDirectory().toString() + File.separator + Constants.APP_FOLDER + File.separator
+            val path = Environment.getExternalStorageDirectory().toString() + File.separator + "ExoSocial Example"+ File.separator
 
             val folder = File(path)
             if (!folder.exists())

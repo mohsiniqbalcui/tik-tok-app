@@ -69,11 +69,8 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         initClickListeners();
         setPhoneButtonProperty();
 
-        logo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        logo.setOnClickListener(view -> {
 
-            }
         });
         Utils.showLoger("fejo2ijgo4jhigwhio");
     }

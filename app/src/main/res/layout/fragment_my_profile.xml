@@ -30,8 +30,6 @@
 
             <include layout="@layout/profile_detail_section_layout" />
 
-
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -64,7 +62,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Linked Video"
+                    android:text="Liked Video"
                     android:textColor="@color/colorWhite" />
 
                 <View

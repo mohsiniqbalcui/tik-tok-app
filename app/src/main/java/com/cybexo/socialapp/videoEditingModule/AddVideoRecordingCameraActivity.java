@@ -30,12 +30,7 @@ public class AddVideoRecordingCameraActivity extends BaseCameraActivity {
 
     private void intiUi() {
         checkPermission();
-        findViewById(R.id.btn_back).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        findViewById(R.id.btn_back).setOnClickListener(view -> finish());
     }
 
     private void checkPermission() {
