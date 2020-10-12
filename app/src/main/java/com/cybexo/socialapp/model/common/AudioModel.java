@@ -7,10 +7,9 @@ public class AudioModel {
     private String album_name;
     private String artist;
     private String path;
-    private String song_url;
     private String thumbnail_url;
-    private boolean isPlaySound = false;
-    private int is_favourite = 0;
+    private boolean isPlaySound=false;
+    private int is_favourite=0;
     int status;
 
     public String getName() {
@@ -91,14 +90,5 @@ public class AudioModel {
 
     public void setIs_favourite(int is_favourite) {
         this.is_favourite = is_favourite;
-
-    }
-
-    public String getSong_url() {
-        return song_url;
-    }
-
-    public void setSong_url(String song_url) {
-        this.song_url = song_url;
     }
 }

@@ -1,7 +1,6 @@
 package com.cybexo.socialapp.model.response;
 
 import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.common.AudioModel;
 
 import java.util.ArrayList;
 

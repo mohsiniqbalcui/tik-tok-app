@@ -15,7 +15,6 @@
         android:src="@drawable/ic_user_profile" />
 
     <TextView
-        android:id="@+id/userName"
         style="@style/tineTextStyle_regular"
         android:layout_marginTop="@dimen/_5sdp"
         android:layout_marginBottom="@dimen/_5sdp"

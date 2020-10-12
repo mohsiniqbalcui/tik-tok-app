@@ -45,7 +45,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     private String TAG = " EditProfileActivity ";
 
     String imageFilePath = "", videoFilePath = "";
-    CircleImageView userProfileImage;
+    CircleImageView userProfileImage,userProfileVideoThumb;
     RelativeLayout editProfileLayout;
     Uri userProfilefileUri;
     boolean isDataChange;
@@ -53,12 +53,12 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     ImageView imgBack;
     User user;
 
-    TextView txtDisplayName, txtEmail, txtBio,
+    TextView txtdDisplayName, txtEmail, txtBio,
             txtWebsite, txtInstagramLink, txtFacebookLink,
             txtChangePassword, txtLabelFacebook, txtLabelName,
             txtLabelEmail, txtLabelBio, txtLabelWeb, txtLabelInstagram,
             txtPageTitle, txtChangeProfileVideo,
-            txtChangeProfileImage;
+            txtChangeProfileImage,txtUserName;
     ;
 
     @Override
@@ -86,15 +86,17 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         txtEmail = findViewById(R.id.txtEmail);
         btnUpdate = findViewById(R.id.btnUpdate);
         txtWebsite = findViewById(R.id.txtWebsite);
+        txtUserName = findViewById(R.id.txtUserName);
         txtLabelName = findViewById(R.id.txtLabelName);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         txtLabelEmail = findViewById(R.id.txtLabelEmail);
-        txtDisplayName = findViewById(R.id.displayName);
+        txtdDisplayName = findViewById(R.id.displayName);
         txtFacebookLink = findViewById(R.id.txtFacebookLink);
         userProfileImage = findViewById(R.id.userProfileImage);
         txtInstagramLink = findViewById(R.id.txtInstagramLink);
         txtLabelFacebook = findViewById(R.id.txtLabelFacebook);
         txtChangePassword = findViewById(R.id.txtChangePassword);
+        userProfileVideoThumb = findViewById(R.id.userProfileVideoThumb);
         txtChangeProfileVideo = findViewById(R.id.txtChangeProfileVideo);
         txtChangeProfileImage = findViewById(R.id.txtChangeProfileImage);
 //        main_activity_gif_vie = findViewById(R.id.main_activity_gif_vie);
@@ -117,7 +119,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         txtLabelWeb.setOnClickListener(this);
         txtLabelName.setOnClickListener(this);
         txtLabelEmail.setOnClickListener(this);
-        txtDisplayName.setOnClickListener(this);
+        txtdDisplayName.setOnClickListener(this);
         txtFacebookLink.setOnClickListener(this);
         txtInstagramLink.setOnClickListener(this);
         userProfileImage.setOnClickListener(this);
@@ -133,7 +135,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
 ////            playProfileVideo(user.getCover_video());
 
         if (user.getName() != null)
-            txtDisplayName.setText(user.getName());
+            txtdDisplayName.setText(user.getName());
 
         if (user.getEmail() != null)
             txtEmail.setText(user.getEmail());
@@ -151,14 +153,19 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         if (user.getFacebook() != null)
             txtFacebookLink.setText(user.getFacebook());
 
-        if (userProfilefileUri == null) {
+
+        if (user.getUsername() != null)
+            txtUserName.setText(user.getUsername());
+
+
+            Utils.showLoger("userProfilefileUri : "+AppURL.STORAGE_BASEURL + user.getProfile_image());
             Glide
                     .with(this)
                     .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                     .centerCrop()
                     .placeholder(R.drawable.ic_user_profile_orange)
                     .into(userProfileImage);
-        }
+
 
     }
 
@@ -178,27 +185,27 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
             case R.id.txtBio:
             case R.id.txtLabelBio:
                 isDataChange = true;
-                showUpdateProfileDialog("bio", txtBio.getText().toString().trim(), "Enter your bio", "BIO");
+                showUpdateprofileDialog("bio", txtBio.getText().toString().trim(), "Enter your bio", "BIO");
                 break;
             case R.id.displayName:
             case R.id.txtLabelName:
                 isDataChange = true;
-                showUpdateProfileDialog("name", txtDisplayName.getText().toString().trim(), "Enter your name", "NAME");
+                showUpdateprofileDialog("name", txtdDisplayName.getText().toString().trim(), "Enter your name", "NAME");
                 break;
             case R.id.txtEmail:
             case R.id.txtLabelEmail:
                 isDataChange = true;
-                showUpdateProfileDialog("email", txtEmail.getText().toString().trim(), "Enter your email", "Email");
+                showUpdateprofileDialog("email", txtEmail.getText().toString().trim(), "Enter your email", "Email");
                 break;
             case R.id.txtFacebookLink:
             case R.id.txtLabelFacebook:
                 isDataChange = true;
-                showUpdateProfileDialog("facebook", txtFacebookLink.getText().toString().trim(), "Enter your facebook link", "Facebook Link");
+                showUpdateprofileDialog("facebook", txtFacebookLink.getText().toString().trim(), "Enter your facebook link", "Facebook Link");
                 break;
             case R.id.txtInstagramLink:
             case R.id.txtLabelInstagram:
                 isDataChange = true;
-                showUpdateProfileDialog("Instagram", txtInstagramLink.getText().toString().trim(), "Enter your Instagram link", "Instagram Link");
+                showUpdateprofileDialog("Instagram", txtInstagramLink.getText().toString().trim(), "Enter your Instagram link", "Instagram Link");
                 break;
             case R.id.txtChangePassword:
                 FirebaseAuth.getInstance().signOut();
@@ -209,7 +216,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
             case R.id.txtWebsite:
             case R.id.txtLabelWeb:
                 isDataChange = true;
-                showUpdateProfileDialog("web", txtWebsite.getText().toString().trim(), "Enter your web site link ", "WEB SITE");
+                showUpdateprofileDialog("web", txtWebsite.getText().toString().trim(), "Enter your web site link ", "WEB SITE");
                 break;
             case R.id.imgBack:
                 finish();
@@ -225,7 +232,20 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         }
     }
 
-    private void showUpdateProfileDialog(final String key, final String value, String title, String label) {
+    private void test() {
+        EditProfileDialog editProfileDialog = new EditProfileDialog(this, "", "", "", "", new CommonTwoValueListener() {
+            @Override
+            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
+
+            }
+
+
+        });
+
+
+    }
+
+    private void showUpdateprofileDialog(final String key, final String value, String title, String label) {
 
 
         EditProfileDialog editProfileDialog = new EditProfileDialog(this, key, value, title, label, new CommonTwoValueListener() {
@@ -236,7 +256,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
 
                 switch (key) {
                     case "name":
-                        txtDisplayName.setText(value);
+                        txtdDisplayName.setText(value);
                         break;
                     case "email":
                         txtEmail.setText(value);
@@ -335,7 +355,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-//            showProgressDialog(true);
+            showProgressDialog(true);
 
         }
 
@@ -360,7 +380,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
                 builder.addFormDataPart("user_id", "19");
                 builder.addFormDataPart("email", txtEmail.getText().toString());
                 builder.addFormDataPart("description", txtBio.getText().toString());
-                builder.addFormDataPart("name", txtDisplayName.getText().toString());
+                builder.addFormDataPart("name", txtdDisplayName.getText().toString());
                 builder.addFormDataPart("website", txtWebsite.getText().toString());
                 builder.addFormDataPart("facebook", txtFacebookLink.getText().toString());
                 builder.addFormDataPart("instagram", txtInstagramLink.getText().toString());
@@ -393,10 +413,15 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
 
         @Override
         protected void onPostExecute(String sResponse) {
+            showProgressDialog(false);
             Utils.enableDisableView(editProfileLayout, true);
             Utils.showToast(EditProfileActivity.this, "Updated successfully ");
             finish();
 
+//            if (sResponse != null) {
+//                Constants.IS_UPDATE = true;
+//                finish();
+//            }
         }
     }
 

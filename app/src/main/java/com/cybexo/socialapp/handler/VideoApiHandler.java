@@ -18,7 +18,7 @@ public class VideoApiHandler {
     private static VideoCommentsResponseListener videoCommentsResponseListener;
 
     public static void videoListData(final Context context, int method, String Url, JSONObject jsonObject) {
-        new GetDataFromServerVolley(context, Url, jsonObject, method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
+        new GetDataFromServerVolley(context, Url, new JSONObject(), method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             VideoListResponse response = null;
             if (!isError && !isTimeOutError) {
                 response = VolleyUtils.getVideoListResponse(thisResponse);

@@ -71,7 +71,12 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
         videoView = findViewById(R.id.videoView);
         videoView.setVideoURI(Uri.parse(filePath));
         videoView.start();
-        videoView.setOnPreparedListener(mp -> mp.setLooping(true));
+        videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+            @Override
+            public void onPrepared(MediaPlayer mp) {
+                mp.setLooping(true);
+            }
+        });
     }
 
     @Override

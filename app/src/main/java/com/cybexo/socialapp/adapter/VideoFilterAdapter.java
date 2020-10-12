@@ -4,14 +4,12 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.filter.FilterType;
 import com.cybexo.socialapp.interfaces.VideoFilterValueListener;
 
@@ -43,11 +41,13 @@ public class VideoFilterAdapter extends RecyclerView.Adapter<VideoFilterAdapter.
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
-        holder.mView.setOnClickListener(view -> filterValueListener.onCommonSingleValueListener(position));
-
-        holder.effectImage.setImageResource(Utils.filterImageId(position));
-        holder.effectName.setText("E2" +
-                " "+position);
+        holder.mView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                filterValueListener.onCommonSingleValueListener(position);
+            }
+        });
+        holder.effectName.setText("E "+position);
 
     }
 
@@ -60,7 +60,7 @@ public class VideoFilterAdapter extends RecyclerView.Adapter<VideoFilterAdapter.
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        ImageView effectImage;
+        CircleImageView effectImage;
         TextView effectName;
         View mView;
 

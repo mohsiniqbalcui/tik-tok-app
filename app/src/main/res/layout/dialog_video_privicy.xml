@@ -46,7 +46,7 @@
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/Anyone_on_Exo_social"
                         android:textColor="@color/colorGray" />
@@ -68,7 +68,7 @@
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/Followers_on_Exo_social"
                         android:textColor="@color/colorGray" />
@@ -90,7 +90,7 @@
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/visible_to_me_only"
                         android:textColor="@color/colorGray" />
@@ -107,23 +107,23 @@
                 android:weightSum="3">
 
                 <RadioButton
-                    android:tag="public"
+                    android:tag="one"
                     android:checked="true"
                     android:id="@+id/radio_public"
-                    android:layout_width="@dimen/_16sdp"
-                    android:layout_height="@dimen/_16sdp"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:background="@drawable/radio_button_bg"
                     android:button="@null" />
 
                 <RadioButton
-                    android:tag="friends"
+                    android:tag="two"
                     android:id="@+id/radio_friends"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginTop="@dimen/_20sdp"
                     android:background="@drawable/radio_button_bg"
                     android:button="@null" />
 
@@ -133,7 +133,7 @@
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginTop="@dimen/_20sdp"
                     android:background="@drawable/radio_button_bg"
                     android:button="@null" />
             </RadioGroup>

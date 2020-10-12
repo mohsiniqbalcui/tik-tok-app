@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/colorWhite">
 
     <include
@@ -9,10 +10,10 @@
         layout="@layout/top_bar_with_title" />
 
     <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:layout_above="@+id/btnLayout"
-        android:layout_below="@+id/topBar">
+        android:layout_below="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -36,12 +37,12 @@
 
                     <EditText
                         android:id="@+id/txtDescription"
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
+                        android:lineSpacingExtra="2dp"
                         android:layout_width="match_parent"
                         android:layout_marginBottom="@dimen/_10sdp"
                         android:background="@drawable/app_edit_gray_border_round_transparent"
                         android:hint="@string/video_Discription"
-                        android:lineSpacingExtra="2dp"
                         android:minHeight="@dimen/_80sdp"
                         android:padding="@dimen/_5sdp"
                         android:textColor="@color/colorBlack"
@@ -95,149 +96,130 @@
                         android:layout_height="@dimen/_15sdp"
                         android:layout_alignParentBottom="true"
                         android:background="@color/app_color_6"
-                        android:gravity="center"
                         android:text="Change Cover"
-                        android:textColor="@color/colorWhite"
-                        android:textSize="@dimen/_10sdp" />
+                        android:gravity="center"
+                        android:textSize="@dimen/_10sdp"
+                        android:textColor="@color/colorWhite" />
                 </RelativeLayout>
 
             </LinearLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone" />
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:layout_weight="1"
+                    android:text="Duet and React on this video?"
+                    android:textColor="@color/colorBlack" />
+
+                <Switch
+                    style="@style/SCBSwitch"
+                    android:id="@+id/switch_duet_react"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/videoPostPrivacyLayout"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
+                android:layout_height="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:layout_marginTop="@dimen/_20sdp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                <TextView
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:layout_weight="1"
+                    android:text="Comment on this video?"
+                    android:textColor="@color/colorBlack" />
 
-                    <TextView
-                        style="@style/smallTextStyle_regular"
-                        android:layout_weight="1"
-                        android:text="Duet and React on this video?"
-                        android:textColor="@color/colorBlack" />
+                <Switch
+                    style="@style/SCBSwitch"
+                    android:thumbTint="@color/app_color_1"
+                    android:colorForeground="@color/colorGray"
 
-                    <Switch
-                        android:id="@+id/switch_duet_react"
-                        style="@style/SCBSwitch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
+                    android:colorControlActivated="@color/green"
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_30sdp"
-                    android:layout_marginTop="@dimen/_5sdp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        style="@style/smallTextStyle_regular"
-                        android:layout_weight="1"
-                        android:text="Comment on this video?"
-                        android:textColor="@color/colorBlack" />
-
-                    <Switch
-                        android:id="@+id/switch_allow_comment"
-                        style="@style/SCBSwitch"
-                        android:layout_width="wrap_content"
-
-                        android:layout_height="wrap_content"
-
-                        android:colorControlActivated="@color/green"
-                        android:colorForeground="@color/colorGray"
-                        android:thumbTint="@color/app_color_1" />
-                </LinearLayout>
-
-
-                <LinearLayout
-                    android:id="@+id/layout_video_privicy"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_35sdp"
-                    android:layout_marginTop="@dimen/_10sdp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:visibility="gone">
-
-                    <TextView
-                        style="@style/smallTextStyle_regular"
-                        android:layout_weight="1"
-                        android:text="@string/video_privicy_title"
-                        android:textColor="@color/gray" />
-
-                    <TextView
-                        style="@style/smallTextStyle_regular"
-                        android:text="@string/Public"
-                        android:textColor="@color/black" />
-                </LinearLayout>
-
-                <include layout="@layout/dialog_video_privicy" />
+                    android:id="@+id/switch_allow_comment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
             </LinearLayout>
+
+
+
+
+            <LinearLayout
+                android:visibility="gone"
+                android:id="@+id/layout_video_privicy"
+                android:layout_width="match_parent"
+                android:gravity="center_vertical"
+                android:layout_height="@dimen/_35sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:layout_weight="1"
+                    android:text="@string/video_privicy_title"
+                    android:textColor="@color/gray" />
+
+                <TextView
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:text="@string/Public"
+                    android:textColor="@color/black" />
+            </LinearLayout>
+
+            <include layout="@layout/dialog_video_privicy" />
+
         </LinearLayout>
     </ScrollView>
 
-
     <LinearLayout
-        android:id="@+id/bottom_button_layout"
+        android:id="@+id/btnLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:orientation="vertical">
+        android:layout_above="@+id/btnPublish"
+        android:layout_margin="@dimen/_16sdp"
 
-        <LinearLayout
-            android:id="@+id/btnLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/btnPublish"
-            android:layout_margin="@dimen/_16sdp"
-
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btnSaveInDraft"
-                style="@style/app_button"
-                android:layout_marginEnd="@dimen/_5sdp"
-                android:layout_weight="1"
-                android:background="@drawable/app_button_round_blue"
-
-                android:text="Draft"
-                android:textSize="@dimen/_10sdp" />
-
-            <Button
-                android:id="@+id/btnSaveInPhone"
-                style="@style/app_button"
-                android:layout_marginEnd="@dimen/_5sdp"
-                android:layout_weight="1"
-                android:background="@drawable/app_button_round_red"
-                android:text="Save" />
-        </LinearLayout>
+        android:orientation="horizontal">
 
         <Button
-            android:id="@+id/btnPublish"
-
+            android:id="@+id/btnSaveInDraft"
             style="@style/app_button"
-            android:layout_height="@dimen/_40sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_weight="1"
+            android:background="@drawable/app_button_round_blue"
 
-            android:background="@drawable/app_button_round_green"
-            android:text="PUBLISH" />
+            android:text="Draft"
+            android:textSize="@dimen/_10sdp" />
+
+        <Button
+            android:id="@+id/btnSaveInPhone"
+            style="@style/app_button"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:layout_weight="1"
+            android:background="@drawable/app_button_round_red"
+            android:text="Save" />
     </LinearLayout>
 
+    <Button
+        android:id="@+id/btnPublish"
+
+        style="@style/app_button"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/app_button_round_green"
+        android:text="PUBLISH" />
     <ProgressBar
-        android:id="@+id/progressBar1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:visibility="gone" />
+        android:visibility="gone"
+        android:id="@+id/progressBar1"
+        />
 
 </RelativeLayout>

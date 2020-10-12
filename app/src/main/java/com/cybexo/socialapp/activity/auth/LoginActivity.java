@@ -3,13 +3,16 @@ package com.cybexo.socialapp.activity.auth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.PhoneNumberUtils;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,25 +22,37 @@ import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UserApiHandler;
+import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
+import com.daimajia.androidanimations.library.Techniques;
+import com.daimajia.androidanimations.library.YoYo;
 import com.rilixtech.widget.countrycodepicker.CountryCodePicker;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public class LoginActivity extends BaseActivity implements View.OnClickListener, View.OnFocusChangeListener {
+    TextView forgetPassword, btnPhone, btnEmail, screenTitle, btnUserName;
+    LinearLayout layoutEmail, layoutPhoneNumber, layoutUserName;
+    EditText edPhone, edEmail, edUSerName;
     private String TAG = " LoginActivity ";
-    TextView forgetPassword;
-    EditText edPassword;
-    ImageView imgLogin;
-    EditText edPhone;
     CountryCodePicker countCodePicker;
     String countrycode = "+92";
-    String phoneNum = "";
+    private boolean isEmail;
     CheckBox passwordHider;
+    EditText edPassword;
+    String phoneNum = "";
+    int login_type = 1;
+    ImageView logo;
+    Button btnLogin;
+
+// login_type option
+    // 0 userName
+    // 1 phone
+    // 2 email
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,56 +66,124 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         Utils.showLoger(TAG);
         initView();
         txtForgetPasswordProperty();
-        initclickListeners();
-    }
+        initClickListeners();
+        setPhoneButtonProperty();
 
+        logo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+        Utils.showLoger("fejo2ijgo4jhigwhio");
+    }
 
     private void initView() {
-        imgLogin = findViewById(R.id.imgLogin);
-        edPassword = findViewById(R.id.edPassword);
+        logo = findViewById(R.id.logo);
         edPhone = findViewById(R.id.edPhone);
-        forgetPassword = findViewById(R.id.forgetPassword);
+        btnEmail = findViewById(R.id.btnEmail);
+        btnPhone = findViewById(R.id.btnPhone);
+        btnLogin = findViewById(R.id.btnLogin);
+        edEmail = findViewById(R.id.edEmail);
+        edUSerName = findViewById(R.id.edUSerName);
+        edPassword = findViewById(R.id.edPassword);
+        btnUserName = findViewById(R.id.btnUserName);
+        screenTitle = findViewById(R.id.screenTitle);
+        layoutEmail = findViewById(R.id.layoutEmail);
         passwordHider = findViewById(R.id.password_hider);
-        countCodePicker =  findViewById(R.id.countCodePicker);
-
+        forgetPassword = findViewById(R.id.forgetPassword);
+        layoutUserName = findViewById(R.id.layoutUserName);
+        countCodePicker = findViewById(R.id.countCodePicker);
+        layoutPhoneNumber = findViewById(R.id.layoutPhoneNumber);
+        YoYo.with(Techniques.ZoomIn)
+                .duration(800)
+                .repeat(0)
+                .playOn(logo);
     }
 
-    private void initclickListeners() {
+    private void initClickListeners() {
+        btnEmail.setOnClickListener(this);
+        btnPhone.setOnClickListener(this);
+        btnLogin.setOnClickListener(this);
+        screenTitle.setOnClickListener(this);
+        btnUserName.setOnClickListener(this);
         forgetPassword.setOnClickListener(this);
-        imgLogin.setOnClickListener(this);
+        screenTitle.setText("");
+
         countCodePicker.setOnCountryChangeListener(selectedCountry -> {
-            Toast.makeText(getApplicationContext(), "Updated " + selectedCountry.getPhoneCode(), Toast.LENGTH_SHORT).show();
             Utils.showLoger("countCodePicker : " + selectedCountry.getPhoneCode());
             countrycode = "+" + selectedCountry.getPhoneCode();
-
         });
 
-        passwordHider.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+        passwordHider.setOnCheckedChangeListener((compoundButton, checked) -> {
 
-                if (checked) {
-                    edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                    passwordHider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
-                } else {
-                    edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
-                    passwordHider.setBackgroundResource(R.drawable.ic_visibility_off_white);
-                }
+            if (checked) {
+                edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                passwordHider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
+            } else {
+                edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
+                passwordHider.setBackgroundResource(R.drawable.ic_visibility_off_white);
             }
         });
 
         edPassword.setOnFocusChangeListener(this::onFocusChange);
+
+        edPassword.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (login_type == 2) {
+                    if ((edPassword.getText().toString().trim().length() > 5) && Utils.isValidEmail(edEmail)) {
+                        btnLogin.setBackgroundResource(R.drawable.app_button_round_blue);
+                    } else {
+                        btnLogin.setBackgroundResource(R.drawable.app_button_round_disable);
+                    }
+                }
+                    else if (login_type == 1) {
+                    if ((edPassword.getText().toString().trim().length() > 5) && (edPhone.getText().toString().length() > 9)) {
+                        btnLogin.setBackgroundResource(R.drawable.app_button_round_blue);
+                    } else {
+                        btnLogin.setBackgroundResource(R.drawable.app_button_round_disable);
+                    }
+                } else  {
+                    if ((edPassword.getText().toString().trim().length() > 5) && (edUSerName.getText().toString().length() >2 )) {
+                        btnLogin.setBackgroundResource(R.drawable.app_button_round_blue);
+                    } else {
+                        btnLogin.setBackgroundResource(R.drawable.app_button_round_disable);
+                    }
+                }
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+
+            }
+        });
     }
 
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.forgetPassword:
+                forgetPassword.setEnabled(false);
                 Intent intent = new Intent(this, ForgetPasswordActivity.class);
                 intent.putExtra(Constants.ARG_PARAM1, "Forget Password");
                 startActivity(intent);
                 break;
-            case R.id.imgLogin:
+            case R.id.btnUserName:
+                setUserNameButtonProperty();
+                break;
+            case R.id.btnPhone:
+                setPhoneButtonProperty();
+                break;
+            case R.id.btnEmail:
+                setEmailButtonProperty();
+                break;
+            case R.id.btnLogin:
                 phoneNum = countrycode + edPhone.getText().toString().trim();
                 Utils.showLoger(TAG + "phoneNum  " + phoneNum);
                 checkData();
@@ -109,84 +192,101 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     }
 
     private void checkData() {
-        Utils.showLoger("checkData");
+        Utils.showLoger("checkData  ");
         int PhoneLength = edPhone.getText().toString().length();
-        int passwordlength = edPassword.getText().toString().length();
+        int passwordLength = edPassword.getText().toString().length();
+        if (login_type == 2) {// 2 for email
+            Utils.showLoger(" login_type " + login_type);
+            if (!Utils.isValidEmail(edEmail)) {
+                Utils.showToast(getApplicationContext(), "Invalid Email ");
+                return;
+            }
+            loginUser(edEmail.getText().toString(), edPassword.getText().toString().trim(), 2);
+        } else if (login_type == 1) { // 1 for number
+            if (edPhone.getText().toString().isEmpty()) {
+                Toast.makeText(this, "Enter Phone Number ", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (PhoneLength > 12 || PhoneLength < 10) {
+                Utils.showToast(getApplicationContext(), "Invalid Phone Number");
+                return;
+            }
+            if (passwordLength < 5) {
+                btnLogin.setBackgroundResource(R.drawable.app_button_round_blue);
+                btnLogin.setTextColor(Utils.getColor(LoginActivity.this, R.color.text_white));
+                Utils.showToast(getApplicationContext(), "Password must be minimum 6 character");
+                return;
+            }
+            if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
+                loginUser(phoneNum, edPassword.getText().toString().trim(), 1);
+            } else {
+                Utils.showToast(getApplicationContext(), "Not valid Phone Number Formate ");
+            }
 
-        if (edPhone.getText().toString().isEmpty()) {
-            Toast.makeText(this, "Enter phone number ", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (PhoneLength > 12 || PhoneLength < 10) {
-            Utils.showToast(getApplicationContext(), "Invalid phone number");
-            return;
-        }
-        if (passwordlength > 5 && PhoneLength > 10) {
-            imgLogin.setImageResource(R.drawable.ic_tick_green);
-        }
-        if (edPassword.getText().toString().isEmpty()) {
-            Utils.showToast(getApplicationContext(), "Please enter Password");
-            return;
-        }
-        if (passwordlength > 20) {
-            return;
-        }
-        if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
-            loginUser(phoneNum, edPassword.getText().toString().trim(), 2);
         } else {
-            Utils.showToast(getApplicationContext(), "Not valid formate");
+            if (edUSerName.getText().toString().isEmpty()) {
+                Toast.makeText(this, "Enter User Name ", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (edUSerName.getText().toString().length() < 3) {
+                Utils.showToast(getApplicationContext(), LoginActivity.this.getString(R.string.username_too_small));
+                return;
+            }
+            if (passwordLength < 5) {
+                btnLogin.setBackgroundResource(R.drawable.app_button_round_blue);
+                btnLogin.setTextColor(Utils.getColor(LoginActivity.this, R.color.text_white));
+                Utils.showToast(getApplicationContext(), "Password must be minimum 6 character");
+                return;
+            }
+            loginUser(edUSerName.getText().toString(), edPassword.getText().toString().trim(), 0);
+
         }
 
     }
 
-    private void loginUser(String email_or_number, String pass, int i) {
+    private void loginUser(String key, String pass, int type) {
         showProgressDialog(true);
-        imgLogin.setEnabled(false);
+        btnLogin.setEnabled(false);
         Utils.hideKeyboardFrom(LoginActivity.this);
         try {
-            UserApiHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    imgLogin.setEnabled(true);
+            UsersHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                btnLogin.setEnabled(true);
 
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        if (userResponse.getData() != null) {
-                            Utils.showLoger("user id : " + userResponse.getData().getId());
-                            Utils.showLoger("user token : " + userResponse.getToken());
-
-                            Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERID,
-                                    userResponse.getData().getId().toString());
-                            Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERNAME,
-                                    userResponse.getData().getUsername());
-                            Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
-                                    userResponse.getToken());
-
-                            if (Constants.IS_FROM_POST){
-                                finish();
-                            }else {
-                                startActivity(new Intent(LoginActivity.this, HomeActivity.class));
-                                finish();
-                            }
-
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (userResponse.getData() != null) {
+                        if (userResponse.getData().getStatus()==0){
+                            Utils.showToast(LoginActivity.this,"Your account have been disable ");
+                            return;
                         }
-                    } else {
-                        if (userResponse.getMessage() != null) {
-                            Utils.showToast(LoginActivity.this, "Error " + userResponse.getMessage());
-                        } else {
-                            Utils.showToast(LoginActivity.this, "Error " + Constants.Connection_Error);
-                        }
+                        Utils.showLoger("user id : " + userResponse.getData().getId());
+                        Utils.showLoger("user token : " + userResponse.getData().getId());
+                        Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERID,
+                                userResponse.getData().getId().toString());
+                        Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
+                                userResponse.getToken());
+                        startActivity(new Intent(LoginActivity.this, HomeActivity.class));
+                        finish();
                     }
-
-
+                } else {
+                    if (userResponse.getMessage() != null) {
+                        Utils.showToast(LoginActivity.this,  userResponse.getMessage());
+                    } else {
+                        Utils.showToast(LoginActivity.this,  Constants.Connection_Error);
+                    }
                 }
+
+
             });
+
             JSONObject object = new JSONObject();
-            object.put("email", email_or_number);//TODO change email with number chang in api
+            object.put("key", key);// may be username , email , or phoneNumber
             object.put("password", pass);
             object.put("device_id", Utils.getDiviceId(this));
+            object.put("login_type", login_type);
             object.put("device_type", 1);
-            UserApiHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
+
+            UsersHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -195,8 +295,14 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     }
 
     private void txtForgetPasswordProperty() {
-        String html = "forget password? <span style='color:#0088FF;'>get help signing in </span>";
+        String html = "Forget Password? <span style='color:#0088FF;'>Get Help Sign in </span>";
         Utils.showHtmlInTextVIew(forgetPassword, html);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        forgetPassword.setEnabled(true);
     }
 
     @Override
@@ -219,4 +325,59 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
 
         }
     }
+
+    private void setPhoneButtonProperty() {
+        login_type = 1;
+        isEmail = false;
+        btnPhone.setBackgroundResource(R.drawable.left_round__darker_bg);
+        btnEmail.setBackgroundResource(R.drawable.email_inactive_round_bg);
+        btnPhone.setTextColor(Utils.getColor(this, R.color.colorWhite));
+        btnEmail.setTextColor(Utils.getColor(this, R.color.text_darker));
+        btnUserName.setBackgroundColor(Utils.getColor(LoginActivity.this, R.color.colorWhite));
+        btnUserName.setTextColor(Utils.getColor(this, R.color.text_darker));
+        layoutPhoneNumber.setVisibility(View.VISIBLE);
+        layoutUserName.setVisibility(View.GONE);
+        layoutEmail.setVisibility(View.GONE);
+        screenTitle.setText("Enter your phone number");
+//        edPhone.setText("");
+//        edEmail.setText("");
+
+
+    }
+
+    private void setEmailButtonProperty() {
+        login_type = 2;
+        isEmail = true;
+        btnEmail.setBackgroundResource(R.drawable.right_round_darker_bg);
+        btnPhone.setBackgroundResource(R.drawable.left_round_white_bg);
+        btnUserName.setBackgroundColor(Utils.getColor(LoginActivity.this, R.color.colorWhite));
+        btnUserName.setTextColor(Utils.getColor(this, R.color.text_darker));
+        btnEmail.setTextColor(Utils.getColor(this, R.color.colorWhite));
+        btnPhone.setTextColor(Utils.getColor(this, R.color.text_darker));
+        layoutPhoneNumber.setVisibility(View.GONE);
+        layoutUserName.setVisibility(View.GONE);
+        layoutEmail.setVisibility(View.VISIBLE);
+        screenTitle.setText("Enter your email address");
+//        edPhone.setText("");
+//        edEmail.setText("");
+
+
+    }
+
+    private void setUserNameButtonProperty() {
+        login_type = 0;
+        isEmail = false;
+        btnEmail.setBackgroundResource(R.drawable.right_rounded_white_bg);
+        btnPhone.setBackgroundResource(R.drawable.left_round_white_bg);
+        btnUserName.setBackgroundColor(Utils.getColor(LoginActivity.this, R.color.text_darker));
+        btnUserName.setTextColor(Utils.getColor(this, R.color.colorWhite));
+        btnEmail.setTextColor(Utils.getColor(this, R.color.text_darker));
+        btnPhone.setTextColor(Utils.getColor(this, R.color.text_darker));
+        layoutUserName.setVisibility(View.VISIBLE);
+        layoutPhoneNumber.setVisibility(View.GONE);
+        layoutEmail.setVisibility(View.GONE);
+        screenTitle.setText("Enter your email address");
+    }
+
+
 }

@@ -12,13 +12,13 @@
         android:id="@+id/imgVideoThumb"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_135sdp"
-        android:background="@drawable/ic_video"
+        android:background="@color/colorBlack"
         android:visibility="gone" />
 
     <TextView
         android:id="@+id/moreContentView"
         android:background="@drawable/spinner_round_bg"
-        style="@style/smallTextStyle_regular"
+        style="@style/smallTextStyle_regular_text_white"
         android:layout_width="@dimen/_90sdp"
         android:layout_height="match_parent"
         android:gravity="center"

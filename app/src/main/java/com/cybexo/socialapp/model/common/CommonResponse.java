@@ -1,6 +1,8 @@
 package com.cybexo.socialapp.model.common;
 
 
+import com.cybexo.socialapp.model.user.User;
+
 public class CommonResponse {
     private String status;
     private String message;

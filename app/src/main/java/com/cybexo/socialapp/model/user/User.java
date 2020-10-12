@@ -1,10 +1,6 @@
 package com.cybexo.socialapp.model.user;
 
-import com.cybexo.socialapp.model.common.VideoModel;
-
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
 
 public class User implements Serializable {
     private Integer id;
@@ -18,7 +14,7 @@ public class User implements Serializable {
     private String date_of_birth;
     private String OTP;
     private Integer is_verified;
-    private Integer is_follow;
+    private Integer status;
     private Integer is_registered;
     private String device_id;
     private Integer device_type;
@@ -31,22 +27,13 @@ public class User implements Serializable {
     private Integer following_count;
     private Integer followers_count;
     private Integer likes_count;
-    private ArrayList<VideoModel> videos;
 
-    public Integer getIs_follow() {
-        return is_follow;
+    public Integer getStatus() {
+        return status;
     }
 
-    public void setIs_follow(Integer is_follow) {
-        this.is_follow = is_follow;
-    }
-
-    public ArrayList<VideoModel> getVideos() {
-        return videos;
-    }
-
-    public void setVideos(ArrayList<VideoModel> videos) {
-        this.videos = videos;
+    public void setStatus(Integer status) {
+        this.status = status;
     }
 
     public Integer getId() {
@@ -280,7 +267,6 @@ public class User implements Serializable {
         public void setToken(String token) {
             this.token = token;
         }
-
 
 
 

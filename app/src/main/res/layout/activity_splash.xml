@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBlack"
+    android:background="@color/app_bg_white"
     tools:context=".activity.SplashActivity">
 
     <ImageView
@@ -11,5 +11,15 @@
         android:layout_width="@dimen/_250sdp"
         android:layout_height="@dimen/_250sdp"
         android:layout_centerInParent="true"
-        android:src="@drawable/sp_bg" />
+        android:src="@drawable/ic_logo_" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Exo Social"
+        android:textSize="@dimen/_16sdp"
+        android:fontFamily="@font/montserrat_bold"
+        android:textColor="@color/white"
+        android:layout_centerInParent="true"
+        android:paddingTop="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_5sdp"/>
 </RelativeLayout>

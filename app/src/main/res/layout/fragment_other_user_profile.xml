@@ -21,6 +21,7 @@
             android:orientation="vertical">
 
             <hb.xvideoplayer.MxVideoPlayerWidget
+                android:visibility="gone"
                 android:id="@+id/mpw_video_player"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_120sdp" />
@@ -74,7 +75,6 @@
                     android:paddingTop="@dimen/_10sdp">
 
                     <LinearLayout
-                        android:id="@+id/layoutFollowing"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -84,18 +84,17 @@
                         <TextView
                             android:id="@+id/txtFollowingCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="0"
+                            android:text="25.6k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:text="@string/Following"
                             android:textColor="@color/colorBlack" />
 
                     </LinearLayout>
 
                     <LinearLayout
-                        android:id="@+id/layoutFollowers"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -105,18 +104,17 @@
                         <TextView
                             android:id="@+id/txtFollowerCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="0"
+                            android:text="13.5k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:text="@string/Follow"
                             android:textColor="@color/colorBlack" />
 
                     </LinearLayout>
 
                     <LinearLayout
-                        android:id="@+id/layoutTotalLikes"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -128,11 +126,11 @@
                             style="@style/mediumTextStyle_semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="0"
+                            android:text="256k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:layout_height="wrap_content"
                             android:text="@string/Likes"
                             android:textColor="@color/colorBlack" />
@@ -178,7 +176,7 @@
 
                 <TextView
                     android:id="@+id/txtBio"
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_marginStart="@dimen/_30sdp"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_30sdp"

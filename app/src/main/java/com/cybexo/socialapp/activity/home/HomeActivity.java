@@ -17,7 +17,8 @@ import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity;
 
 public class HomeActivity extends AppCompatActivity implements View.OnClickListener {
-    ImageView imgBottomHome, imgBottomSearch, imgBottomVideo, imgBottomNotification, imgBottomProfile;
+    ImageView imgBottomHome, imgBottomSearch, imgBottomVideo,
+            imgBottomNotification, imgBottomProfile;
     private String TAG = " HomeActivity ";
     int currentTAb = 1;
 
@@ -50,6 +51,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         imgBottomSearch.setOnClickListener(this);
         imgBottomProfile.setOnClickListener(this);
         imgBottomNotification.setOnClickListener(this);
+
     }
 
     @Override
@@ -57,7 +59,6 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         switch (v.getId()) {
             case R.id.imgBottomHome:
                 if (currentTAb != 1) {
-
                     changeICons(1);
                 }
                 break;
@@ -104,39 +105,41 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         if (currentTAb == 1) {
             imgBottomHome.setImageResource(R.drawable.ic_home_active);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.ic_vedio_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 2) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_active);
-            imgBottomVideo.setImageResource(R.drawable.ic_vedio_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-            replaceFragment(SearchFragment.newInstance());
+//            replaceFragment(SearchFragment.newInstance());
+            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 3) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.ic_vedio_active);
+            imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             Utils.clearFragmentStack(this, true);
             Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);
             startActivity(intent);
             overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-
+//            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 4) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.ic_vedio_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_active);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-            replaceFragment(NotificationFragment.newInstance());
+      //      replaceFragment(NotificationFragment.newInstance());
+            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 5) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.ic_vedio_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_active);
             replaceFragment(MyProfileFragment.newInstance());
