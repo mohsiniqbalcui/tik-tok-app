@@ -47,6 +47,10 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     private int userID;
     User user;
 
+
+
+
+    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
