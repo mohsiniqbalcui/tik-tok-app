@@ -93,50 +93,40 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
 //
 //        });
 
-        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
+        holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                dataList.get(position).setPlaySound(true);
+                try {
+                    mPlayer.reset();
+                    Uri myUri1 = Uri.parse(dataList.get(position).getPath());
+                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                    mPlayer.setDataSource(mActivity, myUri1);
+                    mPlayer.prepare();
                     dataList.get(position).setPlaySound(true);
-                    try {
-                        mPlayer.reset();
-                        Uri myUri1 = Uri.parse(dataList.get(position).getPath());
-                        mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                        mPlayer.setDataSource(mActivity, myUri1);
-                        mPlayer.prepare();
-                        dataList.get(position).setPlaySound(true);
-                        mPlayer.start();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                    if (prePosition != -1 && prePosition != position) {
-                        dataList.get(prePosition).setPlaySound(false);
+                    mPlayer.start();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                if (prePosition != -1 && prePosition != position) {
+                    dataList.get(prePosition).setPlaySound(false);
+                }
+            } else {
+                if (prePosition == position) {
+                    if (mPlayer.isPlaying()) {
+                        mPlayer.stop();
+                        dataList.get(position).setPlaySound(false);
                     }
                 } else {
-                    if (prePosition == position) {
-                        if (mPlayer.isPlaying()) {
-                            mPlayer.stop();
-                            dataList.get(position).setPlaySound(false);
-                        }
-                    } else {
-                        dataList.get(prePosition).setPlaySound(false);
-                    }
+                    dataList.get(prePosition).setPlaySound(false);
                 }
-                if (prePosition != -1) {
-                    notifyItemChanged(prePosition);
-                }
-                prePosition = position;
             }
-
-
+            if (prePosition != -1) {
+                notifyItemChanged(prePosition);
+            }
+            prePosition = position;
         });
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
-        holder.btn_Done.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
-            }
-        });
+        holder.btn_Done.setOnClickListener(v -> commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath()));
 
         holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
         holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());

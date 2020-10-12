@@ -8,9 +8,7 @@ import androidx.annotation.AttrRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/**
- * Aspect 16 : 9 of View
- */
+
 public class MovieWrapperView extends FrameLayout {
 
     public MovieWrapperView(@NonNull Context context) {

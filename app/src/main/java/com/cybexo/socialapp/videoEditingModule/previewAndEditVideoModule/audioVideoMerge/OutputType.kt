@@ -1,8 +1,6 @@
 package com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.audioVideoMerge
 
-/**
- * Created by umair on 18/01/2018.
- */
+
 class OutputType {
 
     companion object {

@@ -53,10 +53,10 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
 
     private void intiView() {
         imgDone = findViewById(R.id.imgDone);
-        btn_sticker_on_video = findViewById(R.id.btn_sticker_on_video);
         btn_Video_Trimer = findViewById(R.id.btn_Video_Trimer);
-        btn_Video_BackgroundMusic = findViewById(R.id.btn_Video_BackgroundMusic);
         btn_txt_on_video = findViewById(R.id.btn_txt_on_video);
+        btn_sticker_on_video = findViewById(R.id.btn_sticker_on_video);
+        btn_Video_BackgroundMusic = findViewById(R.id.btn_Video_BackgroundMusic);
     }
 
     private void intiClickListener() {
@@ -71,12 +71,7 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
         videoView = findViewById(R.id.videoView);
         videoView.setVideoURI(Uri.parse(filePath));
         videoView.start();
-        videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-            @Override
-            public void onPrepared(MediaPlayer mp) {
-                mp.setLooping(true);
-            }
-        });
+        videoView.setOnPreparedListener(mp -> mp.setLooping(true));
     }
 
     @Override

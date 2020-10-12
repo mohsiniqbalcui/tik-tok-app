@@ -232,51 +232,37 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         }
     }
 
-    private void test() {
-        EditProfileDialog editProfileDialog = new EditProfileDialog(this, "", "", "", "", new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
 
-            }
-
-
-        });
-
-
-    }
 
     private void showUpdateprofileDialog(final String key, final String value, String title, String label) {
 
 
-        EditProfileDialog editProfileDialog = new EditProfileDialog(this, key, value, title, label, new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String key, String value) {
-                Utils.showLoger("key  : " + key);
-                Utils.showLoger("value : " + value);
+        EditProfileDialog editProfileDialog = new EditProfileDialog(this, key, value, title, label, (key1, value1) -> {
+            Utils.showLoger("key  : " + key1);
+            Utils.showLoger("value : " + value1);
 
-                switch (key) {
-                    case "name":
-                        txtdDisplayName.setText(value);
-                        break;
-                    case "email":
-                        txtEmail.setText(value);
-                        break;
-                    case "bio":
-                        txtBio.setText(value);
-                        break;
-                    case "facebook":
-                        txtFacebookLink.setText(value);
-                        break;
-                    case "Instagram":
-                        txtInstagramLink.setText(value);
-                        break;
-                    case "web":
-                        txtWebsite.setText(value);
-                        break;
-                    case "password":
-                        txtChangePassword.setText(value);
-                        break;
-                }
+            switch (key1) {
+                case "name":
+                    txtdDisplayName.setText(value1);
+                    break;
+                case "email":
+                    txtEmail.setText(value1);
+                    break;
+                case "bio":
+                    txtBio.setText(value1);
+                    break;
+                case "facebook":
+                    txtFacebookLink.setText(value1);
+                    break;
+                case "Instagram":
+                    txtInstagramLink.setText(value1);
+                    break;
+                case "web":
+                    txtWebsite.setText(value1);
+                    break;
+                case "password":
+                    txtChangePassword.setText(value1);
+                    break;
             }
         });
 
@@ -398,7 +384,6 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
                 Request request = new Request.Builder().url(AppURL.UPDATE_USER).method("POST", body).addHeader("Authorization", "Bearer " + Utils.retrieveValuesFromSharedPreferences(EditProfileActivity.this, Constants.USERTOKEN)).build();
                 okhttp3.Response response = client.newCall(request).execute();
                 Utils.showLoger("response " + response.body());
-
 
                 if (response.body() != null) {
                     sResponse = response.body().string();

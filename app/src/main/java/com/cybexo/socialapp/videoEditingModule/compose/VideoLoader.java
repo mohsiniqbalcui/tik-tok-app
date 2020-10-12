@@ -68,12 +68,7 @@ public class VideoLoader {
                     null, null, MediaStore.Video.Media.DATE_MODIFIED);
 
             if (cursor == null) {
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        listener.onFailed(new NullPointerException());
-                    }
-                });
+                handler.post(() -> listener.onFailed(new NullPointerException()));
                 return;
             }
 
@@ -115,12 +110,7 @@ public class VideoLoader {
             }
             cursor.close();
 
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    listener.onVideoLoaded(temp);
-                }
-            });
+            handler.post(() -> listener.onVideoLoaded(temp));
         }
     }
 

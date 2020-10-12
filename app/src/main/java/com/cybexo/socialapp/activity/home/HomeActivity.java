@@ -115,19 +115,19 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-//            replaceFragment(SearchFragment.newInstance());
-            replaceFragment(HomeFragment.newInstance());
+            replaceFragment(SearchFragment.newInstance());
+
         } else if (currentTAb == 3) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
             imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-//            Utils.clearFragmentStack(this, true);
-//            Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);
-//            startActivity(intent);
-//            overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-            replaceFragment(HomeFragment.newInstance());
+            Utils.clearFragmentStack(this, true);
+            Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);
+            startActivity(intent);
+            overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+//            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 4) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
