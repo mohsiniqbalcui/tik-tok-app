@@ -16,14 +16,14 @@ android:layout_marginStart="@dimen/_16sdp"
 
         <TextView
             android:id="@+id/txtSoundCategoryType"
-            style="@style/smallTextStyle_bold"
+            style="@style/mediumTextStyle_bold"
             android:layout_weight="1"
             android:text="@string/tem_userName"
             android:textColor="@color/text_blue" />
 
         <TextView
             android:id="@+id/txtSoundCategoryAll"
-            style="@style/tineTextStyle"
+            style="@style/smallTextStyle"
             android:layout_gravity="end|center_vertical"
             android:layout_weight="1"
             android:gravity="end"

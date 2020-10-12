@@ -4,9 +4,9 @@
     >
     <item
         android:state_checked="false"
-        android:drawable="@drawable/ic_pause" />
+        android:drawable="@drawable/ic_play_button" />
     <item
         android:state_checked="true"
-        android:drawable="@drawable/ic_play_button" />
+        android:drawable="@drawable/ic_pause" />
 
 </selector>

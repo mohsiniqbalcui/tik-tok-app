@@ -17,9 +17,12 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.AudioModel;
 import com.cybexo.socialapp.utils.Utils;
+import com.daimajia.androidanimations.library.Techniques;
+import com.daimajia.androidanimations.library.YoYo;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -98,7 +101,8 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
                 dataList.get(position).setPlaySound(true);
                 try {
                     mPlayer.reset();
-                    Uri myUri1 = Uri.parse(dataList.get(position).getPath());
+                    Utils.showLoger("song url "+AppURL.STORAGE_BASEURL+dataList.get(position).getSong_url());
+                    Uri myUri1 = Uri.parse(AppURL.STORAGE_BASEURL+dataList.get(position).getSong_url());
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     mPlayer.setDataSource(mActivity, myUri1);
                     mPlayer.prepare();
@@ -106,11 +110,21 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
                     mPlayer.start();
                 } catch (IOException e) {
                     e.printStackTrace();
+
+
+
                 }
                 if (prePosition != -1 && prePosition != position) {
                     dataList.get(prePosition).setPlaySound(false);
+                    holder.btn_Done.setVisibility(View.GONE);
                 }
+                holder.btn_Done.setVisibility(View.VISIBLE);
+                YoYo.with(Techniques.BounceInRight)
+                        .duration(500)
+                        .repeat(0)
+                        .playOn(holder.btn_Done);
             } else {
+                holder.btn_Done.setVisibility(View.GONE);
                 if (prePosition == position) {
                     if (mPlayer.isPlaying()) {
                         mPlayer.stop();

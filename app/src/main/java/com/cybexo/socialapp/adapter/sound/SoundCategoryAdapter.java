@@ -54,15 +54,15 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     }
 
     private void populateData(int position, RecyclerView recyclerView) {
-//        Log.d(Constants.DEBUG_KEY, " SoundCategoryAdapter populateData");
-//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-//        recyclerView.setLayoutManager(gridLayoutManager);
-//        MyPhoneSoundListAdapter adapter = new MyPhoneSoundListAdapter(false, dataList.get(position).getSongs_list(), mActivity, new CommonTwoValueListener() {
-//            @Override
-//            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
-//            }
-//        });
-//        recyclerView.setAdapter(adapter);
+        Log.d(Constants.DEBUG_KEY, " SoundCategoryAdapter populateData");
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        ApiSoundListAdapter adapter = new ApiSoundListAdapter(false, dataList.get(position).getSongs_list(), mActivity, new CommonTwoValueListener() {
+            @Override
+            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
+            }
+        });
+        recyclerView.setAdapter(adapter);
     }
 
 
