@@ -9,7 +9,6 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -21,25 +20,20 @@ import androidx.annotation.NonNull;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.BaseActivity;
-import com.cybexo.socialapp.activity.auth.AuthActivity;
+import com.cybexo.socialapp.activity.common.BaseActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.FirebaseException;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthSettings;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.PhoneAuthCredential;
 import com.google.firebase.auth.PhoneAuthProvider;
-import com.rilixtech.widget.countrycodepicker.Country;
 import com.rilixtech.widget.countrycodepicker.CountryCodePicker;
 
 import org.json.JSONException;
@@ -47,35 +41,25 @@ import org.json.JSONObject;
 
 import java.util.concurrent.TimeUnit;
 
-import frlgrd.animatededittext.AnimatedEditText;
-
 public class ForgetPasswordActivity extends BaseActivity implements View.OnClickListener {
 
-    String verificationId = "", userFirebaseID = "", screenTitle = " Forget Password";
-    TextView label, txtOtpLable, txtScreenTitle;
-    EditText edOtp, edPassword, edConfirmPassword;
+    String verificationId = "", userFirebaseID = "", screenTitle = " Forget Password",countrycode = "+92",phoneNum = "";
+    LinearLayout layoutOtp,layoutPassword,layoutConfirmPassword;
+    EditText edPhone,edOtp, edPassword, edConfirmPassword;
     private String TAG = " ForgetPasswordActivity ";
+    TextView label, txtOtpLable, txtScreenTitle;
+    CheckBox passwordHider,passwordHider1;
     RelativeLayout forgetPasswordLayout;
     CountryCodePicker countCodePicker;
     ImageView imgBack, imgDone;
     FirebaseAuth firebaseAuth;
-    String countrycode = "+92";
     int screenStatus = 0;
-    EditText edPhone;
-    String phoneNum = "";
     Boolean otpSend = false;
-    CheckBox passwordHider;
-    CheckBox passwordHider1;
-    LinearLayout layoutOtp;
-    LinearLayout layoutPassword;
-    LinearLayout layoutConfirmPassword;
+
 
     // for 0 otp not send
     // for 1 otp send but not verified
     // for 2 otp verified but reset api not call
-
-    //CountryCodePicker
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -104,17 +88,18 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         imgDone = findViewById(R.id.imgDone);
         imgBack = findViewById(R.id.imgBack);
 
+
         layoutOtp =findViewById(R.id.layoutOtp);
         layoutPassword =findViewById(R.id.layoutPassword);
         layoutConfirmPassword =findViewById(R.id.LayoutconfirmPassword);
 
         edPassword = findViewById(R.id.edPassword);
+        passwordHider=findViewById(R.id.password_hider);
+        passwordHider1=findViewById(R.id.password_hider1);
         txtScreenTitle = findViewById(R.id.txtScreenTitle);
         edConfirmPassword = findViewById(R.id.edConfirmPassword);
         forgetPasswordLayout = findViewById(R.id.forgetPasswordLayout);
-        countCodePicker = (CountryCodePicker) findViewById(R.id.countCodePicker);
-        passwordHider=findViewById(R.id.password_hider);
-        passwordHider1=findViewById(R.id.password_hider1);
+        countCodePicker =  findViewById(R.id.countCodePicker);
         txtScreenTitle.setText(screenTitle);
     }
 
@@ -122,16 +107,11 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         imgDone.setOnClickListener(this);
         imgBack.setOnClickListener(this);
 
-        countCodePicker.setOnCountryChangeListener(new CountryCodePicker.OnCountryChangeListener() {
-            @Override
-            public void onCountrySelected(Country selectedCountry) {
-                Toast.makeText(getApplicationContext(), "Updated " + selectedCountry.getPhoneCode(), Toast.LENGTH_SHORT).show();
-                Utils.showLoger("countCodePicker : " + selectedCountry.getPhoneCode());
-                countrycode = "+" + selectedCountry.getPhoneCode();
-
-            }
+        countCodePicker.setOnCountryChangeListener(selectedCountry -> {
+            Toast.makeText(getApplicationContext(), "Updated " + selectedCountry.getPhoneCode(), Toast.LENGTH_SHORT).show();
+            Utils.showLoger("countCodePicker : " + selectedCountry.getPhoneCode());
+            countrycode = "+" + selectedCountry.getPhoneCode();
         });
-
 
         edPhone.addTextChangedListener(new TextWatcher() {
             @Override
@@ -180,31 +160,23 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
 
             }
         });
-        passwordHider.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-
-                if (checked) {
-                    edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                    passwordHider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
-                } else {
-                    edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
-                    passwordHider.setBackgroundResource(R.drawable.ic_visibility_off_white);
-                }
+        passwordHider.setOnCheckedChangeListener((compoundButton, checked) -> {
+            if (checked) {
+                edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                passwordHider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
+            } else {
+                edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
+                passwordHider.setBackgroundResource(R.drawable.ic_visibility_off_white);
             }
         });
 
-        passwordHider1.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
-
-                if (checked) {
-                    edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                    passwordHider1.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
-                } else {
-                    edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
-                    passwordHider1.setBackgroundResource(R.drawable.ic_visibility_off_white);
-                }
+        passwordHider1.setOnCheckedChangeListener((compoundButton, checked) -> {
+            if (checked) {
+                edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                passwordHider1.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
+            } else {
+                edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
+                passwordHider1.setBackgroundResource(R.drawable.ic_visibility_off_white);
             }
         });
 
@@ -224,15 +196,12 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
             case R.id.imgDone:
                 if (edPhone.getText().toString().isEmpty()) {
                     edPhone.setError("phone number missing");
-
                     Utils.showToast(ForgetPasswordActivity.this, "phone number missing");
                     return;
                 }
                 if (screenStatus == 0) {
-
                     phoneNum = countrycode + edPhone.getText().toString().trim();
                     Utils.showLoger(TAG + "phoneNum  " + phoneNum);
-
                     if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
                         checkNumberFromAPi(phoneNum);
                     } else {
@@ -272,24 +241,20 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         imgDone.setEnabled(false);
 
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse response) {
-                    showProgressDialog(false);
-                    imgDone.setEnabled(true);
-                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        if (response.getMessage().equalsIgnoreCase(Constants.Message_number_available)) {
-                            sendOtpFromFirebase();
-                        } else {
-//                            Utils.showToast(getApplicationContext(), number + response.getMessage().toString());
-                            Utils.showToast(getApplicationContext(), number + " "+"Phone not registered");
-                        }
+            UserApiHandler.setUserProfile(response -> {
+                showProgressDialog(false);
+                imgDone.setEnabled(true);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getMessage().equalsIgnoreCase(Constants.Message_number_available)) {
+                        sendOtpFromFirebase();
                     } else {
-                        if (response.getMessage() != null) {
-                            Utils.showToast(ForgetPasswordActivity.this, R.string.Error + response.getMessage());
-                        } else {
-                            Utils.showToast(ForgetPasswordActivity.this, R.string.Error + Constants.Connection_Error);
-                        }
+                        Utils.showToast(getApplicationContext(), number + " "+"Phone not registered");
+                    }
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(ForgetPasswordActivity.this, R.string.Error + response.getMessage());
+                    } else {
+                        Utils.showToast(ForgetPasswordActivity.this, R.string.Error + Constants.Connection_Error);
                     }
                 }
             });
@@ -298,7 +263,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
             object.put("phone", number);
             object.put("device_id", Utils.getDiviceId(ForgetPasswordActivity.this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
+            UserApiHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -308,7 +273,6 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
     private void sendOtpFromFirebase() {
         Utils.showLoger("sendOtpFromFirebase");
         try {
-            //    Toast.makeText(this, "" + phoneNum, Toast.LENGTH_SHORT).show();
             PhoneAuthProvider.getInstance().verifyPhoneNumber(
                     phoneNum, 30L /*timeout*/, TimeUnit.SECONDS,
                     this, new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
@@ -379,7 +343,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         showProgressDialog(true);
         Utils.enableDisableView(forgetPasswordLayout, false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -404,7 +368,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
             object.put("password", edPassword.getText().toString());
             object.put("device_id", Utils.getDiviceId(this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, AppURL.RESET_PASSWORD, object);
+            UserApiHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, AppURL.RESET_PASSWORD, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -416,30 +380,27 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
 
     private void signInWithPhoneAuthCredential(PhoneAuthCredential credential) {
         firebaseAuth.signInWithCredential(credential)
-                .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task) {
-                        if (task.isSuccessful()) {
-                            Utils.showLoger(TAG + "signInWithCredential:success");
-                            FirebaseUser user = task.getResult().getUser();
-                            Utils.showLoger("FirebaseUser   " + user.getUid());
-                            userFirebaseID = user.getUid().toString();
-                            Utils.showLoger("userFirebaseID   " + userFirebaseID);
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        Utils.showLoger(TAG + "signInWithCredential:success");
+                        FirebaseUser user = task.getResult().getUser();
+                        Utils.showLoger("FirebaseUser   " + user.getUid());
+                        userFirebaseID = user.getUid().toString();
+                        Utils.showLoger("userFirebaseID   " + userFirebaseID);
 
-                            screenStatus = 2;
-                            edOtp.setEnabled(false);
-                            edPhone.setEnabled(false);
+                        screenStatus = 2;
+                        edOtp.setEnabled(false);
+                        edPhone.setEnabled(false);
 
-                            layoutPassword.setVisibility(View.VISIBLE);
-                            layoutConfirmPassword.setVisibility(View.VISIBLE);
-                            edPassword.setVisibility(View.VISIBLE);
-                            edConfirmPassword.setVisibility(View.VISIBLE);
-                        } else {
+                        layoutPassword.setVisibility(View.VISIBLE);
+                        layoutConfirmPassword.setVisibility(View.VISIBLE);
+                        edPassword.setVisibility(View.VISIBLE);
+                        edConfirmPassword.setVisibility(View.VISIBLE);
+                    } else {
 
-                            Utils.showLoger(TAG + "signInWithCredential:failure " + task.getException());
-                            if (task.getException() instanceof FirebaseAuthInvalidCredentialsException) {
-                                Utils.showToast(ForgetPasswordActivity.this, task.getException().getMessage());
-                            }
+                        Utils.showLoger(TAG + "signInWithCredential:failure " + task.getException());
+                        if (task.getException() instanceof FirebaseAuthInvalidCredentialsException) {
+                            Utils.showToast(ForgetPasswordActivity.this, task.getException().getMessage());
                         }
                     }
                 });

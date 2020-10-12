@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SocialApp</string>
+    <string name="app_name">Liky</string>
 
     <!-- Error Message -->
     <string name="msg_no_data_found">No Results Found </string>
@@ -12,8 +12,8 @@
     <string name="error_msg_invalid_email">Invalid email! Please try again with correct email</string>
     <string name="error_msg_invalid_email_password">Login failure! Please Enter Valid Email Password!</string>
 
+    <string name="lorem_ipsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</string>
 
-    >
     <string name="dob_title">When\'s your birthday?</string>
     <string name="email_lable">email</string>
     <string name="phone_lable">Phone Number</string>
@@ -32,7 +32,7 @@
     <string name="All_Activities">All Activities</string>
     <string name="followers_count_following_count">13.3k Followers . 680 Vidoes</string>
     <string name="Following">Following</string>
-    <string name="Follow">Follow</string>
+    <string name="Follow">Followers</string>
     <string name="Likes">Likes</string>
     <string name="display_username">\@waleedali</string>
     <string name="change_photo">Change Photo</string>
@@ -81,22 +81,51 @@
     <string name="Forget_Password">Forget Password</string>
     <string name="PHONE_NUMBER">Phone Number</string>
     <string name="OTP">OTP</string>
-    <string name="intro_username">Once you create a username, you can change it after a month.</string>
 
-
+    <string name="my_account">My Account</string>
+    <string name="phone_missing">phone number missing</string>
+    <string name="report_Problem">Report a Problem</string>
+    <string name="languages">Language</string>
+    <string name="safty_center">Safety Center</string>
+    <string name="terms">Terms and Condition</string>
+    <string name="privacy">Privacy Policy</string>
+    <string name="copyright">Copyright Policy</string>
+    <string name="free_up_space">Free up space</string>
+    <string name="title_activity_account_manage">Account_manage</string>
     <string name="video_length_validation">Video should be of minimum 3 seconds</string>
 
     <string name="app_provider">com.demo.videotrimmer.provider</string>
 
+    <string name="Phone_number">Phone number</string>
+    <string name="Email">Email</string>
+    <string name="Paaword">Paasword</string>
+    <string name="Security">Security</string>
+    <string name="SaveLoginInfo">Save Login Info</string>
+    <string name="Switch_to_Pro">Switch to Pro Account</string>
+    <string name="privacy_safety">Privacy and safety</string>
+    <string name="Balance">Balance</string>
+    <string name="Log_out">Log out</string>
 
+    <string name="Switch_to_Bussiness">Switch to Bussiness Account</string>
+    <string name="share_to">Share To</string>
+    <string name="send_to">Send To</string>
+    <string name="report">Report</string>
+    <string name="interested_not">Not Interested</string>
+    <string name="Save">Save</string>
+    <string name="duet">Duet</string>
+    <string name="title_activity_change_language">changeLanguage</string>
+    <string name="user_name">User Name</string>
+    <string name="app_intro2">
+        Create a profile, Follow other accounts, Make your own videos, And more...</string>
+    <string name="app_intro">Explore videos with one scroll. Let yourself inspired!</string>
+    <string name="intro_username2">Select your unique username. You can always change this later. Username can changed after 30 days</string>
+    <string name="intro_username">Once you create a username, you can change it after a week.</string>
     <string name="play">play</string>
     <string name="pause">pause</string>
     <string name="app_record">Record Video</string>
     <string name="stop">Stop</string>
     <string name="dummy_button">Dummy Button</string>
     <string name="dummy_content">DUMMY\nCONTENT</string>
-
-
     <string-array name="photo_editor_emoji">
 
         <!-- Smiles -->
@@ -538,6 +567,24 @@
     <string name="see_all">See All</string>
     <string name="username_too_small">username too small</string>
     <string name="username_required">username required</string>
-    <string name="Username_already_registered" >Username already registered</string>
+    <string name="Username_already_registered">Username already registered</string>
     <string name="confirm_password">Confirm Password</string>
+    <string name="notifications_admin_channel_name">social media</string>
+    <string name="notifications_admin_channel_description">push notification</string>
+    <string name="default_notification_channel_id" translatable="false">fcm_default_channel</string>
+    <string name="about">About</string>
+    <string name="support">Support</string>
+    <string name="general">General</string>
+    <string name="share_profile">Share Profile</string>
+    <string name="account">Account</string>
+    <string name="version_1_00_0">Version 1.00.0</string>
+    <string name="link">link</string>
+    <string name="title">title</string>
+    <string name="submit">Submit</string>
+    <string name="for_complain_don_t_include_any_personal_information">For complaint don\'t include any Personal \n Information</string>
+    <string name="tell_us_your_feedback">Tell us your feedback</string>
+    <string name="invite">Invite</string>
+    <string name="invite_friends">Invite friends</string>
+    <string name="find_contacts">Find Contacts</string>
+    <string name="find_facebook_friends">Find Facebook Friends</string>
 </resources>

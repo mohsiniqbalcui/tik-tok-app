@@ -23,7 +23,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -49,8 +49,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     private String TAG = " EmailAndPhoneFragment ";
     TextView btnEmail, btnPhone, screenTitle;
     String mVerificationId = "", userFirebaseID = "";
-    EditText  edPhone;
-    EditText edOtp;
+    EditText  edPhone,edOtp;
     FragmentActivity mActivity;
     ImageView imgBack, imgDone;
     FirebaseAuth firebaseAuth;
@@ -175,7 +174,6 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         countCodePicker.setOnCountryChangeListener(new CountryCodePicker.OnCountryChangeListener() {
             @Override
             public void onCountrySelected(Country selectedCountry) {
-                Toast.makeText(getActivity(), "Updated " + selectedCountry.getPhoneCode(), Toast.LENGTH_SHORT).show();
                 Utils.showLoger("countCodePicker : " + selectedCountry.getPhoneCode());
                 countrycode = "+" + selectedCountry.getPhoneCode();
 
@@ -218,7 +216,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
                     phoneNum = countrycode + edPhone.getText().toString().trim();
                     Utils.showLoger(TAG+"phoneNum  " + phoneNum);
 
-                    if (phoneNum.length()>=10){
+                    if (phoneNum.length()>10){
                         if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
                             checkNumberFromAPi(phoneNum);
                         } else {
@@ -247,7 +245,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         showProgressDialog(true);
         imgDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse response) {
                     showProgressDialog(false);
@@ -261,7 +259,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
                     } else {
                         //error message
                         if (response.getMessage() != null) {
-                            Utils.showToast(mActivity, " " + response.getMessage());
+                            Utils.showToast(mActivity, "check phone number " );
                         } else {
                             Utils.showToast(mActivity, " " + Constants.Connection_Error);
                         }
@@ -273,7 +271,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
             object.put("phone", number);
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -306,7 +304,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
 
                             Utils.showLoger(TAG + "signInWithCredential:failure " + task.getException());
                             if (task.getException() instanceof FirebaseAuthInvalidCredentialsException) {
-                                Utils.showToast(mActivity, task.getException().getMessage());
+                                Utils.showToast(mActivity, task.getException().getLocalizedMessage());
                             }
                         }
                     }
@@ -346,39 +344,39 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
 
 
     private void sendOtpFromFirebase() {
-        Toast.makeText(mActivity, ""+phoneNum, Toast.LENGTH_SHORT).show();
         PhoneAuthProvider.getInstance().verifyPhoneNumber(
                 phoneNum, 60L /*timeout*/, TimeUnit.SECONDS,
                 mActivity, new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
 
-                    @Override
-                    public void onCodeSent(String mverificationId,
-                                           PhoneAuthProvider.ForceResendingToken forceResendingToken) {
-                        mVerificationId = mverificationId;
-                        Utils.showLoger("mVerificationId  " + mVerificationId);
-                        screenStatus = 1;
-                        imgDone.setImageResource(R.drawable.ic_tick_gray);
+                        @Override
+                        public void onCodeSent(String mverificationId,
+                                PhoneAuthProvider.ForceResendingToken forceResendingToken) {
+                            mVerificationId = mverificationId;
+                            Utils.showLoger("mVerificationId  " + mVerificationId);
+                            screenStatus = 1;
+                            imgDone.setImageResource(R.drawable.ic_tick_gray);
 
-                        // btnResend.setClickable(false);
-                        //   btnResend.setVisibility(View.INVISIBLE);
-                        edOtp.setVisibility(View.VISIBLE);
-                        layoutOtp.setVisibility(View.VISIBLE);
-                    }
+                            // btnResend.setClickable(false);
+                            //   btnResend.setVisibility(View.INVISIBLE);
+                            edOtp.setVisibility(View.VISIBLE);
+                            layoutOtp.setVisibility(View.VISIBLE);
+                        }
 
-                    @Override
-                    public void onVerificationCompleted(PhoneAuthCredential phoneAuthCredential) {
-                        // Sign in with the credential
+                        @Override
+                        public void onVerificationCompleted(PhoneAuthCredential phoneAuthCredential) {
+                            // Sign in with the credential
 
-                        Utils.showLoger("onVerificationCompleted phoneAuthCredential  ");
-                        signInWithPhoneAuthCredential(phoneAuthCredential);
-                    }
+                            Utils.showLoger("onVerificationCompleted phoneAuthCredential  ");
+                            signInWithPhoneAuthCredential(phoneAuthCredential);
+                        }
 
-                    @Override
-                    public void onVerificationFailed(FirebaseException e) {
-                        Utils.showLoger("onVerificationFailed  " + e.getMessage());
-                        Utils.showToast(mActivity, e.getMessage());
+                        @Override
+                        public void onVerificationFailed(FirebaseException e) {
+                            Utils.showLoger("onVerificationFailed  " + e.getMessage());
+                            Utils.showToast(mActivity, e.getLocalizedMessage());
+                       //     Utils.showToast(mActivity, "Phone is incorrect");
 
-                    }
+                        }
 
                 });
 
@@ -391,6 +389,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         String smsCode = edOtp.getText().toString();
 
         firebaseAuth = FirebaseAuth.getInstance();
+
         FirebaseAuthSettings firebaseAuthSettings = firebaseAuth.getFirebaseAuthSettings();
         firebaseAuthSettings.setAutoRetrievedSmsCodeForPhoneNumber(phoneNum, smsCode);
 
@@ -410,6 +409,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
 
                     @Override
                     public void onVerificationFailed(@NonNull FirebaseException e) {
+                        Utils.showToast(mActivity, "Code is incorrect/expired");
 
                     }
                 });

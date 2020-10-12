@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -23,8 +22,7 @@ import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -33,15 +31,15 @@ import org.json.JSONObject;
 
 
 public class PasswordFragment extends BaseFragment implements View.OnClickListener {
-    FragmentActivity mActivity;
+    CheckBox passwordHider, confirmPassword_hider;
+    EditText edPassword, edConfirmPassword;
     private String TAG = " PasswordFragment ";
-    ImageView imgDone, imgBack;
-    EditText edPassword,edConfirmPassword;
     TextView txtPasswordStrength;
+    FragmentActivity mActivity;
+    ImageView imgDone, imgBack;
     boolean isEmail;
     User user;
-    CheckBox passwordHider;
-    CheckBox passwordHider1;
+
 
     public PasswordFragment() {
 
@@ -85,8 +83,8 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
         edPassword = view.findViewById(R.id.edPassword);
         edConfirmPassword = view.findViewById(R.id.edConfirmPassword);
         txtPasswordStrength = view.findViewById(R.id.txtPasswordStrength);
-        passwordHider= view.findViewById(R.id.password_hider);
-        passwordHider1= view.findViewById(R.id.password_hider1);
+        passwordHider = view.findViewById(R.id.password_hider);
+        confirmPassword_hider = view.findViewById(R.id.confirmPassword_hider);
         initClickListener();
 
 
@@ -115,7 +113,6 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
                     imgDone.setEnabled(false);
                 }
             }
-
             @Override
             public void afterTextChanged(Editable s) {
 
@@ -148,49 +145,41 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
 
             }
         });
-        passwordHider.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+        passwordHider.setOnCheckedChangeListener((compoundButton, checked) -> {
 
-                if (checked) {
-                    edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                    passwordHider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
-                } else {
-                    edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
-                    passwordHider.setBackgroundResource(R.drawable.ic_visibility_off_white);
-                }
+            if (checked) {
+                edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                passwordHider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
+            } else {
+                edPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
+                passwordHider.setBackgroundResource(R.drawable.ic_visibility_off_white);
             }
         });
-        passwordHider1.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean checked) {
+        confirmPassword_hider.setOnCheckedChangeListener((compoundButton, checked) -> {
 
-                if (checked) {
-                    edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                    passwordHider1.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
-                } else {
-                    edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
-                    passwordHider1.setBackgroundResource(R.drawable.ic_visibility_off_white);
-                }
+            if (checked) {
+                edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                confirmPassword_hider.setBackgroundResource(R.drawable.ic_baseline_remove_red_eye_24); // eye open
+            } else {
+                edConfirmPassword.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
+                confirmPassword_hider.setBackgroundResource(R.drawable.ic_visibility_off_white);
             }
         });
     }
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.imgDone:
-                if (edPassword.getText().toString().length() > 5) {
-                    if (edPassword.getText().toString().trim().equals(edConfirmPassword.getEditableText().toString().trim())){
-                        registerUser(edPassword.getText().toString().trim());
-                    }else {
-                        txtPasswordStrength.setText("Password not match");
-                    }
-
+        if (v.getId() == R.id.imgDone) {
+            if (edPassword.getText().toString().length() > 5) {
+                if (edPassword.getText().toString().trim().equals(edConfirmPassword.getEditableText().toString().trim())) {
+                    registerUser(edPassword.getText().toString().trim());
                 } else {
-                    txtPasswordStrength.setText(getString(R.string.Password_too_short));
+                    txtPasswordStrength.setText("Password not match");
                 }
-                break;
+
+            } else {
+                txtPasswordStrength.setText(getString(R.string.Password_too_short));
+            }
         }
     }
 
@@ -200,38 +189,39 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
         showProgressDialog(true);
         imgDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    imgDone.setEnabled(true);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        if (userResponse.getData() != null) {
-                            if (userResponse.getData().getId() != null) {
-                                Utils.showLoger("user id : " + userResponse.getData().getId());
-                                Utils.showLoger("user token : " + userResponse.getData().getId());
-                                Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
-                                        userResponse.getData().getId().toString());
-                                Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
-                                        userResponse.getToken());
+            UserApiHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                imgDone.setEnabled(true);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (userResponse.getData() != null) {
+                        if (userResponse.getData().getId() != null) {
+                            Utils.showLoger("user id : " + userResponse.getData().getId());
+                            Utils.showLoger("user token : " + userResponse.getData().getId());
+                            Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
+                                    userResponse.getData().getId().toString());
+                            Utils.storeValuesInSharedPreferences(mActivity, Constants.USERNAME,
+                                    userResponse.getData().getUsername());
+                            Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
+                                    userResponse.getToken());
+                            if (Constants.IS_FROM_POST) {
                                 startActivity(new Intent(mActivity, HomeActivity.class));
                                 mActivity.finish();
+                            } else {
+                                mActivity.finish();
                             }
+
                         }
+                    }
+                } else {
+                    if (userResponse.getMessage() != null) {
+                        Utils.showToast(mActivity, mActivity.getString(R.string.Error) + userResponse.getMessage());
                     } else {
-                        if (userResponse.getMessage() != null) {
-                            Utils.showToast(mActivity, mActivity.getString(R.string.Error) + userResponse.getMessage());
-                        } else {
-                            Utils.showToast(mActivity, mActivity.getString(R.string.Error) + Constants.Connection_Error);
-                        }
+                        Utils.showToast(mActivity, mActivity.getString(R.string.Error) + Constants.Connection_Error);
                     }
                 }
             });
-            JSONObject object = new JSONObject();
-            if (isEmail) {
-            } else {
-            }
 
+            JSONObject object = new JSONObject();
             object.put("phone", user.getPhone());
             object.put("user_id", user.getId());
             object.put("username", user.getUsername());
@@ -241,7 +231,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
             object.put("is_email", 0);
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

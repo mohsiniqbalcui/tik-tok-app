@@ -6,7 +6,7 @@
     android:layout_marginTop="@dimen/_100sdp"
     android:id="@+id/topLayout"
     android:background="@color/transparent"
-    tools:context=".activity.VideoCommentsActivity">
+    tools:context=".activity.videos.VideoCommentsActivity">
 
     <LinearLayout
         android:layout_width="@dimen/_300sdp"

@@ -3,8 +3,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/_15sdp"
-
-
     android:orientation="vertical">
 
     <TextView
@@ -107,23 +105,23 @@
                 android:weightSum="3">
 
                 <RadioButton
-                    android:tag="one"
+                    android:tag="public"
                     android:checked="true"
                     android:id="@+id/radio_public"
-                    android:layout_width="@dimen/_18sdp"
-                    android:layout_height="@dimen/_18sdp"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:background="@drawable/radio_button_bg"
                     android:button="@null" />
 
                 <RadioButton
-                    android:tag="two"
+                    android:tag="friends"
                     android:id="@+id/radio_friends"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginTop="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_22sdp"
                     android:background="@drawable/radio_button_bg"
                     android:button="@null" />
 
@@ -133,7 +131,7 @@
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginTop="@dimen/_20sdp"
+                    android:layout_marginTop="@dimen/_22sdp"
                     android:background="@drawable/radio_button_bg"
                     android:button="@null" />
             </RadioGroup>

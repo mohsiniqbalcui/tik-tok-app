@@ -19,7 +19,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserApiHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.user.User;
@@ -130,7 +130,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
         Utils.enableDisableView(myProfileParentLayout, false);
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserApiHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     showProgressDialog(false);
@@ -151,7 +151,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
             });
             JSONObject object = new JSONObject();
             object.put("id", userID);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
+            UserApiHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -163,7 +163,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
     private void setUserData(User user) {
 
         if (user.getCover_video() != null)
-            playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
+            playProfileVideo(AppURL.STORAGE_BASEURL + user.getCover_video());
 
         if (user.getUsername() != null)
             txtuserName.setText(user.getUsername());
@@ -182,7 +182,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
 
         Glide
                 .with(mActivity)
-                .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                 .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
