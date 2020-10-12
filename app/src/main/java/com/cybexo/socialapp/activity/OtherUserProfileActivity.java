@@ -93,6 +93,9 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     @Override
     public void onClick(View v) {
+
+
+        
         switch (v.getId()) {
             case R.id.imgBack:
                 finish();
