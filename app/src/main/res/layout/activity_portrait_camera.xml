@@ -80,6 +80,7 @@
             android:backgroundTint="@color/white"
             style="@style/back_image_style"
             android:layout_margin="@dimen/_16sdp"
+
             android:src="@drawable/ic_close_white" />
 
 

@@ -450,7 +450,10 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     private void addViewInLayoutForVideo() {
         LinearLayout myLayout = new LinearLayout(this);
+
         myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_button_round_app_color));
+
+
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.MATCH_PARENT, 1.0f

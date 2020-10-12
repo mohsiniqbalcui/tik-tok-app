@@ -69,10 +69,11 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         initClickListeners();
         setPhoneButtonProperty();
 
-        logo.setOnClickListener(view -> {
-
+        logo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+            }
         });
-        Utils.showLoger("fejo2ijgo4jhigwhio");
     }
 
     private void initView() {
@@ -138,6 +139,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                     } else {
                         btnLogin.setBackgroundResource(R.drawable.app_button_round_disable);
                     }
+
                 }
                     else if (login_type == 1) {
                     if ((edPassword.getText().toString().trim().length() > 5) && (edPhone.getText().toString().length() > 9)) {
@@ -152,7 +154,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                         btnLogin.setBackgroundResource(R.drawable.app_button_round_disable);
                     }
                 }
-
             }
 
             @Override
