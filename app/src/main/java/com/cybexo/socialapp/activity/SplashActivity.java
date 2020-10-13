@@ -116,16 +116,14 @@ public class SplashActivity extends AppCompatActivity {
 
     private void registerApp() {
         try {
-            CommonApiHandler.setCommonResponse(new CommonResponseListener() {
-                @Override
-                public void onCommonResponseListener(CommonResponse response) {
-                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+            CommonApiHandler.setCommonResponse(response -> {
+
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(SplashActivity.this, "Error " + response.getMessage());
                     } else {
-                        if (response.getMessage() != null) {
-                            Utils.showToast(SplashActivity.this, "Error " + response.getMessage());
-                        } else {
-                            Utils.showToast(SplashActivity.this, "Error " + Constants.Connection_Error);
-                        }
+                        Utils.showToast(SplashActivity.this, "Error " + Constants.Connection_Error);
                     }
                 }
             });
