@@ -113,6 +113,8 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
             if (isChecked) {
                 dataList.get(position).setPlaySound(true);
                 try {
+
+                    
                     mPlayer.reset();
                     Utils.showLoger("song url " + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
                     myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
