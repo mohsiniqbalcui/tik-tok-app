@@ -114,16 +114,18 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
                 dataList.get(position).setPlaySound(true);
                 try {
 
-                    
                     mPlayer.reset();
                     Utils.showLoger("song url " + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
                     myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
                     URL url = new URL(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     mPlayer.setDataSource(mActivity, myUri1);
-                    mPlayer.prepare();
                     dataList.get(position).setPlaySound(true);
-                    mPlayer.start();
+                   // mPlayer.prepare();
+                    mPlayer.setOnPreparedListener(mp -> mp.start());
+                    mPlayer.prepareAsync();
+
+
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
@@ -148,6 +150,7 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
                 }
             }
             if (prePosition != -1) {
+
                 notifyItemChanged(prePosition);
             }
             prePosition = position;

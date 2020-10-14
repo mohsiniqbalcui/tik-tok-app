@@ -1,22 +1,27 @@
 package com.cybexo.socialapp.activity.search;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager.widget.ViewPager;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
+import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.downloadMusic.MainActivity;
 import com.cybexo.socialapp.handler.BannerHandler;
 import com.cybexo.socialapp.handler.MusicApiHandler;
 import com.cybexo.socialapp.interfaces.BannerResponseListener;
@@ -28,6 +33,7 @@ import com.cybexo.socialapp.model.common.BannerResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.models.SlideModel;
+import com.google.android.material.tabs.TabLayout;
 
 import org.json.JSONObject;
 
@@ -40,6 +46,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     ImageView imgBack;
     private ImageSlider imageSlider;
     TextView txtMySound;
+    TabLayout tabs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +54,35 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         setContentView(R.layout.activity_sound_search);
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         intiUI();
+      /*  SearchActivityViewPagerAdapter sectionsPagerAdapter = new SearchActivityViewPagerAdapter(this, getSupportFragmentManager());
+        ViewPager viewPager = findViewById(R.id.view_pager);
+        viewPager.setAdapter(sectionsPagerAdapter);
+        viewPager.setBackgroundColor(Color.WHITE);*/
+        tabs = findViewById(R.id.tabsMusic);
+        tabs.getTabAt(0).setText("Discover");
+        tabs.getTabAt(1).setText("Favorite");
+       // tabs.selectTab();
+        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                if(tabs.getSelectedTabPosition() == 0){
+                    Toast.makeText(SoundSearchActivity.this, "Discover " + tabs.getSelectedTabPosition(), Toast.LENGTH_LONG).show();
+                }else if(tabs.getSelectedTabPosition() == 1){
+                    Toast.makeText(SoundSearchActivity.this, "Favorite " + tabs.getSelectedTabPosition(), Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
+
     }
 
 
