@@ -1,7 +1,6 @@
 package com.cybexo.socialapp.activity.search;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -12,24 +11,16 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.viewpager.widget.ViewPager;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
-import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.downloadMusic.MainActivity;
 import com.cybexo.socialapp.handler.BannerHandler;
 import com.cybexo.socialapp.handler.MusicApiHandler;
-import com.cybexo.socialapp.interfaces.BannerResponseListener;
-import com.cybexo.socialapp.interfaces.SoundMainCategoryResponseListener;
 import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.SoundMainCategoryResponse;
-import com.cybexo.socialapp.model.common.BannerModel;
-import com.cybexo.socialapp.model.common.BannerResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.models.SlideModel;
@@ -45,8 +36,11 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     ArrayList<SlideModel> bannerDataList;
     ImageView imgBack;
     private ImageSlider imageSlider;
+    TextView btnDiscover, btnFavorite;
     TextView txtMySound;
     TabLayout tabs;
+    private boolean isDiscover;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,35 +48,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         setContentView(R.layout.activity_sound_search);
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         intiUI();
-      /*  SearchActivityViewPagerAdapter sectionsPagerAdapter = new SearchActivityViewPagerAdapter(this, getSupportFragmentManager());
-        ViewPager viewPager = findViewById(R.id.view_pager);
-        viewPager.setAdapter(sectionsPagerAdapter);
-        viewPager.setBackgroundColor(Color.WHITE);*/
-        tabs = findViewById(R.id.tabsMusic);
-        tabs.getTabAt(0).setText("Discover");
-        tabs.getTabAt(1).setText("Favorite");
-       // tabs.selectTab();
-        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                if(tabs.getSelectedTabPosition() == 0){
-                    Toast.makeText(SoundSearchActivity.this, "Discover " + tabs.getSelectedTabPosition(), Toast.LENGTH_LONG).show();
-                }else if(tabs.getSelectedTabPosition() == 1){
-                    Toast.makeText(SoundSearchActivity.this, "Favorite " + tabs.getSelectedTabPosition(), Toast.LENGTH_LONG).show();
-                }
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-
-            }
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
-
-            }
-        });
-
     }
 
 
@@ -92,9 +57,13 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         recyclerView = findViewById(R.id.recyclerView);
         imageSlider = findViewById(R.id.image_slider);
         txtMySound = findViewById(R.id.txtMySound);
+        btnDiscover = findViewById(R.id.btnDiscover);
+        btnFavorite = findViewById(R.id.btnFavorite);
+        setDiscoveryButtonProperty();
         clickListener();
         initSlider();
         loadData();
+
     }
 
     private void initSlider() {
@@ -119,7 +88,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                         imageSlider.setImageList(imageList, true);
 
 
-
                     }
                 }
             } else {
@@ -133,9 +101,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         BannerHandler.bannerResponseData(SoundSearchActivity.this, Request.Method.POST, AppURL.BANNER_LIST);
 
 
-
-
-
         ArrayList<SlideModel> imageList = new ArrayList<>();
 
         imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
@@ -146,6 +111,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     }
 
     private void loadData() {
+        dataList = new ArrayList<>();
         showProgressDialog(true);
         MusicApiHandler.setSoundMainCategoryData(response -> {
             showProgressDialog(false);
@@ -166,7 +132,15 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 }
             }
         });
-        MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, AppURL.CATEGORY_LIST_WITH_Sounds, new JSONObject());
+        String apiUrl = "";
+        if (isDiscover) {
+            apiUrl = AppURL.CATEGORY_LIST_WITH_Sounds;
+        } else {
+            apiUrl = AppURL.CATEGORY_LIST_WITH_Sounds;
+
+        }
+
+        MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, new JSONObject());
 
     }
 
@@ -182,6 +156,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private void clickListener() {
         imgBack.setOnClickListener(this);
         txtMySound.setOnClickListener(this);
+        btnDiscover.setOnClickListener(this);
+        btnFavorite.setOnClickListener(this);
     }
 
     @Override
@@ -194,26 +170,57 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 Intent intentMusicActivity = new Intent(SoundSearchActivity.this, MyMusicActivity.class);
                 startActivityForResult(intentMusicActivity, 202);
                 break;
+            case R.id.btnDiscover:
+                setDiscoveryButtonProperty();
+                Utils.showLoger("setDiscoveryButtonProperty Calling");
+                break;
+            case R.id.btnFavorite:
+                setFavoriteButtonProperty();
+                Utils.showLoger("setFavoriteButtonProperty Calling");
+                break;
+
         }
     }
-
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         Utils.showLoger("SoundSearchActivity requestCode " + requestCode);
         Utils.showLoger("SoundSearchActivity resultCode " + resultCode);
-        if (requestCode==202){
-            if(data!=null){
-                Utils.showLoger("SoundSearchActivity data recived "+data.getStringExtra(Constants.ARG_PARAM1));
+        if (requestCode == 202) {
+            if (data != null) {
+                Utils.showLoger("SoundSearchActivity data recived " + data.getStringExtra(Constants.ARG_PARAM1));
 
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, data.getStringExtra(Constants.ARG_PARAM1));
-                Constants.TEST=data.getStringExtra(Constants.ARG_PARAM1);
+                Constants.TEST = data.getStringExtra(Constants.ARG_PARAM1);
                 setResult(1, intent);
                 finish();
             }
 
         }
+    }
+
+    private void setDiscoveryButtonProperty() {
+        isDiscover = true;
+        btnDiscover.setBackgroundResource(R.drawable.left_round__darker_bg);
+        btnFavorite.setBackgroundResource(R.drawable.email_inactive_round_bg);
+        btnDiscover.setTextColor(Utils.getColor(this, R.color.colorWhite));
+        btnFavorite.setTextColor(Utils.getColor(this, R.color.colorBlack));
+//        layoutPhoneNumber.setVisibility(View.VISIBLE);
+//        layoutEmail.setVisibility(View.GONE);
+//        screenTitle.setText("Enter Your Phone Number");
+
+    }
+
+    private void setFavoriteButtonProperty() {
+        isDiscover = false;
+        btnFavorite.setBackgroundResource(R.drawable.right_round_darker_bg);
+        btnDiscover.setBackgroundResource(R.drawable.left_round_white_bg);
+        btnFavorite.setTextColor(Utils.getColor(this, R.color.colorWhite));
+        btnDiscover.setTextColor(Utils.getColor(this, R.color.colorBlack));
+//        layoutPhoneNumber.setVisibility(View.GONE);
+//        layoutEmail.setVisibility(View.VISIBLE);
+//        screenTitle.setText("Enter Your Email Address");
     }
 }

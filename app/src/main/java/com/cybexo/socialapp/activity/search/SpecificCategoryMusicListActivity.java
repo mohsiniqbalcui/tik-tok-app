@@ -5,6 +5,7 @@ import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -32,7 +33,7 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class SpecificCategoryMusicListActivity extends BaseActivity {
+public class SpecificCategoryMusicListActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " SpecificCategoryMusicListActivity ";
     RecyclerView recyclerView;
     ImageView imgBack;
@@ -103,7 +104,7 @@ public class SpecificCategoryMusicListActivity extends BaseActivity {
 
 
     private void intiClickListener() {
-
+        imgBack.setOnClickListener(this);
     }
 
 
@@ -174,4 +175,12 @@ public class SpecificCategoryMusicListActivity extends BaseActivity {
         recyclerView.setAdapter(adapter);
     }
 
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.imgBack:
+                finish();
+                break;
+        }
+    }
 }

@@ -17,6 +17,7 @@
         android:maxLines="1"
         android:paddingStart="@dimen/_12sdp"
         android:singleLine="true"
+        android:layout_marginBottom="@dimen/_5sdp"
         android:textColor="@color/colorBlack"
         android:textColorHint="@color/colorBlack"
         android:textSize="@dimen/_10sdp" />
