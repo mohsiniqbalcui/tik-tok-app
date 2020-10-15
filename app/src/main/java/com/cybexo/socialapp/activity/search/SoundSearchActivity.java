@@ -1,6 +1,9 @@
 package com.cybexo.socialapp.activity.search;
 
 import android.content.Intent;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -20,6 +23,7 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.BannerHandler;
 import com.cybexo.socialapp.handler.MusicApiHandler;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
@@ -28,7 +32,10 @@ import com.google.android.material.tabs.TabLayout;
 
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.util.ArrayList;
+
+import okhttp3.internal.Util;
 
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
     RecyclerView recyclerView;
@@ -40,6 +47,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     TextView txtMySound;
     TabLayout tabs;
     private boolean isDiscover;
+    MediaPlayer mPlayer;
+
 
 
     @Override
@@ -136,11 +145,12 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         if (isDiscover) {
             apiUrl = AppURL.CATEGORY_LIST_WITH_Sounds;
         } else {
-            apiUrl = AppURL.CATEGORY_LIST_WITH_Sounds;
+            apiUrl = AppURL.LIST_MUSIC_FAVORITE_SONGS;
 
         }
 
         MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, new JSONObject());
+        Utils.showLoger("soundMainCategoryData MusicApiHandler "+ apiUrl);
 
     }
 
@@ -148,7 +158,67 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(dataList, SoundSearchActivity.this);
+        SoundCategoryAdapter adapter = new SoundCategoryAdapter(dataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+            @Override
+            public void onCommonTwoValueListener(String key, String value) {
+
+                Utils.showLoger("key " + key);
+                Utils.showLoger("value " + value);
+                if (key.equals("musicStart")) {
+
+                    mPlayer.reset();
+                    Uri myUri1 = Uri.parse(value);
+                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                    try {
+
+                        mPlayer.setDataSource(getApplicationContext(), myUri1);
+
+                    } catch (IllegalArgumentException e) {
+
+                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
+
+                    } catch (SecurityException e) {
+
+                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
+
+                    } catch (IllegalStateException e) {
+
+                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
+
+                    } catch (IOException e) {
+
+                        e.printStackTrace();
+
+                    }
+
+                    try {
+
+                        mPlayer.prepare();
+
+                    } catch (IllegalStateException e) {
+
+                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
+
+                    } catch (IOException e) {
+
+                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
+                    }
+                    mPlayer.start();
+                } else if (key.equals("musicStop")) {
+                    if (mPlayer.isPlaying()) {
+                        mPlayer.stop();
+                    }
+                } else if (key.equals("Done")) {
+                    if (mPlayer.isPlaying()) {
+                        mPlayer.stop();
+                    }
+                    Intent intent = new Intent();
+                    intent.putExtra(Constants.ARG_PARAM1, value);
+                    setResult(202, intent);
+                    finish();//finishing activity
+                }
+            }
+        });
         recyclerView.setAdapter(adapter);
 
     }
@@ -207,9 +277,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         btnFavorite.setBackgroundResource(R.drawable.email_inactive_round_bg);
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorBlack));
-//        layoutPhoneNumber.setVisibility(View.VISIBLE);
-//        layoutEmail.setVisibility(View.GONE);
-//        screenTitle.setText("Enter Your Phone Number");
+        loadData();
 
     }
 
@@ -219,8 +287,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         btnDiscover.setBackgroundResource(R.drawable.left_round_white_bg);
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorBlack));
-//        layoutPhoneNumber.setVisibility(View.GONE);
-//        layoutEmail.setVisibility(View.VISIBLE);
-//        screenTitle.setText("Enter Your Email Address");
+        loadData();
     }
 }

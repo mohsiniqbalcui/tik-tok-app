@@ -6,7 +6,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/_50sdp"
-        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_5sdp"
         android:layout_marginTop="@dimen/_5sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:gravity="center_vertical">
@@ -81,12 +81,24 @@
 
         <Button
             android:id="@+id/btn_Done"
-            android:layout_width="@dimen/_50sdp"
+            android:layout_width="@dimen/_60sdp"
             android:layout_height="@dimen/_25sdp"
             android:background="@drawable/app_button_round_red"
             android:fontFamily="@font/montserrat_medium"
             android:text="Done"
             android:visibility="gone"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_8sdp" />
+
+        <Button
+            android:id="@+id/btn_Fav"
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_25sdp"
+            android:background="@drawable/app_button_round_red"
+            android:fontFamily="@font/montserrat_medium"
+            android:text="Favorite"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:visibility="visible"
             android:textColor="@color/colorWhite"
             android:textSize="@dimen/_8sdp" />
     </LinearLayout>

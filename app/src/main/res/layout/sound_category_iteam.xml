@@ -31,10 +31,18 @@ android:layout_marginStart="@dimen/_16sdp"
             android:textColor="@color/gray" />
 
     </LinearLayout>
-    <androidx.recyclerview.widget.RecyclerView
+
+    <include layout="@layout/my_phone_sound_list_item"/>
+
+    <include layout="@layout/my_phone_sound_list_item"/>
+
+    <include layout="@layout/my_phone_sound_list_item"/>
+
+
+   <!-- <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content" />-->
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
