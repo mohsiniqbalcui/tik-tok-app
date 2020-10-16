@@ -98,59 +98,44 @@ public class VideoSettingActivity extends AppCompatActivity {
 
 
 
-        uploadVideo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (Build.VERSION.SDK_INT >= 23)
-                    getPermission();
-                else
-                    uploadVideo();
+        uploadVideo.setOnClickListener(v -> {
+            if (Build.VERSION.SDK_INT >= 23)
+                getPermission();
+            else
+                uploadVideo();
 
-            }
         });
 
 
-        increaseSpeed.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                choice = 6;
-                if (selectedVideoUri != null) {
-                    executeFastMotionVideoCommand();
-                } else
-                    Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
+        increaseSpeed.setOnClickListener(v -> {
+            choice = 6;
+            if (selectedVideoUri != null) {
+                executeFastMotionVideoCommand();
+            } else
+                Snackbar.make(mainlayout, "Please upload a video", 4000).show();
         });
-            increaseSpeed2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+            increaseSpeed2.setOnClickListener(v -> {
                 choice = 6;
                 if (selectedVideoUri != null) {
                     executeFastMotionVideoCommand2();
                 } else
                     Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
+            });
+
+        decreaseSpeed.setOnClickListener(v -> {
+            choice = 7;
+            if (selectedVideoUri != null) {
+                executeSlowMotionVideoCommand();
+            } else
+                Snackbar.make(mainlayout, "Please upload a video", 4000).show();
         });
 
-        decreaseSpeed.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                choice = 7;
-                if (selectedVideoUri != null) {
-                    executeSlowMotionVideoCommand();
-                } else
-                    Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
-        });
-
-        decreaseSpeed2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                choice = 7;
-                if (selectedVideoUri != null) {
-                    executeSlowMotionVideoCommand2();
-                } else
-                    Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
+        decreaseSpeed2.setOnClickListener(v -> {
+            choice = 7;
+            if (selectedVideoUri != null) {
+                executeSlowMotionVideoCommand2();
+            } else
+                Snackbar.make(mainlayout, "Please upload a video", 4000).show();
         });
 
         selectedVideoUri = Uri.parse("content://media/external/video/media/68212");
@@ -252,45 +237,41 @@ public class VideoSettingActivity extends AppCompatActivity {
                 videoView.start();
 
 
-                videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+                videoView.setOnPreparedListener(mp -> {
+                    // TODO Auto-generated method stub
+                    duration = mp.getDuration() / 1000;
+                    tvLeft.setText("00:00:00");
 
-                    @Override
-                    public void onPrepared(MediaPlayer mp) {
-                        // TODO Auto-generated method stub
-                        duration = mp.getDuration() / 1000;
-                        tvLeft.setText("00:00:00");
+                    tvRight.setText(getTime(mp.getDuration() / 1000));
+                    mp.setLooping(true);
+                    rangeSeekBar.setRangeValues(0, duration);
+                    rangeSeekBar.setSelectedMinValue(0);
+                    rangeSeekBar.setSelectedMaxValue(duration);
+                    rangeSeekBar.setEnabled(true);
 
-                        tvRight.setText(getTime(mp.getDuration() / 1000));
-                        mp.setLooping(true);
-                        rangeSeekBar.setRangeValues(0, duration);
-                        rangeSeekBar.setSelectedMinValue(0);
-                        rangeSeekBar.setSelectedMaxValue(duration);
-                        rangeSeekBar.setEnabled(true);
+                    rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
+                        @Override
+                        public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
+                            videoView.seekTo((int) minValue * 1000);
 
-                        rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
-                            @Override
-                            public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
-                                videoView.seekTo((int) minValue * 1000);
+                            tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
 
-                                tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
+                            tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
 
-                                tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
+                        }
+                    });
 
-                            }
-                        });
+                    final Handler handler = new Handler();
+                    handler.postDelayed(r = new Runnable() {
+                        @Override
+                        public void run() {
 
-                        final Handler handler = new Handler();
-                        handler.postDelayed(r = new Runnable() {
-                            @Override
-                            public void run() {
+                            if (videoView.getCurrentPosition() >= rangeSeekBar.getSelectedMaxValue().intValue() * 1000)
+                                videoView.seekTo(rangeSeekBar.getSelectedMinValue().intValue() * 1000);
+                            handler.postDelayed(r, 1000);
+                        }
+                    }, 1000);
 
-                                if (videoView.getCurrentPosition() >= rangeSeekBar.getSelectedMaxValue().intValue() * 1000)
-                                    videoView.seekTo(rangeSeekBar.getSelectedMinValue().intValue() * 1000);
-                                handler.postDelayed(r, 1000);
-                            }
-                        }, 1000);
-
-                    }
                 });
 
 //                }
@@ -339,12 +320,7 @@ public class VideoSettingActivity extends AppCompatActivity {
                 .setTitle("Not Supported")
                 .setMessage("Device Not Supported")
                 .setCancelable(false)
-                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        VideoSettingActivity.this.finish();
-                    }
-                })
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> VideoSettingActivity.this.finish())
                 .create()
                 .show();
 

@@ -24,7 +24,7 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
     boolean isFollowing;
     ArrayList<TemModel> dataList;
 
-    
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
