@@ -63,34 +63,37 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
     private void initSlider() {
 
-        BannerHandler.setBannerResponseData(response -> {
-            showProgressDialog(false);
-            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
-                if (response.getData() != null) {
-                    bannerDataList = response.getData();
-                    Utils.showLoger("response.getData() != null");
-                    if (dataList != null) {
+        BannerHandler.setBannerResponseData(new BannerResponseListener() {
+            @Override
+            public void onBannerResponseListener(BannerResponse response) {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
+                    if (response.getData() != null) {
+                        bannerDataList = response.getData();
+                        Utils.showLoger("response.getData() != null");
+                        if (dataList != null) {
 
-                        //todo uncomment when real data recivied
+                            //todo uncomment when real data recivied
 //                            imageSlider.setImageList(bannerDataList, true);
-                        ArrayList<SlideModel> imageList = new ArrayList<>();
+                            ArrayList<SlideModel> imageList = new ArrayList<>();
 
-                        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-                        imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
-                        imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
-                        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-                        imageSlider.setImageList(imageList, true);
+                            imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
+                            imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
+                            imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
+                            imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
+                            imageSlider.setImageList(imageList, true);
 
 
 
+                        }
                     }
-                }
-            } else {
-                if (response.getMessage() != null) {
-                    Utils.showToast(SoundSearchActivity.this, "Error " + response.getMessage());
                 } else {
-                    Utils.showToast(SoundSearchActivity.this, "Error " + Constants.Connection_Error);
+                    if (response.getMessage() != null) {
+                        Utils.showToast(SoundSearchActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(SoundSearchActivity.this, "Error " + Constants.Connection_Error);
+                    }
                 }
             }
         });
@@ -111,22 +114,25 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
     private void loadData() {
         showProgressDialog(true);
-        MusicApiHandler.setSoundMainCategoryData(response -> {
-            showProgressDialog(false);
-            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
-                if (response.getData() != null) {
-                    dataList = response.getData();
-                    Utils.showLoger("response.getData() != null");
-                    if (dataList != null) {
-                        populateData();
+        MusicApiHandler.setSoundMainCategoryData(new SoundMainCategoryResponseListener() {
+            @Override
+            public void onSoundMainCategoryResponseListener(SoundMainCategoryResponse response) {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
+                    if (response.getData() != null) {
+                        dataList = response.getData();
+                        Utils.showLoger("response.getData() != null");
+                        if (dataList != null) {
+                            populateData();
+                        }
                     }
-                }
-            } else {
-                if (response.getMessage() != null) {
-                    Utils.showToast(SoundSearchActivity.this, "Error " + response.getMessage());
                 } else {
-                    Utils.showToast(SoundSearchActivity.this, "Error " + Constants.Connection_Error);
+                    if (response.getMessage() != null) {
+                        Utils.showToast(SoundSearchActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(SoundSearchActivity.this, "Error " + Constants.Connection_Error);
+                    }
                 }
             }
         });

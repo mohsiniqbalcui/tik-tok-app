@@ -86,28 +86,44 @@ public class VideoServer extends Activity {
         mCameraManager = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
 
 
-        btnchangeCamra.setOnCheckedChangeListener((compoundButton, b) -> {
-            if (b) {
-                camraID = "1";
-            } else {
-                camraID = "3";
-            }
-            if (cameraDevice != null) {
-                cameraDevice.close();
-            }
-            openCamera(camraID);
-        });
-
-        btnFlash.setOnCheckedChangeListener((compoundButton, b) -> switchFlashLight(b));
-
-        btnButyMode.setOnCheckedChangeListener((compoundButton, b) -> {
-            if (b) {
-                Utils.showToast(VideoServer.this, "Beauty mode on");
-            } else {
-                Utils.showToast(VideoServer.this, "Beauty mode Off");
+        btnchangeCamra.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                if (b) {
+                    camraID = "1";
+                } else {
+                    camraID = "3";
+                }
+                if (cameraDevice != null) {
+                    cameraDevice.close();
+                }
+                openCamera(camraID);
             }
         });
-        txtSound.setOnClickListener(view -> startActivity(new Intent(VideoServer.this, SoundSearchActivity.class)));
+
+        btnFlash.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                switchFlashLight(b);
+            }
+        });
+
+        btnButyMode.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                if (b) {
+                    Utils.showToast(VideoServer.this, "Beauty mode on");
+                } else {
+                    Utils.showToast(VideoServer.this, "Beauty mode Off");
+                }
+            }
+        });
+        txtSound.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(VideoServer.this, SoundSearchActivity.class));
+            }
+        });
     }
 
     private void openCameraStart() {

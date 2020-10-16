@@ -140,12 +140,9 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
 
         });
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
-        holder.btn_Done.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                mPlayer.stop();
-                commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
-            }
+        holder.btn_Done.setOnClickListener(v -> {
+            mPlayer.stop();
+            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
         });
 
         holder.txtSoundName.setText(dataList.get(position).getAlbum_name());

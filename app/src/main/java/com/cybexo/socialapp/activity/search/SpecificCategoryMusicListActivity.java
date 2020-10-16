@@ -41,6 +41,9 @@ public class SpecificCategoryMusicListActivity extends BaseActivity {
         categoryID = getIntent().getStringExtra(Constants.ARG_PARAM2);
         intiUi();
 
+
+
+        
     }
 
     private void intiUi() {
@@ -62,20 +65,23 @@ public class SpecificCategoryMusicListActivity extends BaseActivity {
     private void loadData() {
         Utils.showLoger(TAG + " loadData");
         showProgressDialog(true);
-        MusicApiHandler.setSpecificCategoryMusicListData(response -> {
-            showProgressDialog(false);
-            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                if (response.getData() != null) {
-                    dataList = response.getData().getSongs();
-                    if (dataList != null) {
+        MusicApiHandler.setSpecificCategoryMusicListData(new SpecificCategoryMusicListResponseListener() {
+            @Override
+            public void onMusicCategoryListResponseListener(SpecificCategoryResponse response) {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getData() != null) {
+                        dataList = response.getData().getSongs();
+                        if (dataList != null) {
 //                            populateData(dataList);
+                        }
                     }
-                }
-            } else {
-                if (response.getMessage() != null) {
-                    Utils.showToast(SpecificCategoryMusicListActivity.this, "Error " + response.getMessage());
                 } else {
-                    Utils.showToast(SpecificCategoryMusicListActivity.this, "Error " + Constants.Connection_Error);
+                    if (response.getMessage() != null) {
+                        Utils.showToast(SpecificCategoryMusicListActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(SpecificCategoryMusicListActivity.this, "Error " + Constants.Connection_Error);
+                    }
                 }
             }
         });

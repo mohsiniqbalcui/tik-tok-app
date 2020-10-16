@@ -47,10 +47,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     private int userID;
     User user;
 
-
-
-
-    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -97,9 +93,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     @Override
     public void onClick(View v) {
-
-
-        
         switch (v.getId()) {
             case R.id.imgBack:
                 finish();
@@ -124,20 +117,23 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
-                showProgressDialog(false);
+            UsersHandler.setUserProfile(new UserResponseListener() {
+                @Override
+                public void onUserResponseListener(User.UserResponse userResponse) {
+                    showProgressDialog(false);
 //                    Utils.enableDisableView(myProfileParentLayout, true);
-                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
 
-                    if (userResponse.getData() != null) {
-                        user = userResponse.getData();
-                        setUserData(user);
+                        if (userResponse.getData() != null) {
+                            user = userResponse.getData();
+                            setUserData(user);
 
+                        } else {
+
+                        }
                     } else {
 
                     }
-                } else {
-
                 }
             });
             JSONObject object = new JSONObject();

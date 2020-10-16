@@ -43,11 +43,13 @@
                 android:background="@drawable/ic_camra_flash_off" />
 
             <Button
+                android:visibility="gone"
                 android:id="@+id/btn_Effect"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_video_filter" />
 
             <Button
+                android:visibility="gone"
                 android:id="@+id/btn_Timer"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_video_speed" />
@@ -74,14 +76,9 @@
         </LinearLayout>
 
         <ImageView
-            android:id="@+id/btn_back"
-            android:background="@color/white"
-            android:tint="@color/white"
-            android:backgroundTint="@color/white"
-            
-            style="@style/back_image_style"
-            android:layout_margin="@dimen/_16sdp"
 
+            android:id="@+id/btn_back"
+            style="@style/back_image_style"
             android:src="@drawable/ic_close_white" />
 
 
@@ -92,8 +89,8 @@
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/_35sdp"
-            android:outlineAmbientShadowColor="@color/app_color_1"
-            app:cvb_recording_color="@color/app_color_1" />
+            android:outlineAmbientShadowColor="@color/colorAccent"
+            app:cvb_recording_color="@color/colorAccent" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -146,7 +143,6 @@
                 android:id="@+id/btn_Done"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_tick"
-
                 android:drawableTint="@color/colorWhite"
                 android:visibility="gone" />
         </LinearLayout>

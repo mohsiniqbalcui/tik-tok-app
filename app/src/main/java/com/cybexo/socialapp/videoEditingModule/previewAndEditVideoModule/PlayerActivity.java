@@ -16,7 +16,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blackbox.ffmpeg.examples.callback.FFMpegCallback;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.audioVideoMerge.AudioVideoMerger;
 import com.cybexo.socialapp.videoEditingModule.filter.FilterAdjuster;
 import com.cybexo.socialapp.videoEditingModule.filter.FilterType;
@@ -45,15 +44,16 @@ import java.io.File;
 import java.util.List;
 
 public class PlayerActivity extends BaseActivity implements FFMpegCallback, View.OnClickListener {
-    Button btn_Effect, btn_Video_BackgroundMusic, btn_Video_Trimer;
     private GPUPlayerView gpuPlayerView;
-    private FilterAdjuster adjuster;
-    private PlayerTimer playerTimer;
     private SimpleExoPlayer player;
-    private SeekBar filterSeekBar;
     private SeekBar timeSeekBar;
-    String STREAM_URI_MP4_VOD;
+    private SeekBar filterSeekBar;
+    private PlayerTimer playerTimer;
     private GlFilter filter;
+    private FilterAdjuster adjuster;
+    Button btn_Effect, btn_Video_BackgroundMusic, btn_Video_Trimer;
+
+    String STREAM_URI_MP4_VOD;
 
     public static void startActivity(Activity activity) {
         Intent intent = new Intent(activity, PlayerActivity.class);
@@ -70,18 +70,13 @@ public class PlayerActivity extends BaseActivity implements FFMpegCallback, View
     }
 
     private void initUi() {
-        Utils.showLoger("PlayerActivity");
-        intiView();
-        intiCLickListener();
-        populateVideoFilterList();
-    }
-
-    private void intiView() {
-        timeSeekBar =  findViewById(R.id.timeSeekBar);
-        filterSeekBar =  findViewById(R.id.filterSeekBar);
+        timeSeekBar = (SeekBar) findViewById(R.id.timeSeekBar);
+        filterSeekBar = (SeekBar) findViewById(R.id.filterSeekBar);
         btn_Effect = findViewById(R.id.btn_Effect);
         btn_Video_Trimer = findViewById(R.id.btn_Video_Trimer);
         btn_Video_BackgroundMusic = findViewById(R.id.btn_Video_BackgroundMusic);
+        intiCLickListener();
+        populateVideoFilterList();
     }
 
     private void intiCLickListener() {
@@ -152,11 +147,14 @@ public class PlayerActivity extends BaseActivity implements FFMpegCallback, View
     private void populateVideoFilterList() {
         RecyclerView filterRecyclerView = findViewById(R.id.filterRecyclerView);
         final List<FilterType> filterTypes = FilterType.createFilterList();
-        VideoFilterAdapter adapter = new VideoFilterAdapter(filterTypes, getApplicationContext(), position -> {
-            filter = FilterType.createGlFilter(filterTypes.get(position), getApplicationContext());
-            adjuster = FilterType.createFilterAdjuster(filterTypes.get(position));
-            findViewById(R.id.filterSeekBarLayout).setVisibility(adjuster != null ? View.VISIBLE : View.GONE);
-            gpuPlayerView.setGlFilter(filter);
+        VideoFilterAdapter adapter = new VideoFilterAdapter(filterTypes, getApplicationContext(), new VideoFilterValueListener() {
+            @Override
+            public void onCommonSingleValueListener(int position) {
+                filter = FilterType.createGlFilter(filterTypes.get(position), getApplicationContext());
+                adjuster = FilterType.createFilterAdjuster(filterTypes.get(position));
+                findViewById(R.id.filterSeekBarLayout).setVisibility(adjuster != null ? View.VISIBLE : View.GONE);
+                gpuPlayerView.setGlFilter(filter);
+            }
         });
         LinearLayoutManager horizontalLayoutManagaer
                 = new LinearLayoutManager(getApplicationContext(), LinearLayoutManager.HORIZONTAL, false);
