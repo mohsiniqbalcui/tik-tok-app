@@ -100,7 +100,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     TextView txtTime_0_3x, txtTime_0_5x, txtTime_1x, txtTime_2x, txtTime_3x, txtSound;
     private String VIDEO_SAVING_FOLDER_NAME = "/cybexo_app/";
     private ArrayList<RecordingVideo> videoPartsPathList;
-    protected LensFacing lensFacing = LensFacing.FRONT;
+    protected LensFacing lensFacing = LensFacing.BACK;
     private boolean isVideoTimeSelectionShow = false;
     private boolean isFlashOn = false;
     private static final String FILEPATH = "filepath";
@@ -285,14 +285,14 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         });
 
         btn_Done.setOnClickListener(view -> {
-//            progressBar.setVisibility(View.VISIBLE);
-//            appendTwoVideos();
-//            GPUCameraRecorder.stop();
-//            GPUCameraRecorder.notifyOnDone();
-//            btn_Done.setVisibility(View.GONE);
-//            btn_video_back.setVisibility(View.GONE);
-//            videoSpeedTimeLayout.setVisibility(View.GONE);
-//            btn_animated_video_record.setVisibility(View.GONE);
+            progressBar.setVisibility(View.VISIBLE);
+            appendTwoVideos();
+            GPUCameraRecorder.stop();
+            GPUCameraRecorder.notifyOnDone();
+            btn_Done.setVisibility(View.GONE);
+            btn_video_back.setVisibility(View.GONE);
+            videoSpeedTimeLayout.setVisibility(View.GONE);
+            btn_animated_video_record.setVisibility(View.GONE);
         });
 
         findViewById(R.id.btn_Effect).setOnClickListener(v -> {

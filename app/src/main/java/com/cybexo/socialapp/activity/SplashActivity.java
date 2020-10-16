@@ -51,14 +51,17 @@ public class SplashActivity extends AppCompatActivity {
                 .repeat(0)
                 .playOn(logo);
         printHashKey(this);
-        new Handler().postDelayed(() -> {
-            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                fetchUserdata(myId);
-            } else {
-                startAuthActivity();
-                finish();
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
+                        && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
+                    myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
+                    fetchUserdata(myId);
+                } else {
+                    startAuthActivity();
+                    finish();
+                }
             }
         }, 1000);
 
@@ -86,16 +89,19 @@ public class SplashActivity extends AppCompatActivity {
     private void fetchUserdata(String myId) {
         Utils.hideKeyboardFrom(SplashActivity.this);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
-                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (userResponse.getData() != null) {
-                        startActivity(new Intent(SplashActivity.this, HomeActivity.class));
-                        finish();
+            UsersHandler.setUserProfile(new UserResponseListener() {
+                @Override
+                public void onUserResponseListener(User.UserResponse userResponse) {
+                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                        if (userResponse.getData() != null) {
+                            startActivity(new Intent(SplashActivity.this, HomeActivity.class));
+                            finish();
+                        } else {
+                            startAuthActivity();
+                        }
                     } else {
                         startAuthActivity();
                     }
-                } else {
-                    startAuthActivity();
                 }
             });
             JSONObject object = new JSONObject();

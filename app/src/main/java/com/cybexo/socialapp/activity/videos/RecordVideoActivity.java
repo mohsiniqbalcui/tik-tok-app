@@ -20,6 +20,11 @@ public class RecordVideoActivity extends AppCompatActivity {
 
     private void initUI() {
         imgBack = findViewById(R.id.imgBack);
-        imgBack.setOnClickListener(v -> finish());
+        imgBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
     }
 }

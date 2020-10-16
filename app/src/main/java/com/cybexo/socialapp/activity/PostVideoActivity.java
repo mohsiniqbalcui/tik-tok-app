@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -27,7 +28,9 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.dialog.AuthDialog;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -121,18 +124,24 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         btnSaveInDraft.setOnClickListener(this);
         switch_allow_comment.setOnClickListener(this);
         layout_video_privicy.setOnClickListener(this);
-        switch_duet_react.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                Utils.showLoger("switch_duet_react on");
-            } else {
-                Utils.showLoger("switch_duet_react off");
+        switch_duet_react.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    Utils.showLoger("switch_duet_react on");
+                } else {
+                    Utils.showLoger("switch_duet_react off");
+                }
             }
         });
-        switch_allow_comment.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                Utils.showLoger("switch_allow_comment on");
-            } else {
-                Utils.showLoger("switch_allow_comment off");
+        switch_allow_comment.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (isChecked) {
+                    Utils.showLoger("switch_allow_comment on");
+                } else {
+                    Utils.showLoger("switch_allow_comment off");
+                }
             }
         });
 
@@ -185,7 +194,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 if (Utils.isUserLogin(this)) {
                     checkVideoPostData();
                 } else {
-                    Utils.showAuthDialog(this, true);
+                    Utils.showAuthDialog(this,true);
                 }
                 break;
             case R.id.layout_video_privicy:
@@ -257,7 +266,10 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void showVideoPrivicyDialog() {
-        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, (valueOne, valueTwo) -> {
+        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, new CommonTwoValueListener() {
+            @Override
+            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
+            }
         });
         Window window = videoPrivacyDialog.getWindow();
         WindowManager.LayoutParams wlp = window.getAttributes();
@@ -329,6 +341,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             }
         }
     }
+
+
 
 
     class ImageUploadTask extends AsyncTask<String, Void, String> {
