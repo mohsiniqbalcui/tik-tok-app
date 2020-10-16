@@ -5,10 +5,13 @@ import com.cybexo.socialapp.model.common.AudioModel;
 import java.util.ArrayList;
 
 public class MusicCategory {
+    boolean isCategory;
     private String id;
     private String name;
     private int status;
     //private String name;
+
+    // for inner datat
     private String category_id;
     private String album_name;
     private String artist;
@@ -17,6 +20,14 @@ public class MusicCategory {
     private String thumbnail_url;
     private boolean isPlaySound = false;
     private int is_favourite = 0;
+
+    public boolean isCategory() {
+        return isCategory;
+    }
+
+    public void setCategory(boolean category) {
+        isCategory = category;
+    }
 
     private ArrayList<AudioModel> songs_list = null;
 

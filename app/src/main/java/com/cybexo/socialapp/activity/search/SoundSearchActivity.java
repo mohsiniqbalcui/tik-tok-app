@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.adapter.sound.ApiSoundListAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -35,8 +36,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import okhttp3.internal.Util;
-
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
     RecyclerView recyclerView;
     ArrayList<MusicCategory> dataList;
@@ -48,7 +47,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     TabLayout tabs;
     private boolean isDiscover;
     MediaPlayer mPlayer;
-
 
 
     @Override
@@ -128,10 +126,13 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     dataList = response.getData();
-                    Utils.showLoger("response.getData() != null");
-                    if (dataList != null) {
-                        populateData();
+                    if (isDiscover){
+                        prepareData(dataList);
+
+                    }else {
+                        populateData(dataList) ;
                     }
+
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -150,15 +151,61 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         }
 
         MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, new JSONObject());
-        Utils.showLoger("soundMainCategoryData MusicApiHandler "+ apiUrl);
+        Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
 
     }
 
-    private void populateData() {
+
+    private void prepareData(ArrayList<MusicCategory> dataList) {
+        ArrayList<MusicCategory> preparedDataList = new ArrayList<>();
+
+        Utils.showLoger("dataList " + dataList.size());
+
+
+        for (int i = 0; i < dataList.size(); i++) {
+            Utils.showLoger("Outer loop " + i);
+            // preparing Category header
+            MusicCategory musicCategoryObj = new MusicCategory();
+            musicCategoryObj.setCategory(true);
+            musicCategoryObj.setId(dataList.get(i).getId());
+            musicCategoryObj.setName(dataList.get(i).getName());
+            musicCategoryObj.setStatus(dataList.get(i).getStatus());
+
+            preparedDataList.add(musicCategoryObj);
+            if (dataList.get(i).getSongs_list() != null) {
+                for (int j = 0; j < dataList.get(i).getSongs_list().size(); j++) {
+
+                    Utils.showLoger("inner  loop " + j);
+                    Utils.showLoger("");
+                    MusicCategory musicCategorySongObj = new MusicCategory();
+                    musicCategorySongObj.setCategory(false);
+                    musicCategorySongObj.setCategory_id(dataList.get(i).getSongs_list().get(j).getCategory_id());
+                    musicCategorySongObj.setId(dataList.get(i).getSongs_list().get(j).getId());
+                    musicCategorySongObj.setAlbum_name(dataList.get(i).getSongs_list().get(j).getAlbum_name());
+                    musicCategorySongObj.setArtist(dataList.get(i).getSongs_list().get(j).getArtist());
+                    musicCategorySongObj.setSong_url(dataList.get(i).getSongs_list().get(j).getSong_url());
+                    musicCategorySongObj.setPath(dataList.get(i).getSongs_list().get(j).getPath());
+                    musicCategorySongObj.setThumbnail_url(dataList.get(i).getSongs_list().get(j).getThumbnail_url());
+                    musicCategorySongObj.setPlaySound(dataList.get(i).getSongs_list().get(j).isPlaySound());
+                    musicCategorySongObj.setIs_favourite(dataList.get(i).getSongs_list().get(j).getIs_favourite());
+
+                    preparedDataList.add(musicCategorySongObj);
+
+
+                }
+            }
+
+        }
+
+        populateData(preparedDataList);
+        Utils.showLoger("populateData");
+    }
+
+    private void populateData(ArrayList<MusicCategory> preparedDataList) {
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(dataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+        SoundCategoryAdapter adapter = new SoundCategoryAdapter(preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
@@ -209,13 +256,13 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                         mPlayer.stop();
                     }
                 } else if (key.equals("Done")) {
-                    if (mPlayer.isPlaying()) {
+                   /* if (mPlayer.isPlaying()) {
                         mPlayer.stop();
-                    }
-                    Intent intent = new Intent();
+                    }*/
+                   /* Intent intent = new Intent();
                     intent.putExtra(Constants.ARG_PARAM1, value);
                     setResult(202, intent);
-                    finish();//finishing activity
+                    finish();//finishing activity*/
                 }
             }
         });
@@ -288,5 +335,17 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorBlack));
         loadData();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
     }
 }

@@ -11,25 +11,25 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.common.AudioModel;
 import com.cybexo.socialapp.utils.Utils;
 import com.daimajia.androidanimations.library.Techniques;
 import com.daimajia.androidanimations.library.YoYo;
@@ -53,9 +53,9 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     CommonTwoValueListener commonTwoValueListener;
     MediaPlayer mPlayer;
     int prePosition = -1;
-    int isFavorite = 1;
     Uri myUri1;
     String path;
+    boolean imageOn;
 
     public SoundCategoryAdapter(ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
         this.dataList = dataList;
@@ -74,13 +74,26 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        populateData(position, holder.recyclerView);
-        holder.txtSoundCategoryType.setText(dataList.get(position).getName());
-        holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
-        holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
+//        populateData(position, holder.recyclerView);
+        if (dataList.get(position).isCategory()) {
+            holder.category_Layout.setVisibility(View.VISIBLE);
+            holder.music_layout.setVisibility(View.GONE);
+
+            holder.txtSoundCategoryType.setText(dataList.get(position).getName());
+
+        } else {
+            holder.category_Layout.setVisibility(View.GONE);
+            holder.music_layout.setVisibility(View.VISIBLE);
+
+            holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
+            holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
+        }
+
         String song_id = dataList.get(position).getId();
+
         holder.txtSoundCategoryAll.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, SpecificCategoryMusicListActivity.class);
+            mPlayer.stop();
             intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getName());
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getId());
             mActivity.startActivity(intent);
@@ -88,7 +101,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
             holder.loader.setVisibility(View.VISIBLE);
-            new DownloadTask(mActivity,holder.loader, String.valueOf(myUri1));
+            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1));
             if (isChecked) {
                 dataList.get(position).setPlaySound(true);
                 try {
@@ -140,25 +153,28 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
-        holder.btn_Fav.setOnClickListener(view -> {
-            favoriteSongs(song_id);
-        });
 
-    }
-
-    private void populateData(int position, RecyclerView recyclerView) {
-        /*Log.d(Constants.DEBUG_KEY, " SoundCategoryAdapter populateData");
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        ApiSoundListAdapter adapter = new ApiSoundListAdapter(false, dataList.get(position).getSongs_list(), mActivity, new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
+        holder.btn_Fav.setOnCheckedChangeListener((compoundButton, isChecked) -> {
+            if (isChecked) {
+                favoriteSongs(song_id, 1);
+            } else {
+                favoriteSongs(song_id, 0);
             }
+
         });
-        recyclerView.setAdapter(adapter);*/
+
+
+        if (dataList.get(position).getIs_favourite() == 1) {
+            holder.btn_Fav.setChecked(true);
+
+        } else {
+            holder.btn_Fav.setChecked(false);
+
+        }
+
     }
 
-    private void favoriteSongs(String song_id) {
+    private void favoriteSongs(String song_id, int status) {
         try {
             CommonApiHandler.setCommonResponse(response -> {
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -171,7 +187,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 }
             });
             JSONObject object = new JSONObject();
-            object.put("is_favorite", isFavorite);
+            object.put("is_favorite", status);
             object.put("song_id", song_id);
             CommonApiHandler.commonResponse(mActivity, object, AppURL.MUSIC_FAVORITE_SONGS, Request.Method.POST);
         } catch (JSONException e) {
@@ -189,28 +205,33 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
+        LinearLayout category_Layout, music_layout;
         ToggleButton toggle_audio;
         TextView txtSoundCategoryType, txtSoundCategoryAll;
-        RecyclerView recyclerView;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
         View mView;
         Button btn_Done;
-        Button btn_Fav;
+        ToggleButton btn_Fav;
         ProgressBar loader;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
-            this.recyclerView = mView.findViewById(R.id.recyclerView);
-            this.loader = view.findViewById(R.id.loader);
-            this.txtSoundCategoryType = mView.findViewById(R.id.txtSoundCategoryType);
+            // view for category header
+            this.category_Layout = view.findViewById(R.id.category_Layout);
             this.txtSoundCategoryAll = mView.findViewById(R.id.txtSoundCategoryAll);
-            this.txtSoundTime = mView.findViewById(R.id.txtSoundTime);
-            this.btn_Done = view.findViewById(R.id.btn_Done);
+            this.txtSoundCategoryType = mView.findViewById(R.id.txtSoundCategoryType);
+
+            // view for music
+
+            this.loader = view.findViewById(R.id.loader);
             this.btn_Fav = view.findViewById(R.id.btn_Fav);
+            this.btn_Done = view.findViewById(R.id.btn_Done);
+            this.music_layout = view.findViewById(R.id.music_layout);
+            this.toggle_audio = view.findViewById(R.id.toggle_audio);
+            this.txtSoundTime = mView.findViewById(R.id.txtSoundTime);
             this.txtSoundName = mView.findViewById(R.id.txtSoundName);
             this.txtSoundAlbumb = mView.findViewById(R.id.txtSoundAlbumb);
-            this.toggle_audio = view.findViewById(R.id.toggle_audio);
         }
     }
 

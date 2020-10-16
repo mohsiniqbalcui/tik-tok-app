@@ -107,7 +107,6 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
         imgBack.setOnClickListener(this);
     }
 
-
     private void populateData(ArrayList<AudioModel> songList) {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SpecificCategoryMusicListActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
@@ -179,8 +178,14 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.imgBack:
+                mPlayer.stop();
                 finish();
                 break;
         }
+    }
+
+    public void onPause(){
+        super.onPause();
+        mPlayer.stop();
     }
 }
