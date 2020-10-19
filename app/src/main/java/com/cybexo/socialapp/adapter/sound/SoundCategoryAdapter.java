@@ -155,8 +155,21 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
 
         holder.btn_Fav.setOnCheckedChangeListener((compoundButton, isChecked) -> {
+          /*  if (Utils.isUserLogin(mActivity)) {
+                if (isChecked) {
+                    favoriteSongs(song_id, 1);
+                } else {
+                    favoriteSongs(song_id, 0);
+                }
+            } else {
+                Utils.showAuthDialog(mActivity, false);
+            }*/
             if (isChecked) {
-                favoriteSongs(song_id, 1);
+                if (Utils.isUserLogin(mActivity)) {
+                    favoriteSongs(song_id, 1);
+                } else {
+                 Utils.showAuthDialog(mActivity, false);
+                }
             } else {
                 favoriteSongs(song_id, 0);
             }

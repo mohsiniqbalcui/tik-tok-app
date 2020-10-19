@@ -76,14 +76,6 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
         Utils.showLoger(TAG + " loadData");
         showProgressDialog(true);
 
-        MusicApiHandler.setSpecificCategoryMusicListData(response -> {
-            showProgressDialog(false);
-            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                if (response.getData() != null) {
-                    dataList = response.getData().getSongs();
-                    if (dataList != null) {
-                            populateData(dataList);
-
         MusicApiHandler.setSpecificCategoryMusicListData(new SpecificCategoryMusicListResponseListener() {
             @Override
             public void onMusicCategoryListResponseListener(SpecificCategoryResponse response) {
@@ -92,9 +84,8 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
                     if (response.getData() != null) {
                         dataList = response.getData().getSongs();
                         if (dataList != null) {
-//                            populateData(dataList);
+                            populateData(dataList);
                         }
-
                     }
                 } else {
                     if (response.getMessage() != null) {
