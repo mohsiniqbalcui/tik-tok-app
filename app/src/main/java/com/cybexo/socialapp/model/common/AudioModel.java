@@ -6,6 +6,7 @@ public class AudioModel {
     private String category_id;
     private String album_name;
     private String artist;
+    private String song_url;
     private String path;
     private String thumbnail_url;
     private boolean isPlaySound=false;
@@ -90,5 +91,13 @@ public class AudioModel {
 
     public void setIs_favourite(int is_favourite) {
         this.is_favourite = is_favourite;
+    }
+
+    public String getSong_url() {
+        return song_url;
+    }
+
+    public void setSong_url(String song_url) {
+        this.song_url = song_url;
     }
 }

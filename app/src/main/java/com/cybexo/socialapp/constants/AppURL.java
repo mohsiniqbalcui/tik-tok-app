@@ -14,7 +14,8 @@ public class AppURL {
     public static final String CATEGORY_LIST = BASEURL + "user/category-list";
     public static final String CATEGORY_LIST_WITH_Sounds = BASEURL + "user/category-list-with-songs";
     public static final String CATEGORY_LIST_AGAINST_CATEGORY = BASEURL + "user/music-list-against-category";
-
+    public static final String MUSIC_FAVORITE_SONGS = BASEURL + "user/music-favorite";
+    public static final String LIST_MUSIC_FAVORITE_SONGS = BASEURL + "user/music-favorite-list";
     public static final String UPDATE_USER = BASEURL + "user/update-profile";
     public static final String UPLOAD_VIDEO = BASEURL + "user/upload-video";
     public static final String RESET_PASSWORD = BASEURL + "user/reset-password";

@@ -2,28 +2,29 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-android:layout_marginStart="@dimen/_16sdp"
-    android:layout_marginEnd="@dimen/_16sdp"
+    android:layout_marginStart="@dimen/_16sdp"
     android:layout_marginTop="@dimen/_10sdp"
+    android:layout_marginEnd="@dimen/_16sdp"
     android:gravity="center"
     android:orientation="vertical">
 
 
     <LinearLayout
+        android:id="@+id/category_Layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/_10sdp">
 
         <TextView
             android:id="@+id/txtSoundCategoryType"
-            style="@style/smallTextStyle_bold"
+            style="@style/mediumTextStyle_bold"
             android:layout_weight="1"
             android:text="@string/tem_userName"
             android:textColor="@color/text_blue" />
 
         <TextView
             android:id="@+id/txtSoundCategoryAll"
-            style="@style/tineTextStyle"
+            style="@style/smallTextStyle"
             android:layout_gravity="end|center_vertical"
             android:layout_weight="1"
             android:gravity="end"
@@ -31,13 +32,17 @@ android:layout_marginStart="@dimen/_16sdp"
             android:textColor="@color/gray" />
 
     </LinearLayout>
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+
+    <include layout="@layout/my_phone_sound_list_item" />
+
+
+    <!-- <androidx.recyclerview.widget.RecyclerView
+         android:id="@+id/recyclerView"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content" />-->
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
         android:layout_marginTop="5dp"
-        android:background="@color/divider_line_gray"/>
+        android:background="@color/divider_line_gray" />
 </LinearLayout>
