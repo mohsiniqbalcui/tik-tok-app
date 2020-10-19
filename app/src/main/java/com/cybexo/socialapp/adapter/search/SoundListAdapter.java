@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.model.common.AudioModel;
-import com.cybexo.socialapp.model.common.TemModel;
 
 import java.util.ArrayList;
 import java.util.Random;

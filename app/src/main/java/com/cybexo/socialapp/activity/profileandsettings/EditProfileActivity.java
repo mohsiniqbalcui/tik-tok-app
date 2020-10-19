@@ -45,7 +45,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     private String TAG = " EditProfileActivity ";
 
     String imageFilePath = "", videoFilePath = "";
-    CircleImageView userProfileImage;
+    CircleImageView userProfileImage,userProfileVideoThumb;
     RelativeLayout editProfileLayout;
     Uri userProfilefileUri;
     boolean isDataChange;
@@ -58,7 +58,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
             txtChangePassword, txtLabelFacebook, txtLabelName,
             txtLabelEmail, txtLabelBio, txtLabelWeb, txtLabelInstagram,
             txtPageTitle, txtChangeProfileVideo,
-            txtChangeProfileImage;
+            txtChangeProfileImage,txtUserName;
     ;
 
     @Override
@@ -86,6 +86,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         txtEmail = findViewById(R.id.txtEmail);
         btnUpdate = findViewById(R.id.btnUpdate);
         txtWebsite = findViewById(R.id.txtWebsite);
+        txtUserName = findViewById(R.id.txtUserName);
         txtLabelName = findViewById(R.id.txtLabelName);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         txtLabelEmail = findViewById(R.id.txtLabelEmail);
@@ -95,6 +96,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         txtInstagramLink = findViewById(R.id.txtInstagramLink);
         txtLabelFacebook = findViewById(R.id.txtLabelFacebook);
         txtChangePassword = findViewById(R.id.txtChangePassword);
+        userProfileVideoThumb = findViewById(R.id.userProfileVideoThumb);
         txtChangeProfileVideo = findViewById(R.id.txtChangeProfileVideo);
         txtChangeProfileImage = findViewById(R.id.txtChangeProfileImage);
 //        main_activity_gif_vie = findViewById(R.id.main_activity_gif_vie);
@@ -151,14 +153,19 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         if (user.getFacebook() != null)
             txtFacebookLink.setText(user.getFacebook());
 
-        if (userProfilefileUri == null) {
+
+        if (user.getUsername() != null)
+            txtUserName.setText(user.getUsername());
+
+
+            Utils.showLoger("userProfilefileUri : "+AppURL.STORAGE_BASEURL + user.getProfile_image());
             Glide
                     .with(this)
-                    .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                    .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                     .centerCrop()
                     .placeholder(R.drawable.ic_user_profile_orange)
                     .into(userProfileImage);
-        }
+
 
     }
 
@@ -348,7 +355,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-//            showProgressDialog(true);
+            showProgressDialog(true);
 
         }
 
@@ -406,7 +413,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
 
         @Override
         protected void onPostExecute(String sResponse) {
-//            showProgressDialog(false);
+            showProgressDialog(false);
             Utils.enableDisableView(editProfileLayout, true);
             Utils.showToast(EditProfileActivity.this, "Updated successfully ");
             finish();

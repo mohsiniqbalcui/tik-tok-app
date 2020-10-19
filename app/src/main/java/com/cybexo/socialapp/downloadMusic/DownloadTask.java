@@ -10,9 +10,8 @@ import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.utils.Constant;
+
 
 import java.io.File;
 import java.io.FileOutputStream;

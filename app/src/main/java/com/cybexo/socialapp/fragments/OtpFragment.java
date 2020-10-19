@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.fragments.auth;
+package com.cybexo.socialapp.fragments;
 
 import android.os.Bundle;
 import android.text.Editable;
@@ -17,7 +17,7 @@ import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.fragments.BaseFragment;
+import com.cybexo.socialapp.fragments.auth.DOBFragment;
 import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;

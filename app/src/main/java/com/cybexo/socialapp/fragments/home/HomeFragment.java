@@ -73,7 +73,7 @@ public class HomeFragment extends BaseFragment {
 
     private void initView(View view) {
         discreteScrollView = view.findViewById(R.id.discreteScrollView);
-        loadData();
+//        loadData();
     }
 
     @Override

@@ -1,5 +1,8 @@
 package com.cybexo.socialapp.fragments.profile;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -20,15 +23,15 @@ import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.auth.AuthActivity;
+import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
+import com.cybexo.socialapp.activity.profileandsettings.FavActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
-import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -50,16 +53,17 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private FragmentActivity mActivity;
     ArrayList<TemModel> videosDataList;
     RelativeLayout layoutFollowers;
-    RecyclerView recyclerView;
     CircleImageView imgUserProfile;
-    Button btnEditProfile;
     ImageView findUser, imgMore;
+    RecyclerView recyclerView;
+    Button btnEditProfile;
     String myId = "";
     User user;
     RelativeLayout myProfileParentLayout;
-    TextView txtuserName, txtFollowingCount,
+    TextView txtUserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount,
-            txtBio, txtDisplayName;
+            txtBio, txtDisplayName, txtLikedVideo,
+            txtSavedVideo, txtMyVideo;
 
     public MyProfileFragment() {
     }
@@ -106,7 +110,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             }
         }, 1000);
 
-
+        setMyVideoButtonProperty();
     }
 
 
@@ -114,30 +118,42 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         imgMore = view.findViewById(R.id.imgMore);
         txtBio = view.findViewById(R.id.txtBio);
         findUser = view.findViewById(R.id.findUser);
-        txtuserName = view.findViewById(R.id.txtuserName);
+        txtMyVideo = view.findViewById(R.id.txtMyVideo);
+        txtUserName = view.findViewById(R.id.txtUserName);
         recyclerView = view.findViewById(R.id.recyclerView);
+        recyclerView = view.findViewById(R.id.recyclerView);
+        txtLikedVideo = view.findViewById(R.id.txtLikedVideo);
+        txtSavedVideo = view.findViewById(R.id.txtSavedVideo);
+        txtLikesCount = view.findViewById(R.id.txtLikesCount);
+        btnEditProfile = view.findViewById(R.id.btnEditProfile);
+        imgUserProfile = view.findViewById(R.id.imgUserProfile);
         txtDisplayName = view.findViewById(R.id.txtDisplayName);
         layoutFollowers = view.findViewById(R.id.layoutFollowers);
-        btnEditProfile = view.findViewById(R.id.btnEditProfile);
-        txtFollowingCount = view.findViewById(R.id.txtFollowingCount);
         txtFollowerCount = view.findViewById(R.id.txtFollowerCount);
         videoPlayerWidget = view.findViewById(R.id.mpw_video_player);
-        txtLikesCount = view.findViewById(R.id.txtLikesCount);
-        imgUserProfile = view.findViewById(R.id.imgUserProfile);
+        txtFollowingCount = view.findViewById(R.id.txtFollowingCount);
         myProfileParentLayout = view.findViewById(R.id.myProfileParentLayout);
     }
 
     private void clickListener() {
+        imgMore.setOnClickListener(this);
+        findUser.setOnClickListener(this);
+        txtMyVideo.setOnClickListener(this);
+        txtLikedVideo.setOnClickListener(this);
+        txtSavedVideo.setOnClickListener(this);
         layoutFollowers.setOnClickListener(this);
         btnEditProfile.setOnClickListener(this);
-        findUser.setOnClickListener(this);
-        imgMore.setOnClickListener(this);
+        txtUserName.setOnClickListener(view -> {
+            ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("userName", txtUserName.getText().toString());
+            clipboard.setPrimaryClip(clip);
+            Utils.showToast(getActivity(), "Copied");
+        });
 
     }
 
     private void playProfileVideo(String url) {
         Utils.showLoger("url  .. " + url);
-
         videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         videoPlayerWidget.mBackButton.setVisibility(View.INVISIBLE);
 
@@ -149,22 +165,13 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         Utils.enableDisableView(myProfileParentLayout, false);
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    Utils.enableDisableView(myProfileParentLayout, true);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-
-                        if (userResponse.getData() != null) {
-                            user = userResponse.getData();
-                            setUserData(user);
-
-                        } else {
-
-                        }
-                    } else {
-
+            UsersHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                Utils.enableDisableView(myProfileParentLayout, true);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (userResponse.getData() != null) {
+                        user = userResponse.getData();
+                        setUserData(user);
                     }
                 }
             });
@@ -175,12 +182,15 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         } catch (JSONException e) {
             e.printStackTrace();
         }
-
-
     }
 
     @Override
     protected void populateData() {
+        videosDataList = new ArrayList<>();
+        for (int i = 0; i < 15; i++) {
+            TemModel temModel = new TemModel();
+            videosDataList.add(temModel);
+        }
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
         VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
@@ -193,10 +203,20 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.layoutFollowers:
-                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class));
+//                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class));
+                mActivity.startActivity(new Intent(mActivity, FavActivity.class));
                 break;
             case R.id.findUser:
                 mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
+                break;
+            case R.id.txtLikedVideo:
+                setLikedVideoButtonProperty();
+                break;
+            case R.id.txtSavedVideo:
+                setSavedVideoButtonProperty();
+                break;
+            case R.id.txtMyVideo:
+                setMyVideoButtonProperty();
                 break;
             case R.id.btnEditProfile:
                 btnEditProfile.setEnabled(false);
@@ -215,20 +235,20 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     private void logoutUser() {
         Utils.clearAppCache(mActivity);
-        Utils.showToast(mActivity,"LOGOUT");
+        Utils.showToast(mActivity, "LOGOUT");
         FirebaseAuth.getInstance().signOut();
-        mActivity.startActivity(new Intent(mActivity, AuthActivity.class));
+        mActivity.startActivity(new Intent(mActivity, SocialLoginActivity.class));
         mActivity.finish();
     }
 
 
     private void setUserData(User user) {
+        Utils.showLoger("setUserData getName : " + user.getName());
+        Utils.showLoger("setUserData getUsername : " + user.getUsername());
 
-        if (user.getCover_video() != null)
-            playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
 
-        if (user.getUsername() != null)
-            txtuserName.setText(user.getUsername());
+        txtUserName.setText("@" + user.getUsername());
+
 
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
@@ -244,20 +264,15 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
         Glide
                 .with(mActivity)
-                .load(AppURL.MEDIA_BASEURL + user.getProfile_image())
+                .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
                 .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
         if (user.getName() != null)
             txtDisplayName.setText(user.getName());
-        else txtDisplayName.setText(user.getUsername());
 
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            videosDataList.add(temModel);
-        }
+
         populateData();
     }
 
@@ -266,4 +281,41 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         super.onResume();
         loadData();
     }
+
+    private void setMyVideoButtonProperty() {
+        populateData();
+        txtMyVideo.setBackgroundResource(R.drawable.left_round__darker_bg);
+        txtLikedVideo.setBackgroundColor(Utils.getColor(mActivity, R.color.colorWhite));
+        txtSavedVideo.setBackgroundResource(R.drawable.email_inactive_round_bg);
+
+        txtMyVideo.setTextColor(Utils.getColor(mActivity, R.color.colorWhite));
+        txtLikedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
+        txtSavedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
+
+
+    }
+
+    private void setLikedVideoButtonProperty() {
+        populateData();
+        txtMyVideo.setBackgroundResource(R.drawable.left_round_white_bg);
+        txtLikedVideo.setBackgroundColor(Utils.getColor(mActivity, R.color.text_darker));
+        txtSavedVideo.setBackgroundResource(R.drawable.email_inactive_round_bg);
+
+        txtMyVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
+        txtLikedVideo.setTextColor(Utils.getColor(mActivity, R.color.colorWhite));
+        txtSavedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
+    }
+
+    private void setSavedVideoButtonProperty() {
+        populateData();
+        txtMyVideo.setBackgroundResource(R.drawable.left_round_white_bg);
+        txtLikedVideo.setBackgroundColor(Utils.getColor(mActivity, R.color.colorWhite));
+        txtSavedVideo.setBackgroundResource(R.drawable.right_round_darker_bg);
+
+        txtMyVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
+        txtLikedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
+        txtSavedVideo.setTextColor(Utils.getColor(mActivity, R.color.colorWhite));
+    }
+
+
 }

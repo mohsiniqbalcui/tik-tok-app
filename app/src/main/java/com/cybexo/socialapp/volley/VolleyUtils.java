@@ -12,8 +12,7 @@ import com.cybexo.socialapp.utils.Utils;
 import com.google.gson.Gson;
 
 
-public class
-VolleyUtils {
+public class VolleyUtils {
 
     public static User.UserResponse getSingleUserResponseData(String thisResponse) {
         User.UserResponse response = null;
@@ -25,11 +24,13 @@ VolleyUtils {
         }
         return response;
     }
+
+
     public static MusicCategoryResponse getMusicCategoryResponse(String thisResponse) {
         MusicCategoryResponse response = null;
         try {
             Gson gson = new Gson();
-            response = gson.fromJson(thisResponse,MusicCategoryResponse.class);
+            response = gson.fromJson(thisResponse, MusicCategoryResponse.class);
         } catch (Exception e) {
             Utils.showLoger(" Exception " + e.getMessage());
         }
@@ -40,27 +41,29 @@ VolleyUtils {
         VideoListResponse response = null;
         try {
             Gson gson = new Gson();
-            response = gson.fromJson(thisResponse,VideoListResponse.class);
+            response = gson.fromJson(thisResponse, VideoListResponse.class);
         } catch (Exception e) {
             Utils.showLoger(" Exception " + e.getMessage());
         }
         return response;
     }
+
     public static VideoCommentResponse getVideoCommentResponse(String thisResponse) {
         VideoCommentResponse response = null;
         try {
             Gson gson = new Gson();
-            response = gson.fromJson(thisResponse,VideoCommentResponse.class);
+            response = gson.fromJson(thisResponse, VideoCommentResponse.class);
         } catch (Exception e) {
             Utils.showLoger(" Exception " + e.getMessage());
         }
         return response;
     }
+
     public static SpecificCategoryResponse getSpecificCategoryResponse(String thisResponse) {
         SpecificCategoryResponse response = null;
         try {
             Gson gson = new Gson();
-            response = gson.fromJson(thisResponse,SpecificCategoryResponse.class);
+            response = gson.fromJson(thisResponse, SpecificCategoryResponse.class);
         } catch (Exception e) {
             Utils.showLoger(" Exception " + e.getMessage());
         }
@@ -71,12 +74,13 @@ VolleyUtils {
         SoundMainCategoryResponse response = null;
         try {
             Gson gson = new Gson();
-            response = gson.fromJson(thisResponse,SoundMainCategoryResponse.class);
+            response = gson.fromJson(thisResponse, SoundMainCategoryResponse.class);
         } catch (Exception e) {
             Utils.showLoger(" Exception " + e.getMessage());
         }
         return response;
     }
+
     public static CommonResponse getCommenResponse(String thisResponse) {
         CommonResponse response = null;
         try {
@@ -88,6 +92,8 @@ VolleyUtils {
         }
         return response;
     }
+
+
 
     public static BannerResponse getBannerResponse(String thisResponse) {
         BannerResponse response = null;

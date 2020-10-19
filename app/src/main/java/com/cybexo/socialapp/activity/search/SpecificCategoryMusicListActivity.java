@@ -41,6 +41,9 @@ public class SpecificCategoryMusicListActivity extends BaseActivity {
         categoryID = getIntent().getStringExtra(Constants.ARG_PARAM2);
         intiUi();
 
+
+
+        
     }
 
     private void intiUi() {

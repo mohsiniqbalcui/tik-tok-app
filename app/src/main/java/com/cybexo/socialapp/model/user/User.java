@@ -14,6 +14,7 @@ public class User implements Serializable {
     private String date_of_birth;
     private String OTP;
     private Integer is_verified;
+    private Integer status;
     private Integer is_registered;
     private String device_id;
     private Integer device_type;
@@ -26,6 +27,14 @@ public class User implements Serializable {
     private Integer following_count;
     private Integer followers_count;
     private Integer likes_count;
+
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
 
     public Integer getId() {
         return id;
@@ -258,6 +267,7 @@ public class User implements Serializable {
         public void setToken(String token) {
             this.token = token;
         }
+
 
 
     }

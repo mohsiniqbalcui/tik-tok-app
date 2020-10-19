@@ -74,7 +74,7 @@ public class VideoCommentsDialog extends Dialog implements View.OnClickListener 
                         dataList = response.getData();
                         if (dataList != null) {
                             populateData();
-                            commentCount.setText(dataList.size()+" comments");
+                            commentCount.setText(dataList.size() + " comments");
                         }
                     }
                 } else {
@@ -106,6 +106,7 @@ public class VideoCommentsDialog extends Dialog implements View.OnClickListener 
 
     private void initClickListeners() {
         imgSend.setOnClickListener(this);
+        imgBack.setOnClickListener(this);
 
     }
 
@@ -116,9 +117,10 @@ public class VideoCommentsDialog extends Dialog implements View.OnClickListener 
             case R.id.imgSend:
                 sendComment();
                 break;
-            case  R.id.imgBack:
+            case R.id.imgBack:
+                Utils.showLoger("imgBack  preess ");
                 dismiss();
-            break;
+                break;
         }
     }
 
@@ -133,7 +135,7 @@ public class VideoCommentsDialog extends Dialog implements View.OnClickListener 
                         dataList = response.getData();
                         if (dataList != null) {
                             populateData();
-                            commentCount.setText(dataList.size()+" comments");
+                            commentCount.setText(dataList.size() + " comments");
                         }
                     }
                 } else {

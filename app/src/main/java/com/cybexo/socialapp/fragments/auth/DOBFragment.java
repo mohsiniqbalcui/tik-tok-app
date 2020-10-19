@@ -4,9 +4,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -21,9 +23,10 @@ import com.cybexo.socialapp.utils.Utils;
 public class DOBFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " DOBFragment ";
     FragmentActivity mActivity;
-    ImageView imgBack, imgDone;
+    ImageView imgBack;
+    Button btnNext;
     DatePicker datePicker;
-    EditText txDate;
+TextView screenTitle;
     User user;
     boolean isEmail;
 
@@ -59,10 +62,6 @@ public class DOBFragment extends BaseFragment implements View.OnClickListener {
 
     }
 
-    @Override
-    protected void fragmentBackPressed() {
-
-    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -81,38 +80,36 @@ public class DOBFragment extends BaseFragment implements View.OnClickListener {
     }
 
     private void initClickListener() {
-        imgDone.setOnClickListener(this);
+        btnNext.setOnClickListener(this);
         imgBack.setOnClickListener(this);
     }
 
     private void intiView(View view) {
 
         imgBack = view.findViewById(R.id.imgBack);
-        txDate = view.findViewById(R.id.txDate);
-        imgDone = view.findViewById(R.id.imgDone);
+        screenTitle = view.findViewById(R.id.screenTitle);
+        btnNext = view.findViewById(R.id.btnNext);
         datePicker = view.findViewById(R.id.datePicker);
         datePicker.setMaxDate((System.currentTimeMillis()));// one day
+        datePicker.setDescendantFocusability(DatePicker.FOCUS_BLOCK_DESCENDANTS);
+        screenTitle.setText("Enter your DOB");
 
+
+    }
+    @Override
+    protected void fragmentBackPressed() {
+        mActivity.onBackPressed();
     }
 
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.imgBack:
-                mActivity.finish();
+                mActivity.onBackPressed();
                 break;
-            case R.id.imgDone:
-                if (txDate.getText().toString().isEmpty()) {
-                    Utils.showLoger(TAG + "day  " + datePicker.getDayOfMonth());
-                    Utils.showLoger(TAG + "month  " + datePicker.getMonth());
-                    Utils.showLoger(TAG + "year  " + datePicker.getYear());
-                    txDate.setText(datePicker.getYear() + "-" + datePicker.getMonth() + "-" + datePicker.getDayOfMonth());
-                    imgDone.setImageResource(R.drawable.ic_tick);
-                } else {
-                    user.setDate_of_birth(txDate.getText().toString().trim());
-                    Utils.switchToFragmentUsingAnimation(mActivity, PasswordFragment.newInstance(user, isEmail), true, "", true);
-
-                }
+            case R.id.btnNext:
+                user.setDate_of_birth(datePicker.getYear() + "-" + (datePicker.getMonth()+1) + "-" + datePicker.getDayOfMonth());
+                Utils.switchToFragmentUsingAnimation(mActivity, PasswordFragment.newInstance(user, isEmail), true, "", true);
 
                 break;
         }

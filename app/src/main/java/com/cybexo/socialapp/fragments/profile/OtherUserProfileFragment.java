@@ -97,7 +97,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
     private void intiView(View view) {
         txtBio = view.findViewById(R.id.txtBio);
         btnMessage = view.findViewById(R.id.btnMessage);
-        txtuserName = view.findViewById(R.id.txtuserName);
+        txtuserName = view.findViewById(R.id.txtUserName);
         recyclerView = view.findViewById(R.id.recyclerView);
         txtLikesCount = view.findViewById(R.id.txtLikesCount);
         imgUserProfile = view.findViewById(R.id.imgUserProfile);

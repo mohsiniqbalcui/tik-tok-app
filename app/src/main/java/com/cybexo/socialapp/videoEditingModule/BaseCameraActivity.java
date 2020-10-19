@@ -36,13 +36,11 @@ import com.anilokcun.uwmediapicker.UwMediaPicker;
 import com.blackbox.ffmpeg.examples.callback.FFMpegCallback;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
-import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.search.SoundSearchActivity;
 import com.cybexo.socialapp.adapter.VideoFilterAdapter;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.CommonTwoButtonDialog;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.interfaces.VideoFilterValueListener;
 import com.cybexo.socialapp.model.common.RecordingVideo;
 import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.filter.FilterType;
@@ -166,13 +164,10 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     private void populateVideoFilterList() {
         final List<FilterType> filterTypes = FilterType.createFilterList();
-        VideoFilterAdapter adapter = new VideoFilterAdapter(filterTypes, getApplicationContext(), new VideoFilterValueListener() {
-            @Override
-            public void onCommonSingleValueListener(int position) {
-                if (GPUCameraRecorder != null) {
-                    selectedGlFilter = FilterType.createGlFilter(filterTypes.get(position), getApplicationContext());
-                    GPUCameraRecorder.setFilter(selectedGlFilter);
-                }
+        VideoFilterAdapter adapter = new VideoFilterAdapter(filterTypes, getApplicationContext(), position -> {
+            if (GPUCameraRecorder != null) {
+                selectedGlFilter = FilterType.createGlFilter(filterTypes.get(position), getApplicationContext());
+                GPUCameraRecorder.setFilter(selectedGlFilter);
             }
         });
         LinearLayoutManager horizontalLayoutManagaer
@@ -277,41 +272,27 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             }
         });
 
-        btn_video_back.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDiscardClipDialog();
-            }
+        btn_video_back.setOnClickListener(view -> showDiscardClipDialog());
+
+        txt15.setOnClickListener(view -> {
+            is15_sec_selected = true;
+            changeVideoTimeColor(Constants.VIDEO_TIME_ONE, txt15, txt60);
         });
 
-        txt15.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                is15_sec_selected = true;
-                changeVideoTimeColor(Constants.VIDEO_TIME_ONE, txt15, txt60);
-            }
+        txt60.setOnClickListener(view -> {
+            is15_sec_selected = false;
+            changeVideoTimeColor(Constants.VIDEO_TIME_TWO, txt60, txt15);
         });
 
-        txt60.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                is15_sec_selected = false;
-                changeVideoTimeColor(Constants.VIDEO_TIME_TWO, txt60, txt15);
-            }
-        });
-
-        btn_Done.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                progressBar.setVisibility(View.VISIBLE);
-                appendTwoVideos();
-                GPUCameraRecorder.stop();
-                GPUCameraRecorder.notifyOnDone();
-                btn_Done.setVisibility(View.GONE);
-                btn_video_back.setVisibility(View.GONE);
-                videoSpeedTimeLayout.setVisibility(View.GONE);
-                btn_animated_video_record.setVisibility(View.GONE);
-            }
+        btn_Done.setOnClickListener(view -> {
+            progressBar.setVisibility(View.VISIBLE);
+            appendTwoVideos();
+            GPUCameraRecorder.stop();
+            GPUCameraRecorder.notifyOnDone();
+            btn_Done.setVisibility(View.GONE);
+            btn_video_back.setVisibility(View.GONE);
+            videoSpeedTimeLayout.setVisibility(View.GONE);
+            btn_animated_video_record.setVisibility(View.GONE);
         });
 
         findViewById(R.id.btn_Effect).setOnClickListener(v -> {
@@ -491,7 +472,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     private void addViewInLayoutForVideo() {
         LinearLayout myLayout = new LinearLayout(this);
-        myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_bg_gradient));
+        myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_button_gray_border_round_transparent));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.MATCH_PARENT, 1.0f
@@ -505,13 +486,16 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     protected void onResume() {
         super.onResume();
         setUpCamera();
-        btn_video_back.setVisibility(View.VISIBLE);
-        btn_Done.setVisibility(View.VISIBLE);
-        btn_animated_video_record.setVisibility(View.VISIBLE);
-        progressBar.setVisibility(View.GONE);
-        if (GPUCameraRecorder != null) {
-            if (selectedGlFilter != null) {
-                GPUCameraRecorder.setFilter(selectedGlFilter);
+        if (btn_video_back != null) {
+            btn_video_back.setVisibility(View.VISIBLE);
+            btn_Done.setVisibility(View.VISIBLE);
+            btn_animated_video_record.setVisibility(View.VISIBLE);
+            progressBar.setVisibility(View.GONE);
+            if (GPUCameraRecorder != null) {
+
+                if (selectedGlFilter != null) {
+                    GPUCameraRecorder.setFilter(selectedGlFilter);
+                }
             }
         }
     }
@@ -646,8 +630,8 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 Intent intentMusicActivity = new Intent(getApplicationContext(), SoundSearchActivity.class);
                 startActivityForResult(intentMusicActivity, 203);
                 break;
-                case R.id.imgOpenGallery:
-                    selectVideo();
+            case R.id.imgOpenGallery:
+                selectVideo();
                 break;
         }
     }
@@ -672,28 +656,29 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         super.onActivityResult(requestCode, resultCode, data);
         Utils.showLoger("BaseCameraActivity requestCode " + requestCode);
         Utils.showLoger("BaseCameraActivity resultCode " + resultCode);
-        if (requestCode==203 && resultCode==1){
+        if (requestCode == 203 && resultCode == 1) {
             Utils.showLoger("BaseCameraActivity  Constants.TEST " + Constants.TEST);
-            if (data !=null && data.getData()!=null){
+            if (data != null && data.getData() != null) {
                 Utils.showLoger("BaseCameraActivity data " + data.getData());
                 Utils.showLoger("BaseCameraActivity uri " + data.getParcelableExtra(Constants.ARG_PARAM1));
                 Utils.showLoger("BaseCameraActivity uri " + data.getStringExtra(Constants.ARG_PARAM1));
                 musicURI = Uri.parse(data.getStringExtra(Constants.ARG_PARAM1));
-                if (musicURI!=null && mPlayer!=null ){
+                if (musicURI != null && mPlayer != null) {
 
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();
                 }
 
-            }else {
+            } else {
                 musicURI = Uri.parse(Constants.TEST);
-                if (musicURI!=null && mPlayer!=null ){
+                if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();
                 }
-                Utils.showLoger("BaseCameraActivity data null " );
+                Utils.showLoger("BaseCameraActivity data null ");
             }
-        }    if (data != null && resultCode == Activity.RESULT_OK && requestCode == 303) {
+        }
+        if (data != null && resultCode == Activity.RESULT_OK && requestCode == 303) {
             Utils.showLoger("BaseCameraActivity  requestCode  " + requestCode);
             String[] selectedVideosPathsList = data.getStringArrayExtra(UwMediaPicker.UwMediaPickerVideosArrayKey);
             if (selectedVideosPathsList != null && selectedVideosPathsList.length > 0) {
@@ -798,7 +783,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 }
             }
         } catch (GLException e) {
-            Log.e("CreateBitmap", "createBitmapFromGLSurface: " + e.getMessage(), e);
+            Utils.showLoger("createBitmapFromGLSurface: " + e.getMessage());
             return null;
         }
 

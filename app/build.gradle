@@ -50,18 +50,18 @@ dependencies {
     //size
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
     // add the Firebase SDK for Google Analytics
-    implementation 'com.google.firebase:firebase-analytics:17.4.4'
+    implementation 'com.google.firebase:firebase-analytics:17.5.0'
     // google firebase auth
-    implementation 'com.google.firebase:firebase-auth:19.3.2'
+    implementation 'com.google.firebase:firebase-auth:19.4.0'
     implementation 'com.google.android.gms:play-services-auth:18.1.0'
     // design
-    implementation 'com.google.android.material:material:1.1.0'
+    implementation 'com.google.android.material:material:1.2.1'
     // like animation
     implementation 'com.github.jd-alexander:LikeButton:0.2.3'
     // video play
     implementation 'com.henryblue.mxvideoplayer:xvideoplayer:1.2.1'
     // for gif play
-    implementation 'com.github.Gavras:GIFView:v1.2'
+//    implementation 'com.github.Gavras:GIFView:v1.2'
 // Circle Image View
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     // Image Picker
@@ -99,13 +99,14 @@ dependencies {
     implementation 'com.google.android.exoplayer:exoplayer-core:2.11.4'
     // video recording button
     implementation 'com.github.iammert:CameraVideoButton:0.2'
+
     //
     implementation project(':gpuv')
     implementation project(':thumby')
 
     // merge videos
     implementation 'com.googlecode.mp4parser:isoparser:1.1.20'
-// animation  implementation 'com.daimajia.easing:library:2.0@aar'
+    // animation  implementation 'com.daimajia.easing:library:2.0@aar'
     implementation 'com.daimajia.androidanimations:library:2.3@aar'
     // animated button
     implementation 'com.github.yatindeokar:MyLoadingButton:v1.0.1'
@@ -116,11 +117,16 @@ dependencies {
 
     implementation 'life.knowledge4:k4l-video-trimmer:1.0'
 
-    //
+    // Mp4
     implementation 'com.github.MasayukiSuda:Mp4Composer-android:v0.4.0'
 
     // image picker
     implementation 'com.kbeanie:multipicker:1.6@aar'
+    //country code picker
+    implementation 'com.github.joielechong:countrycodepicker:2.4.2'
+    // facebook login
+    implementation 'com.facebook.android:facebook-login:[5,6)'  
+
 
 
 }

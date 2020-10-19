@@ -2,7 +2,6 @@ package com.cybexo.socialapp.adapter.home;
 
 import android.content.Intent;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -61,161 +60,9 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
-        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
-        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
-        if (dataList.get(position).getUser() != null) {
-            holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
-        }
-        holder.txtVideoDescription.setText(dataList.get(position).getDescription());
-        holder.txtTags.setText(dataList.get(position).getTags());
-        holder.songName.setSelected(true);
-        holder.songName.setSingleLine(true);
-        holder.imgShare.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                shareVideo(dataList.get(position));
-            }
-        });
-        holder.btnLike.setLiked(false);
-        if (dataList.get(position).getIs_like() == 1) {
-            holder.btnLike.setLiked(true);
-        } else {
-            holder.btnLike.setLiked(false);
-        }
-        holder.btnLike.setOnLikeListener(new OnLikeListener() {
-            @Override
-            public void liked(LikeButton likeButton) {
-                if (Utils.isUserLogin(mActivity)) {
-                    likeAndUnlikeVideo(dataList.get(position).getId(), 1);
-                    dataList.get(position).setIs_like(1);
-                } else {
-                    Utils.showAuthDialog(mActivity, false);
-                }
 
-            }
-            @Override
-            public void unLiked(LikeButton likeButton) {
-                if (Utils.isUserLogin(mActivity)) {
-                    likeAndUnlikeVideo(dataList.get(position).getId(), 0);
-                    dataList.get(position).setIs_like(0);
-                } else {
-                    Utils.showAuthDialog(mActivity, false);
-                }
-
-            }
-        });
-
-
-        holder.topLayer.setOnTouchListener(new View.OnTouchListener() {
-            private GestureDetector gestureDetector = new GestureDetector(mActivity, new GestureDetector.SimpleOnGestureListener() {
-                @Override
-                public boolean onDoubleTap(MotionEvent e) {
-                    if (Utils.isUserLogin(mActivity)) {
-                        if (dataList.get(position).getIs_like() == 0) {
-                            likeAndUnlikeVideo(dataList.get(position).getId(), 1);
-                            holder.btnLike.setLiked(true);
-                            dataList.get(position).setIs_like(1);
-                        } else {
-                            likeAndUnlikeVideo(dataList.get(position).getId(), 0);
-                            holder.btnLike.setLiked(false);
-                            dataList.get(position).setIs_like(0);
-                        }
-                    } else {
-                        Utils.showAuthDialog(mActivity, false);
-                    }
-
-                    return super.onDoubleTap(e);
-                }
-
-            });
-
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                gestureDetector.onTouchEvent(event);
-                return true;
-            }
-        });
-
-        holder.imgComment.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (Utils.isUserLogin(mActivity)) {
-                    if (Utils.isUserLogin(mActivity)) {
-                        showVideoCommentsDialog(dataList.get(position).getId());
-                    } else {
-                        Utils.showAuthDialog(mActivity, false);
-                    }
-                } else {
-                    Utils.showAuthDialog(mActivity, false);
-                }
-            }
-        });
-
-        holder.userProfileImage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (dataList.get(position).getUser() != null) {
-                    Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-                    intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
-                    mActivity.startActivity(intent);
-                    mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-                }
-
-            }
-        });
-
-    }
-
-    private void showVideoCommentsDialog(Integer videoId) {
-        DisplayMetrics displayMetrics = new DisplayMetrics();
-        mActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-        VideoCommentsDialog videoCommentsDialog = new VideoCommentsDialog(mActivity, videoId);
-        Window window = videoCommentsDialog.getWindow();
-        WindowManager.LayoutParams wlp = window.getAttributes();
-        videoCommentsDialog.setCanceledOnTouchOutside(false);
-        wlp.gravity = Gravity.BOTTOM;
-        wlp.flags &= ~WindowManager.LayoutParams.FLAG_DIM_BEHIND;
-        wlp.width = displayMetrics.widthPixels;
-        window.setAttributes(wlp);
-
-        videoCommentsDialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
-        videoCommentsDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        videoCommentsDialog.show();
-
-
-    }
-
-    private void shareVideo(VideoModel videoModel) {
-        try {
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");
-            String shareMessage = "\n" + videoModel.getDescription() + "\n";
-            shareMessage = shareMessage + "http://cybexo.net/ticktok/social_media_app_tiktok/storage/app/" + videoModel.getVideo_url();
-            shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-            mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
-        } catch (Exception e) {
-            //e.toString();
-        }
-    }
-
-    private void likeAndUnlikeVideo(Integer videoID, int isLike) {
-        // 1 for like 0 for unlike
-        try {
-            CommonApiHandler.setCommonResponse(new CommonResponseListener() {
-                @Override
-                public void onCommonResponseListener(CommonResponse response) {
-                }
-            });
-            JSONObject object = new JSONObject();
-            object.put("video_id", videoID);
-            object.put("type", isLike);
-            CommonApiHandler.commonResponse(mActivity, object, AppURL.LIKE_UNLIKE_VIDEO, Request.Method.POST);
-
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
+        setVideoData(holder, position);
+        clickListener(holder, position);
     }
 
     @Override
@@ -254,6 +101,143 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     @Override
     public int getItemViewType(int position) {
         return position;
+    }
+
+
+    private void clickListener(MyViewHolder holder, int position) {
+        holder.imgShare.setOnClickListener(v -> shareVideo(dataList.get(position)));
+
+        holder.btnLike.setOnLikeListener(new OnLikeListener() {
+            @Override
+            public void liked(LikeButton likeButton) {
+                likeAndUnlikeVideo(dataList.get(position).getId(), 1);
+                dataList.get(position).setIs_like(1);
+            }
+
+            @Override
+            public void unLiked(LikeButton likeButton) {
+                likeAndUnlikeVideo(dataList.get(position).getId(), 0);
+                dataList.get(position).setIs_like(0);
+            }
+        });
+
+        holder.topLayer.setOnTouchListener(new View.OnTouchListener() {
+            private GestureDetector gestureDetector = new GestureDetector(mActivity, new GestureDetector.SimpleOnGestureListener() {
+                @Override
+                public boolean onDoubleTap(MotionEvent e) {
+                    if (dataList.get(position).getIs_like() == 0) {
+                        likeAndUnlikeVideo(dataList.get(position).getId(), 1);
+                        holder.btnLike.setLiked(true);
+                        dataList.get(position).setIs_like(1);
+                    } else {
+                        likeAndUnlikeVideo(dataList.get(position).getId(), 0);
+                        holder.btnLike.setLiked(false);
+                        dataList.get(position).setIs_like(0);
+                    }
+                    return super.onDoubleTap(e);
+                }
+
+            });
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                gestureDetector.onTouchEvent(event);
+                return true;
+            }
+        });
+
+        holder.imgComment.setOnClickListener(v -> {
+            if (Utils.isUserLogin(mActivity)) {
+                showVideoCommentsDialog(dataList.get(position).getId());
+            } else {
+                Utils.showAuthDialog(mActivity, false);
+            }
+        });
+
+        holder.userProfileImage.setOnClickListener(v -> {
+            if (dataList.get(position).getUser() != null) {
+                Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
+                mActivity.startActivity(intent);
+                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+            }
+
+        });
+
+
+    }
+
+    private void setVideoData(MyViewHolder holder, int position) {
+        Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
+
+        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+
+        if (dataList.get(position).getUser() != null) {
+            holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
+        }
+
+        holder.txtVideoDescription.setText(dataList.get(position).getDescription());
+        holder.txtTags.setText(dataList.get(position).getTags());
+        holder.songName.setSelected(true);
+        holder.songName.setSingleLine(true);
+
+
+        if (dataList.get(position).getIs_like() == 1) {
+            holder.btnLike.setLiked(true);
+        } else {
+            holder.btnLike.setLiked(false);
+        }
+    }
+
+    private void likeAndUnlikeVideo(Integer videoID, int isLike) {
+        // 1 for like
+        // 0 for unlike
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+
+            });
+            JSONObject object = new JSONObject();
+            object.put("video_id", videoID);
+            object.put("type", isLike);
+            CommonApiHandler.commonResponse(mActivity, object, AppURL.LIKE_UNLIKE_VIDEO, Request.Method.POST);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    private void showVideoCommentsDialog(Integer videoId) {
+
+        DisplayMetrics displayMetrics = new DisplayMetrics();
+        mActivity.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+        VideoCommentsDialog videoCommentsDialog = new VideoCommentsDialog(mActivity, videoId);
+        Window window = videoCommentsDialog.getWindow();
+        WindowManager.LayoutParams wlp = window.getAttributes();
+        videoCommentsDialog.setCanceledOnTouchOutside(false);
+        wlp.gravity = Gravity.BOTTOM;
+        wlp.flags &= ~WindowManager.LayoutParams.FLAG_DIM_BEHIND;
+        wlp.width = displayMetrics.widthPixels;
+        window.setAttributes(wlp);
+        videoCommentsDialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
+        videoCommentsDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        videoCommentsDialog.show();
+
+    }
+
+    private void shareVideo(VideoModel videoModel) {
+        try {
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");
+            String shareMessage = "\n" + videoModel.getDescription() + "\n";
+            shareMessage = shareMessage + "http://cybexo.net/ticktok/social_media_app_tiktok/storage/app/" + videoModel.getVideo_url();
+            shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+            mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
+        } catch (Exception e) {
+            //e.toString();
+        }
     }
 
 

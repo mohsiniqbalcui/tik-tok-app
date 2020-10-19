@@ -3,8 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/app_bg_gradient"
+    android:background="@color/app_bg_white"
     android:orientation="vertical"
     tools:context=".fragments.auth.EmailAndPhoneFragment">
 
@@ -13,52 +12,75 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <include layout="@layout/auth_commen_top_bar" />
+
         <ImageView
-            android:id="@+id/imgBack"
-            style="@style/back_image_style" />
-
-
-        <TextView
-            android:id="@+id/screenTitle"
-            style="@style/headingTextStyle"
-            android:layout_gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_150sdp"
             android:layout_marginTop="@dimen/_25sdp"
-            android:text="@string/Enter_Username" />
+            android:layout_marginBottom="@dimen/_40sdp"
+            android:src="@drawable/ic_user_name_auth" />
 
+        <LinearLayout
+            android:id="@+id/layoutshowotp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_25sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/label"
-            style="@style/mediumTextStyle_with_margin"
-            android:layout_marginStart="@dimen/_30sdp"
-            android:layout_marginTop="@dimen/_30sdp"
-            android:text="@string/username_enter_label"
-            android:layout_marginEnd="@dimen/_30sdp" />
+            <TextView
+                style="@style/smallTextStyle_regular_text_darker"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:text="@string/Username" />
 
+            <EditText
+                android:id="@+id/edUsername"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:background="@drawable/edit_text_background"
+                android:hint="@string/Enter_Username"
+                android:inputType="textEmailAddress"
+                android:maxLength="55"
 
-        <EditText
-            android:id="@+id/edUsername"
-            style="@style/authEditTextStyle"
-            android:maxLines="26"
-            android:inputType="textEmailAddress" />
+                android:paddingStart="@dimen/_15sdp"
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:textColorHint="@color/hintColor"
+                android:textSize="@dimen/_13sdp" />
+        </LinearLayout>
+
         <TextView
             android:id="@+id/txtUserNameErrorMessage"
-            style="@style/mediumTextStyle_with_margin"
-            android:textColor="@color/colorRed"
+            style="@style/smallTextStyle_regular_text_white"
             android:layout_marginStart="@dimen/_30sdp"
+
             android:layout_marginTop="@dimen/_10sdp"
-            android:text=""
-            android:layout_marginEnd="@dimen/_30sdp" />
+            android:layout_marginEnd="@dimen/_30sdp"
+            android:textColor="@color/colorRed" />
 
         <TextView
-            style="@style/mediumTextStyle_with_margin"
-            android:layout_margin="@dimen/_30sdp"
-            android:text="@string/tem_text" />
+
+            style="@style/smallTextStyle_regular_text_darker"
+            android:layout_marginStart="@dimen/_30sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_30sdp"
+            android:text="@string/tem_text_medium" />
+
+        <include layout="@layout/progressbar_layout" />
 
 
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/imgDone"
-        style="@style/authButtonStyle" />
-    <include layout="@layout/progressbar_layout"/>
+    <Button
+        android:id="@+id/btnNext"
+        style="@style/authButtonStyle"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center_vertical"
+        android:layout_marginBottom="@dimen/_30sdp"
+        android:background="@drawable/app_button_round_disable"
+        android:text="@string/next" />
+
 </RelativeLayout>

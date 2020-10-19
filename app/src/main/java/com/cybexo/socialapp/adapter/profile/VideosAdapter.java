@@ -3,6 +3,7 @@ package com.cybexo.socialapp.adapter.profile;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
@@ -38,11 +39,11 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
         int int_random = rand.nextInt(10);
-        if (int_random % 2 == 0) {
-//            holder.mGifView.setGifResource("url:https://66.media.tumblr.com/00ba49bb9e8a0f00c66e70322fae3c41/tumblr_pa5rk4M9Y71qhu3vxo2_r2_1280.gifv");
+        if (int_random % 3 == 0) {
+            holder.video_thumb.setImageResource(R.drawable.video_placeholder_one);
         } else {
-//            holder.mGifView.setGifResource("url:https://66.media.tumblr.com/00ba49bb9e8a0f00c66e70322fae3c41/tumblr_pa5rk4M9Y71qhu3vxo2_r2_1280.gifv");
-
+//            holder.video_thumb.setGifResource("url:https://66.media.tumblr.com/00ba49bb9e8a0f00c66e70322fae3c41/tumblr_pa5rk4M9Y71qhu3vxo2_r2_1280.gifv");
+            holder.video_thumb.setImageResource(R.drawable.video_placeholder_two);
         }
 //        holder.mGifView.setOnClickListener(new View.OnClickListener() {
 //            @Override
@@ -65,10 +66,12 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     public class MyViewHolder extends RecyclerView.ViewHolder {
 //        GIFView mGifView;
         View mView;
+        ImageView video_thumb;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            this.video_thumb = mView.findViewById(R.id.video_thumb);
 //            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
         }
     }
