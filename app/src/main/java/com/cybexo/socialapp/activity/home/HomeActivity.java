@@ -35,6 +35,11 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         initView();
         initListener();
         changeICons(1);
+
+
+
+
+        
     }
 
     private void initView() {
