@@ -297,7 +297,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 break;
             case R.id.txtMySound:
                 Intent intentMusicActivity = new Intent(SoundSearchActivity.this, MyMusicActivity.class);
-                mPlayer.stop();
                 startActivityForResult(intentMusicActivity, 202);
                 break;
             case R.id.btnDiscover:

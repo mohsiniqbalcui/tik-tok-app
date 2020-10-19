@@ -153,6 +153,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
+        if (dataList.get(position).getIs_favourite() == 1) {
+            holder.btn_Fav.setChecked(true);
+
+        } else {
+            holder.btn_Fav.setChecked(false);
+
+        }
 
         holder.btn_Fav.setOnCheckedChangeListener((compoundButton, isChecked) -> {
           /*  if (Utils.isUserLogin(mActivity)) {
@@ -177,13 +184,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         });
 
 
-        if (dataList.get(position).getIs_favourite() == 1) {
-            holder.btn_Fav.setChecked(true);
-
-        } else {
-            holder.btn_Fav.setChecked(false);
-
-        }
 
     }
 
