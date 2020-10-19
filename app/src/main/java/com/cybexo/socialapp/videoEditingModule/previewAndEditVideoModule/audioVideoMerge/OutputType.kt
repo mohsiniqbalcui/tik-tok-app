@@ -1,6 +1,5 @@
 package com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.audioVideoMerge
 
-
 class OutputType {
 
     companion object {

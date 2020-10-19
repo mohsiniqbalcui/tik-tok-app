@@ -159,11 +159,15 @@ public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapte
 
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
 
+
         holder.btn_Done.setOnClickListener(view -> {
             commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
+
+
+        holder.btn_Done.setOnClickListener(v -> commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath()));
 
         holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
         holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());

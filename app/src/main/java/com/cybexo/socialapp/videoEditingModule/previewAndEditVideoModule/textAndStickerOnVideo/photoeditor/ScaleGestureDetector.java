@@ -20,67 +20,22 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 
-/**
- * Detects transformation gestures involving more than one pointer ("multitouch")
- * using the supplied {@link MotionEvent}s. The {@link OnScaleGestureListener}
- * callback will notify users when a particular gesture event has occurred.
- * This class should only be used with {@link MotionEvent}s reported via touch.
- *
- * To use this class:
- * <ul>
- *  <li>Create an instance of the {@code ScaleGestureDetector} for your
- *      {@link View}
- * </ul>
- */
+
 class ScaleGestureDetector {
     private static final String TAG = "ScaleGestureDetector";
 
-    /**
-     * The listener for receiving notifications when gestures occur.
-     * If you want to listen for all the different gestures then implement
-     * this interface. If you only want to listen for a subset it might
-     * be easier to extend {@link SimpleOnScaleGestureListener}.
-     *
-     * An application will receive events in the following order:
-     */
+
     interface OnScaleGestureListener {
-        /**
-         * Responds to scaling events for a gesture in progress.
-         * Reported by pointer motion.
-         *
-         * @param detector The detector reporting the event - use this to
-         *          retrieve extended info about event state.
-         * @return Whether or not the detector should consider this event
-         *          as handled. If an event was not handled, the detector
-         *          will continue to accumulate movement until an event is
-         *          handled. This can be useful if an application, for example,
-         *          only wants to update scaling factors if the change is
-         *          greater than 0.01.
-         */
+
         boolean onScale(View view, ScaleGestureDetector detector);
 
-        /**
-         * Responds to the beginning of a scaling gesture. Reported by
-         * new pointers going down.
-         *
-         * @param detector The detector reporting the event - use this to
-         *          retrieve extended info about event state.
-         * @return Whether or not the detector should continue recognizing
-         *          this gesture. For example, if a gesture is beginning
-         *          with a focal point outside of a region where it makes
-         *          sense, onScaleBegin() may return false to ignore the
-         *          rest of the gesture.
-         */
+
         boolean onScaleBegin(View view, ScaleGestureDetector detector);
 
 
         void onScaleEnd(View view, ScaleGestureDetector detector);
     }
 
-    /**
-     * A convenience class to extend when you only want to listen for a subset
-     * of scaling-related events. This implements all methods in
-     */
     static class SimpleOnScaleGestureListener implements OnScaleGestureListener {
 
         public boolean onScale(View view, ScaleGestureDetector detector) {
@@ -96,15 +51,7 @@ class ScaleGestureDetector {
         }
     }
 
-    /**
-     * This value is the threshold ratio between our previous combined pressure
-     * and the current combined pressure. We will only fire an onScale event if
-     * the computed ratio between the current and previous event pressures is
-     * greater than this value. When pressure decreases rapidly between events
-     * the position values can often be imprecise, as it usually indicates
-     * that the user is in the process of lifting a pointer off of the device.
-     * Its value was tuned experimentally.
-     */
+
     private static final float PRESSURE_THRESHOLD = 0.67f;
 
     private final OnScaleGestureListener mListener;
@@ -384,50 +331,22 @@ class ScaleGestureDetector {
         mInvalidGesture = false;
     }
 
-    /**
-     * Returns {@code true} if a two-finger scale gesture is in progress.
-     * @return {@code true} if a scale gesture is in progress, {@code false} otherwise.
-     */
+
     boolean isInProgress() {
         return mGestureInProgress;
     }
 
-    /**
-     * Get the X coordinate of the current gesture's focal point.
-     * If a gesture is in progress, the focal point is directly between
-     * the two pointers forming the gesture.
-     * If a gesture is ending, the focal point is the location of the
-     * remaining pointer on the screen.
-     * If {@link #isInProgress()} would return false, the result of this
-     * function is undefined.
-     *
-     * @return X coordinate of the focal point in pixels.
-     */
+
     float getFocusX() {
         return mFocusX;
     }
 
-    /**
-     * Get the Y coordinate of the current gesture's focal point.
-     * If a gesture is in progress, the focal point is directly between
-     * the two pointers forming the gesture.
-     * If a gesture is ending, the focal point is the location of the
-     * remaining pointer on the screen.
-     * If {@link #isInProgress()} would return false, the result of this
-     * function is undefined.
-     *
-     * @return Y coordinate of the focal point in pixels.
-     */
+
     float getFocusY() {
         return mFocusY;
     }
 
-    /**
-     * Return the current distance between the two pointers forming the
-     * gesture in progress.
-     *
-     * @return Distance between pointers in pixels.
-     */
+
     private float getCurrentSpan() {
         if (mCurrLen == -1) {
             final float cvx = mCurrFingerDiffX;
@@ -441,32 +360,16 @@ class ScaleGestureDetector {
         return mCurrSpanVector;
     }
 
-    /**
-     * Return the current x distance between the two pointers forming the
-     * gesture in progress.
-     *
-     * @return Distance between pointers in pixels.
-     */
+
     public float getCurrentSpanX() {
         return mCurrFingerDiffX;
     }
 
-    /**
-     * Return the current y distance between the two pointers forming the
-     * gesture in progress.
-     *
-     * @return Distance between pointers in pixels.
-     */
+
     public float getCurrentSpanY() {
         return mCurrFingerDiffY;
     }
 
-    /**
-     * Return the previous distance between the two pointers forming the
-     * gesture in progress.
-     *
-     * @return Previous distance between pointers in pixels.
-     */
     private float getPreviousSpan() {
         if (mPrevLen == -1) {
             final float pvx = mPrevFingerDiffX;
@@ -476,33 +379,14 @@ class ScaleGestureDetector {
         return mPrevLen;
     }
 
-    /**
-     * Return the previous x distance between the two pointers forming the
-     * gesture in progress.
-     *
-     * @return Previous distance between pointers in pixels.
-     */
     public float getPreviousSpanX() {
         return mPrevFingerDiffX;
     }
 
-    /**
-     * Return the previous y distance between the two pointers forming the
-     * gesture in progress.
-     *
-     * @return Previous distance between pointers in pixels.
-     */
     public float getPreviousSpanY() {
         return mPrevFingerDiffY;
     }
 
-    /**
-     * Return the scaling factor from the previous scale event to the current
-     * event. This value is defined as
-     * ({@link #getCurrentSpan()} / {@link #getPreviousSpan()}).
-     *
-     * @return The current scaling factor.
-     */
     public float getScaleFactor() {
         if (mScaleFactor == -1) {
             mScaleFactor = getCurrentSpan() / getPreviousSpan();
@@ -510,21 +394,10 @@ class ScaleGestureDetector {
         return mScaleFactor;
     }
 
-    /**
-     * Return the time difference in milliseconds between the previous
-     * accepted scaling event and the current scaling event.
-     *
-     * @return Time difference since the last scaling event in milliseconds.
-     */
     public long getTimeDelta() {
         return mTimeDelta;
     }
 
-    /**
-     * Return the event time of the current event being processed.
-     *
-     * @return Current event time in milliseconds.
-     */
     public long getEventTime() {
         return mCurrEvent.getEventTime();
     }

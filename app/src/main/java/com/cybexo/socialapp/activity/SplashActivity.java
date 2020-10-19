@@ -89,16 +89,19 @@ public class SplashActivity extends AppCompatActivity {
     private void fetchUserdata(String myId) {
         Utils.hideKeyboardFrom(SplashActivity.this);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
-                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (userResponse.getData() != null) {
-                        startActivity(new Intent(SplashActivity.this, HomeActivity.class));
-                        finish();
+            UsersHandler.setUserProfile(new UserResponseListener() {
+                @Override
+                public void onUserResponseListener(User.UserResponse userResponse) {
+                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                        if (userResponse.getData() != null) {
+                            startActivity(new Intent(SplashActivity.this, HomeActivity.class));
+                            finish();
+                        } else {
+                            startAuthActivity();
+                        }
                     } else {
                         startAuthActivity();
                     }
-                } else {
-                    startAuthActivity();
                 }
             });
             JSONObject object = new JSONObject();
@@ -114,6 +117,7 @@ public class SplashActivity extends AppCompatActivity {
     private void registerApp() {
         try {
             CommonApiHandler.setCommonResponse(response -> {
+
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 } else {
                     if (response.getMessage() != null) {

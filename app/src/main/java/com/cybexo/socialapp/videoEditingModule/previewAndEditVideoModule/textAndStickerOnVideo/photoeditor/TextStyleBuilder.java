@@ -16,38 +16,18 @@ public class TextStyleBuilder {
     private Map<TextStyle, Object> values = new HashMap<>();
     protected Map<TextStyle, Object> getValues() { return values; }
 
-    /**
-     * Set this textSize style
-     *
-     * @param size Size to apply on text
-     */
     public void withTextSize(@NonNull float size) {
         values.put(TextStyle.SIZE, size);
     }
 
-    /**
-     * Set this color style
-     *
-     * @param color Color to apply on text
-     */
     public void withTextColor(@NonNull int color) {
         values.put(TextStyle.COLOR, color);
     }
 
-    /**
-     * Set this {@link Typeface} style
-     *
-     * @param textTypeface TypeFace to apply on text
-     */
     public void withTextFont(@NonNull Typeface textTypeface) {
         values.put(TextStyle.FONT_FAMILY, textTypeface);
     }
 
-    /**
-     * Set this gravity style
-     *
-     * @param gravity Gravity style to apply on text
-     */
     public void withGravity(@NonNull int gravity) {
         values.put(TextStyle.GRAVITY, gravity);
     }
@@ -61,20 +41,10 @@ public class TextStyleBuilder {
         values.put(TextStyle.BACKGROUND, bgDrawable);
     }
 
-    /**
-     * Set this textAppearance style
-     *
-     * @param textAppearance Text style to apply on text
-     */
     public void withTextAppearance(@NonNull int textAppearance) {
         values.put(TextStyle.TEXT_APPEARANCE, textAppearance);
     }
 
-    /**
-     * Method to apply all the style setup on this Builder}
-     *
-     * @param textView TextView to apply the style
-     */
     void applyStyle(@NonNull TextView textView) {
         for (Map.Entry<TextStyle, Object> entry : values.entrySet()) {
             switch (entry.getKey()) {

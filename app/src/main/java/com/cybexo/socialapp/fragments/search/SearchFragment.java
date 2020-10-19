@@ -66,12 +66,17 @@ public class SearchFragment extends BaseFragment {
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         intiView(view);
         clickListener();
-//        loadData();
+        loadData();
 
     }
 
     private void clickListener() {
-        imgSearch.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, SearchTabsActivity.class)));
+        imgSearch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mActivity.startActivity(new Intent(mActivity, SearchTabsActivity.class));
+            }
+        });
 
     }
 
@@ -85,14 +90,14 @@ public class SearchFragment extends BaseFragment {
 
     @Override
     protected void loadData() {
-//        liveStreamerDataList = new ArrayList<>();
-//        tagListData = new ArrayList<>();
-//        for (int i = 0; i < 9; i++) {
-//            TemModel temModel = new TemModel();
-//            liveStreamerDataList.add(temModel);
-//            tagListData.add(temModel);
-//        }
-//        populateData();
+        liveStreamerDataList = new ArrayList<>();
+        tagListData = new ArrayList<>();
+        for (int i = 0; i < 9; i++) {
+            TemModel temModel = new TemModel();
+            liveStreamerDataList.add(temModel);
+            tagListData.add(temModel);
+        }
+        populateData();
 
     }
 
