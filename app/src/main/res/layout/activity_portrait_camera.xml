@@ -43,13 +43,13 @@
                 android:background="@drawable/ic_camra_flash_off" />
 
             <Button
-                android:visibility="gone"
+                android:visibility="visible"
                 android:id="@+id/btn_Effect"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_video_filter" />
 
             <Button
-                android:visibility="gone"
+                android:visibility="visible"
                 android:id="@+id/btn_Timer"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_video_speed" />

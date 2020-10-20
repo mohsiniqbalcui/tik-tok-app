@@ -149,7 +149,11 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
 
         holder.btn_Done.setOnClickListener(view -> {
-            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
+            if (mPlayer!=null && mPlayer.isPlaying()) {
+                mPlayer.stop();
+            }
+//            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
+            commonTwoValueListener.onCommonTwoValueListener("Done", Uri.parse(path).toString());
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
@@ -290,9 +294,11 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     long time = System.currentTimeMillis();
                     File f = new File(cacheDir, "exo-Social-" + "" + time + ".mp3");
                     path = String.valueOf(f);
-                    Utils.showLoger("Path of file" + path);
-                    URL url = new URL(String.valueOf(myUri1));
+                    Utils.showLoger("Path of file :"  + path);
+                    Utils.showLoger("Uri of file : " + Uri.fromFile(new File(path)));
 
+                    URL url = new URL(String.valueOf(myUri1));
+                    Utils.showLoger("url of file" + url);
                     InputStream input = new BufferedInputStream(url.openStream());
                     OutputStream output = new FileOutputStream(f);
 

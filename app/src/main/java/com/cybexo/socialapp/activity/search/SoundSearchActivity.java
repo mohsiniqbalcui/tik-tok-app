@@ -18,7 +18,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
-import com.cybexo.socialapp.adapter.sound.ApiSoundListAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -156,7 +155,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         });
         String apiUrl = "";
         if (isDiscover) {
-            apiUrl = AppURL.CATEGORY_LIST_WITH_Sounds;
+            apiUrl = AppURL.TREND_LIST_WITH_MUSIC;
         } else {
             apiUrl = AppURL.LIST_MUSIC_FAVORITE_SONGS;
 
@@ -268,13 +267,25 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                         mPlayer.stop();
                     }
                 } else if (key.equals("Done")) {
-                   /* if (mPlayer.isPlaying()) {
-                        mPlayer.stop();
-                    }*/
+
                    /* Intent intent = new Intent();
                     intent.putExtra(Constants.ARG_PARAM1, value);
                     setResult(202, intent);
                     finish();//finishing activity*/
+
+
+//                    Utils.showLoger("MyMusicActivity value "+value);
+//                    Intent intent = new Intent();
+//                    intent.putExtra(Constants.ARG_PARAM1, value);
+//                    setResult(202, intent);
+//                    finish();//finishing activity
+
+
+                    Intent intent = new Intent();
+                    intent.putExtra(Constants.ARG_PARAM1, value);
+                    Constants.TEST =value;
+                    setResult(1, intent);
+                    finish();
                 }
             }
         });
