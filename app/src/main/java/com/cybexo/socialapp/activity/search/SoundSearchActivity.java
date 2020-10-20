@@ -267,13 +267,25 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                         mPlayer.stop();
                     }
                 } else if (key.equals("Done")) {
-                   /* if (mPlayer.isPlaying()) {
-                        mPlayer.stop();
-                    }*/
+
                    /* Intent intent = new Intent();
                     intent.putExtra(Constants.ARG_PARAM1, value);
                     setResult(202, intent);
                     finish();//finishing activity*/
+
+
+//                    Utils.showLoger("MyMusicActivity value "+value);
+//                    Intent intent = new Intent();
+//                    intent.putExtra(Constants.ARG_PARAM1, value);
+//                    setResult(202, intent);
+//                    finish();//finishing activity
+
+
+                    Intent intent = new Intent();
+                    intent.putExtra(Constants.ARG_PARAM1, value);
+                    Constants.TEST =value;
+                    setResult(1, intent);
+                    finish();
                 }
             }
         });

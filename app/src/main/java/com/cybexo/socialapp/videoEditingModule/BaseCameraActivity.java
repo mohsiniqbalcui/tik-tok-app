@@ -695,8 +695,11 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             }
 
             progressBar.setVisibility(View.VISIBLE);
-            GPUCameraRecorder.stop();
-            GPUCameraRecorder.notifyOnDone();
+            if (GPUCameraRecorder!=null){
+                GPUCameraRecorder.stop();
+                GPUCameraRecorder.notifyOnDone();
+            }
+
             btn_Done.setVisibility(View.GONE);
             btn_video_back.setVisibility(View.GONE);
             videoSpeedTimeLayout.setVisibility(View.GONE);
