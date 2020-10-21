@@ -1,6 +1,7 @@
 package com.cybexo.socialapp.activity.search;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
@@ -20,7 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
-import com.cybexo.socialapp.adapter.sound.ApiSoundListAdapter;
+import com.cybexo.socialapp.adapter.search.SearchSavingAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -34,16 +35,21 @@ import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.models.SlideModel;
 import com.google.android.material.tabs.TabLayout;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
-    RecyclerView recyclerView;
+    RecyclerView recyclerView, recyclerViewSearch;
     ArrayList<MusicCategory> dataList;
     ArrayList<SlideModel> bannerDataList;
+    ArrayList<String> saveSearchHistoryList;
+    SearchSavingAdapter searchSavingAdapter;
     ImageView imgBack, imgSearch;
     private ImageSlider imageSlider;
     TextView btnDiscover, btnFavorite;
@@ -76,13 +82,70 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         edSearchView = findViewById(R.id.edSearchView);
         imgSearch = findViewById(R.id.imgSearch);
         switchButton = findViewById(R.id.switchButton);
+        recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
         setDiscoveryButtonProperty();
         clickListener();
         initSlider();
         loadData("", isSearch);
+        searchHistorySaved();
+
+
 
     }
 
+    private void searchHistorySaved() {
+        saveSearchHistoryList = new ArrayList<>();
+        edSearchView.setOnFocusChangeListener((view, b) -> {
+            imageSlider.setVisibility(View.GONE);
+            switchButton.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.GONE);
+            loadDataSearchSaved();
+
+        });
+
+    }
+
+
+    private void loadDataSearchSaved() {
+        Utils.showLoger("loadDataSearchSaved Calling ");
+        SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
+        Gson gson = new Gson();
+        String json = sharedPreferences.getString("search_list", null);
+        Type type = new TypeToken<ArrayList<String>>() {
+        }.getType();
+        saveSearchHistoryList = gson.fromJson(json, type);
+        if (saveSearchHistoryList == null) {
+            saveSearchHistoryList = new ArrayList<>();
+            Utils.showLoger("saveSearchHistoryList Calling "+saveSearchHistoryList.size() );
+        }
+        populateSearchHistoryData();
+    }
+
+
+    private void populateSearchHistoryData() {
+        recyclerViewSearch.setHasFixedSize(true);
+        GridLayoutManager mLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
+        searchSavingAdapter = new SearchSavingAdapter(saveSearchHistoryList, SoundSearchActivity.this);
+        recyclerViewSearch.setLayoutManager(mLayoutManager);
+        recyclerViewSearch.setAdapter(searchSavingAdapter);
+        Utils.showLoger("buildRecyclerView Calling " +  searchSavingAdapter);
+    }
+
+
+
+    private void insertItem(String searchData) {
+        saveSearchHistoryList.add((searchData));
+        saveSearchHistoryList.size();
+        Utils.showLoger("setInsertData Calling data "+ saveSearchHistoryList.size());
+        SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        Gson gson = new Gson();
+        String json = gson.toJson(saveSearchHistoryList);
+        editor.putString("search_list", json);
+        editor.apply();
+        editor.commit();
+
+    }
 
     private void initSlider() {
 
@@ -184,6 +247,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
             MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, jsonObject);
             Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
+            insertItem(searchKeyWord);
 
 
         } catch (Exception e) {
@@ -406,9 +470,12 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private void updateSearchView(boolean isSearch) {
         this.isSearch = isSearch;
         if (isSearch) {
+
+            //insertItem(edSearchView.getText().toString());
             imageSlider.setVisibility(View.GONE);
             switchButton.setVisibility(View.GONE);
             recyclerView.setVisibility(View.GONE);
+            recyclerViewSearch.setVisibility(View.GONE);
 
         } else {
             imageSlider.setVisibility(View.VISIBLE);

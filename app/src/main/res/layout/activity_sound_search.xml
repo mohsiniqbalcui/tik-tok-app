@@ -46,10 +46,14 @@
 
         <include layout="@layout/search_bar_layout" />
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewSearch"
+            style="@style/commonRecyclerViewStyle"
+            android:visibility="visible"/>
+
+
 
     </LinearLayout>
-
-
 
 
     <androidx.core.widget.NestedScrollView

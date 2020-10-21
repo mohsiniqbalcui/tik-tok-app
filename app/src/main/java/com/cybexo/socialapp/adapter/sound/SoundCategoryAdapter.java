@@ -287,7 +287,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                         cacheDir.mkdirs();
 
                     long time = System.currentTimeMillis();
-                    File f = new File(cacheDir, "exo-Social-" + "" + soundName + ".mp3");
+                    File f = new File(cacheDir, "" + "" + soundName + ".mp3");
                     path = String.valueOf(f);
                     Utils.showLoger("Path of file :"  + path);
                     Utils.showLoger("Uri of file : " + Uri.fromFile(new File(path)));
