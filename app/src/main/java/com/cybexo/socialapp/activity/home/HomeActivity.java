@@ -119,7 +119,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-//            replaceFragment(SearchFragment.newInstance());
+
             replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 3) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
