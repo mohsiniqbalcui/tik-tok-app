@@ -14,8 +14,6 @@ import android.os.Looper;
 import android.util.AttributeSet;
 import android.util.Log;
 
-import com.blackbox.ffmpeg.examples.utils.Utils;
-
 import java.util.Map;
 
 import javax.microedition.khronos.egl.EGLConfig;

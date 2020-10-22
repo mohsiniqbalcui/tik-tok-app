@@ -19,7 +19,6 @@ import com.cybexo.socialapp.activity.PostVideoActivity;
 import com.cybexo.socialapp.activity.search.MyMusicActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.utils.Utils;
-import com.cybexo.socialapp.videoEditingModule.VideoSettingActivity;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.audioVideoMerge.AudioVideoMerger;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity;
 import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity;
