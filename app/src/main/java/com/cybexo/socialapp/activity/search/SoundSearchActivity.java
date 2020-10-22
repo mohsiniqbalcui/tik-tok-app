@@ -1,13 +1,16 @@
 package com.cybexo.socialapp.activity.search;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.adapter.search.SearchSavingAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -31,23 +35,31 @@ import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.models.SlideModel;
 import com.google.android.material.tabs.TabLayout;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
-    RecyclerView recyclerView;
+    RecyclerView recyclerView, recyclerViewSearch;
     ArrayList<MusicCategory> dataList;
     ArrayList<SlideModel> bannerDataList;
-    ImageView imgBack;
+    ArrayList<String> saveSearchHistoryList;
+    SearchSavingAdapter searchSavingAdapter;
+    ImageView imgBack, imgSearch;
     private ImageSlider imageSlider;
     TextView btnDiscover, btnFavorite;
     TextView txtMySound;
     TabLayout tabs;
     private boolean isDiscover;
+    private boolean isSearch;
     MediaPlayer mPlayer;
+    EditText edSearchView;
+    LinearLayout switchButton;
 
 
     @Override
@@ -67,10 +79,71 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         txtMySound = findViewById(R.id.txtMySound);
         btnDiscover = findViewById(R.id.btnDiscover);
         btnFavorite = findViewById(R.id.btnFavorite);
+        edSearchView = findViewById(R.id.edSearchView);
+        imgSearch = findViewById(R.id.imgSearch);
+        switchButton = findViewById(R.id.switchButton);
+        recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
         setDiscoveryButtonProperty();
         clickListener();
         initSlider();
-        loadData();
+        loadData("", isSearch);
+        searchHistorySaved();
+
+
+
+    }
+
+    private void searchHistorySaved() {
+        saveSearchHistoryList = new ArrayList<>();
+        edSearchView.setOnFocusChangeListener((view, b) -> {
+            imageSlider.setVisibility(View.GONE);
+            switchButton.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.GONE);
+            loadDataSearchSaved();
+
+        });
+
+    }
+
+
+    private void loadDataSearchSaved() {
+        Utils.showLoger("loadDataSearchSaved Calling ");
+        SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
+        Gson gson = new Gson();
+        String json = sharedPreferences.getString("search_list", null);
+        Type type = new TypeToken<ArrayList<String>>() {
+        }.getType();
+        saveSearchHistoryList = gson.fromJson(json, type);
+        if (saveSearchHistoryList == null) {
+            saveSearchHistoryList = new ArrayList<>();
+            Utils.showLoger("saveSearchHistoryList Calling "+saveSearchHistoryList.size() );
+        }
+        populateSearchHistoryData();
+    }
+
+
+    private void populateSearchHistoryData() {
+        recyclerViewSearch.setHasFixedSize(true);
+        GridLayoutManager mLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
+        searchSavingAdapter = new SearchSavingAdapter(saveSearchHistoryList, SoundSearchActivity.this);
+        recyclerViewSearch.setLayoutManager(mLayoutManager);
+        recyclerViewSearch.setAdapter(searchSavingAdapter);
+        Utils.showLoger("buildRecyclerView Calling " +  searchSavingAdapter);
+    }
+
+
+
+    private void insertItem(String searchData) {
+        saveSearchHistoryList.add((searchData));
+        saveSearchHistoryList.size();
+        Utils.showLoger("setInsertData Calling data "+ saveSearchHistoryList.size());
+        SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        Gson gson = new Gson();
+        String json = gson.toJson(saveSearchHistoryList);
+        editor.putString("search_list", json);
+        editor.apply();
+        editor.commit();
 
     }
 
@@ -122,7 +195,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         imageSlider.setImageList(imageList, true);
     }
 
-    private void loadData() {
+    private void loadData(String searchKeyWord, boolean isSearch) {
         dataList = new ArrayList<>();
         showProgressDialog(true);
 
@@ -131,14 +204,17 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
+                    recyclerView.setVisibility(View.VISIBLE);
                     dataList = response.getData();
-                    if (isDiscover){
-                        prepareData(dataList);
-
-                    }else {
-                        populateData(dataList) ;
+                    if (this.isSearch) {
+                        populateData(dataList);
+                    } else {
+                        if (isDiscover) {
+                            prepareData(dataList);
+                        } else {
+                            populateData(dataList);
+                        }
                     }
-
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -154,15 +230,30 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             }
         });
         String apiUrl = "";
-        if (isDiscover) {
-            apiUrl = AppURL.TREND_LIST_WITH_MUSIC;
-        } else {
-            apiUrl = AppURL.LIST_MUSIC_FAVORITE_SONGS;
+        try {
+            JSONObject jsonObject = new JSONObject();
+            if (this.isSearch) {  // for search api for music
+                apiUrl = AppURL.SEARCH_SONGS;
+                jsonObject.put("keyword", searchKeyWord);
+                jsonObject.put("page_no", 0);
+            } else {
+                if (isDiscover) {  // for discover  api for music
+                    apiUrl = AppURL.TREND_LIST_WITH_MUSIC;
+                } else {    //for fav api for music
+                    apiUrl = AppURL.LIST_MUSIC_FAVORITE_SONGS;
+                }
+            }
 
+
+            MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, jsonObject);
+            Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
+            insertItem(searchKeyWord);
+
+
+        } catch (Exception e) {
+            Utils.showLoger(e.getMessage());
         }
 
-        MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, new JSONObject());
-        Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
 
     }
 
@@ -192,7 +283,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                     musicCategorySongObj.setCategory(false);
                     musicCategorySongObj.setCategory_id(dataList.get(i).getSongs_list().get(j).getCategory_id());
                     musicCategorySongObj.setId(dataList.get(i).getSongs_list().get(j).getId());
-                    musicCategorySongObj.setAlbum_name(dataList.get(i).getSongs_list().get(j).getAlbum_name());
+                    musicCategorySongObj.setAlbum_name(dataList.get(i).getSongs_list().get(j).getName());
                     musicCategorySongObj.setArtist(dataList.get(i).getSongs_list().get(j).getArtist());
                     musicCategorySongObj.setSong_url(dataList.get(i).getSongs_list().get(j).getSong_url());
                     musicCategorySongObj.setPath(dataList.get(i).getSongs_list().get(j).getPath());
@@ -283,7 +374,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
                     Intent intent = new Intent();
                     intent.putExtra(Constants.ARG_PARAM1, value);
-                    Constants.TEST =value;
+                    Constants.TEST = value;
                     setResult(1, intent);
                     finish();
                 }
@@ -298,6 +389,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         txtMySound.setOnClickListener(this);
         btnDiscover.setOnClickListener(this);
         btnFavorite.setOnClickListener(this);
+        edSearchView.setOnClickListener(this);
+        imgSearch.setOnClickListener(this);
     }
 
     @Override
@@ -309,6 +402,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             case R.id.txtMySound:
                 Intent intentMusicActivity = new Intent(SoundSearchActivity.this, MyMusicActivity.class);
                 startActivityForResult(intentMusicActivity, 202);
+
                 break;
             case R.id.btnDiscover:
                 setDiscoveryButtonProperty();
@@ -318,9 +412,20 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 setFavoriteButtonProperty();
                 Utils.showLoger("setFavoriteButtonProperty Calling");
                 break;
+            case R.id.edSearchView:
+                break;
+            case R.id.imgSearch:
+                updateSearchView(true);
+                if (!edSearchView.getText().toString().isEmpty()) {
+                    loadData(edSearchView.getText().toString(), isSearch);
+                }
+
+
+                break;
 
         }
     }
+
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -343,22 +448,44 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
     private void setDiscoveryButtonProperty() {
         isDiscover = true;
+        updateSearchView(false);
         btnDiscover.setBackgroundResource(R.drawable.left_round__darker_bg);
         btnFavorite.setBackgroundResource(R.drawable.email_inactive_round_bg);
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorBlack));
-        loadData();
+        loadData(edSearchView.getText().toString(), isSearch);
 
     }
 
     private void setFavoriteButtonProperty() {
         isDiscover = false;
+        updateSearchView(false);
         btnFavorite.setBackgroundResource(R.drawable.right_round_darker_bg);
         btnDiscover.setBackgroundResource(R.drawable.left_round_white_bg);
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorBlack));
-        loadData();
+        loadData(edSearchView.getText().toString(), isSearch);
     }
+
+    private void updateSearchView(boolean isSearch) {
+        this.isSearch = isSearch;
+        if (isSearch) {
+
+            //insertItem(edSearchView.getText().toString());
+            imageSlider.setVisibility(View.GONE);
+            switchButton.setVisibility(View.GONE);
+            recyclerView.setVisibility(View.GONE);
+            recyclerViewSearch.setVisibility(View.GONE);
+
+        } else {
+            imageSlider.setVisibility(View.VISIBLE);
+            switchButton.setVisibility(View.VISIBLE);
+            recyclerView.setVisibility(View.VISIBLE);
+
+        }
+
+    }
+
 
     @Override
     protected void onResume() {
@@ -369,6 +496,9 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     @Override
     protected void onPause() {
         super.onPause();
+        if (mPlayer != null && mPlayer.isPlaying()) {
+            mPlayer.stop();
+        }
 
     }
 }

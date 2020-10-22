@@ -67,6 +67,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private void startAuthActivity() {
         startActivity(new Intent(SplashActivity.this, SocialLoginActivity.class));
+        //startActivity(new Intent(SplashActivity.this, HomeActivity.class));
     }
     public static void printHashKey(Context pContext) {
         try {
