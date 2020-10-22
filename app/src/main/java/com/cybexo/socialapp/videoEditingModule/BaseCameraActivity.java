@@ -676,12 +676,14 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         Utils.showLoger("BaseCameraActivity requestCode " + requestCode);
         Utils.showLoger("BaseCameraActivity resultCode " + resultCode);
         if (requestCode == 203 && resultCode == 1) {
+
             Utils.showLoger("BaseCameraActivity  Constants.TEST " + Constants.TEST);
             if (data != null && data.getData() != null) {
                 Utils.showLoger("BaseCameraActivity data " + data.getData());
-                Utils.showLoger("BaseCameraActivity uri " + data.getParcelableExtra(Constants.ARG_PARAM1));
-                Utils.showLoger("BaseCameraActivity uri " + data.getStringExtra(Constants.ARG_PARAM1));
+                Utils.showLoger("BaseCameraActivity ARG_PARAM1 " + data.getParcelableExtra(Constants.ARG_PARAM1));
+                Utils.showLoger("BaseCameraActivity ARG_PARAM2 " + data.getStringExtra(Constants.ARG_PARAM2));
                 musicURI = Uri.parse(data.getStringExtra(Constants.ARG_PARAM1));
+
                 if (musicURI != null && mPlayer != null) {
 
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
@@ -690,6 +692,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
             } else {
                 musicURI = Uri.parse(Constants.TEST);
+                txtSound.setText(""+Constants.SONG_NAME);
                 if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();

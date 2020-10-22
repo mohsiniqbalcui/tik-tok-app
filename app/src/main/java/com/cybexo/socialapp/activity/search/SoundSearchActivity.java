@@ -27,11 +27,9 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.BannerHandler;
 import com.cybexo.socialapp.handler.MusicApiHandler;
-import com.cybexo.socialapp.interfaces.BannerResponseListener;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.common.BannerModel;
-import com.cybexo.socialapp.model.common.BannerResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.models.SlideModel;
@@ -91,7 +89,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         searchHistorySaved();
 
 
-
     }
 
     private void searchHistorySaved() {
@@ -117,7 +114,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         saveSearchHistoryList = gson.fromJson(json, type);
         if (saveSearchHistoryList == null) {
             saveSearchHistoryList = new ArrayList<>();
-            Utils.showLoger("saveSearchHistoryList Calling "+saveSearchHistoryList.size() );
+            Utils.showLoger("saveSearchHistoryList Calling " + saveSearchHistoryList.size());
         }
         populateSearchHistoryData();
     }
@@ -129,15 +126,14 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         searchSavingAdapter = new SearchSavingAdapter(saveSearchHistoryList, SoundSearchActivity.this);
         recyclerViewSearch.setLayoutManager(mLayoutManager);
         recyclerViewSearch.setAdapter(searchSavingAdapter);
-        Utils.showLoger("buildRecyclerView Calling " +  searchSavingAdapter);
+        Utils.showLoger("buildRecyclerView Calling " + searchSavingAdapter);
     }
-
 
 
     private void insertItem(String searchData) {
         saveSearchHistoryList.add((searchData));
         saveSearchHistoryList.size();
-        Utils.showLoger("setInsertData Calling data "+ saveSearchHistoryList.size());
+        Utils.showLoger("setInsertData Calling data " + saveSearchHistoryList.size());
         SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
         Gson gson = new Gson();
@@ -153,29 +149,14 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         BannerHandler.setBannerResponseData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     bannerDataList = response.getData();
-                    Utils.showLoger("response.getData() != null");
                     if (bannerDataList != null) {
-                        Utils.showLoger("bannerDataList size "+bannerDataList.size());
-
-                        //todo uncomment when real data recivied
-//                            imageSlider.setImageList(bannerDataList, true);
                         ArrayList<SlideModel> imageList = new ArrayList<>();
-
-                        for (int i =0;i< bannerDataList.size();i++){
-                            Utils.showLoger("AppURL.STORAGE_BASEURL+bannerDataList.get(i).getImageUrl() "+AppURL.STORAGE_BASEURL+bannerDataList.get(i).getImage_url());
-                            imageList.add(new SlideModel(AppURL.STORAGE_BASEURL+bannerDataList.get(i).getImage_url(), "", true));
+                        for (int i = 0; i < bannerDataList.size(); i++) {
+                            imageList.add(new SlideModel(AppURL.STORAGE_BASEURL + bannerDataList.get(i).getImage_url(), "", true));
                         }
-
-//                        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-//                        imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
-//                        imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
-//                        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
                         imageSlider.setImageList(imageList, true);
-
-
                     }
 
                 }
@@ -188,15 +169,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             }
         });
         BannerHandler.bannerResponseData(SoundSearchActivity.this, Request.Method.POST, AppURL.BANNER_LIST);
-
-
-//        ArrayList<SlideModel> imageList = new ArrayList<>();
-//
-//        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-//        imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
-//        imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
-//        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-//        imageSlider.setImageList(imageList, true);
     }
 
     private void loadData(String searchKeyWord, boolean isSearch) {
@@ -317,71 +289,14 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
                 Utils.showLoger("key " + key);
                 Utils.showLoger("value " + value);
-                if (key.equals("musicStart")) {
 
-                    mPlayer.reset();
-                    Uri myUri1 = Uri.parse(value);
-                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                    try {
-
-                        mPlayer.setDataSource(getApplicationContext(), myUri1);
-
-                    } catch (IllegalArgumentException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (SecurityException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (IllegalStateException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (IOException e) {
-
-                        e.printStackTrace();
-
-                    }
-
-                    try {
-
-                        mPlayer.prepare();
-
-                    } catch (IllegalStateException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (IOException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-                    }
-                    mPlayer.start();
-                } else if (key.equals("musicStop")) {
-                    if (mPlayer.isPlaying()) {
-                        mPlayer.stop();
-                    }
-                } else if (key.equals("Done")) {
-
-                   /* Intent intent = new Intent();
-                    intent.putExtra(Constants.ARG_PARAM1, value);
-                    setResult(202, intent);
-                    finish();//finishing activity*/
-
-
-//                    Utils.showLoger("MyMusicActivity value "+value);
-//                    Intent intent = new Intent();
-//                    intent.putExtra(Constants.ARG_PARAM1, value);
-//                    setResult(202, intent);
-//                    finish();//finishing activity
-
-
-                    Intent intent = new Intent();
-                    intent.putExtra(Constants.ARG_PARAM1, value);
-                    Constants.TEST = value;
-                    setResult(1, intent);
-                    finish();
-                }
+                Intent intent = new Intent();
+                intent.putExtra(Constants.ARG_PARAM1, value);
+                intent.putExtra(Constants.ARG_PARAM2, key);
+                Constants.TEST = value;
+                Constants.SONG_NAME = key;
+                setResult(1, intent);
+                finish();
             }
         });
         recyclerView.setAdapter(adapter);
@@ -443,6 +358,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, data.getStringExtra(Constants.ARG_PARAM1));
                 Constants.TEST = data.getStringExtra(Constants.ARG_PARAM1);
+                Constants.SONG_NAME = data.getStringExtra(Constants.ARG_PARAM2);
                 setResult(1, intent);
                 finish();
             }
