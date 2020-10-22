@@ -114,7 +114,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         saveSearchHistoryList = gson.fromJson(json, type);
         if (saveSearchHistoryList == null) {
             saveSearchHistoryList = new ArrayList<>();
-            Utils.showLoger("saveSearchHistoryList Calling " + saveSearchHistoryList.size());
         }
         populateSearchHistoryData();
     }
@@ -126,14 +125,12 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         searchSavingAdapter = new SearchSavingAdapter(saveSearchHistoryList, SoundSearchActivity.this);
         recyclerViewSearch.setLayoutManager(mLayoutManager);
         recyclerViewSearch.setAdapter(searchSavingAdapter);
-        Utils.showLoger("buildRecyclerView Calling " + searchSavingAdapter);
     }
 
 
     private void insertItem(String searchData) {
         saveSearchHistoryList.add((searchData));
         saveSearchHistoryList.size();
-        Utils.showLoger("setInsertData Calling data " + saveSearchHistoryList.size());
         SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
         Gson gson = new Gson();
@@ -180,10 +177,10 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
-                    recyclerView.setVisibility(View.VISIBLE);
                     dataList = response.getData();
                     if (this.isSearch) {
                         populateData(dataList);
+                        recyclerView.setVisibility(View.VISIBLE);
                     } else {
                         if (isDiscover) {
                             prepareData(dataList);
@@ -223,8 +220,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
             MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, jsonObject);
             Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
-            insertItem(searchKeyWord);
-
 
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
@@ -237,11 +232,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private void prepareData(ArrayList<MusicCategory> dataList) {
         ArrayList<MusicCategory> preparedDataList = new ArrayList<>();
 
-        Utils.showLoger("dataList " + dataList.size());
-
-
         for (int i = 0; i < dataList.size(); i++) {
-            Utils.showLoger("Outer loop " + i);
             // preparing Category header
             MusicCategory musicCategoryObj = new MusicCategory();
             musicCategoryObj.setCategory(true);
@@ -252,9 +243,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             preparedDataList.add(musicCategoryObj);
             if (dataList.get(i).getSongs_list() != null) {
                 for (int j = 0; j < dataList.get(i).getSongs_list().size(); j++) {
-
-                    Utils.showLoger("inner  loop " + j);
-                    Utils.showLoger("");
                     MusicCategory musicCategorySongObj = new MusicCategory();
                     musicCategorySongObj.setCategory(false);
                     musicCategorySongObj.setCategory_id(dataList.get(i).getSongs_list().get(j).getCategory_id());
@@ -321,7 +309,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             case R.id.txtMySound:
                 Intent intentMusicActivity = new Intent(SoundSearchActivity.this, MyMusicActivity.class);
                 startActivityForResult(intentMusicActivity, 202);
-
                 break;
             case R.id.btnDiscover:
                 setDiscoveryButtonProperty();
@@ -337,11 +324,10 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 updateSearchView(true);
                 if (!edSearchView.getText().toString().isEmpty()) {
                     loadData(edSearchView.getText().toString(), isSearch);
+                    insertItem(edSearchView.getText().toString());
                 }
 
-
                 break;
-
         }
     }
 
@@ -349,12 +335,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        Utils.showLoger("SoundSearchActivity requestCode " + requestCode);
-        Utils.showLoger("SoundSearchActivity resultCode " + resultCode);
         if (requestCode == 202) {
             if (data != null) {
-                Utils.showLoger("SoundSearchActivity data recived " + data.getStringExtra(Constants.ARG_PARAM1));
-
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, data.getStringExtra(Constants.ARG_PARAM1));
                 Constants.TEST = data.getStringExtra(Constants.ARG_PARAM1);
@@ -362,7 +344,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 setResult(1, intent);
                 finish();
             }
-
         }
     }
 
@@ -390,27 +371,20 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private void updateSearchView(boolean isSearch) {
         this.isSearch = isSearch;
         if (isSearch) {
-
-            //insertItem(edSearchView.getText().toString());
             imageSlider.setVisibility(View.GONE);
             switchButton.setVisibility(View.GONE);
             recyclerView.setVisibility(View.GONE);
             recyclerViewSearch.setVisibility(View.GONE);
-
         } else {
             imageSlider.setVisibility(View.VISIBLE);
             switchButton.setVisibility(View.VISIBLE);
             recyclerView.setVisibility(View.VISIBLE);
-
         }
-
     }
-
 
     @Override
     protected void onResume() {
         super.onResume();
-
     }
 
     @Override
