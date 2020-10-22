@@ -10,9 +10,7 @@ import androidx.fragment.app.Fragment;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.fragments.home.HomeFragment;
-import com.cybexo.socialapp.fragments.notifications.NotificationFragment;
 import com.cybexo.socialapp.fragments.profile.MyProfileFragment;
-import com.cybexo.socialapp.fragments.search.SearchFragment;
 import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity;
 

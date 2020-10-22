@@ -28,7 +28,6 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.dialog.AuthDialog;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.VideoModel;

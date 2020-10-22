@@ -173,7 +173,7 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
                         mPlayer.stop();
                     }
 
-                    Utils.showLoger("MyMusicActivity value "+value);
+                    Utils.showLoger("MyMusicActivity value " + value);
                     Intent intent = new Intent();
                     intent.putExtra(Constants.ARG_PARAM1, value);
                     setResult(202, intent);

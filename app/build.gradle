@@ -4,13 +4,13 @@ apply plugin: 'kotlin-android'
 
 
 android {
-    compileSdkVersion 30
+    compileSdkVersion 29
     buildToolsVersion "29.0.3"
 
     defaultConfig {
         applicationId "com.cybexo.socialapp"
         minSdkVersion 23
-        targetSdkVersion 30
+        targetSdkVersion 29
         versionCode 1
         versionName "1.0"
 
@@ -31,6 +31,17 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/ASL2.0'
+        exclude("META-INF/*.kotlin_module")
+    }
 
 }
 
@@ -45,12 +56,12 @@ dependencies {
 
     testImplementation 'junit:junit:4.13'
     testImplementation("com.squareup.okhttp3:mockwebserver:4.7.2")
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
     //size
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
     // add the Firebase SDK for Google Analytics
-    implementation 'com.google.firebase:firebase-analytics:17.5.0'
+    implementation 'com.google.firebase:firebase-analytics:17.6.0'
     // google firebase auth
     implementation 'com.google.firebase:firebase-auth:19.4.0'
     implementation 'com.google.android.gms:play-services-auth:18.1.0'
@@ -125,7 +136,10 @@ dependencies {
     //country code picker
     implementation 'com.github.joielechong:countrycodepicker:2.4.2'
     // facebook login
-    implementation 'com.facebook.android:facebook-login:[5,6)'  
+    implementation 'com.facebook.android:facebook-login:[5,6)'
+
+    // create video from images
+    implementation 'com.github.israel-fl:bitmap2video:2.0.0'
 
 
 
