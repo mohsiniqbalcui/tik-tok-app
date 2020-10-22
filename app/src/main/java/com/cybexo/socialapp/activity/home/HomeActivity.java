@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.fragments.home.HomeFragment;
 import com.cybexo.socialapp.fragments.profile.MyProfileFragment;
+import com.cybexo.socialapp.fragments.search.SearchFragment;
 import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity;
 
@@ -118,7 +119,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-            replaceFragment(SearchFragment.newInstance());
+        //    replaceFragment(SearchFragment.newInstance());
             replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 3) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
