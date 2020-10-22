@@ -19,22 +19,23 @@
             android:layout_height="@dimen/_40sdp"
             android:background="@drawable/ic_music_song">
 
-            <ProgressBar android:layout_centerInParent="true"
+            <ProgressBar
                 android:id="@+id/loader"
-                android:elevation="3dp"
-                android:visibility="gone"
                 android:layout_width="@dimen/_15sdp"
                 android:layout_height="@dimen/_15sdp"
-                />
+                android:layout_centerInParent="true"
+                android:elevation="3dp"
+                android:visibility="gone" />
+
             <ToggleButton
                 android:id="@+id/toggle_audio"
                 android:layout_width="@dimen/_16sdp"
                 android:layout_height="@dimen/_16sdp"
+                android:layout_centerInParent="true"
                 android:background="@drawable/play_music_toggel_bg"
                 android:src="@drawable/ic_music"
                 android:text=""
                 android:textOff=""
-                android:layout_centerInParent="true"
                 android:textOn="" />
 
         </RelativeLayout>
@@ -82,26 +83,26 @@
 
         <Button
             android:id="@+id/btn_Done"
-            android:layout_width="@dimen/_16sdp"
-            android:layout_height="@dimen/_16sdp"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
             android:background="@drawable/ic_tick_mark_songs"
             android:fontFamily="@font/montserrat_medium"
-            android:visibility="gone"
-            android:textSize="@dimen/_8sdp" />
+            android:textSize="@dimen/_8sdp"
+            android:visibility="gone" />
 
         <ToggleButton
             android:id="@+id/btn_Fav"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
+            android:layout_marginStart="@dimen/_10sdp"
             android:background="@drawable/favt_toggel_bg"
             android:fontFamily="@font/montserrat_medium"
-            android:layout_marginStart="@dimen/_10sdp"
-            android:visibility="visible"
             android:text=""
-            android:textOn=""
-            android:textOff=""
             android:textColor="@color/colorWhite"
-            android:textSize="@dimen/_8sdp" />
+            android:textOff=""
+            android:textOn=""
+            android:textSize="@dimen/_8sdp"
+            android:visibility="visible" />
     </LinearLayout>
 
 </RelativeLayout>
