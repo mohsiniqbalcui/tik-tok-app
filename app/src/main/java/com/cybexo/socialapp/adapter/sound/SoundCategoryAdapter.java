@@ -152,7 +152,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 mPlayer.stop();
             }
 //            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
-            commonTwoValueListener.onCommonTwoValueListener("Done", Uri.parse(path).toString());
+            commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getName(), Uri.parse(path).toString());
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
