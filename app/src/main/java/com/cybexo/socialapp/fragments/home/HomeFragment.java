@@ -10,7 +10,6 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;

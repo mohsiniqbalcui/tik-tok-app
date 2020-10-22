@@ -15,16 +15,13 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.auth.AuthActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.CommonResponseListener;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
-import com.cybexo.socialapp.model.common.CommonResponse;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 import com.daimajia.androidanimations.library.Techniques;

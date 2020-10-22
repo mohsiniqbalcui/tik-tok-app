@@ -24,8 +24,6 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoCommentsDialog;
 import com.cybexo.socialapp.handler.CommonApiHandler;
-import com.cybexo.socialapp.interfaces.CommonResponseListener;
-import com.cybexo.socialapp.model.common.CommonResponse;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
 import com.like.LikeButton;

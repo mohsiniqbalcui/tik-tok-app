@@ -6,7 +6,6 @@ import android.os.Handler;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.model.common.AudioModel;
 import com.cybexo.socialapp.utils.Utils;
 
 public class AuthActivity extends AppCompatActivity {

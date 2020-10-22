@@ -3,26 +3,15 @@ package com.cybexo.socialapp.dialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.Window;
-import android.webkit.URLUtil;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.constants.AppURL;
-import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.fragments.auth.EmailAndPhoneFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
-
-import org.json.JSONException;
-import org.json.JSONObject;
 
 
 public class AuthUserNameDialog extends Dialog implements View.OnClickListener {

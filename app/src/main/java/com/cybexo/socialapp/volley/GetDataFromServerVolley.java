@@ -2,7 +2,6 @@ package com.cybexo.socialapp.volley;
 
 import android.content.ContentValues;
 import android.content.Context;
-import android.util.Log;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.DefaultRetryPolicy;

@@ -67,6 +67,8 @@ import com.googlecode.mp4parser.authoring.Track;
 import com.googlecode.mp4parser.authoring.builder.DefaultMp4Builder;
 import com.googlecode.mp4parser.authoring.container.mp4.MovieCreator;
 import com.googlecode.mp4parser.authoring.tracks.AppendTrack;
+import com.homesoft.encoder.Muxer;
+import com.homesoft.encoder.MuxingCompletionListener;
 import com.iammert.library.cameravideobuttonlib.CameraVideoButton;
 
 import org.jetbrains.annotations.NotNull;
@@ -201,6 +203,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         videoSpeedTimeLayout = findViewById(R.id.videoSpeedTimeLayout);
         btn_animated_video_record = findViewById(R.id.btn_animated_video_record);
         updateVideoTimeUi(txtTime_1x, txtTime_0_5x, txtTime_0_3x, txtTime_2x, txtTime_3x);
+        btn_Done.setVisibility(View.INVISIBLE);
         loadFFMpegBinary();
 
     }
@@ -472,7 +475,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     private void addViewInLayoutForVideo() {
         LinearLayout myLayout = new LinearLayout(this);
-        myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_button_gray_border_round_transparent));
+        myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_button_round_app_color));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.MATCH_PARENT, 1.0f
@@ -488,7 +491,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         setUpCamera();
         if (btn_video_back != null) {
             btn_video_back.setVisibility(View.VISIBLE);
-            btn_Done.setVisibility(View.VISIBLE);
+//            btn_Done.setVisibility(View.VISIBLE);
             btn_animated_video_record.setVisibility(View.VISIBLE);
             progressBar.setVisibility(View.GONE);
             if (GPUCameraRecorder != null) {
@@ -648,6 +651,22 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 .setCompressionMaxHeight(720F)
                 .setCompressionQuality(85)
                 .open();
+// images
+//        UwMediaPicker.Companion
+//                .with(this)                        // Activity or Fragment
+//                .setGalleryMode(UwMediaPicker.GalleryMode.ImageGallery) // GalleryMode: ImageGallery/VideoGallery/ImageAndVideoGallery, default is ImageGallery
+//                .setGridColumnCount(4)
+//                .setRequestCode(403)// Grid column count, default is 3
+//                .setMaxSelectableMediaCount(10)                         // Maximum selectable media count, default is null which means infinite
+//                .setLightStatusBar(true)                                // Is llight status bar enable, default is true
+//                .enableImageCompression(true)                // Is image compression enable, default is false
+//                .setCompressionMaxWidth(1280F)                // Compressed image's max width px, default is 1280
+//                .setCompressionMaxHeight(720F)                // Compressed image's max height px, default is 720
+//                .setCompressFormat(Bitmap.CompressFormat.JPEG)        // Compressed image's format, default is JPEG
+//                .setCompressionQuality(85)                // Image compression quality, default is 85
+//                .setCompressedFileDestinationPath(getAndroidMoviesFolder().getAbsolutePath() + "/" + new SimpleDateFormat("yyyyMM_dd-HHmmss").format(new Date()) + "images_to_video.mp4")    // Compressed image file's destination path, default is "${application.getExternalFilesDir(null).path}/Pictures"
+//                .open();
+
 
     }
 
@@ -695,7 +714,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             }
 
             progressBar.setVisibility(View.VISIBLE);
-            if (GPUCameraRecorder!=null){
+            if (GPUCameraRecorder != null) {
                 GPUCameraRecorder.stop();
                 GPUCameraRecorder.notifyOnDone();
             }
@@ -704,6 +723,49 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             btn_video_back.setVisibility(View.GONE);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
+
+        }
+        if (data != null && resultCode == Activity.RESULT_OK && requestCode == 403) {
+
+            String[] selectedVideosPathsList = data.getStringArrayExtra(UwMediaPicker.UwMediaPickerImagesArrayKey);
+            Muxer muxer = new Muxer(getApplicationContext(), new File(getAndroidMoviesFolder().getAbsolutePath() + "/" + new SimpleDateFormat("yyyyMM_dd-HHmmss").format(new Date()) + "images_to_video.mp4"));
+            ArrayList<String> imagesList = new ArrayList<>();
+
+            for (int i = 0; i < selectedVideosPathsList.length; i++) {
+                imagesList.add(selectedVideosPathsList[i]);
+            }
+// and mux
+
+            progressBar.setVisibility(View.VISIBLE);
+            if (GPUCameraRecorder != null) {
+                GPUCameraRecorder.stop();
+                GPUCameraRecorder.notifyOnDone();
+            }
+
+            btn_Done.setVisibility(View.GONE);
+            btn_video_back.setVisibility(View.GONE);
+            videoSpeedTimeLayout.setVisibility(View.GONE);
+            btn_animated_video_record.setVisibility(View.GONE);
+            muxer.setOnMuxingCompletedListener(new MuxingCompletionListener() {
+                @Override
+                public void onVideoSuccessful(@NotNull File file) {
+                    Log.d(Constants.DEBUG_KEY, "Video muxed - file path: ${file.absolutePath}");
+                }
+
+                @Override
+                public void onVideoError(@NotNull Throwable throwable) {
+                    Log.e(Constants.DEBUG_KEY, "There was an error muxing the video");
+                }
+            });
+
+            Thread thread = new Thread() {
+                @Override
+                public void run() {
+                    muxer.mux(imagesList, R.raw.file_example);
+                }
+            };
+
+            thread.start();
 
         }
 
@@ -969,7 +1031,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void executeFastMotionVideoCommand(int speed) {
         Utils.showLoger("executeFastMotionVideoCommand " + speed);
         File moviesDir = Environment.getExternalStoragePublicDirectory(
-                "slow"
+                "cybexo_app"
         );
 
         String yourRealPath = getPath(getApplicationContext(), selectedVideoUri);
@@ -994,7 +1056,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void executeSlowMotionVideoCommand(int speed) {
         Utils.showLoger("executeSlowMotionVideoCommand " + speed);
         File moviesDir = Environment.getExternalStoragePublicDirectory(
-                "slow"
+                "cybexo_app"
         );
 
         String yourRealPath = getPath(getApplicationContext(), selectedVideoUri);
