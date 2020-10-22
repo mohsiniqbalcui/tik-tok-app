@@ -395,4 +395,5 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         }
 
     }
+
 }

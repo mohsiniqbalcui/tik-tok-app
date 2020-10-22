@@ -89,7 +89,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         }
 
 
-
         holder.txtSoundCategoryAll.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, SpecificCategoryMusicListActivity.class);
             mPlayer.stop();
@@ -100,7 +99,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
             holder.loader.setVisibility(View.VISIBLE);
-            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1),  dataList.get(position).getAlbum_name(), holder.btn_Done);
+            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getAlbum_name(), holder.btn_Done);
             if (isChecked) {
                 dataList.get(position).setPlaySound(true);
                 try {
@@ -123,7 +122,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     dataList.get(prePosition).setPlaySound(false);
                     holder.btn_Done.setVisibility(View.GONE);
                 }
-            //    holder.btn_Done.setVisibility(View.VISIBLE);
+                //    holder.btn_Done.setVisibility(View.VISIBLE);
               /*  YoYo.with(Techniques.BounceInRight)
                         .duration(500)
                         .repeat(0)
@@ -139,7 +138,9 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     dataList.get(prePosition).setPlaySound(false);
                 }
             }
-            if (prePosition != -1) {
+            if (prePosition==position){
+                notifyDataSetChanged();
+            }else {
                 notifyItemChanged(prePosition);
             }
             prePosition = position;
@@ -148,7 +149,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
 
         holder.btn_Done.setOnClickListener(view -> {
-            if (mPlayer!=null && mPlayer.isPlaying()) {
+            if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
             }
 //            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
@@ -170,7 +171,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 if (Utils.isUserLogin(mActivity)) {
                     favoriteSongs(dataList.get(position).getId(), 1);
                 } else {
-                 Utils.showAuthDialog(mActivity, false);
+                    Utils.showAuthDialog(mActivity, false);
                 }
             } else {
                 favoriteSongs(dataList.get(position).getId(), 0);
@@ -287,7 +288,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     long time = System.currentTimeMillis();
                     File f = new File(cacheDir, "" + "" + soundName + ".mp3");
                     path = String.valueOf(f);
-                    Utils.showLoger("Path of file :"  + path);
+                    Utils.showLoger("Path of file :" + path);
                     Utils.showLoger("Uri of file : " + Uri.fromFile(new File(path)));
 
                     URL url = new URL(String.valueOf(myUri1));
@@ -327,5 +328,10 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             }
         }
     }
+    @Override
+    public long getItemId(int position) {
+        return position;
+    }
+
 }
 
