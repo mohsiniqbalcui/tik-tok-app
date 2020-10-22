@@ -22,6 +22,7 @@ public class AppURL {
     public static final String RESET_PASSWORD = BASEURL + "user/reset-password";
     public static final String USER_PROFILE = BASEURL + "user/view-profile";
     public static final String BANNER_LIST = BASEURL + "user/banner-list";
+    public static final String SEARCH_SONGS = BASEURL + "user/search-song";
 
     public static final String VIDEO_LIST_WITH_OUT_AUTH = BASEURL + "user/video-list";
     public static final String VIDEO_LIST_WITH_AUTH = BASEURL + "user/video-list-auth";

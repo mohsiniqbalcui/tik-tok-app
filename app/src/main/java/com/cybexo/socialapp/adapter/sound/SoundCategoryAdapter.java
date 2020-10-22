@@ -85,9 +85,10 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
             holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
             holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
+
         }
 
-        String song_id = dataList.get(position).getId();
+
 
         holder.txtSoundCategoryAll.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, SpecificCategoryMusicListActivity.class);
@@ -99,7 +100,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
             holder.loader.setVisibility(View.VISIBLE);
-            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1));
+            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1),  dataList.get(position).getAlbum_name(), holder.btn_Done);
             if (isChecked) {
                 dataList.get(position).setPlaySound(true);
                 try {
@@ -122,11 +123,11 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     dataList.get(prePosition).setPlaySound(false);
                     holder.btn_Done.setVisibility(View.GONE);
                 }
-                holder.btn_Done.setVisibility(View.VISIBLE);
-                YoYo.with(Techniques.BounceInRight)
+            //    holder.btn_Done.setVisibility(View.VISIBLE);
+              /*  YoYo.with(Techniques.BounceInRight)
                         .duration(500)
                         .repeat(0)
-                        .playOn(holder.btn_Done);
+                        .playOn(holder.btn_Done);*/
             } else {
                 holder.btn_Done.setVisibility(View.GONE);
                 if (prePosition == position) {
@@ -155,30 +156,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
-
-        holder.btn_Fav.setOnCheckedChangeListener((compoundButton, isChecked) -> {
-          /*  if (Utils.isUserLogin(mActivity)) {
-                if (isChecked) {
-                    favoriteSongs(song_id, 1);
-                } else {
-                    favoriteSongs(song_id, 0);
-                }
-            } else {
-                Utils.showAuthDialog(mActivity, false);
-            }*/
-            if (isChecked) {
-                if (Utils.isUserLogin(mActivity)) {
-                    favoriteSongs(song_id, 1);
-                } else {
-                 Utils.showAuthDialog(mActivity, false);
-                }
-            } else {
-                favoriteSongs(song_id, 0);
-            }
-
-        });
-
-
         if (dataList.get(position).getIs_favourite() == 1) {
             holder.btn_Fav.setChecked(true);
 
@@ -186,6 +163,20 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             holder.btn_Fav.setChecked(false);
 
         }
+
+        holder.btn_Fav.setOnCheckedChangeListener((compoundButton, isChecked) -> {
+
+            if (isChecked) {
+                if (Utils.isUserLogin(mActivity)) {
+                    favoriteSongs(dataList.get(position).getId(), 1);
+                } else {
+                 Utils.showAuthDialog(mActivity, false);
+                }
+            } else {
+                favoriteSongs(dataList.get(position).getId(), 0);
+            }
+
+        });
 
     }
 
@@ -261,11 +252,15 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         private Context context;
         private ProgressBar buttonProgressBar;
         private String downloadUrl = "", downloadFileName = "";
+        private String soundName;
+        private Button btn_done;
 
-        public DownloadTask(Context context, ProgressBar buttonProgressBar, String downloadUrl) {
+        public DownloadTask(Context context, ProgressBar buttonProgressBar, String downloadUrl, String soundName, Button btn_Done) {
             this.context = context;
             this.buttonProgressBar = buttonProgressBar;
             this.downloadUrl = downloadUrl;
+            this.soundName = soundName;
+            this.btn_done = btn_Done;
 
             //Start Downloading Task
             new SoundCategoryAdapter.DownloadTask.DownloadFileAsync().execute(downloadUrl);
@@ -290,7 +285,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                         cacheDir.mkdirs();
 
                     long time = System.currentTimeMillis();
-                    File f = new File(cacheDir, "exo-Social-" + "" + time + ".mp3");
+                    File f = new File(cacheDir, "" + "" + soundName + ".mp3");
                     path = String.valueOf(f);
                     Utils.showLoger("Path of file :"  + path);
                     Utils.showLoger("Uri of file : " + Uri.fromFile(new File(path)));
@@ -328,6 +323,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 //      dismissDialog(DIALOG_DOWNLOAD_PROGRESS);
                 buttonProgressBar.setVisibility(View.GONE);
                 Utils.showLoger(" Download Completed " + unused);
+                btn_done.setVisibility(View.VISIBLE);
             }
         }
     }
