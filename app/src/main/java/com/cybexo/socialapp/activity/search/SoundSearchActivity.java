@@ -30,6 +30,7 @@ import com.cybexo.socialapp.handler.MusicApiHandler;
 import com.cybexo.socialapp.interfaces.BannerResponseListener;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
+import com.cybexo.socialapp.model.common.BannerModel;
 import com.cybexo.socialapp.model.common.BannerResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
@@ -47,7 +48,7 @@ import java.util.ArrayList;
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
     RecyclerView recyclerView, recyclerViewSearch;
     ArrayList<MusicCategory> dataList;
-    ArrayList<SlideModel> bannerDataList;
+    ArrayList<BannerModel> bannerDataList;
     ArrayList<String> saveSearchHistoryList;
     SearchSavingAdapter searchSavingAdapter;
     ImageView imgBack, imgSearch;
@@ -149,50 +150,53 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
     private void initSlider() {
 
-        BannerHandler.setBannerResponseData(new BannerResponseListener() {
-            @Override
-            public void onBannerResponseListener(BannerResponse response) {
-                showProgressDialog(false);
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
-                    if (response.getData() != null) {
-                        bannerDataList = response.getData();
-                        Utils.showLoger("response.getData() != null");
-                        if (dataList != null) {
+        BannerHandler.setBannerResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
+                if (response.getData() != null) {
+                    bannerDataList = response.getData();
+                    Utils.showLoger("response.getData() != null");
+                    if (bannerDataList != null) {
+                        Utils.showLoger("bannerDataList size "+bannerDataList.size());
 
-                            //todo uncomment when real data recivied
+                        //todo uncomment when real data recivied
 //                            imageSlider.setImageList(bannerDataList, true);
-                            ArrayList<SlideModel> imageList = new ArrayList<>();
+                        ArrayList<SlideModel> imageList = new ArrayList<>();
 
-                            imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-                            imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
-                            imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
-                            imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-                            imageSlider.setImageList(imageList, true);
-
-
+                        for (int i =0;i< bannerDataList.size();i++){
+                            Utils.showLoger("AppURL.STORAGE_BASEURL+bannerDataList.get(i).getImageUrl() "+AppURL.STORAGE_BASEURL+bannerDataList.get(i).getImage_url());
+                            imageList.add(new SlideModel(AppURL.STORAGE_BASEURL+bannerDataList.get(i).getImage_url(), "", true));
                         }
 
+//                        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
+//                        imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
+//                        imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
+//                        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
+                        imageSlider.setImageList(imageList, true);
+
+
                     }
+
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(SoundSearchActivity.this, "Error " + response.getMessage());
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(SoundSearchActivity.this, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(SoundSearchActivity.this, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(SoundSearchActivity.this, "Error " + Constants.Connection_Error);
                 }
             }
         });
         BannerHandler.bannerResponseData(SoundSearchActivity.this, Request.Method.POST, AppURL.BANNER_LIST);
 
 
-        ArrayList<SlideModel> imageList = new ArrayList<>();
-
-        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-        imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
-        imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
-        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
-        imageSlider.setImageList(imageList, true);
+//        ArrayList<SlideModel> imageList = new ArrayList<>();
+//
+//        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
+//        imageList.add(new SlideModel("https://2.bp.blogspot.com/-CyLH9NnPoAo/XJUWK2UHiMI/AAAAAAAABUk/D8XMUIGhDbwEhC29dQb-7gfYb16GysaQgCLcBGAs/s1600/tiger.jpg"));
+//        imageList.add(new SlideModel("https://3.bp.blogspot.com/-uJtCbNrBzEc/XJUWQPOSrfI/AAAAAAAABUs/ZlReSwpfI3Ack60629Rv0N8hSrPFHb3TACLcBGAs/s1600/elephant.jpg", ""));
+//        imageList.add(new SlideModel("https://1.bp.blogspot.com/-GUZsgr8my50/XJUWOhyHyaI/AAAAAAAABUo/bljp3LCS3SUtj-judzlntiETt7G294WcgCLcBGAs/s1600/fox.jpg", "", true));
+//        imageSlider.setImageList(imageList, true);
     }
 
     private void loadData(String searchKeyWord, boolean isSearch) {
