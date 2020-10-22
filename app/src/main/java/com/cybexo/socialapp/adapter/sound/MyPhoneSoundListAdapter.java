@@ -90,11 +90,9 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
                 }
             }
             if (prePosition != -1) {
-
                 if (prePosition==position){
                     Utils.showLoger("position same ");
                     notifyDataSetChanged();
-
                 }else {
                     Utils.showLoger("position diff "+prePosition);
                     notifyItemChanged(prePosition);

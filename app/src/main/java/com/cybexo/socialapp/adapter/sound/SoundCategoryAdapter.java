@@ -29,8 +29,6 @@ import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.utils.Utils;
-import com.daimajia.androidanimations.library.Techniques;
-import com.daimajia.androidanimations.library.YoYo;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -54,12 +52,17 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     Uri myUri1;
     String path;
     boolean imageOn;
+    boolean isUserLogin,isFavApiCall;
 
-    public SoundCategoryAdapter(ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
+    public SoundCategoryAdapter(boolean isFavApiCall, ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        this.isFavApiCall = isFavApiCall;
         this.commonTwoValueListener = commonTwoValueListener;
         mPlayer = new MediaPlayer();
+        if (Utils.isUserLogin(mActivity)) {
+            isUserLogin = true;
+        }
     }
 
     @NonNull
@@ -73,6 +76,9 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 //        populateData(position, holder.recyclerView);
+        if (!isUserLogin) {
+            holder.btn_Fav.setVisibility(View.GONE);
+        }
         if (dataList.get(position).isCategory()) {
             holder.category_Layout.setVisibility(View.VISIBLE);
             holder.music_layout.setVisibility(View.GONE);
@@ -83,7 +89,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             holder.category_Layout.setVisibility(View.GONE);
             holder.music_layout.setVisibility(View.VISIBLE);
 
-            holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
+            holder.txtSoundName.setText(dataList.get(position).getName());
             holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
 
         }
@@ -99,7 +105,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
             holder.loader.setVisibility(View.VISIBLE);
-            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getAlbum_name(), holder.btn_Done);
+            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getName(), holder.btn_Done);
             if (isChecked) {
                 dataList.get(position).setPlaySound(true);
                 try {
@@ -113,8 +119,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     // mPlayer.prepare();
                     mPlayer.setOnPreparedListener(mp -> mp.start());
                     mPlayer.prepareAsync();
-
-
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
@@ -138,9 +142,9 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     dataList.get(prePosition).setPlaySound(false);
                 }
             }
-            if (prePosition==position){
+            if (prePosition == position) {
                 notifyDataSetChanged();
-            }else {
+            } else {
                 notifyItemChanged(prePosition);
             }
             prePosition = position;
@@ -152,21 +156,22 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
             }
-//            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
+
             commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), Uri.parse(path).toString());
             Utils.showToast(view.getContext(), "Path" + path);
         });
 
-        if (dataList.get(position).getIs_favourite() == 1) {
+        if (dataList.get(position).getSong_is_favorite() == 1) {
             holder.btn_Fav.setChecked(true);
-
         } else {
-            holder.btn_Fav.setChecked(false);
-
+            if (isFavApiCall){
+                holder.btn_Fav.setChecked(true);
+            }else {
+                holder.btn_Fav.setChecked(false);
+            }
         }
 
         holder.btn_Fav.setOnCheckedChangeListener((compoundButton, isChecked) -> {
-
             if (isChecked) {
                 if (Utils.isUserLogin(mActivity)) {
                     favoriteSongs(dataList.get(position).getId(), 1);
@@ -328,6 +333,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             }
         }
     }
+
     @Override
     public long getItemId(int position) {
         return position;

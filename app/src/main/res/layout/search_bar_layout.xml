@@ -15,7 +15,7 @@
         android:hint="SEARCH"
         android:imeOptions="actionSearch"
         android:maxLines="1"
-        android:maxLength="55"
+        android:maxLength="35"
         android:paddingStart="@dimen/_12sdp"
         android:singleLine="true"
 

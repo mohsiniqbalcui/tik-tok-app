@@ -2,9 +2,7 @@ package com.cybexo.socialapp.activity.search;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.media.AudioManager;
 import android.media.MediaPlayer;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -12,7 +10,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -39,7 +36,6 @@ import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 
-import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 
@@ -56,6 +52,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     TabLayout tabs;
     private boolean isDiscover;
     private boolean isSearch;
+    private boolean isFavApiCall;
     MediaPlayer mPlayer;
     EditText edSearchView;
     LinearLayout switchButton;
@@ -85,10 +82,11 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         setDiscoveryButtonProperty();
         clickListener();
         initSlider();
-        loadData("", isSearch);
+
         searchHistorySaved();
-
-
+        if (!Utils.isUserLogin(this)) {
+            switchButton.setVisibility(View.GONE);
+        }
     }
 
     private void searchHistorySaved() {
@@ -205,18 +203,24 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         String apiUrl = "";
         try {
             JSONObject jsonObject = new JSONObject();
+            isFavApiCall = false;
             if (this.isSearch) {  // for search api for music
                 apiUrl = AppURL.SEARCH_SONGS;
                 jsonObject.put("keyword", searchKeyWord);
                 jsonObject.put("page_no", 0);
             } else {
-                if (isDiscover) {  // for discover  api for music
-                    apiUrl = AppURL.TREND_LIST_WITH_MUSIC;
-                } else {    //for fav api for music
+                if (isDiscover) {
+                    // for discover  api for music
+                    if (Utils.isUserLogin(this)) {
+                        apiUrl = AppURL.TREND_LIST_WITH_AUTH;
+                    } else {
+                        apiUrl = AppURL.TREND_LIST_WITH_MUSIC;
+                    }
+                } else {//for fav api for music
+                    isFavApiCall = true;
                     apiUrl = AppURL.LIST_MUSIC_FAVORITE_SONGS;
                 }
             }
-
 
             MusicApiHandler.soundMainCategoryData(SoundSearchActivity.this, Request.Method.POST, apiUrl, jsonObject);
             Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
@@ -247,13 +251,14 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                     musicCategorySongObj.setCategory(false);
                     musicCategorySongObj.setCategory_id(dataList.get(i).getSongs_list().get(j).getCategory_id());
                     musicCategorySongObj.setId(dataList.get(i).getSongs_list().get(j).getId());
-                    musicCategorySongObj.setAlbum_name(dataList.get(i).getSongs_list().get(j).getName());
+                    musicCategorySongObj.setName(dataList.get(i).getSongs_list().get(j).getName());
                     musicCategorySongObj.setArtist(dataList.get(i).getSongs_list().get(j).getArtist());
                     musicCategorySongObj.setSong_url(dataList.get(i).getSongs_list().get(j).getSong_url());
                     musicCategorySongObj.setPath(dataList.get(i).getSongs_list().get(j).getPath());
                     musicCategorySongObj.setThumbnail_url(dataList.get(i).getSongs_list().get(j).getThumbnail_url());
                     musicCategorySongObj.setPlaySound(dataList.get(i).getSongs_list().get(j).isPlaySound());
-                    musicCategorySongObj.setIs_favourite(dataList.get(i).getSongs_list().get(j).getIs_favourite());
+                    musicCategorySongObj.setSong_is_favorite(dataList.get(i).getSongs_list().get(j).getSong_is_favorite());
+
 
                     preparedDataList.add(musicCategorySongObj);
 
@@ -271,7 +276,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+        SoundCategoryAdapter adapter = new SoundCategoryAdapter(isFavApiCall,preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 

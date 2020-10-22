@@ -114,8 +114,8 @@ public class HomeFragment extends BaseFragment {
 
     @Override
     protected void populateData() {
-        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity);
-        discreteScrollView.setAdapter(adapter);
+//        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity);
+//        discreteScrollView.setAdapter(adapter);
     }
 
     @Override
