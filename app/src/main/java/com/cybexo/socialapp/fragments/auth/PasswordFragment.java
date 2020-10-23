@@ -207,30 +207,27 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
         showProgressDialog(true);
         btnDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    btnDone.setEnabled(true);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        if (userResponse.getData() != null) {
-                            if (userResponse.getData().getId() != null) {
-                                Utils.showLoger("user id : " + userResponse.getData().getId());
-                                Utils.showLoger("user token : " + userResponse.getData().getId());
-                                Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
-                                        userResponse.getData().getId().toString());
-                                Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
-                                        userResponse.getToken());
-                                startActivity(new Intent(mActivity, HomeActivity.class));
-                                mActivity.finish();
-                            }
+            UsersHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                btnDone.setEnabled(true);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (userResponse.getData() != null) {
+                        if (userResponse.getData().getId() != null) {
+                            Utils.showLoger("user id : " + userResponse.getData().getId());
+                            Utils.showLoger("user token : " + userResponse.getData().getId());
+                            Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
+                                    userResponse.getData().getId().toString());
+                            Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
+                                    userResponse.getToken());
+                            startActivity(new Intent(mActivity, HomeActivity.class));
+                            mActivity.finish();
                         }
+                    }
+                } else {
+                    if (userResponse.getMessage() != null) {
+                        Utils.showToast(mActivity,  userResponse.getMessage());
                     } else {
-                        if (userResponse.getMessage() != null) {
-                            Utils.showToast(mActivity,  userResponse.getMessage());
-                        } else {
-                            Utils.showToast(mActivity,  Constants.Connection_Error);
-                        }
+                        Utils.showToast(mActivity,  Constants.Connection_Error);
                     }
                 }
             });

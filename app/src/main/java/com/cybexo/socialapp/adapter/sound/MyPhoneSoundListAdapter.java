@@ -18,12 +18,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.AudioModel;
+import com.cybexo.socialapp.utils.Utils;
 import com.daimajia.androidanimations.library.Techniques;
 import com.daimajia.androidanimations.library.YoYo;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Random;
 
 
 public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundListAdapter.MyViewHolder> {
@@ -90,9 +90,17 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
                 }
             }
             if (prePosition != -1) {
-                notifyItemChanged(prePosition);
+                if (prePosition==position){
+                    Utils.showLoger("position same ");
+                    notifyDataSetChanged();
+                }else {
+                    Utils.showLoger("position diff "+prePosition);
+                    notifyItemChanged(prePosition);
+                }
             }
             prePosition = position;
+
+
         });
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
         holder.btn_Done.setOnClickListener(v -> {
@@ -134,14 +142,11 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
         }
     }
 
-    @Override
-    public long getItemId(int position) {
-        return position;
-    }
 
     @Override
     public int getItemViewType(int position) {
         return position;
     }
+
 }
 

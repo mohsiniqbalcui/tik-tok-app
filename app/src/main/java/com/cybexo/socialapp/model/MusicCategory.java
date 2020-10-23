@@ -20,6 +20,7 @@ public class MusicCategory {
     private String thumbnail_url;
     private boolean isPlaySound = false;
     private int is_favourite = 0;
+    private int song_is_favorite = 0;
 
     public boolean isCategory() {
         return isCategory;
@@ -125,5 +126,13 @@ public class MusicCategory {
 
     public void setIs_favourite(int is_favourite) {
         this.is_favourite = is_favourite;
+    }
+
+    public int getSong_is_favorite() {
+        return song_is_favorite;
+    }
+
+    public void setSong_is_favorite(int song_is_favorite) {
+        this.song_is_favorite = song_is_favorite;
     }
 }
