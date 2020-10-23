@@ -7,7 +7,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.ToggleButton;
@@ -17,7 +16,6 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.search.MyMusicActivity;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.AudioModel;
 import com.cybexo.socialapp.utils.Utils;
@@ -26,7 +24,6 @@ import com.daimajia.androidanimations.library.YoYo;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Random;
 
 
 public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundListAdapter.MyViewHolder> {
@@ -34,7 +31,6 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
     private ArrayList<AudioModel> dataList;
     public FragmentActivity mActivity;
     CommonTwoValueListener commonTwoValueListener;
-    Random rand = new Random();
     int prePosition = -1;
     boolean isLocalMusic;
     MediaPlayer mPlayer;
@@ -57,84 +53,52 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        Utils.showLoger("MyPhoneSoundListAdapter ");
-//        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-//            @Override
-//            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-//                if (isChecked) {
-//                    new DownloadTask(mActivity, holder.loader, com.cybexo.socialapp.downloadMusic.Utils.downloadMp3Url);
-//                    if (prePosition != -1) {
-//                        dataList.get(prePosition).setPlaySound(false);
-//                        prePosition = position;
-//                        dataList.get(position).setPlaySound(true);
-//
-//                    }
-//                    prePosition = position;
-//                    if (isLocalMusic) {
-//                        Utils.showLoger("in adapter " + dataList.get(position).getPath());
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStart", dataList.get(position).getPath());
-//                    } else {
-//                        // todo send music url
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStart", "https://www.hrupin.com/wp-content/uploads/mp3/testsong_20_sec.mp3");
-//                    }
-//                    notifyDataSetChanged();
-//
-//                } else {
-//                    holder.btn_Done.setVisibility(View.GONE);
-//                    if (isLocalMusic) {
-//                        Utils.showLoger("in adapter " + dataList.get(position).getPath());
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStop", dataList.get(position).getPath());
-//                    } else {
-//                        // todo send music url
-//                        commonTwoValueListener.onCommonTwoValueListener("musicStop", "https://www.hrupin.com/wp-content/uploads/mp3/testsong_20_sec.mp3");
-//                    }
-//                }
-//
-//            }
-//
-//        });
+        holder.btn_Fav.setVisibility(View.GONE);
 
-        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
+        holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                dataList.get(position).setPlaySound(true);
+                try {
+                    mPlayer.reset();
+                    Uri myUri1 = Uri.parse(dataList.get(position).getPath());
+                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                    mPlayer.setDataSource(mActivity, myUri1);
+                    mPlayer.prepare();
                     dataList.get(position).setPlaySound(true);
-                    try {
-                        mPlayer.reset();
-                        Uri myUri1 = Uri.parse(dataList.get(position).getPath());
-                        mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                        mPlayer.setDataSource(mActivity, myUri1);
-                        mPlayer.prepare();
-                        dataList.get(position).setPlaySound(true);
-                        mPlayer.start();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                    if (prePosition != -1 && prePosition != position) {
-                        dataList.get(prePosition).setPlaySound(false);
-                        holder.btn_Done.setVisibility(View.GONE);
-                    }
-                    holder.btn_Done.setVisibility(View.VISIBLE);
-                    YoYo.with(Techniques.BounceInRight)
-                            .duration(500)
-                            .repeat(0)
-                            .playOn(holder.btn_Done);
-                } else {
-                    holder.btn_Done.setVisibility(View.GONE);
-                    if (prePosition == position) {
-                        if (mPlayer.isPlaying()) {
-                            mPlayer.stop();
-                            dataList.get(position).setPlaySound(false);
-                        }
-                    } else {
-                        dataList.get(prePosition).setPlaySound(false);
-                    }
+                    mPlayer.start();
+                } catch (IOException e) {
+                    e.printStackTrace();
                 }
-                if (prePosition != -1) {
+                if (prePosition != -1 && prePosition != position) {
+                    dataList.get(prePosition).setPlaySound(false);
+                    holder.btn_Done.setVisibility(View.GONE);
+                }
+                holder.btn_Done.setVisibility(View.VISIBLE);
+                YoYo.with(Techniques.BounceInRight)
+                        .duration(500)
+                        .repeat(0)
+                        .playOn(holder.btn_Done);
+            } else {
+                holder.btn_Done.setVisibility(View.GONE);
+                if (prePosition == position) {
+                    if (mPlayer.isPlaying()) {
+                        mPlayer.stop();
+                        dataList.get(position).setPlaySound(false);
+                    }
+                } else {
+                    dataList.get(prePosition).setPlaySound(false);
+                }
+            }
+            if (prePosition != -1) {
+                if (prePosition==position){
+                    Utils.showLoger("position same ");
+                    notifyDataSetChanged();
+                }else {
+                    Utils.showLoger("position diff "+prePosition);
                     notifyItemChanged(prePosition);
                 }
-                prePosition = position;
             }
+            prePosition = position;
 
 
         });
@@ -159,15 +123,17 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
-        ToggleButton toggle_audio;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
-        Button btn_Done;
+        ToggleButton toggle_audio;
+        ToggleButton btn_Fav;
         ProgressBar loader;
+        Button btn_Done;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             this.loader = view.findViewById(R.id.loader);
+            this.btn_Fav = view.findViewById(R.id.btn_Fav);
             this.btn_Done = view.findViewById(R.id.btn_Done);
             this.toggle_audio = view.findViewById(R.id.toggle_audio);
             this.txtSoundTime = view.findViewById(R.id.txtSoundTime);
@@ -176,14 +142,11 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
         }
     }
 
-    @Override
-    public long getItemId(int position) {
-        return position;
-    }
 
     @Override
     public int getItemViewType(int position) {
         return position;
     }
+
 }
 

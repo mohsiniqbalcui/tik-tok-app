@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/_15sdp"
-    android:weightSum="3"
+
     android:orientation="horizontal">
 
     <ImageView
@@ -13,7 +13,7 @@
         android:layout_height="@dimen/_10sdp"
         android:src="@drawable/ic_wall_clock_history"
         android:layout_marginStart="@dimen/_15sdp"
-        android:layout_weight="0.1"
+
         android:layout_gravity="center_vertical"
         tools:ignore="ContentDescription" />
 
@@ -21,10 +21,10 @@
         android:id="@+id/searchHistory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="abc"
+        android:text=""
         android:textColor="@color/black"
-        android:layout_gravity="center_vertical"
-        android:layout_weight="2.7"
+
+        android:layout_weight="1"
         android:layout_marginStart="@dimen/_15sdp"/>
 
     <ImageButton
@@ -33,7 +33,7 @@
         android:layout_height="@dimen/_5sdp"
         android:src="@drawable/ic_remove_history"
         android:layout_gravity="center_vertical"
-        android:layout_weight="0.1"
+
         android:layout_marginEnd="@dimen/_10sdp"
         tools:ignore="ContentDescription" />
 

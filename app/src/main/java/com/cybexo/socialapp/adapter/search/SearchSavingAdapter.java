@@ -42,6 +42,12 @@ public class SearchSavingAdapter extends RecyclerView.Adapter<SearchSavingAdapte
     @Override
     public void onBindViewHolder(@NonNull SearchSavingAdapter.MyViewHolder holder, int position) {
         holder.searchHistory.setText(dataList.get(position));
+        holder.searchHistory.setOnClickListener(view -> {
+            Utils.showToast(mActivity, "searchHistory Button");
+
+
+
+        });
         holder.removeBtn.setOnClickListener(view -> {
 
             dataList.remove(holder.getAdapterPosition());

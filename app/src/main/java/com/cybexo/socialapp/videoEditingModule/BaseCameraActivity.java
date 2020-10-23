@@ -490,7 +490,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         super.onResume();
         setUpCamera();
         if (btn_video_back != null) {
-            btn_video_back.setVisibility(View.VISIBLE);
+
 //            btn_Done.setVisibility(View.VISIBLE);
             btn_animated_video_record.setVisibility(View.VISIBLE);
             progressBar.setVisibility(View.GONE);
