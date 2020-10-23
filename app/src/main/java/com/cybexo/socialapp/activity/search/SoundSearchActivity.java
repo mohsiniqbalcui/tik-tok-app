@@ -30,7 +30,6 @@ import com.cybexo.socialapp.model.common.BannerModel;
 import com.cybexo.socialapp.utils.Utils;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.models.SlideModel;
-import com.google.android.material.tabs.TabLayout;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -41,25 +40,20 @@ import java.util.ArrayList;
 
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
     RecyclerView recyclerView, recyclerViewSearch;
-    ArrayList<MusicCategory> dataList;
     ArrayList<BannerModel> bannerDataList;
     ArrayList<String> saveSearchHistoryList;
     SearchSavingAdapter searchSavingAdapter;
-    ImageView imgBack, imgSearch;
-    private ImageSlider imageSlider;
+    LinearLayout favAndDiscoveryLayout;
     TextView btnDiscover, btnFavorite;
-    TextView txtMySound;
-    TabLayout tabs;
+    ArrayList<MusicCategory> dataList;
+    private ImageSlider imageSlider;
+    ImageView imgBack, imgSearch;
+    private boolean isFavApiCall;
     private boolean isDiscover;
     private boolean isSearch;
-    private boolean isFavApiCall;
-    MediaPlayer mPlayer;
+    TextView txtMySound;
     EditText edSearchView;
-    LinearLayout switchButton;
-
-
-
-
+    MediaPlayer mPlayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,41 +66,43 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
 
     private void intiUI() {
         Utils.showLoger("SoundSearchActivity..");
-        imgBack = findViewById(R.id.imgBack);
-        recyclerView = findViewById(R.id.recyclerView);
-        imageSlider = findViewById(R.id.image_slider);
-        txtMySound = findViewById(R.id.txtMySound);
-        btnDiscover = findViewById(R.id.btnDiscover);
-        btnFavorite = findViewById(R.id.btnFavorite);
-        edSearchView = findViewById(R.id.edSearchView);
-        imgSearch = findViewById(R.id.imgSearch);
-        switchButton = findViewById(R.id.switchButton);
-        recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
-        setDiscoveryButtonProperty();
+        intiView();
         clickListener();
         initSlider();
-
         searchHistorySaved();
+        setDiscoveryButtonProperty();
+        loadData(edSearchView.getText().toString(), isSearch);
         if (!Utils.isUserLogin(this)) {
-            switchButton.setVisibility(View.GONE);
+            favAndDiscoveryLayout.setVisibility(View.GONE);
         }
+    }
+
+    private void intiView() {
+        imgBack = findViewById(R.id.imgBack);
+        imgSearch = findViewById(R.id.imgSearch);
+        txtMySound = findViewById(R.id.txtMySound);
+        btnDiscover = findViewById(R.id.btnDiscover);
+        imageSlider = findViewById(R.id.image_slider);
+        btnFavorite = findViewById(R.id.btnFavorite);
+        edSearchView = findViewById(R.id.edSearchView);
+        recyclerView = findViewById(R.id.recyclerView);
+        recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
+        favAndDiscoveryLayout = findViewById(R.id.favAndDiscoveryLayout);
     }
 
     private void searchHistorySaved() {
         saveSearchHistoryList = new ArrayList<>();
         edSearchView.setOnFocusChangeListener((view, b) -> {
             imageSlider.setVisibility(View.GONE);
-            switchButton.setVisibility(View.GONE);
+            favAndDiscoveryLayout.setVisibility(View.GONE);
             recyclerView.setVisibility(View.GONE);
             loadDataSearchSaved();
-
         });
-
     }
 
 
     private void loadDataSearchSaved() {
-        Utils.showLoger("loadDataSearchSaved Calling ");
+        Utils.showLoger("loadDataSearchSaved  ");
         SharedPreferences sharedPreferences = getSharedPreferences("shared preferences", MODE_PRIVATE);
         Gson gson = new Gson();
         String json = sharedPreferences.getString("search_list", null);
@@ -156,7 +152,6 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                         }
                         imageSlider.setImageList(imageList, true);
                     }
-
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -279,7 +274,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(isFavApiCall,preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+        SoundCategoryAdapter adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
@@ -320,10 +315,12 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 break;
             case R.id.btnDiscover:
                 setDiscoveryButtonProperty();
+                loadData(edSearchView.getText().toString(), isSearch);
                 Utils.showLoger("setDiscoveryButtonProperty Calling");
                 break;
             case R.id.btnFavorite:
                 setFavoriteButtonProperty();
+                loadData(edSearchView.getText().toString(), isSearch);
                 Utils.showLoger("setFavoriteButtonProperty Calling");
                 break;
             case R.id.edSearchView:
@@ -362,7 +359,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         btnFavorite.setBackgroundResource(R.drawable.email_inactive_round_bg);
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorBlack));
-        loadData(edSearchView.getText().toString(), isSearch);
+
 
     }
 
@@ -373,19 +370,18 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         btnDiscover.setBackgroundResource(R.drawable.left_round_white_bg);
         btnFavorite.setTextColor(Utils.getColor(this, R.color.colorWhite));
         btnDiscover.setTextColor(Utils.getColor(this, R.color.colorBlack));
-        loadData(edSearchView.getText().toString(), isSearch);
     }
 
     private void updateSearchView(boolean isSearch) {
         this.isSearch = isSearch;
         if (isSearch) {
             imageSlider.setVisibility(View.GONE);
-            switchButton.setVisibility(View.GONE);
+            favAndDiscoveryLayout.setVisibility(View.GONE);
             recyclerView.setVisibility(View.GONE);
             recyclerViewSearch.setVisibility(View.GONE);
         } else {
             imageSlider.setVisibility(View.VISIBLE);
-            switchButton.setVisibility(View.VISIBLE);
+            favAndDiscoveryLayout.setVisibility(View.VISIBLE);
             recyclerView.setVisibility(View.VISIBLE);
         }
     }

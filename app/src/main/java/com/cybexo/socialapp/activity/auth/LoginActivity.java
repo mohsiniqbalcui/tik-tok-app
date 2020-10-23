@@ -258,7 +258,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
                             return;
                         }
                         Utils.showLoger("user id : " + userResponse.getData().getId());
-                        Utils.showLoger("user token : " + userResponse.getData().getId());
                         Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERID,
                                 userResponse.getData().getId().toString());
                         Utils.storeValuesInSharedPreferences(LoginActivity.this, Constants.USERTOKEN,
