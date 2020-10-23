@@ -58,6 +58,9 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     LinearLayout switchButton;
 
 
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
