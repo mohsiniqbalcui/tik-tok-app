@@ -167,9 +167,12 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private void loadData(String searchKeyWord, boolean isSearch) {
         dataList = new ArrayList<>();
         showProgressDialog(true);
-
+        btnDiscover.setEnabled(false);
+        btnFavorite.setEnabled(false);
         MusicApiHandler.setSoundMainCategoryData(response -> {
             showProgressDialog(false);
+            btnDiscover.setEnabled(true);
+            btnFavorite.setEnabled(true);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
@@ -180,8 +183,10 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                     } else {
                         if (isDiscover) {
                             prepareData(dataList);
+
                         } else {
                             populateData(dataList);
+
                         }
                     }
                 }
