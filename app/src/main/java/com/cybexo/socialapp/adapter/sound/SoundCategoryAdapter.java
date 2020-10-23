@@ -51,7 +51,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     int prePosition = -1;
     Uri myUri1;
     String path;
-    boolean imageOn;
     boolean isUserLogin,isFavApiCall;
 
     public SoundCategoryAdapter(boolean isFavApiCall, ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
