@@ -40,6 +40,8 @@ import com.daimajia.androidanimations.library.YoYo;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static android.content.Context.INPUT_METHOD_SERVICE;
+
 
 public class Utils {
     public static ProgressBarInterFace progressBarInterFace;
@@ -68,7 +70,7 @@ public class Utils {
     }
 
     public static void hideKeyboardFrom(Context ctx) {
-        InputMethodManager inputManager = (InputMethodManager) ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
+        InputMethodManager inputManager = (InputMethodManager) ctx.getSystemService(INPUT_METHOD_SERVICE);
         View v = ((Activity) ctx).getCurrentFocus();
         if (v == null)
             return;

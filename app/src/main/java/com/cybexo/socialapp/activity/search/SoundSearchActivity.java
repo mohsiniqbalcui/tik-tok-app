@@ -6,6 +6,7 @@ import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -332,6 +333,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 break;
             case R.id.imgSearch:
                 updateSearchView(true);
+                Utils.hideKeyboardFrom(this);
                 if (!edSearchView.getText().toString().isEmpty()) {
                     loadData(edSearchView.getText().toString(), isSearch);
                     insertItem(edSearchView.getText().toString());

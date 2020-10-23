@@ -45,6 +45,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     int login_type = 1;
     ImageView logo;
     Button btnLogin;
+    TextView txtTemHome;
 
 // login_type option
     // 0 userName
@@ -67,22 +68,20 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         initClickListeners();
         setPhoneButtonProperty();
 
-        logo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        logo.setOnClickListener(view -> {
 
-            }
         });
         Utils.showLoger("fejo2ijgo4jhigwhio");
     }
 
     private void initView() {
         logo = findViewById(R.id.logo);
+        edEmail = findViewById(R.id.edEmail);
         edPhone = findViewById(R.id.edPhone);
         btnEmail = findViewById(R.id.btnEmail);
         btnPhone = findViewById(R.id.btnPhone);
         btnLogin = findViewById(R.id.btnLogin);
-        edEmail = findViewById(R.id.edEmail);
+        txtTemHome = findViewById(R.id.txtTemHome);
         edUSerName = findViewById(R.id.edUSerName);
         edPassword = findViewById(R.id.edPassword);
         btnUserName = findViewById(R.id.btnUserName);
@@ -100,6 +99,13 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     }
 
     private void initClickListeners() {
+        txtTemHome.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(LoginActivity.this,HomeActivity.class));
+                finish();
+            }
+        });
         btnEmail.setOnClickListener(this);
         btnPhone.setOnClickListener(this);
         btnLogin.setOnClickListener(this);

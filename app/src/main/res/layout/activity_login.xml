@@ -228,6 +228,17 @@
             android:text="Forget Password? Get Help Sign in"
             android:textColor="@color/colorBlack" />
 
+        <TextView
+            android:id="@+id/txtTemHome"
+            style="@style/smallTextStyle_regular_text_darker"
+            android:layout_width="match_parent"
+            android:layout_gravity="center_vertical"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_25sdp"
+            android:gravity="center"
+            android:text="Open Home Screen For testing  purpus"
+            android:textColor="@color/red" />
+
 
     </LinearLayout>
 
