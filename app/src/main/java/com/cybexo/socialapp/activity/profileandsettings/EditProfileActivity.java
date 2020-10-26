@@ -173,10 +173,10 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.txtChangeProfileVideo:
-            case R.id.main_activity_gif_vie:
-                isDataChange = true;
-                selectVideo();
-                break;
+//            case R.id.main_activity_gif_vie:
+//                isDataChange = true;
+//                selectVideo();
+//                break;
             case R.id.txtChangeProfileImage:
             case R.id.userProfileImage:
                 isDataChange = true;

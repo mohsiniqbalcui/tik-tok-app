@@ -236,7 +236,7 @@
             android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginEnd="@dimen/_25sdp"
             android:gravity="center"
-            android:text="Open Home Screen For testing  purpus"
+            android:text="Open Home Screen For testing  purpose"
             android:textColor="@color/red" />
 
 
