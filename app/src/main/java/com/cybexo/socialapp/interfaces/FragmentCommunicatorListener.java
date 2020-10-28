@@ -1,4 +1,5 @@
 package com.cybexo.socialapp.interfaces;
 
-public class FragmentCommunicatorListener {
+public interface FragmentCommunicatorListener {
+     void passDataToFragment(String data);
 }

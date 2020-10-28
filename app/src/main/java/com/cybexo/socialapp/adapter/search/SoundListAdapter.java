@@ -9,6 +9,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.common.AudioModel;
 
 import java.util.ArrayList;
@@ -16,11 +17,11 @@ import java.util.Random;
 
 
 public class SoundListAdapter extends RecyclerView.Adapter<SoundListAdapter.MyViewHolder> {
-    private ArrayList<AudioModel> dataList;
+    private ArrayList<MusicCategory> dataList;
     public FragmentActivity mActivity;
     Random rand = new Random();
 
-    public SoundListAdapter(ArrayList<AudioModel> dataList, FragmentActivity mActivity) {
+    public SoundListAdapter(ArrayList<MusicCategory> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
     }

@@ -89,7 +89,9 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             holder.music_layout.setVisibility(View.VISIBLE);
 
             holder.txtSoundName.setText(dataList.get(position).getName());
-            holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
+            //holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
+            holder.txtSoundAlbumb.setText(dataList.get(position).getAlbum_name());
+         //   holder.txtSoundTime.setText(dataList.get(position).());
 
         }
 
