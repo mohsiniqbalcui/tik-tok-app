@@ -265,10 +265,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void showVideoPrivicyDialog() {
-        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String valueOne, String valueTwo) {
-            }
+        VideoPrivacyDialog videoPrivacyDialog = new VideoPrivacyDialog(this, (valueOne, valueTwo) -> {
         });
         Window window = videoPrivacyDialog.getWindow();
         WindowManager.LayoutParams wlp = window.getAttributes();

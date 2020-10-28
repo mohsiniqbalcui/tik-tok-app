@@ -59,12 +59,9 @@ public class DownloadTask {
                 } else {
 //                    buttonText.setText(R.string.downloadFailed);//If download failed change button text
                     buttonText.setVisibility(View.GONE);
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            buttonText.setVisibility(View.GONE);
+                    new Handler().postDelayed(() -> {
+                        buttonText.setVisibility(View.GONE);
 //                            buttonText.setText(R.string.downloadAgain);//Change button text again after 3sec
-                        }
                     }, 3000);
 
                     Log.e(TAG, "Download Failed");
@@ -75,13 +72,7 @@ public class DownloadTask {
 
                 //Change button text if exception occurs
                 buttonText.setVisibility(View.GONE);
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-
-                        buttonText.setVisibility(View.GONE);
-                    }
-                }, 3000);
+                new Handler().postDelayed(() -> buttonText.setVisibility(View.GONE), 3000);
                 Log.e(TAG, "Download Failed with Exception - " + e.getLocalizedMessage());
 
             }
