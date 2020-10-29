@@ -9,6 +9,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
 
 import java.util.ArrayList;

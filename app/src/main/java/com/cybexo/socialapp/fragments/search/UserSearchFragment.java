@@ -9,10 +9,19 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.search.UserListAdapter;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
+import com.cybexo.socialapp.handler.MusicApiHandler;
+import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.utils.Utils;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -21,6 +30,7 @@ public class UserSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<TemModel> dataList;
+    String searchKeyWord;
 
 
     public UserSearchFragment() {
@@ -58,6 +68,19 @@ public class UserSearchFragment extends BaseFragment {
         mActivity.finish();
     }
 
+
+    @Override
+    public void setMenuVisibility(final boolean visible) {
+        super.setMenuVisibility(visible);
+        if (visible) {
+            Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
+            searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
+        }else{
+            Utils.showLoger("Fragment is Inactive");
+
+        }
+    }
+
     @Override
     protected void loadData() {
         dataList = new ArrayList<>();
@@ -66,6 +89,49 @@ public class UserSearchFragment extends BaseFragment {
             dataList.add(temModel);
         }
         populateData();
+
+        /*dataList = new ArrayList<>();
+        showProgressDialog(true);
+        MusicApiHandler.setSoundMainCategoryData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
+                if (response.getData() != null) {
+                  //  dataList = response.getData();
+
+                    populateData();
+
+
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
+
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(mActivity, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                    }
+                }
+            }
+        });
+        String apiUrl = "";
+        try {
+            JSONObject jsonObject = new JSONObject();
+
+            apiUrl = AppURL.SEARCH_SONGS;
+            jsonObject.put("keyword", searchKeyWord);
+            jsonObject.put("page_no", 0);
+
+
+            MusicApiHandler.soundMainCategoryData(mActivity, Request.Method.POST, apiUrl, jsonObject);
+            Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
+
+        } catch (Exception e) {
+            Utils.showLoger(e.getMessage());
+        }*/
+
     }
 
     @Override

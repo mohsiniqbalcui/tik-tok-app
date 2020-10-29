@@ -20,14 +20,20 @@ import java.util.ArrayList;
 
 import static android.content.Context.MODE_PRIVATE;
 
-public class SearchSavingAdapter extends RecyclerView.Adapter<SearchSavingAdapter.MyViewHolder>{
+public class SearchSavingAdapter extends RecyclerView.Adapter<SearchSavingAdapter.MyViewHolder> {
 
     ArrayList<String> dataList;
     public FragmentActivity mActivity;
+    private AdapterCallback mAdapterCallback;
 
     public SearchSavingAdapter(ArrayList<String> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        try {
+            this.mAdapterCallback = ((AdapterCallback) mActivity);
+        } catch (ClassCastException e) {
+            throw new ClassCastException("Activity must implement AdapterCallback.");
+        }
     }
 
 
@@ -42,12 +48,19 @@ public class SearchSavingAdapter extends RecyclerView.Adapter<SearchSavingAdapte
     @Override
     public void onBindViewHolder(@NonNull SearchSavingAdapter.MyViewHolder holder, int position) {
         holder.searchHistory.setText(dataList.get(position));
+        String s = dataList.get(position);
+
         holder.searchHistory.setOnClickListener(view -> {
-            Utils.showToast(mActivity, "searchHistory Button");
-
-
+            Utils.showLoger("searchHistory Button " + s);
+               mAdapterCallback.onMethodCallback(s);
+            if (!dataList.contains(s))
+            {
+                dataList.add(s);
+            }
 
         });
+
+
         holder.removeBtn.setOnClickListener(view -> {
 
             dataList.remove(holder.getAdapterPosition());
@@ -58,7 +71,7 @@ public class SearchSavingAdapter extends RecyclerView.Adapter<SearchSavingAdapte
             editor.putString("search_list", json);
             editor.apply();
             editor.commit();
-            Utils.showToast(mActivity,"Remove Items");
+            Utils.showToast(mActivity, "Remove Items");
             notifyDataSetChanged();
 
         });
@@ -84,5 +97,9 @@ public class SearchSavingAdapter extends RecyclerView.Adapter<SearchSavingAdapte
             this.removeBtn = view.findViewById(R.id.removeBtn);
 
         }
+    }
+
+    public interface AdapterCallback {
+        void onMethodCallback(String s);
     }
 }

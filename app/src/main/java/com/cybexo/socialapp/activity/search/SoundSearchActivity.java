@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity.search;
 
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
@@ -38,8 +39,13 @@ import org.json.JSONObject;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashSet;
 
-public class SoundSearchActivity extends BaseActivity implements View.OnClickListener {
+import okhttp3.internal.Util;
+
+public class SoundSearchActivity extends BaseActivity implements View.OnClickListener, SearchSavingAdapter.AdapterCallback {
     RecyclerView recyclerView, recyclerViewSearch;
     ArrayList<BannerModel> bannerDataList;
     ArrayList<String> saveSearchHistoryList;
@@ -55,6 +61,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     TextView txtMySound;
     EditText edSearchView;
     MediaPlayer mPlayer;
+    String search;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -122,9 +130,13 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         GridLayoutManager mLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         searchSavingAdapter = new SearchSavingAdapter(saveSearchHistoryList, SoundSearchActivity.this);
         recyclerViewSearch.setLayoutManager(mLayoutManager);
+        HashSet<String> hashSet = new HashSet<>();
+        hashSet.addAll(saveSearchHistoryList);
+        saveSearchHistoryList.clear();
+        saveSearchHistoryList.addAll(hashSet);
+       // Collections.reverse(saveSearchHistoryList);
         recyclerViewSearch.setAdapter(searchSavingAdapter);
     }
-
 
     private void insertItem(String searchData) {
         saveSearchHistoryList.add((searchData));
@@ -296,6 +308,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 finish();
             }
         });
+
+
         recyclerView.setAdapter(adapter);
 
     }
@@ -357,6 +371,21 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 finish();
             }
         }
+    }
+
+    @Override
+    public void onMethodCallback(String s) {
+        // get your value here
+        Utils.showLoger("Search Value in activity " + s);
+        search = s;
+        edSearchView.setText(s);
+
+        updateSearchView(true);
+        Utils.hideKeyboardFrom(this);
+        loadData(search, isSearch);
+        insertItem(search);
+
+
     }
 
     private void setDiscoveryButtonProperty() {

@@ -31,10 +31,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-import okhttp3.internal.Util;
-
-import static androidx.fragment.app.FragmentStatePagerAdapter.BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT;
-
 
 public class SoundsSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
