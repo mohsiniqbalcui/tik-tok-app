@@ -3,6 +3,7 @@ package com.cybexo.socialapp.adapter.search;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
@@ -11,17 +12,18 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.user.User;
 
 import java.util.ArrayList;
 import java.util.Random;
 
 
 public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<User> dataList;
     public FragmentActivity mActivity;
     Random rand = new Random();
 
-    public UserListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity) {
+    public UserListAdapter(ArrayList<User> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
     }
@@ -37,7 +39,8 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
-
+        holder.name.setText(dataList.get(position).getName());
+        holder.userName.setText(dataList.get(position).getUsername());
 
     }
 
@@ -51,10 +54,14 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
+        TextView name;
+        TextView userName;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            name = view.findViewById(R.id.name);
+            userName = view.findViewById(R.id.userName);
         }
     }
 

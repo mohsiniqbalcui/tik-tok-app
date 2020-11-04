@@ -17,8 +17,11 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.MusicApiHandler;
+import com.cybexo.socialapp.handler.TagsListHandler;
+import com.cybexo.socialapp.handler.UserListHandler;
 import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
 import org.json.JSONObject;
@@ -29,7 +32,7 @@ import java.util.ArrayList;
 public class UserSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
-    ArrayList<TemModel> dataList;
+    ArrayList<User> dataList;
     String searchKeyWord;
 
 
@@ -84,20 +87,13 @@ public class UserSearchFragment extends BaseFragment {
     @Override
     protected void loadData() {
         dataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            dataList.add(temModel);
-        }
-        populateData();
-
-        /*dataList = new ArrayList<>();
         showProgressDialog(true);
-        MusicApiHandler.setSoundMainCategoryData(response -> {
+        UserListHandler.setUserResponseData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
-                  //  dataList = response.getData();
+                    dataList = response.getData();
 
                     populateData();
 
@@ -120,17 +116,17 @@ public class UserSearchFragment extends BaseFragment {
         try {
             JSONObject jsonObject = new JSONObject();
 
-            apiUrl = AppURL.SEARCH_SONGS;
+            apiUrl = AppURL.SEARCH_USERS_LIST;
             jsonObject.put("keyword", searchKeyWord);
             jsonObject.put("page_no", 0);
 
 
-            MusicApiHandler.soundMainCategoryData(mActivity, Request.Method.POST, apiUrl, jsonObject);
+            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, apiUrl, jsonObject);
             Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
 
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
-        }*/
+        }
 
     }
 

@@ -1,16 +1,22 @@
 package com.cybexo.socialapp.activity.search;
 
+import android.app.Fragment;
+import android.app.FragmentTransaction;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
+import com.cybexo.socialapp.fragments.search.SoundsSearchFragment;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.android.material.tabs.TabLayout;
 
@@ -79,4 +85,5 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
 
         }
     }
+
 }

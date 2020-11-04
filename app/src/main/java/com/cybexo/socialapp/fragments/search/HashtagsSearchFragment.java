@@ -9,10 +9,21 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
+import com.cybexo.socialapp.handler.TagsListHandler;
+import com.cybexo.socialapp.handler.UserListHandler;
+import com.cybexo.socialapp.model.TagsListResponse;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.tags.Tags;
+import com.cybexo.socialapp.utils.Utils;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -20,7 +31,8 @@ import java.util.ArrayList;
 public class HashtagsSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
-    ArrayList<TemModel> dataList;
+    ArrayList<Tags> dataList;
+    String searchKeyWord;
 
 
     public HashtagsSearchFragment() {
@@ -64,13 +76,61 @@ public class HashtagsSearchFragment extends BaseFragment {
     }
 
     @Override
-    protected void loadData() {
-        dataList = new ArrayList<>();
-        for (int i = 0; i < 55; i++) {
-            TemModel temModel = new TemModel();
-            dataList.add(temModel);
+    public void setMenuVisibility(final boolean visible) {
+        super.setMenuVisibility(visible);
+        if (visible) {
+            Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
+            searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
+        }else{
+            Utils.showLoger("Fragment is Inactive");
+
         }
-        populateData();
+    }
+
+    @Override
+    protected void loadData() {
+
+        dataList = new ArrayList<>();
+        showProgressDialog(true);
+        TagsListHandler.setTagsResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
+                if (response.getData() != null) {
+                    dataList = response.getData();
+
+                    populateData();
+
+
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
+
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(mActivity, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                    }
+                }
+            }
+        });
+        String apiUrl = "";
+        try {
+            JSONObject jsonObject = new JSONObject();
+
+            apiUrl = AppURL.SEARCH_TAG_LIST;
+            jsonObject.put("keyword", searchKeyWord);
+            jsonObject.put("page_no", 0);
+
+
+            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, apiUrl, jsonObject);
+            Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
+
+        } catch (Exception e) {
+            Utils.showLoger(e.getMessage());
+        }
     }
 
     @Override

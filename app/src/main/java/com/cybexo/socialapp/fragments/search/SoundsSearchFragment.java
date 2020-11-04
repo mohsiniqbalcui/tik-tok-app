@@ -162,6 +162,9 @@ public class SoundsSearchFragment extends BaseFragment {
         recyclerView.setAdapter(adapter);
     }
 
+    public interface onDataPassEventListener {
+       void dataPassEvent(String s);
+    }
 
 
 }

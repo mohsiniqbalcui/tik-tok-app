@@ -1,19 +1,19 @@
-
 package com.cybexo.socialapp.model;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import com.cybexo.socialapp.model.tags.Tags;
 
-public class UserList {
+import java.util.ArrayList;
+import java.util.List;
+
+public class TagsListResponse {
 
     private String status;
     private String message;
     private Integer currentPage;
     private Integer totalPages;
     private Integer responseCode;
-    private List<UserListData> data = null;
-    private Map<String, Object> additionalProperties = new HashMap<String, Object>();
+    private ArrayList<Tags> data = null;
+
 
     public String getStatus() {
         return status;
@@ -55,20 +55,13 @@ public class UserList {
         this.responseCode = responseCode;
     }
 
-    public List<UserListData> getData() {
+    public ArrayList<Tags> getData() {
         return data;
     }
 
-    public void setData(List<UserListData> data) {
+    public void setData(ArrayList<Tags> data) {
         this.data = data;
     }
 
-    public Map<String, Object> getAdditionalProperties() {
-        return this.additionalProperties;
-    }
-
-    public void setAdditionalProperty(String name, Object value) {
-        this.additionalProperties.put(name, value);
-    }
 
 }
