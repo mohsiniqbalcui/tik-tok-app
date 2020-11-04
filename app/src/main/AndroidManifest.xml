@@ -17,15 +17,12 @@
     <permission
         android:name="android.permission.FLASHLIGHT"
         android:permissionGroup="android.permission-group.HARDWARE_CONTROLS"
-        android:protectionLevel="normal" /> <!-- firebase notification channel id -->
-    <meta-data
-        android:name="com.google.firebase.messaging.default_notification_channel_id"
-        android:value="@string/default_notification_channel_id" />
+        android:protectionLevel="normal" />
 
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_logo_"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -33,150 +30,143 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".activity.VideoGridActivity"
+        <activity
+            android:name="com.cybexo.socialapp.activity.profileandsettings.FavActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
+        <activity android:name="com.cybexo.socialapp.activity.auth.SocialLoginActivity" />
+        <activity android:name="com.cybexo.socialapp.activity.VideoCommentsActivity" />
+        <activity android:name="com.cybexo.socialapp.activity.OtherUserProfileActivity" />
+        <activity android:name="com.cybexo.socialapp.downloadMusic.MainActivity" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.search.MusicCategoryActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.search.MyMusicActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.PostVideoActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity" />
+        <activity android:name="com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.PlayerActivity" />
+        <activity android:name="com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.PreviewAndEditVideoActivity" />
+        <activity
+            android:name="com.cybexo.socialapp.videoEditingModule.VideoSettingActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name="com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.search.SoundSearchActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.videos.VideoServer"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.auth.ForgetPasswordActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.socialapp.activity.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".activity.UserVideoPlayActivity" />
-        <activity android:name=".activity.VideoCommentsActivity" />
-        <activity android:name=".activity.OtherUserProfileActivity" />
-        <activity android:name=".downloadMusic.MainActivity" />
         <activity
-            android:name=".activity.search.SpecificCategoryMusicListActivity"
+            android:name="com.cybexo.socialapp.activity.chat.DirectMessageActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.search.MusicCategoryActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.search.MyMusicActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.PostVideoActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.PlayerActivity" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.PreviewAndEditVideoActivity" />
-        <activity
-            android:name=".videoEditingModule.VideoSettingActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".videoEditingModule.AddVideoRecordingCameraActivity" />
-        <activity
-            android:name=".activity.search.SoundSearchActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.videos.VideoServer"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.auth.ForgetPasswordActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.SplashActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.chat.DirectMessageActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.search.SearchTabsActivity"
+            android:name="com.cybexo.socialapp.activity.search.SearchTabsActivity"
             android:label="@string/title_activity_main2"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activity.videos.RecordVideoActivity"
+            android:name="com.cybexo.socialapp.activity.videos.RecordVideoActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.videos.VideoPlayActivity"
+            android:name="com.cybexo.socialapp.activity.videos.VideoPlayActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.profileandsettings.EditProfileActivity"
+            android:name="com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.FollowersAndFollowingListActivity"
+            android:name="com.cybexo.socialapp.activity.FollowersAndFollowingListActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.search.FindFriendsActivity"
+            android:name="com.cybexo.socialapp.activity.search.FindFriendsActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.home.HomeActivity"
+            android:name="com.cybexo.socialapp.activity.home.HomeActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="stateUnchanged">
+            android:windowSoftInputMode="stateUnchanged" >
 
         </activity>
         <activity
-            android:name=".activity.auth.LoginActivity"
+            android:name="com.cybexo.socialapp.activity.auth.LoginActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize">
+
+        </activity>
         <activity
-            android:name=".activity.auth.AuthActivity"
+            android:name="com.cybexo.socialapp.activity.auth.AuthActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize">
+
+        </activity>
         <activity
-            android:name=".activity.auth.SignUpActivity"
+            android:name="com.cybexo.socialapp.activity.auth.SignUpActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
+        <activity android:name="com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
-        <activity android:name=".chatkotline.HomeChat" />
-        <activity android:name=".chatkotline.ChatActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
-            android:required="false" /> <!-- FCM -->
+            android:required="false" />
+
         <meta-data
-            android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@drawable/ic_fire_emoji" /> <!-- firebase notification handling classes -->
-        <service
-            android:name=".chatkotline.service.MyFirebaseMessagingService"
-            tools:ignore="Instantiatable">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
-        <service
-            android:name=".chatkotline.service.MyFirebaseInstanceIDService"
-            tools:ignore="Instantiatable">
-            <intent-filter>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
-            </intent-filter>
-        </service>
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="@string/facebook_app_id" />
+
+        <activity
+            android:name="com.facebook.FacebookActivity"
+            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+            android:label="@string/app_name" />
     </application>
 
 </manifest>

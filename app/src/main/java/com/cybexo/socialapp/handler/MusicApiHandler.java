@@ -6,11 +6,10 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.interfaces.MusicCategoryListResponseListener;
 import com.cybexo.socialapp.interfaces.SoundMainCategoryResponseListener;
 import com.cybexo.socialapp.interfaces.SpecificCategoryMusicListResponseListener;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.SoundMainCategoryResponse;
+import com.cybexo.socialapp.model.UserListResponse;
 import com.cybexo.socialapp.model.common.SpecificCategoryResponse;
 import com.cybexo.socialapp.model.response.MusicCategoryResponse;
-import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.volley.GetDataFromServerVolley;
 import com.cybexo.socialapp.volley.VolleyUtils;
 
@@ -21,7 +20,7 @@ public class MusicApiHandler {
     private static MusicCategoryListResponseListener musicCategoryListResponseListener;
     private static SpecificCategoryMusicListResponseListener specificCategoryMusicListResponseListener;
     private static SoundMainCategoryResponseListener soundMainCategoryResponseListener;
-
+// api cal
     public static void MusicCategoryListData(final Context context, int method, String Url) {
         new GetDataFromServerVolley(context, Url, new JSONObject(), method, (isTimeOutError, isError, msg, thisResponse, volleyError) -> {
             MusicCategoryResponse response = null;
@@ -76,6 +75,9 @@ public class MusicApiHandler {
         });
     }
 
+
+
+    // response interface
     public static void setSoundMainCategoryData(SoundMainCategoryResponseListener soundMainCategoryResponseListener) {
         MusicApiHandler.soundMainCategoryResponseListener = soundMainCategoryResponseListener;
     }
@@ -83,6 +85,7 @@ public class MusicApiHandler {
     public static void setMusicCategoryListData(MusicCategoryListResponseListener musicCategoryListResponseListener) {
         MusicApiHandler.musicCategoryListResponseListener = musicCategoryListResponseListener;
     }
+
     public static void setSpecificCategoryMusicListData(SpecificCategoryMusicListResponseListener specificCategoryMusicListResponseListener) {
         MusicApiHandler.specificCategoryMusicListResponseListener = specificCategoryMusicListResponseListener;
     }

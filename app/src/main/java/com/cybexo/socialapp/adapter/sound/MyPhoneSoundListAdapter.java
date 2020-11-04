@@ -7,7 +7,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.ToggleButton;
@@ -25,7 +24,6 @@ import com.daimajia.androidanimations.library.YoYo;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Random;
 
 
 public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundListAdapter.MyViewHolder> {
@@ -33,7 +31,6 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
     private ArrayList<AudioModel> dataList;
     public FragmentActivity mActivity;
     CommonTwoValueListener commonTwoValueListener;
-    Random rand = new Random();
     int prePosition = -1;
     boolean isLocalMusic;
     MediaPlayer mPlayer;
@@ -56,7 +53,8 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        Utils.showLoger("MyPhoneSoundListAdapter ");
+        holder.btn_Fav.setVisibility(View.GONE);
+
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 dataList.get(position).setPlaySound(true);
@@ -92,14 +90,22 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
                 }
             }
             if (prePosition != -1) {
-                notifyItemChanged(prePosition);
+                if (prePosition==position){
+                    Utils.showLoger("position same ");
+                    notifyDataSetChanged();
+                }else {
+                    Utils.showLoger("position diff "+prePosition);
+                    notifyItemChanged(prePosition);
+                }
             }
             prePosition = position;
+
+
         });
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
         holder.btn_Done.setOnClickListener(v -> {
             mPlayer.stop();
-            commonTwoValueListener.onCommonTwoValueListener("Done", dataList.get(position).getPath());
+            commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), dataList.get(position).getPath());
         });
 
         holder.txtSoundName.setText(dataList.get(position).getAlbum_name());
@@ -117,15 +123,17 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
-        ToggleButton toggle_audio;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
-        Button btn_Done;
+        ToggleButton toggle_audio;
+        ToggleButton btn_Fav;
         ProgressBar loader;
+        Button btn_Done;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             this.loader = view.findViewById(R.id.loader);
+            this.btn_Fav = view.findViewById(R.id.btn_Fav);
             this.btn_Done = view.findViewById(R.id.btn_Done);
             this.toggle_audio = view.findViewById(R.id.toggle_audio);
             this.txtSoundTime = view.findViewById(R.id.txtSoundTime);
@@ -134,14 +142,11 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
         }
     }
 
-    @Override
-    public long getItemId(int position) {
-        return position;
-    }
 
     @Override
     public int getItemViewType(int position) {
         return position;
     }
+
 }
 

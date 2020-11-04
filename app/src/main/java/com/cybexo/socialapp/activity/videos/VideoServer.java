@@ -107,7 +107,12 @@ public class VideoServer extends Activity {
                 Utils.showToast(VideoServer.this, "Beauty mode Off");
             }
         });
-        txtSound.setOnClickListener(view -> startActivity(new Intent(VideoServer.this, SoundSearchActivity.class)));
+        txtSound.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(VideoServer.this, SoundSearchActivity.class));
+            }
+        });
     }
 
     private void openCameraStart() {

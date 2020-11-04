@@ -8,7 +8,7 @@ public class BannerResponse {
     private String status;
     private String message;
     private Integer response_code;
-    private ArrayList<SlideModel> data = null;
+    private ArrayList<BannerModel> data = null;
 
     public String getStatus() {
         return status;
@@ -34,11 +34,11 @@ public class BannerResponse {
         this.response_code = response_code;
     }
 
-    public ArrayList<SlideModel> getData() {
+    public ArrayList<BannerModel> getData() {
         return data;
     }
 
-    public void setData(ArrayList<SlideModel> data) {
+    public void setData(ArrayList<BannerModel> data) {
         this.data = data;
     }
 }

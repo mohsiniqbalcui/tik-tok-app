@@ -1,18 +1,16 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
 
-//kotlin annotation processor
-apply plugin: 'kotlin-kapt'
+
 android {
-    compileSdkVersion 30
+    compileSdkVersion 29
     buildToolsVersion "29.0.3"
 
     defaultConfig {
         applicationId "com.cybexo.socialapp"
         minSdkVersion 23
-        targetSdkVersion 30
+        targetSdkVersion 29
         versionCode 1
         versionName "1.0"
 
@@ -33,6 +31,17 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/ASL2.0'
+        exclude("META-INF/*.kotlin_module")
+    }
 
 }
 
@@ -47,33 +56,23 @@ dependencies {
 
     testImplementation 'junit:junit:4.13'
     testImplementation("com.squareup.okhttp3:mockwebserver:4.7.2")
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
     //size
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
     // add the Firebase SDK for Google Analytics
-    implementation 'com.google.firebase:firebase-analytics:17.4.4'
+    implementation 'com.google.firebase:firebase-analytics:17.6.0'
     // google firebase auth
-    implementation 'com.google.firebase:firebase-auth:19.3.2'
+    implementation 'com.google.firebase:firebase-auth:19.4.0'
     implementation 'com.google.android.gms:play-services-auth:18.1.0'
-
-    // google firebase auth
-    //firebase
-    implementation 'com.google.firebase:firebase-core:17.4.4'
-    implementation 'com.google.firebase:firebase-firestore:21.5.0'
-    implementation 'com.firebaseui:firebase-ui-auth:6.2.0'
-    implementation 'com.google.firebase:firebase-storage:19.1.1'
-    implementation 'com.firebaseui:firebase-ui-storage:3.3.1'
-    implementation 'com.google.firebase:firebase-messaging:20.2.4'
-
     // design
-    implementation 'com.google.android.material:material:1.1.0'
+    implementation 'com.google.android.material:material:1.2.1'
     // like animation
     implementation 'com.github.jd-alexander:LikeButton:0.2.3'
     // video play
     implementation 'com.henryblue.mxvideoplayer:xvideoplayer:1.2.1'
     // for gif play
-    implementation 'com.github.Gavras:GIFView:v1.2'
+//    implementation 'com.github.Gavras:GIFView:v1.2'
 // Circle Image View
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     // Image Picker
@@ -111,13 +110,14 @@ dependencies {
     implementation 'com.google.android.exoplayer:exoplayer-core:2.11.4'
     // video recording button
     implementation 'com.github.iammert:CameraVideoButton:0.2'
+
     //
     implementation project(':gpuv')
     implementation project(':thumby')
 
     // merge videos
     implementation 'com.googlecode.mp4parser:isoparser:1.1.20'
-// animation  implementation 'com.daimajia.easing:library:2.0@aar'
+    // animation  implementation 'com.daimajia.easing:library:2.0@aar'
     implementation 'com.daimajia.androidanimations:library:2.3@aar'
     // animated button
     implementation 'com.github.yatindeokar:MyLoadingButton:v1.0.1'
@@ -128,45 +128,19 @@ dependencies {
 
     implementation 'life.knowledge4:k4l-video-trimmer:1.0'
 
-    //    //country code picker
-        implementation 'com.github.joielechong:countrycodepicker:2.4.2'
+    // Mp4
     implementation 'com.github.MasayukiSuda:Mp4Composer-android:v0.4.0'
 
     // image picker
     implementation 'com.kbeanie:multipicker:1.6@aar'
     //country code picker
     implementation 'com.github.joielechong:countrycodepicker:2.4.2'
+    // facebook login
+    implementation 'com.facebook.android:facebook-login:[5,6)'
+
+    // create video from images
+    implementation 'com.github.israel-fl:bitmap2video:2.0.0'
 
 
 
-    //anko
-    implementation "org.jetbrains.anko:anko:$anko_version"
-    implementation "org.jetbrains.anko:anko-design:$anko_version"
-    implementation "org.jetbrains.anko:anko-coroutines:$anko_version"
-
-// Circle Image View
-    implementation 'de.hdodenhof:circleimageview:3.1.0'
-    // Image Picker
-    implementation 'com.github.dhaval2404:imagepicker-support:1.7.1'
-
-    //glide
-    // duptlicate glide import for kotline glide loader class
-    kapt 'com.github.bumptech.glide:compiler:4.11.0'
-
-    //groupie
-    implementation 'com.xwray:groupie:2.0.3'
-    implementation 'com.xwray:groupie-kotlin-android-extensions:2.0.3'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-
-
-
-
-    kotlin {
-        experimental {
-            coroutines "enable"
-        }
-    }
-    androidExtensions {
-        experimental = true
-    }
 }

@@ -6,13 +6,11 @@ import android.os.Environment;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.utils.Constant;
+
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -61,12 +59,9 @@ public class DownloadTask {
                 } else {
 //                    buttonText.setText(R.string.downloadFailed);//If download failed change button text
                     buttonText.setVisibility(View.GONE);
-                    new Handler().postDelayed(new Runnable() {
-                        @Override
-                        public void run() {
-                            buttonText.setVisibility(View.GONE);
+                    new Handler().postDelayed(() -> {
+                        buttonText.setVisibility(View.GONE);
 //                            buttonText.setText(R.string.downloadAgain);//Change button text again after 3sec
-                        }
                     }, 3000);
 
                     Log.e(TAG, "Download Failed");
@@ -77,13 +72,7 @@ public class DownloadTask {
 
                 //Change button text if exception occurs
                 buttonText.setVisibility(View.GONE);
-                new Handler().postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-
-                        buttonText.setVisibility(View.GONE);
-                    }
-                }, 3000);
+                new Handler().postDelayed(() -> buttonText.setVisibility(View.GONE), 3000);
                 Log.e(TAG, "Download Failed with Exception - " + e.getLocalizedMessage());
 
             }

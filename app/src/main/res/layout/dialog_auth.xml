@@ -2,21 +2,23 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/app_dialog_round_bg_gradient"
+    android:layout_marginBottom="@dimen/_15sdp"
+    android:background="@drawable/app_dialog_bg_white"
     android:orientation="vertical">
 
     <TextView
         style="@style/mediumTextStyle_with_margin"
-        android:layout_margin="@dimen/_15sdp"
+        android:layout_height="@dimen/_1sdp"
         android:fontFamily="@font/montserrat_regular"
         android:gravity="center"
-        android:text="@string/tem_text_short"
-        android:textColor="@color/colorWhite" />
+        android:text="@string/opt_lable_info"
+        android:textColor="@color/text_darker"
+        android:visibility="invisible" />
 
     <Button
         android:id="@+id/btnSignUp"
         style="@style/app_button_auth_dialog"
-        android:background="@drawable/app_button_round_app_color"
+        android:background="@drawable/app_button_round_blue"
         android:text="@string/Sign_up" />
 
     <TextView
@@ -24,7 +26,7 @@
         android:layout_gravity="center"
         android:layout_marginTop="@dimen/_15sdp"
         android:text="@string/Sign_up_with_Social"
-        android:textColor="@color/colorWhite" />
+        android:textColor="@color/text_darker" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -32,16 +34,28 @@
         android:layout_gravity="center"
         android:layout_margin="@dimen/_15sdp"
         android:orientation="horizontal">
-
+<RelativeLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
         <ImageView
+            android:id="@+id/imgFacebook"
             style="@style/auth_social_icon"
             android:src="@drawable/ic_facebook" />
 
+        <com.facebook.login.widget.LoginButton
+            android:id="@+id/login_button"
+            android:visibility="visible"
+            android:layout_width="@dimen/_35sdp"
+            android:layout_height="@dimen/_35sdp"
+            android:src="@drawable/ic_facebook" />
+</RelativeLayout>
         <ImageView
+            android:id="@+id/imgTwitter"
             style="@style/auth_social_icon"
             android:src="@drawable/ic_twitter" />
 
         <ImageView
+            android:id="@+id/imgGmail"
             style="@style/auth_social_icon"
             android:src="@drawable/ic_google_plus" />
     </LinearLayout>
@@ -50,7 +64,7 @@
     <Button
         android:id="@+id/btnLogin"
         style="@style/app_button_auth_dialog"
-        android:layout_marginBottom="@dimen/_25sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
         android:background="@drawable/app_button_round_white"
         android:text="@string/Already_have_account"
         android:textAllCaps="false"

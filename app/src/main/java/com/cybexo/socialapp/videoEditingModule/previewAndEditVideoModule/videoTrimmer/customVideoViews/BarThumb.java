@@ -89,10 +89,10 @@ public class BarThumb {
             BarThumb th = new BarThumb();
             th.setIndex(i);
             if (i == 0) {
-                int resImageLeft = R.drawable.ic_trim_left;
+                int resImageLeft = R.drawable.ic_video_trim_left;
                 th.setBitmap(BitmapFactory.decodeResource(resources, resImageLeft));
             } else {
-                int resImageRight = R.drawable.ic_trim_right;
+                int resImageRight = R.drawable.ic_video_trim_right;
                 th.setBitmap(BitmapFactory.decodeResource(resources, resImageRight));
             }
 

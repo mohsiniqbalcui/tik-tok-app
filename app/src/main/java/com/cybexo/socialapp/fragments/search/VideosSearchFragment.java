@@ -13,7 +13,6 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.model.common.TemModel;
-import com.cybexo.socialapp.model.common.VideoModel;
 
 import java.util.ArrayList;
 
@@ -21,7 +20,7 @@ import java.util.ArrayList;
 public class VideosSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
-    ArrayList<VideoModel> dataList;
+    ArrayList<TemModel> dataList;
 
     public VideosSearchFragment() {
     }
@@ -52,7 +51,7 @@ public class VideosSearchFragment extends BaseFragment {
     protected void loadData() {
         dataList = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
-            VideoModel temModel = new VideoModel();
+            TemModel temModel = new TemModel();
             dataList.add(temModel);
         }
         populateData();

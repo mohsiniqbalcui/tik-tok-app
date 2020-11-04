@@ -15,7 +15,7 @@ public class VideoPrivacyDialog extends Dialog implements View.OnClickListener {
     CommonTwoValueListener commonTwoValueListener;
 
 
-    public VideoPrivacyDialog(Context activity, CommonTwoValueListener listener) {
+    public VideoPrivacyDialog(Context activity,CommonTwoValueListener listener) {
         super(activity);
         this.mActivity = activity;
         this.commonTwoValueListener = listener;

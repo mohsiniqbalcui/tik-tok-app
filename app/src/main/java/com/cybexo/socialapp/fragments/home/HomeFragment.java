@@ -26,12 +26,11 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
-public class HomeFragment extends BaseFragment implements View.OnClickListener {
+public class HomeFragment extends BaseFragment {
     private String TAG = " HomeFragment ";
     private FragmentActivity mActivity;
     ArrayList<VideoModel> dataList;
     DiscreteScrollView discreteScrollView;
-    View followerLineView, followingLineView;
 
 
     public HomeFragment() {
@@ -42,6 +41,7 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
     public static HomeFragment newInstance() {
         HomeFragment fragment = new HomeFragment();
         Bundle args = new Bundle();
+
         fragment.setArguments(args);
         return fragment;
     }
@@ -49,6 +49,7 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
     }
 
 
@@ -66,36 +67,12 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
         Utils.showLoger(TAG);
         mActivity = getActivity();
         initView(view);
-        intiClickListener();
 
-        loadData();
     }
-
 
     private void initView(View view) {
-        followerLineView = view.findViewById(R.id.followerLineView);
-        followingLineView = view.findViewById(R.id.followingLineView);
         discreteScrollView = view.findViewById(R.id.discreteScrollView);
-        discreteScrollView.getCurrentItem(); //returns adapter position of the currently selected item or -1 if adapter is empty.
-        discreteScrollView.scrollToPosition(0); //position becomes selected
-        discreteScrollView.smoothScrollToPosition(0); //position becomes selected with animated scroll
-
-    }
-
-    private void intiClickListener() {
-        discreteScrollView.setOnClickListener(this);
-        followerLineView.setOnClickListener(this);
-
-    }
-
-    @Override
-    public void onClick(View view) {
-        switch (view.getId()){
-            case R.id.followerLineView:
-                break;
-            case R.id.followingLineView:
-                break;
-        }
+//        loadData();
     }
 
     @Override
@@ -105,6 +82,7 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
         VideoApiHandler.setVideoListData(new VideoListResponseListener() {
             @Override
             public void onVideoListResponseListener(VideoListResponse response) {
+
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getData() != null) {
                         dataList = response.getData();
@@ -121,49 +99,28 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
                 }
             }
         });
-        if (Utils.isUserLogin(mActivity)) {
+        if (!Utils.retrieveValuesFromSharedPreferences(mActivity ,Constants.USERTOKEN).isEmpty()
+                && !Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID).isEmpty()) {
+            // if user login
             VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, new JSONObject());
-        } else {
+        }else {
+            // visiting user
             VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, new JSONObject());
         }
+
+
     }
 
 
     @Override
     protected void populateData() {
-        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity, true);
-        discreteScrollView.setAdapter(adapter);
+//        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity);
+//        discreteScrollView.setAdapter(adapter);
     }
 
     @Override
     protected void fragmentBackPressed() {
-    }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        Utils.showLoger(TAG + " onResume ");
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        Utils.showLoger(TAG + " onPause");
-        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        Utils.showLoger(TAG + " onDestroyView");
-        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        Utils.showLoger(TAG + " onStop");
-        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
     }
 
 
