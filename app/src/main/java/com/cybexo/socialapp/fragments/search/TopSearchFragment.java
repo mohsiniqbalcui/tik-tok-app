@@ -93,8 +93,8 @@ public class TopSearchFragment extends BaseFragment {
     private void populateTagsData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerViewTags.setLayoutManager(gridLayoutManager);
-        HashTagListAdapter adapter = new HashTagListAdapter(hashTagDataList, mActivity);
-        recyclerViewTags.setAdapter(adapter);
+       // HashTagListAdapter adapter = new HashTagListAdapter(hashTagDataList, mActivity);
+       // recyclerViewTags.setAdapter(adapter);
 
     }
 
