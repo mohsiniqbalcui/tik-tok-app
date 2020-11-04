@@ -121,7 +121,7 @@ public class UserSearchFragment extends BaseFragment {
             jsonObject.put("page_no", 0);
 
 
-            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, apiUrl, jsonObject);
+            UserListHandler.userResponseData(mActivity, Request.Method.POST, apiUrl, jsonObject);
             Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
 
         } catch (Exception e) {
