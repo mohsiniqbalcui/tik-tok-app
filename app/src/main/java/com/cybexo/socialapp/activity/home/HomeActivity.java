@@ -7,6 +7,7 @@ import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.fragments.home.HomeFragment;
@@ -127,7 +128,10 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-            Utils.clearFragmentStack(this, true);
+            FragmentManager fm = getSupportFragmentManager();
+            for(int i = 0; i < fm.getBackStackEntryCount(); ++i) {
+                fm.popBackStack();
+            }
             Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);
             startActivity(intent);
             overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);

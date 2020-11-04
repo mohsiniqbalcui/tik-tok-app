@@ -9,7 +9,7 @@
     <hb.xvideoplayer.MxVideoPlayerWidget
         android:id="@+id/videoPlayerWidget"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_centerInParent="true">
 
         <View
@@ -26,10 +26,53 @@
         android:layout_alignParentBottom="true"
         android:orientation="horizontal">
 
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_weight="1"
+            android:gravity="start|bottom"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtUserName"
+                style="@style/smallTextStyle_semibold"
+                android:layout_marginBottom="@dimen/_3sdp"
+                android:gravity="end"
+                android:text="ddvsdvdsv"
+                android:textColor="@color/colorWhite" />
+
+            <TextView
+                android:id="@+id/txtVideoDescription"
+                style="@style/smallTextStyle_regular_text_white"
+                android:gravity="end"
+                android:textColor="@color/colorWhite" />
+
+            <TextView
+                android:id="@+id/txtTags"
+                style="@style/smallTextStyle_bold"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:gravity="end"
+                android:textColor="@color/colorWhite" />
+
+            <TextView
+                android:id="@+id/songName"
+                style="@style/smallTextStyle_regular_text_white"
+                android:gravity="end"
+                android:text=""
+                android:textColor="@color/colorWhite" />
+
+
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="@dimen/_50sdp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
 
             android:elevation="@dimen/_10sdp"
             android:gravity="center_horizontal"
@@ -40,7 +83,7 @@
                 android:layout_width="@dimen/_35sdp"
                 android:layout_height="@dimen/_35sdp"
                 android:layout_marginBottom="@dimen/_25sdp"
-                android:src="@drawable/prf"/>
+                android:src="@drawable/prf" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -115,46 +158,6 @@
                 android:layout_height="@dimen/_35sdp"
                 android:layout_marginBottom="@dimen/_25sdp"
                 android:src="@drawable/ic_video_music_home" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginStart="@dimen/_25sdp"
-            android:layout_marginEnd="@dimen/_8sdp"
-            android:layout_marginBottom="@dimen/_10sdp"
-            android:gravity="end|bottom"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txtUserName"
-                style="@style/smallTextStyle_semibold"
-                android:layout_marginBottom="@dimen/_3sdp"
-                android:gravity="end"
-                android:text="ddvsdvdsv"
-                android:textColor="@color/colorWhite" />
-
-            <TextView
-                android:id="@+id/txtVideoDescription"
-                style="@style/smallTextStyle_regular_text_white"
-                android:gravity="end"
-                android:textColor="@color/colorWhite" />
-
-            <TextView
-                android:id="@+id/txtTags"
-                style="@style/smallTextStyle_bold"
-                android:layout_marginBottom="@dimen/_10sdp"
-                android:gravity="end"
-                android:textColor="@color/colorWhite" />
-
-            <TextView
-                android:id="@+id/songName"
-                style="@style/smallTextStyle_regular_text_white"
-                android:gravity="end"
-                android:text=""
-                android:textColor="@color/colorWhite" />
-
 
         </LinearLayout>
 
