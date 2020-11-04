@@ -42,6 +42,7 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdapter.MyViewHolder> {
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
+    public static int dataPosition = 0;
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
@@ -60,6 +61,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
         setVideoData(holder, position);
+        dataPosition = position;
         clickListener(holder, position);
     }
 
@@ -69,6 +71,10 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             return dataList.size();
         }
         return 0;
+    }
+
+    public static void stopVideo() {
+
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {

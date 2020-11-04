@@ -123,32 +123,24 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         btnSaveInDraft.setOnClickListener(this);
         switch_allow_comment.setOnClickListener(this);
         layout_video_privicy.setOnClickListener(this);
-        switch_duet_react.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    Utils.showLoger("switch_duet_react on");
-                } else {
-                    Utils.showLoger("switch_duet_react off");
-                }
+        switch_duet_react.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                Utils.showLoger("switch_duet_react on");
+            } else {
+                Utils.showLoger("switch_duet_react off");
             }
         });
-        switch_allow_comment.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    Utils.showLoger("switch_allow_comment on");
-                } else {
-                    Utils.showLoger("switch_allow_comment off");
-                }
+        switch_allow_comment.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                Utils.showLoger("switch_allow_comment on");
+            } else {
+                Utils.showLoger("switch_allow_comment off");
             }
         });
-
-
     }
 
     private void setData() {
-        txtPageTitle.setText("Post");
+        txtPageTitle.setText("Post Video");
         Bitmap bitmap2 = ThumbnailUtils.createVideoThumbnail(filePath, MediaStore.Images.Thumbnails.MINI_KIND);
         imgThumb.setImageBitmap(bitmap2);
     }
