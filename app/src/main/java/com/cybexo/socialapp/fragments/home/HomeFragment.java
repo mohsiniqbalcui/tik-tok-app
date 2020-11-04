@@ -15,12 +15,11 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.VideoApiHandler;
-import com.cybexo.socialapp.interfaces.VideoListResponseListener;
 import com.cybexo.socialapp.model.common.VideoModel;
-import com.cybexo.socialapp.model.response.VideoListResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.yarolegovich.discretescrollview.DiscreteScrollView;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -31,6 +30,7 @@ public class HomeFragment extends BaseFragment {
     private FragmentActivity mActivity;
     ArrayList<VideoModel> dataList;
     DiscreteScrollView discreteScrollView;
+    HomeVideoListAdapter adapter;
 
 
     public HomeFragment() {
@@ -79,42 +79,43 @@ public class HomeFragment extends BaseFragment {
     protected void loadData() {
         Utils.showLoger(TAG + " loadData");
 
-        VideoApiHandler.setVideoListData(new VideoListResponseListener() {
-            @Override
-            public void onVideoListResponseListener(VideoListResponse response) {
+        VideoApiHandler.setVideoListData(response -> {
 
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (response.getData() != null) {
-                        dataList = response.getData();
-                        if (dataList != null) {
-                            populateData();
-                        }
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    if (dataList != null) {
+                        populateData();
                     }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(mActivity, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
                 }
             }
         });
-        if (!Utils.retrieveValuesFromSharedPreferences(mActivity ,Constants.USERTOKEN).isEmpty()
-                && !Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID).isEmpty()) {
-            // if user login
-            VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, new JSONObject());
-        }else {
-            // visiting user
-            VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, new JSONObject());
+        try {
+            JSONObject jsonObject = new JSONObject();
+            if (!Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERTOKEN).isEmpty()
+                    && !Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID).isEmpty()) {
+                // if user login
+                jsonObject.put("follower_type", 0);
+                VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, jsonObject);
+            } else {
+                // visiting user
+                VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, jsonObject);
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
-
-
     }
 
 
     @Override
     protected void populateData() {
-//        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity);
+//         adapter = new HomeVideoListAdapter(dataList, mActivity);
 //        discreteScrollView.setAdapter(adapter);
     }
 
@@ -124,4 +125,21 @@ public class HomeFragment extends BaseFragment {
     }
 
 
+    @Override
+    public void onResume() {
+        Utils.showLoger("onResume.......................");
+        super.onResume();
+
+
+    }
+
+    @Override
+    public void onPause() {
+        Utils.showLoger("onPause.......................");
+        super.onPause();
+        if (adapter!=null){
+            adapter.notifyItemChanged(HomeVideoListAdapter.dataPosition);
+
+        }
+    }
 }
