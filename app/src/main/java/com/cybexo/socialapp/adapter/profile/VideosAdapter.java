@@ -11,17 +11,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 
 import java.util.ArrayList;
 import java.util.Random;
 
 
 public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
     Random rand = new Random();
 
-    public VideosAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity) {
+    public VideosAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
 //        todo add isMyvideo key to make common adapter for videos
         this.dataList = dataList;
         this.mActivity = mActivity;

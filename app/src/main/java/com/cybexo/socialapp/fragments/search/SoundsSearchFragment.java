@@ -61,7 +61,7 @@ public class SoundsSearchFragment extends BaseFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.common_recyclerview_layout, container, false);
-        assert getArguments() != null;
+///        assert getArguments() != null;
         initUI(view);
         return view;
     }
@@ -160,10 +160,6 @@ public class SoundsSearchFragment extends BaseFragment {
             }
         });
         recyclerView.setAdapter(adapter);
-    }
-
-    public interface onDataPassEventListener {
-       void dataPassEvent(String s);
     }
 
 

@@ -39,7 +39,7 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
-        holder.tagsName.setText(dataList.get(position).getName());
+        holder.tagsName.setText("#" +dataList.get(position).getName());
 
 
 

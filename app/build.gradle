@@ -141,6 +141,10 @@ dependencies {
     // create video from images
     implementation 'com.github.israel-fl:bitmap2video:2.0.0'
 
+    // code generator for view
+    implementation "com.jakewharton:butterknife:10.1.0"
+    annotationProcessor "com.jakewharton:butterknife-compiler:10.1.0"
+
 
 
 }

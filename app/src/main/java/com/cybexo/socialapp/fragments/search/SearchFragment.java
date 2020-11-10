@@ -33,6 +33,7 @@ public class SearchFragment extends BaseFragment {
     RecyclerView liveStreamRecyclerView, tagsRecyclerView;
     EditText edSearchView;
     ImageView imgSearch;
+    String searchData;
 
     public SearchFragment() {
 
@@ -71,10 +72,16 @@ public class SearchFragment extends BaseFragment {
     }
 
     private void clickListener() {
+
+
         imgSearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                mActivity.startActivity(new Intent(mActivity, SearchTabsActivity.class));
+               // mActivity.startActivity(new Intent(mActivity, SearchTabsActivity.class));
+                searchData = edSearchView.getText().toString().trim();
+                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+                intent.putExtra("searchData",searchData);
+                mActivity.startActivity(intent);
             }
         });
 
@@ -85,6 +92,7 @@ public class SearchFragment extends BaseFragment {
         liveStreamRecyclerView = view.findViewById(R.id.liveStreamRecyclerView);
         tagsRecyclerView = view.findViewById(R.id.tagsRecyclerView);
         edSearchView = view.findViewById(R.id.edSearchView);
+        searchData = edSearchView.getText().toString().trim();
 
     }
 

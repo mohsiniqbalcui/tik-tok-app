@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.fragments.search;
 
+import android.nfc.Tag;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,6 +15,8 @@ import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
+import com.cybexo.socialapp.model.tags.Tags;
 
 import java.util.ArrayList;
 
@@ -21,8 +24,8 @@ import java.util.ArrayList;
 public class TopSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerViewTags, recyclerViewVideo;
-    ArrayList<TemModel> hashTagDataList;
-    ArrayList<TemModel> videoDataList;
+    ArrayList<Tags> hashTagDataList;
+    ArrayList<VideoModel> videoDataList;
 
 
     public TopSearchFragment() {
@@ -65,12 +68,12 @@ public class TopSearchFragment extends BaseFragment {
         hashTagDataList = new ArrayList<>();
         videoDataList = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
-            TemModel temModel = new TemModel();
+            VideoModel temModel = new VideoModel();
             videoDataList.add(temModel);
         }
         for (int i = 0; i < 5; i++) {
-            TemModel temModel = new TemModel();
-            hashTagDataList.add(temModel);
+            Tags tags = new Tags();
+            hashTagDataList.add(tags);
         }
         populateData();
 
@@ -93,8 +96,8 @@ public class TopSearchFragment extends BaseFragment {
     private void populateTagsData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerViewTags.setLayoutManager(gridLayoutManager);
-       // HashTagListAdapter adapter = new HashTagListAdapter(hashTagDataList, mActivity);
-       // recyclerViewTags.setAdapter(adapter);
+        HashTagListAdapter adapter = new HashTagListAdapter(hashTagDataList, mActivity);
+        recyclerViewTags.setAdapter(adapter);
 
     }
 

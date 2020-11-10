@@ -19,6 +19,7 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -43,7 +44,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     CircleImageView imgUserProfile;
     RecyclerView recyclerView;
     Button btnMessage;
-    ArrayList<TemModel> videosDataList;
+    ArrayList<VideoModel> videosDataList;
     private int userID;
     User user;
 
@@ -178,7 +179,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
         videosDataList = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
+            VideoModel temModel = new VideoModel();
             videosDataList.add(temModel);
         }
         populateData();
