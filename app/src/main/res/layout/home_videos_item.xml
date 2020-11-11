@@ -10,6 +10,7 @@
         android:id="@+id/videoPlayerWidget"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+
         android:layout_centerInParent="true">
 
         <View
@@ -41,21 +42,17 @@
                 android:id="@+id/txtUserName"
                 style="@style/smallTextStyle_semibold"
                 android:layout_marginBottom="@dimen/_3sdp"
-                android:gravity="end"
-                android:text="ddvsdvdsv"
                 android:textColor="@color/colorWhite" />
 
             <TextView
                 android:id="@+id/txtVideoDescription"
                 style="@style/smallTextStyle_regular_text_white"
-                android:gravity="end"
                 android:textColor="@color/colorWhite" />
 
             <TextView
                 android:id="@+id/txtTags"
                 style="@style/smallTextStyle_bold"
                 android:layout_marginBottom="@dimen/_10sdp"
-                android:gravity="end"
                 android:textColor="@color/colorWhite" />
 
             <TextView
@@ -83,7 +80,7 @@
                 android:layout_width="@dimen/_35sdp"
                 android:layout_height="@dimen/_35sdp"
                 android:layout_marginBottom="@dimen/_25sdp"
-                android:src="@drawable/prf" />
+                android:src="@drawable/ic_user_profile" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -123,7 +120,7 @@
                     android:src="@drawable/cmnt" />
 
                 <TextView
-                    android:id="@+id/txtComentCount"
+                    android:id="@+id/txtCommentCount"
                     style="@style/tineTextStyle_regular"
                     android:layout_gravity="center_horizontal"
                     android:text="56"
@@ -157,7 +154,7 @@
                 android:layout_width="@dimen/_35sdp"
                 android:layout_height="@dimen/_35sdp"
                 android:layout_marginBottom="@dimen/_25sdp"
-                android:src="@drawable/ic_video_music_home" />
+                android:src="@drawable/ic_music" />
 
         </LinearLayout>
 

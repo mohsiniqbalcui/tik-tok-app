@@ -1,13 +1,16 @@
 package com.cybexo.socialapp.model.common;
 
+import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.model.user.User;
+
+import java.util.ArrayList;
 
 public class VideoModel {
     private Integer id;
     private Integer user_id;
     private String video_url;
     private String description;
-    private String tags;
+    private ArrayList<Tags> tagsOnVideo;
     private Integer privacy;
     private Integer allow_comments;
     private Integer allow_duet_and_read;
@@ -48,13 +51,7 @@ public class VideoModel {
         this.description = description;
     }
 
-    public String getTags() {
-        return tags;
-    }
 
-    public void setTags(String tags) {
-        this.tags = tags;
-    }
 
     public Integer getPrivacy() {
         return privacy;
@@ -110,5 +107,13 @@ public class VideoModel {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public ArrayList<Tags> getTagsOnVideo() {
+        return tagsOnVideo;
+    }
+
+    public void setTagsOnVideo(ArrayList<Tags> tagsOnVideo) {
+        this.tagsOnVideo = tagsOnVideo;
     }
 }

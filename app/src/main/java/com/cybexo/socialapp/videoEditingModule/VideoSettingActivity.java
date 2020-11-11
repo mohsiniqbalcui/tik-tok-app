@@ -110,47 +110,35 @@ public class VideoSettingActivity extends AppCompatActivity {
         });
 
 
-        increaseSpeed.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                choice = 6;
-                if (selectedVideoUri != null) {
-                    executeFastMotionVideoCommand();
-                } else
-                    Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
+        increaseSpeed.setOnClickListener(v -> {
+            choice = 6;
+            if (selectedVideoUri != null) {
+                executeFastMotionVideoCommand();
+            } else
+                Snackbar.make(mainlayout, "Please upload a video", 4000).show();
         });
-            increaseSpeed2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+            increaseSpeed2.setOnClickListener(v -> {
                 choice = 6;
                 if (selectedVideoUri != null) {
                     executeFastMotionVideoCommand2();
                 } else
                     Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
+            });
+
+        decreaseSpeed.setOnClickListener(v -> {
+            choice = 7;
+            if (selectedVideoUri != null) {
+                executeSlowMotionVideoCommand();
+            } else
+                Snackbar.make(mainlayout, "Please upload a video", 4000).show();
         });
 
-        decreaseSpeed.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                choice = 7;
-                if (selectedVideoUri != null) {
-                    executeSlowMotionVideoCommand();
-                } else
-                    Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
-        });
-
-        decreaseSpeed2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                choice = 7;
-                if (selectedVideoUri != null) {
-                    executeSlowMotionVideoCommand2();
-                } else
-                    Snackbar.make(mainlayout, "Please upload a video", 4000).show();
-            }
+        decreaseSpeed2.setOnClickListener(v -> {
+            choice = 7;
+            if (selectedVideoUri != null) {
+                executeSlowMotionVideoCommand2();
+            } else
+                Snackbar.make(mainlayout, "Please upload a video", 4000).show();
         });
 
         selectedVideoUri = Uri.parse("content://media/external/video/media/68212");
@@ -339,12 +327,7 @@ public class VideoSettingActivity extends AppCompatActivity {
                 .setTitle("Not Supported")
                 .setMessage("Device Not Supported")
                 .setCancelable(false)
-                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        VideoSettingActivity.this.finish();
-                    }
-                })
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> VideoSettingActivity.this.finish())
                 .create()
                 .show();
 

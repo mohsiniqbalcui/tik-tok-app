@@ -78,7 +78,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        TextView songName, txtUserName, txtVideoDescription, txtTags;
+        TextView songName, txtUserName, txtVideoDescription, txtTags,
+                txtLikesCount,txtCommentCount;
         MxVideoPlayerWidget videoPlayerWidget;
         CircleImageView userProfileImage;
         ImageView imgShare, imgComment;
@@ -96,6 +97,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.topLayer = mView.findViewById(R.id.topLayer);
             this.imgComment = mView.findViewById(R.id.imgComment);
             this.txtUserName = mView.findViewById(R.id.txtUserName);
+            this.txtLikesCount = mView.findViewById(R.id.txtLikesCount);
+            this.txtCommentCount = mView.findViewById(R.id.txtCommentCount);
             this.userProfileImage = mView.findViewById(R.id.userProfileImage);
             this.videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
@@ -116,12 +119,14 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             public void liked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 1);
                 dataList.get(position).setIs_like(1);
+                holder.txtCommentCount.setText(dataList.get(position).getTotal_likes()+1+"");
             }
 
             @Override
             public void unLiked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 0);
                 dataList.get(position).setIs_like(0);
+                holder.txtCommentCount.setText(dataList.get(position).getTotal_likes()-1+"");
             }
         });
 
@@ -182,15 +187,26 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         }
 
         holder.txtVideoDescription.setText(dataList.get(position).getDescription());
-        holder.txtTags.setText(dataList.get(position).getTags());
+        String temTags="";
+        if(dataList.get(position).getTagsOnVideo()!=null && dataList.get(position).getTagsOnVideo().size()>0){
+
+            for (int i =0;i<dataList.get(position).getTagsOnVideo().size();i++){
+                temTags= temTags+"#"+dataList.get(position).getTagsOnVideo().get(i).getName()+"  ";
+            }
+        }
+        holder.txtTags.setText(temTags);
         holder.songName.setSelected(true);
         holder.songName.setSingleLine(true);
+        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes()+"");
+        holder.txtCommentCount.setText(dataList.get(position).getTotal_comments()+"");
 
 
         if (dataList.get(position).getIs_like() == 1) {
             holder.btnLike.setLiked(true);
+
         } else {
             holder.btnLike.setLiked(false);
+
         }
     }
 

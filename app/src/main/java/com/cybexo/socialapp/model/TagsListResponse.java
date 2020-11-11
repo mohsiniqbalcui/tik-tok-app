@@ -2,10 +2,11 @@ package com.cybexo.socialapp.model;
 
 import com.cybexo.socialapp.model.tags.Tags;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TagsListResponse {
+public class TagsListResponse implements Serializable {
 
     private String status;
     private String message;

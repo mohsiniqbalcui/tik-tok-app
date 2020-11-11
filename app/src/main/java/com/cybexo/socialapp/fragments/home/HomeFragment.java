@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 
 import androidx.fragment.app.FragmentActivity;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -29,8 +30,9 @@ public class HomeFragment extends BaseFragment {
     private String TAG = " HomeFragment ";
     private FragmentActivity mActivity;
     ArrayList<VideoModel> dataList;
-    DiscreteScrollView discreteScrollView;
+//    DiscreteScrollView discreteScrollView;
     HomeVideoListAdapter adapter;
+    ViewPager2 view_pager_stories;
 
 
     public HomeFragment() {
@@ -71,8 +73,9 @@ public class HomeFragment extends BaseFragment {
     }
 
     private void initView(View view) {
-        discreteScrollView = view.findViewById(R.id.discreteScrollView);
+//        discreteScrollView = view.findViewById(R.id.discreteScrollView);
 //        loadData();
+        view_pager_stories= view.findViewById(R.id.view_pager_stories);
     }
 
     @Override
