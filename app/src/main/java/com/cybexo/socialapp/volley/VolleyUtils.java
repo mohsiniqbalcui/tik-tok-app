@@ -2,6 +2,7 @@ package com.cybexo.socialapp.volley;
 
 import com.cybexo.socialapp.model.SoundMainCategoryResponse;
 import com.cybexo.socialapp.model.TagsListResponse;
+import com.cybexo.socialapp.model.TopListResponse;
 import com.cybexo.socialapp.model.UserListResponse;
 import com.cybexo.socialapp.model.common.BannerResponse;
 import com.cybexo.socialapp.model.common.CommonResponse;
@@ -130,6 +131,18 @@ public class VolleyUtils {
         try {
             Gson gson = new Gson();
             response = gson.fromJson(thisResponse, TagsListResponse.class);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+
+    public static TopListResponse getTopListResponse(String thisResponse) {
+        TopListResponse response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, TopListResponse.class);
         } catch (Exception ex) {
             ex.printStackTrace();
             Utils.showLoger(" Exception  " + ex.getMessage());

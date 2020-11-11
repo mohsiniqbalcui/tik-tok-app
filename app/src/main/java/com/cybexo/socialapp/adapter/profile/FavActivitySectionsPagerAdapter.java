@@ -28,13 +28,13 @@ public class FavActivitySectionsPagerAdapter extends FragmentPagerAdapter {
     public Fragment getItem(int position) {
 // todo tab text size should be same
         if (position == 0) {
-            return VideosSearchFragment.newInstance("");
+            return VideosSearchFragment.newInstance();
         } else if ((position == 1)) {
-            return HashtagsSearchFragment.newInstance("");
+            return HashtagsSearchFragment.newInstance();
         } else if ((position == 2)) {
-            return SoundsSearchFragment.newInstance("");
+            return SoundsSearchFragment.newInstance();
         } else {
-            return VideosSearchFragment.newInstance("");
+            return VideosSearchFragment.newInstance();
         }
     }
 

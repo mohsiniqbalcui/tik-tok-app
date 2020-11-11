@@ -33,15 +33,15 @@ public class SearchActivityViewPagerAdapter extends FragmentPagerAdapter {
     public Fragment getItem(int position) {
         // todo tab text size should be same
         if (position == 0) {
-            return TopSearchFragment.newInstance("");
+            return TopSearchFragment.newInstance();
         } else if ((position == 1)) {
-            return UserSearchFragment.newInstance("");
+            return UserSearchFragment.newInstance();
         } else if ((position == 2)) {
-            return SoundsSearchFragment.newInstance("");
+            return SoundsSearchFragment.newInstance();
         } else if ((position == 3)) {
-            return VideosSearchFragment.newInstance("");
+            return VideosSearchFragment.newInstance();
         } else {
-            return HashtagsSearchFragment.newInstance("");
+            return HashtagsSearchFragment.newInstance();
         }
     }
 

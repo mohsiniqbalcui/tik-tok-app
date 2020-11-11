@@ -46,5 +46,5 @@
         </LinearLayout>
 
     </RelativeLayout>
-
+    <include layout="@layout/progressbar_layout"/>
 </RelativeLayout>

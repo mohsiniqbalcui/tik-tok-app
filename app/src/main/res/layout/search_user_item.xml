@@ -73,5 +73,4 @@
             android:layout_marginTop="5dp"
             android:background="@color/divider_line_gray" />
     </LinearLayout>
-
 </RelativeLayout>

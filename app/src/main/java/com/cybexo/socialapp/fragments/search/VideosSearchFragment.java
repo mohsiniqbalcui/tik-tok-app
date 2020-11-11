@@ -36,9 +36,8 @@ public class VideosSearchFragment extends BaseFragment {
     public VideosSearchFragment() {
     }
 
-    public static VideosSearchFragment newInstance(String param1) {
-        VideosSearchFragment fragment = new VideosSearchFragment();
-        return fragment;
+    public static VideosSearchFragment newInstance() {
+        return new VideosSearchFragment();
     }
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -64,7 +63,9 @@ public class VideosSearchFragment extends BaseFragment {
         super.setMenuVisibility(visible);
         if (visible) {
             Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
+            showProgressDialog(true);
             searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
+
         }else{
             Utils.showLoger("Fragment is Inactive");
 
@@ -73,13 +74,6 @@ public class VideosSearchFragment extends BaseFragment {
 
     @Override
     protected void loadData() {
-//        dataList = new ArrayList<>();
-//        for (int i = 0; i < 15; i++) {
-//            TemModel temModel = new TemModel();
-//            dataList.add(temModel);
-//        }
-//        populateData();
-
         dataList = new ArrayList<>();
         showProgressDialog(true);
         VideoApiHandler.setVideoListData(response -> {
@@ -128,7 +122,7 @@ public class VideosSearchFragment extends BaseFragment {
     }
     @Override
     protected void populateData() {
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 2);
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
         VideosAdapter adapter = new VideosAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);

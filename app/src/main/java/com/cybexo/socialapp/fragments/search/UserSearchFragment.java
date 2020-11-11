@@ -56,11 +56,8 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
 
 
 
-    public static UserSearchFragment newInstance(String param1) {
-        UserSearchFragment fragment = new UserSearchFragment();
-        Bundle args = new Bundle();
-        fragment.setArguments(args);
-        return fragment;
+    public static UserSearchFragment newInstance() {
+        return new UserSearchFragment();
     }
 
     @Override

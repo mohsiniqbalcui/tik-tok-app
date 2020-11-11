@@ -39,12 +39,8 @@ public class HashtagsSearchFragment extends BaseFragment {
 
     }
 
-    public static HashtagsSearchFragment newInstance(String param1) {
-        HashtagsSearchFragment fragment = new HashtagsSearchFragment();
-        Bundle args = new Bundle();
-
-        fragment.setArguments(args);
-        return fragment;
+    public static HashtagsSearchFragment newInstance() {
+        return new HashtagsSearchFragment();
     }
 
     @Override
@@ -79,6 +75,7 @@ public class HashtagsSearchFragment extends BaseFragment {
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
+            showProgressDialog(true);
             Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
             searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
         }else{

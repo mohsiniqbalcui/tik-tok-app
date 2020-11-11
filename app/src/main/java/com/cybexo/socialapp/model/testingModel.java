@@ -1,5 +1,7 @@
 package com.cybexo.socialapp.model;
 
+import androidx.annotation.NonNull;
+
 public class testingModel
 {
     String name;

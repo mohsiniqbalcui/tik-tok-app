@@ -1,6 +1,5 @@
 package com.cybexo.socialapp.fragments.search;
 
-import android.nfc.Tag;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,32 +9,42 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
-import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
+import com.cybexo.socialapp.adapter.search.SoundListAdapter;
+import com.cybexo.socialapp.adapter.search.UserListAdapter;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.handler.TagsListHandler;
+import com.cybexo.socialapp.handler.TopListHandler;
+import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.common.VideoModel;
-import com.cybexo.socialapp.model.tags.Tags;
+import com.cybexo.socialapp.model.user.User;
+import com.cybexo.socialapp.utils.Utils;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
 
 public class TopSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
-    RecyclerView recyclerViewTags, recyclerViewVideo;
-    ArrayList<Tags> hashTagDataList;
+    RecyclerView recyclerViewSound, recyclerViewVideo, recyclerViewUser;
+    ArrayList<MusicCategory> musicDataList;
     ArrayList<VideoModel> videoDataList;
+    ArrayList<User> userDataList;
+    String searchKeyWord;
 
 
     public TopSearchFragment() {
     }
 
 
-    public static TopSearchFragment newInstance(String param1) {
-        TopSearchFragment fragment = new TopSearchFragment();
-
-        return fragment;
+    public static TopSearchFragment newInstance() {
+        return new TopSearchFragment();
     }
 
     @Override
@@ -59,30 +68,79 @@ public class TopSearchFragment extends BaseFragment {
     private void intiUI(View view) {
         mActivity = getActivity();
         recyclerViewVideo = view.findViewById(R.id.recyclerViewVideo);
-        recyclerViewTags = view.findViewById(R.id.recyclerViewTags);
+        recyclerViewSound = view.findViewById(R.id.recyclerViewSound);
+        recyclerViewUser = view.findViewById(R.id.recyclerViewUser);
 
+    }
+
+
+    @Override
+    public void setMenuVisibility(final boolean visible) {
+        super.setMenuVisibility(visible);
+        if (visible) {
+            Utils.showLoger("Fragment is active " + SearchTabsActivity.edSearchView.getText().toString());
+            searchKeyWord = SearchTabsActivity.edSearchView.getText().toString();
+        } else {
+            Utils.showLoger("Fragment is Inactive");
+
+        }
     }
 
     @Override
     protected void loadData() {
-        hashTagDataList = new ArrayList<>();
+        musicDataList = new ArrayList<>();
         videoDataList = new ArrayList<>();
-        for (int i = 0; i < 10; i++) {
-            VideoModel temModel = new VideoModel();
-            videoDataList.add(temModel);
+        userDataList = new ArrayList<>();
+        showProgressDialog(true);
+        TopListHandler.setTopResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
+                if (response.getData() != null) {
+                    if (response.getData().getSongs() != null) {
+                        musicDataList = response.getData().getSongs();
+                    }
+                    if (response.getData().getUsers() != null) {
+                        userDataList = response.getData().getUsers();
+                    }
+                    if (response.getData().getVideos() != null) {
+                        videoDataList = response.getData().getVideos();
+                    }
+                    populateData();
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+        try {
+            JSONObject jsonObject = new JSONObject();
+
+            TopListHandler.topResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_LIST, jsonObject);
+            Utils.showLoger("soundMainCategoryData MusicApiHandler " + AppURL.SEARCH_LIST);
+
+        } catch (Exception e) {
+            Utils.showLoger(e.getMessage());
         }
-        for (int i = 0; i < 5; i++) {
-            Tags tags = new Tags();
-            hashTagDataList.add(tags);
-        }
-        populateData();
 
     }
 
     @Override
     protected void populateData() {
-        populateTagsData();
+        populateSoundData();
+        populateUserData();
         populateVideoData();
+
+    }
+
+    private void populateUserData() {
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
+        recyclerViewUser.setLayoutManager(gridLayoutManager);
+        UserListAdapter adapter = new UserListAdapter(userDataList, mActivity);
+        recyclerViewUser.setAdapter(adapter);
 
     }
 
@@ -93,11 +151,11 @@ public class TopSearchFragment extends BaseFragment {
         recyclerViewVideo.setAdapter(adapter);
     }
 
-    private void populateTagsData() {
+    private void populateSoundData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-        recyclerViewTags.setLayoutManager(gridLayoutManager);
-        HashTagListAdapter adapter = new HashTagListAdapter(hashTagDataList, mActivity);
-        recyclerViewTags.setAdapter(adapter);
+        recyclerViewSound.setLayoutManager(gridLayoutManager);
+        SoundListAdapter adapter = new SoundListAdapter(musicDataList, mActivity);
+        recyclerViewSound.setAdapter(adapter);
 
     }
 

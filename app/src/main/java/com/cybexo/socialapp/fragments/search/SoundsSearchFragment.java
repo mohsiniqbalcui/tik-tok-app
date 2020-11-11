@@ -42,7 +42,7 @@ public class SoundsSearchFragment extends BaseFragment {
         // Required empty public constructor
     }
 
-    public static SoundsSearchFragment newInstance(String param1) {
+    public static SoundsSearchFragment newInstance() {
         return new SoundsSearchFragment();
     }
 
