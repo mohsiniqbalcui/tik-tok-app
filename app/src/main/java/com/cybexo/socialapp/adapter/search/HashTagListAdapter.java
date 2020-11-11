@@ -10,9 +10,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.model.TagsListResponse;
-import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.tags.Tags;
+import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -39,8 +38,14 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
+<<<<<<< HEAD
         holder.tagsName.setText("#" +dataList.get(position).getName());
 
+=======
+        holder.tagsName.setText(dataList.get(position).getName());
+        holder.txtTagsCount.setText(dataList.get(position).getTags_videos_count() + " views");
+        holder.mView.setOnClickListener(v -> Utils.showToast(mActivity, dataList.get(position).getName()));
+>>>>>>> Develop/V0.1
 
 
     }
@@ -55,12 +60,13 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
-        TextView tagsName;
+        TextView tagsName, txtTagsCount;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             tagsName = view.findViewById(R.id.tagsName);
+            txtTagsCount = view.findViewById(R.id.txtTagsCount);
         }
     }
 

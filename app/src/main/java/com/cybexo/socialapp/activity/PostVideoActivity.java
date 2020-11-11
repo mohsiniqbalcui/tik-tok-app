@@ -13,7 +13,6 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -26,11 +25,12 @@ import androidx.annotation.Nullable;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.home.HomeActivity;
+import com.cybexo.socialapp.activity.videos.SelectTagsForVideoActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
-import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.VideoModel;
+import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
 
 import org.buffer.android.thumby.ThumbyActivity;
@@ -55,13 +55,14 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private String SAVE_IN_PHONE_PATH = "Exo_Social_Save_Video";
     private String SAVE_IN_DRAFT_PATH = ".Exo_Social_Draft_Video";
     public static String filePath = "";
-    ImageView imgThumb, imgBack;
-    TextView txtPageTitle, imgChangeThumb;
+    ImageView imgThumb, imgBack, imgAddTags;
+    TextView txtPageTitle, imgChangeThumb, txtTags;
     EditText txtDescription;
     Button btnSaveInDraft, btnSaveInPhone, btnPublish, btnHash;
     LinearLayout layout_video_privicy, layout_public, layout_friends, layout_only_me;
     Switch switch_duet_react, switch_allow_comment;
     RadioButton radio_public, radio_friends, radio_only_me;
+    ArrayList<Tags> selectTagsDataList;
     ProgressBar progressBar1;
     VideoModel videoObj;
     String temTagsString = "";
@@ -70,6 +71,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     // 0 for public
     //1 for friends
     //2 for only me
+
+
 
 
     @Override
@@ -89,9 +92,12 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void intView() {
+        selectTagsDataList = new ArrayList<>();
+        txtTags = findViewById(R.id.txtTags);
         btnHash = findViewById(R.id.btnHash);
         imgBack = findViewById(R.id.imgBack);
         imgThumb = findViewById(R.id.imgThumb);
+        imgAddTags = findViewById(R.id.imgAddTags);
         btnPublish = findViewById(R.id.btnPublish);
         progressBar1 = findViewById(R.id.progressBar1);
         radio_friends = findViewById(R.id.radio_friends);
@@ -114,6 +120,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         btnHash.setOnClickListener(this);
         imgBack.setOnClickListener(this);
         imgThumb.setOnClickListener(this);
+        imgAddTags.setOnClickListener(this);
         btnPublish.setOnClickListener(this);
         layout_friends.setOnClickListener(this);
         layout_only_me.setOnClickListener(this);
@@ -156,6 +163,17 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, uri, position,
                     200, 200);
             imgThumb.setImageBitmap(bitmap);
+        } else if (requestCode == 505) {
+            Utils.showLoger(TAG + " resultCode " + resultCode);
+            Utils.showLoger(TAG + " requestCode " + requestCode);
+            selectTagsDataList = (ArrayList<Tags>) data.getSerializableExtra(Constants.ARG_PARAM1);
+            Utils.showLoger(" data.putExtra(Constants.ARG_PARAM1, data.getSerializableExtra(Constants.ARG_PARAM1)) " + data.putExtra(Constants.ARG_PARAM1, data.getSerializableExtra(Constants.ARG_PARAM1)));
+            String tags = "";
+            for (int i = 0; i < selectTagsDataList.size(); i++) {
+                tags = tags + "#" + selectTagsDataList.get(i).getName()+"   ";
+            }
+            txtTags.setText(tags);
+
         }
     }
 
@@ -185,7 +203,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 if (Utils.isUserLogin(this)) {
                     checkVideoPostData();
                 } else {
-                    Utils.showAuthDialog(this,true);
+                    Utils.showAuthDialog(this, true);
                 }
                 break;
             case R.id.layout_video_privicy:
@@ -199,9 +217,14 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             case R.id.imgBack:
                 finish();
                 break;
+            case R.id.imgAddTags:
+                Intent intentMusicActivity = new Intent(PostVideoActivity.this, SelectTagsForVideoActivity.class);
+                startActivityForResult(intentMusicActivity, 505);
+                break;
 
         }
     }
+
 
     private void checkVideoPostData() {
         Utils.showLoger("checkVideoPostData");
@@ -331,8 +354,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
 
-
-
     class ImageUploadTask extends AsyncTask<String, Void, String> {
         String sResponse = null;
         String review = "";
@@ -357,8 +378,11 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 }
                 OkHttpClient client = new OkHttpClient().newBuilder().build();
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
-                builder.addFormDataPart("description", temDescription);
-                builder.addFormDataPart("tags", temTagsString);
+                builder.addFormDataPart("description", txtDescription.getText().toString());
+//                builder.addFormDataPart("tags", String.valueOf(selectTagsDataList));
+                for (int i = 0; i < selectTagsDataList.size(); i++) {
+                    builder.addFormDataPart("tags[]", selectTagsDataList.get(i).getName());
+                }
                 builder.addFormDataPart("privacy", "0");
                 builder.addFormDataPart("allow_comments", "1");
                 builder.addFormDataPart("allow_duet_and_read", "1");

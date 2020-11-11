@@ -97,37 +97,37 @@ import static com.potyvideo.library.utils.PathUtil.isMediaDocument;
 
 public class BaseCameraActivity extends BaseActivity implements View.OnClickListener, FFMpegCallback {
 
-    private SampleCameraGLView sampleGLView;
-    public GPUCameraRecorder GPUCameraRecorder;
     TextView txtTime_0_3x, txtTime_0_5x, txtTime_1x, txtTime_2x, txtTime_3x, txtSound;
     private String VIDEO_SAVING_FOLDER_NAME = "/cybexo_app/";
     private ArrayList<RecordingVideo> videoPartsPathList;
+    private static final String FILEPATH = "filepath";
     protected LensFacing lensFacing = LensFacing.BACK;
     private boolean isVideoTimeSelectionShow = false;
-    private boolean isFlashOn = false;
-    private static final String FILEPATH = "filepath";
     LinearLayout videoSpeedTimeLayout, toolsLayout;
     private boolean isSlowOrFastPLayAdded = true;
     private String VIDEO_SAVING_FILE_NAME = null;
     LinearLayout videoProgressLayout, timeLayout;
     CameraVideoButton btn_animated_video_record;
+    public GPUCameraRecorder GPUCameraRecorder;
+    private SampleCameraGLView sampleGLView;
     private boolean toggleClick = false;
     private boolean isEffetShow = false;
+    private boolean isFlashOn = false;
     RecyclerView filterRecyclerView;
     Button btn_Done, btn_video_back;
     private TextView txt15, txt60;
     private Uri selectedVideoUri;
     FileChannel mergeVideoPath;
+    GlFilter selectedGlFilter;
+    boolean is15_sec_selected;
+    ImageView imgOpenGallery;
     SpinKitView progressBar;
     private String filePath;
     private FFmpeg ffmpeg;
     int VIDEO_SPEED = 0;
-    Button btn_flash;
-    GlFilter selectedGlFilter;
     MediaPlayer mPlayer;
+    Button btn_flash;
     Uri musicURI;
-    boolean is15_sec_selected;
-    ImageView imgOpenGallery;
 
 //    protected int cameraWidth = 1280,
 //            cameraHeight = 720,
@@ -328,7 +328,6 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 GPUCameraRecorder.changeAutoFocus();
             }
         });
-
 
         findViewById(R.id.btn_switch_camera).setOnClickListener(v -> {
             switchCameraFacing();
@@ -677,21 +676,18 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         Utils.showLoger("BaseCameraActivity resultCode " + resultCode);
         if (requestCode == 203 && resultCode == 1) {
 
-            Utils.showLoger("BaseCameraActivity  Constants.TEST " + Constants.TEST);
+            Utils.showLoger("BaseCameraActivity  Constants.TEST " + Constants.SONG_PATH);
             if (data != null && data.getData() != null) {
-                Utils.showLoger("BaseCameraActivity data " + data.getData());
                 Utils.showLoger("BaseCameraActivity ARG_PARAM1 " + data.getParcelableExtra(Constants.ARG_PARAM1));
                 Utils.showLoger("BaseCameraActivity ARG_PARAM2 " + data.getStringExtra(Constants.ARG_PARAM2));
                 musicURI = Uri.parse(data.getStringExtra(Constants.ARG_PARAM1));
-
                 if (musicURI != null && mPlayer != null) {
-
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();
                 }
 
             } else {
-                musicURI = Uri.parse(Constants.TEST);
+                musicURI = Uri.parse(Constants.SONG_PATH);
                 txtSound.setText(""+Constants.SONG_NAME);
                 if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
@@ -737,7 +733,6 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             for (int i = 0; i < selectedVideosPathsList.length; i++) {
                 imagesList.add(selectedVideosPathsList[i]);
             }
-// and mux
 
             progressBar.setVisibility(View.VISIBLE);
             if (GPUCameraRecorder != null) {
@@ -752,12 +747,12 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             muxer.setOnMuxingCompletedListener(new MuxingCompletionListener() {
                 @Override
                 public void onVideoSuccessful(@NotNull File file) {
-                    Log.d(Constants.DEBUG_KEY, "Video muxed - file path: ${file.absolutePath}");
+                    Utils.showLoger(  "Video muxed - file path: ${file.absolutePath}");
                 }
 
                 @Override
                 public void onVideoError(@NotNull Throwable throwable) {
-                    Log.e(Constants.DEBUG_KEY, "There was an error muxing the video");
+              Utils.showLoger( "There was an error muxing the video");
                 }
             });
 
@@ -1192,13 +1187,13 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 @Override
                 public void onStart() {
 
-                    Log.d("TAG", "Started command : ffmpeg " + command);
+                    Utils.showLoger( "Started command : ffmpeg " + command);
 
                 }
 
                 @Override
                 public void onFinish() {
-                    Log.d("TAG", "Finished command : ffmpeg " + command);
+                    Utils.showLoger( "Finished command : ffmpeg " + command);
 
                 }
             });
@@ -1210,7 +1205,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void loadFFMpegBinary() {
         try {
             if (ffmpeg == null) {
-                Log.d("TAG", "ffmpeg : era nulo");
+                Utils.showLoger(  "ffmpeg : era nulo");
                 ffmpeg = FFmpeg.getInstance(this);
             }
             ffmpeg.loadBinary(new LoadBinaryResponseHandler() {
@@ -1220,8 +1215,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onSuccess() {
-                    Log.d("TAG", "ffmpeg : correct Loaded");
+                public void onSuccess() { Utils.showLoger( "ffmpeg : correct Loaded");
                 }
             });
         } catch (FFmpegNotSupportedException e) {
