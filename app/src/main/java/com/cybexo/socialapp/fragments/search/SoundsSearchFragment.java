@@ -37,7 +37,7 @@ public class SoundsSearchFragment extends BaseFragment {
         // Required empty public constructor
     }
 
-    public static SoundsSearchFragment newInstance(String param1) {
+    public static SoundsSearchFragment newInstance() {
         return new SoundsSearchFragment();
     }
 
@@ -56,7 +56,7 @@ public class SoundsSearchFragment extends BaseFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.common_recyclerview_layout, container, false);
-        assert getArguments() != null;
+///        assert getArguments() != null;
         initUI(view);
         return view;
     }
@@ -155,10 +155,6 @@ public class SoundsSearchFragment extends BaseFragment {
             }
         });
         recyclerView.setAdapter(adapter);
-    }
-
-    public interface onDataPassEventListener {
-       void dataPassEvent(String s);
     }
 
 

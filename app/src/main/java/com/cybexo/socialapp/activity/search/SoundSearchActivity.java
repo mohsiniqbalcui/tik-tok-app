@@ -91,6 +91,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         recyclerView = findViewById(R.id.recyclerView);
         recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
         favAndDiscoveryLayout = findViewById(R.id.favAndDiscoveryLayout);
+        mPlayer = new MediaPlayer();
     }
 
     private void searchHistorySaved() {

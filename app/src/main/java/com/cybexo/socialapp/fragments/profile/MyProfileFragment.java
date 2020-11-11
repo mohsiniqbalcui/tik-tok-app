@@ -32,6 +32,7 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.auth.FirebaseAuth;
@@ -50,7 +51,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private String TAG = " MyProfileFragment ";
     MxVideoPlayerWidget videoPlayerWidget;
     private FragmentActivity mActivity;
-    ArrayList<TemModel> videosDataList;
+    ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowers;
     CircleImageView imgUserProfile;
     ImageView findUser, imgMore;
@@ -187,7 +188,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     protected void populateData() {
         videosDataList = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
+            VideoModel temModel = new VideoModel();
             videosDataList.add(temModel);
         }
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);

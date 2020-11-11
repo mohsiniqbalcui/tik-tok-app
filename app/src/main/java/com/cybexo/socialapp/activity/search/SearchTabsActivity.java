@@ -25,11 +25,15 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
     ImageView imgSearch;
     public static EditText edSearchView;
     String passString;
+    String searchKeyword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search_tabs);
+
+        searchKeyword = getIntent().getStringExtra("searchData");
+        Utils.showLoger("searchKeyword "+ searchKeyword);
 
         initUI();
         initView();
@@ -68,6 +72,7 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
     private void initView() {
         imgSearch.setOnClickListener(this);
         passString = edSearchView.getText().toString();
+        edSearchView.setText(searchKeyword);
 
     }
 

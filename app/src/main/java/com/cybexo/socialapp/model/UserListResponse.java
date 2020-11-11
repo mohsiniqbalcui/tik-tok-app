@@ -12,9 +12,9 @@ public class UserListResponse {
 
     private String status;
     private String message;
-    private Integer currentPage;
-    private Integer totalPages;
-    private Integer responseCode;
+    private Integer current_page;
+    private Integer total_pages;
+    private Integer response_code;
     private ArrayList<User> data = null;
     private Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
@@ -34,28 +34,33 @@ public class UserListResponse {
         this.message = message;
     }
 
-    public Integer getCurrentPage() {
-        return currentPage;
+
+    public Integer getCurrent_page() {
+        return current_page;
     }
 
-    public void setCurrentPage(Integer currentPage) {
-        this.currentPage = currentPage;
+    public void setCurrent_page(Integer current_page) {
+        this.current_page = current_page;
     }
 
-    public Integer getTotalPages() {
-        return totalPages;
+    public Integer getTotal_pages() {
+        return total_pages;
     }
 
-    public void setTotalPages(Integer totalPages) {
-        this.totalPages = totalPages;
+    public void setTotal_pages(Integer total_pages) {
+        this.total_pages = total_pages;
     }
 
-    public Integer getResponseCode() {
-        return responseCode;
+    public Integer getResponse_code() {
+        return response_code;
     }
 
-    public void setResponseCode(Integer responseCode) {
-        this.responseCode = responseCode;
+    public void setResponse_code(Integer response_code) {
+        this.response_code = response_code;
+    }
+
+    public void setAdditionalProperties(Map<String, Object> additionalProperties) {
+        this.additionalProperties = additionalProperties;
     }
 
     public ArrayList<User> getData() {
