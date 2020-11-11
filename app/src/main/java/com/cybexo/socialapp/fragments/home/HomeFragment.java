@@ -34,6 +34,7 @@ public class HomeFragment extends BaseFragment {
     HomeVideoListAdapter adapter;
     ViewPager2 view_pager_stories;
 
+    
 
     public HomeFragment() {
         // Required empty public constructor
