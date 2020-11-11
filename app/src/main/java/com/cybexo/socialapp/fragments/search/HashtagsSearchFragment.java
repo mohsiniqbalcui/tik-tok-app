@@ -98,10 +98,7 @@ public class HashtagsSearchFragment extends BaseFragment {
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     dataList = response.getData();
-
                     populateData();
-
-
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -116,18 +113,12 @@ public class HashtagsSearchFragment extends BaseFragment {
                 }
             }
         });
-        String apiUrl = "";
+
         try {
             JSONObject jsonObject = new JSONObject();
-
-            apiUrl = AppURL.SEARCH_TAG_LIST;
             jsonObject.put("keyword", searchKeyWord);
             jsonObject.put("page_no", 0);
-
-
-            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, apiUrl, jsonObject);
-            Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
-
+            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST,  AppURL.SEARCH_TAG_LIST, jsonObject);
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }

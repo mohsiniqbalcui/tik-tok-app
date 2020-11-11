@@ -1,13 +1,11 @@
 package com.cybexo.socialapp.activity.search;
 
-import android.content.ClipData;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -39,11 +37,7 @@ import org.json.JSONObject;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
-
-import okhttp3.internal.Util;
 
 public class SoundSearchActivity extends BaseActivity implements View.OnClickListener, SearchSavingAdapter.AdapterCallback {
     RecyclerView recyclerView, recyclerViewSearch;
@@ -302,7 +296,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, value);
                 intent.putExtra(Constants.ARG_PARAM2, key);
-                Constants.TEST = value;
+                Constants.SONG_PATH = value;
                 Constants.SONG_NAME = key;
                 setResult(1, intent);
                 finish();
@@ -365,7 +359,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             if (data != null) {
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, data.getStringExtra(Constants.ARG_PARAM1));
-                Constants.TEST = data.getStringExtra(Constants.ARG_PARAM1);
+                Constants.SONG_PATH = data.getStringExtra(Constants.ARG_PARAM1);
                 Constants.SONG_NAME = data.getStringExtra(Constants.ARG_PARAM2);
                 setResult(1, intent);
                 finish();

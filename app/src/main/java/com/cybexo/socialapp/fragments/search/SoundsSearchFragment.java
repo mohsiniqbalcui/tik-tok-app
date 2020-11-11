@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -14,17 +13,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.SearchTabsActivity;
-import com.cybexo.socialapp.activity.search.SoundSearchActivity;
-import com.cybexo.socialapp.adapter.search.SoundListAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.MusicApiHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.interfaces.FragmentCommunicatorListener;
 import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.utils.Utils;
 
 import org.json.JSONObject;
@@ -153,7 +148,7 @@ public class SoundsSearchFragment extends BaseFragment {
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, value);
                 intent.putExtra(Constants.ARG_PARAM2, key);
-                Constants.TEST = value;
+                Constants.SONG_PATH = value;
                 Constants.SONG_NAME = key;
                 mActivity.setResult(1, intent);
                 mActivity.finish();
