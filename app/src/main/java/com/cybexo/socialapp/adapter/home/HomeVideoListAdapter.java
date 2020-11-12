@@ -42,6 +42,7 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdapter.MyViewHolder> {
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
+    MyViewHolder myViewHolder;
     public static int dataPosition = 0;
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
@@ -62,6 +63,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         setVideoData(holder, position);
         dataPosition = position;
+        myViewHolder=holder;
         clickListener(holder, position);
     }
 
@@ -245,6 +247,11 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         videoCommentsDialog.show();
 
     }
+    public  void stopmusic(){
+        Utils.showLoger("stopmusic call ");
+        myViewHolder.videoPlayerWidget.releaseAllVideos();
+
+    }
 
     private void shareVideo(VideoModel videoModel) {
         try {
@@ -260,6 +267,9 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         }
     }
 
-
+    @Override
+    public long getItemId(int position) {
+        return super.getItemId(position);
+    }
 }
 
