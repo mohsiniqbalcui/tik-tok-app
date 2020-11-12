@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -73,9 +74,15 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
         mActivity = getActivity();
         dataList = new ArrayList<>();
         recyclerView = view.findViewById(R.id.recyclerView);
-        //swipeRefresh = view.findViewById(R.id.swipeRefresh);
-//        swipeRefresh.setOnRefreshListener(this);
         recyclerView.setHasFixedSize(true);
+        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                loadUserSearchData();
+                Utils.showLoger("Press search option ");
+                return true;
+            }
+            return false;
+        });
 
 
     }
@@ -98,16 +105,12 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
-            Utils.showLoger("Fragment is active " + SearchTabsActivity.edSearchView.getText().toString());
             searchKeyWord = SearchTabsActivity.edSearchView.getText().toString();
-        } else {
-            Utils.showLoger("Fragment is Inactive");
-
+            loadUserSearchData();
         }
     }
 
-    @Override
-    protected void loadData() {
+    private void loadUserSearchData() {
 
         showProgressDialog(true);
         UserListHandler.setUserResponseData(response -> {
@@ -118,7 +121,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                     dataList.addAll(response.getData());
                     totalPages= response.getTotal_pages();
                     if (currentPage==0){
-                        populateData();
+                        populateUserSearchData();
 
                     }else {
                         adapter.notifyDataSetChanged();
@@ -160,20 +163,15 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
             JSONObject jsonObject = new JSONObject();
 
             jsonObject.put("keyword", searchKeyWord);
-            jsonObject.put("page_no", currentPage);
-            Log.e("currentPage", currentPage + "");
+            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, currentPage);
             UserListHandler.userResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_USERS_LIST, jsonObject);
 
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }
-
     }
 
-
-    @Override
-    protected void populateData() {
-
+    private void populateUserSearchData() {
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(mActivity);
         recyclerView.setLayoutManager(linearLayoutManager);
 
@@ -185,9 +183,9 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
         recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
             @Override
             protected void loadMoreItems() {
-            //    isLoading = true;
+                //    isLoading = true;
                 currentPage++;
-                loadData();
+                loadUserSearchData();
             }
 
             @Override
@@ -212,12 +210,26 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     }
 
     @Override
+    protected void loadData() {
+
+
+
+    }
+
+
+    @Override
+    protected void populateData() {
+
+
+    }
+
+    @Override
     public void onRefresh() {
         itemCount = 0;
         currentPage = PAGE_START;
         isLastPage = false;
         adapter.clear();
-        loadData();
+        loadUserSearchData();
     }
 
 

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -18,7 +19,6 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.MusicApiHandler;
-import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -31,7 +31,6 @@ public class SoundsSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<MusicCategory> dataList;
-    String searchKeyWord;
 
     public SoundsSearchFragment() {
         // Required empty public constructor
@@ -56,7 +55,6 @@ public class SoundsSearchFragment extends BaseFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.common_recyclerview_layout, container, false);
-///        assert getArguments() != null;
         initUI(view);
         return view;
     }
@@ -64,97 +62,97 @@ public class SoundsSearchFragment extends BaseFragment {
     private void initUI(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
+
+
     }
-
-  /*  @Override
-    protected void loadData() {
-        dataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            MusicCategory musicCategory = new MusicCategory();
-            dataList.add(musicCategory);
-        }
-        populateData();
-
-    }*/
 
     @Override
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
-            Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
-            searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
-        }else{
-            Utils.showLoger("Fragment is Inactive");
-
+            loadMusicSearchData();
+            initClickListener();
         }
+
     }
 
-    protected void loadData() {
+    private void initClickListener() {
+        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                Utils.showLoger("SearchTabsActivity intiClickListener ");
+                loadMusicSearchData();
+
+                return true;
+            }
+            return false;
+        });
+
+        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+            Utils.showLoger("SearchTabsActivity loadMusicSearchData ");
+            loadMusicSearchData();
+        });
+    }
+
+
+    private void loadMusicSearchData() {
+
         dataList = new ArrayList<>();
         showProgressDialog(true);
         MusicApiHandler.setSoundMainCategoryData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     dataList = response.getData();
-
-                    populateData();
-
-
+                    populateMusicSearchData();
                 }
             } else {
                 if (response.getMessage() != null) {
                     Utils.showToast(mActivity, "Error " + response.getMessage());
 
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(mActivity, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
                 }
             }
         });
-        String apiUrl = "";
+
         try {
             JSONObject jsonObject = new JSONObject();
+            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
+            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
 
-                apiUrl = AppURL.SEARCH_SONGS;
-                jsonObject.put("keyword", searchKeyWord);
-                jsonObject.put("page_no", 0);
-
-
-            MusicApiHandler.soundMainCategoryData(mActivity, Request.Method.POST, apiUrl, jsonObject);
-            Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
+            MusicApiHandler.soundMainCategoryData(mActivity, Request.Method.POST, AppURL.SEARCH_SONGS, jsonObject);
 
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }
+    }
 
+    private void populateMusicSearchData() {
 
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        SoundCategoryAdapter adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
+            Utils.showLoger("key " + key);
+            Utils.showLoger("value " + value);
+
+            Intent intent = new Intent();
+            intent.putExtra(Constants.ARG_PARAM1, value);
+            intent.putExtra(Constants.ARG_PARAM2, key);
+            Constants.SONG_PATH = value;
+            Constants.SONG_NAME = key;
+            mActivity.setResult(1, intent);
+            mActivity.finish();
+        });
+        recyclerView.setAdapter(adapter);
+
+    }
+
+    protected void loadData() {
     }
 
     @Override
     protected void populateData() {
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(false,dataList, mActivity, new CommonTwoValueListener() {
-            @Override
-            public void onCommonTwoValueListener(String key, String value) {
-                Utils.showLoger("key " + key);
-                Utils.showLoger("value " + value);
 
-                Intent intent = new Intent();
-                intent.putExtra(Constants.ARG_PARAM1, value);
-                intent.putExtra(Constants.ARG_PARAM2, key);
-                Constants.SONG_PATH = value;
-                Constants.SONG_NAME = key;
-                mActivity.setResult(1, intent);
-                mActivity.finish();
-            }
-        });
-        recyclerView.setAdapter(adapter);
     }
 
 

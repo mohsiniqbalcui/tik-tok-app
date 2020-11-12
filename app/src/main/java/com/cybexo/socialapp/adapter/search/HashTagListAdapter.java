@@ -38,14 +38,10 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
-<<<<<<< HEAD
         holder.tagsName.setText("#" +dataList.get(position).getName());
-
-=======
-        holder.tagsName.setText(dataList.get(position).getName());
         holder.txtTagsCount.setText(dataList.get(position).getTags_videos_count() + " views");
         holder.mView.setOnClickListener(v -> Utils.showToast(mActivity, dataList.get(position).getName()));
->>>>>>> Develop/V0.1
+
 
 
     }

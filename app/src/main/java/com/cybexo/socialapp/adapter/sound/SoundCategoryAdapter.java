@@ -54,6 +54,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     String path;
     boolean isUserLogin, isFavApiCall;
     File cacheDir;
+    boolean songFound;
 
     public SoundCategoryAdapter(boolean isFavApiCall, ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
         this.dataList = dataList;
@@ -107,21 +108,20 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         });
 
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            boolean songFound = false;
+             songFound = false;
             String path = Environment.getExternalStorageDirectory().toString() + "/EXOSocialFolder";
-            Log.d("Files", "Path: " + path);
+        Utils.showLoger( "Path: " + path);
             File directory = new File(path);
             File[] files = directory.listFiles();
-            Log.d("Files", "Size: " + files.length);
-            for (int i = 0; i < files.length; i++) {
-                Utils.showLoger("FileName:" + files[i].getName());
-                Utils.showLoger("server FileName:" +dataList.get(position).getName()+".mp3");
-                if (files[i].getName().equals(dataList.get(position).getName()+".mp3")){
-                    songFound =true;
+            for (File file : files) {
+                Utils.showLoger("FileName:" + file.getName());
+                Utils.showLoger("server FileName:" + dataList.get(position).getName() + ".mp3");
+                if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
+                    songFound = true;
                     holder.btn_Done.setVisibility(View.VISIBLE);
                     break;
-                }else {
-                    songFound =false;
+                } else {
+                    songFound = false;
                 }
             }
 
@@ -227,9 +227,15 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
             }
+            if (songFound) {
+                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), String.valueOf(Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url())));
+                Utils.showToast(view.getContext(), "Path" + path);
+            }else {
+                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), Uri.parse(path).toString());
+                Utils.showToast(view.getContext(), "Path" + path);
+            }
 
-            commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), Uri.parse(path).toString());
-            Utils.showToast(view.getContext(), "Path" + path);
+
 
         });
 

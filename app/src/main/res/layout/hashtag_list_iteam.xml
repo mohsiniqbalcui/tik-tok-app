@@ -48,10 +48,8 @@
                 android:gravity="center_vertical"
                 android:text="512.6M views"
                 android:textColor="@color/colorBlack"
-<<<<<<< HEAD
                 android:textSize="@dimen/_8sdp" />
-=======
-                android:textSize="@dimen/_10sdp" />
+
 
         </LinearLayout>
 
@@ -62,12 +60,10 @@
             android:fontFamily="@font/montserrat_regular"
             android:gravity="center_vertical"
             android:text="512.6M views"
+            android:layout_marginStart="@dimen/_22sdp"
             android:textColor="@color/colorBlack"
             android:textSize="@dimen/_8sdp" />
->>>>>>> Develop/V0.1
 
-
-        </LinearLayout>
     </LinearLayout>
 
 </RelativeLayout>

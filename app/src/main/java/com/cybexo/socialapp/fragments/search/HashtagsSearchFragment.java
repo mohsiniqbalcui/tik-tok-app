@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -17,9 +18,6 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.TagsListHandler;
-import com.cybexo.socialapp.handler.UserListHandler;
-import com.cybexo.socialapp.model.TagsListResponse;
-import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -28,11 +26,10 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
-public class HashtagsSearchFragment extends BaseFragment {
+public class HashtagsSearchFragment extends BaseFragment implements View.OnClickListener {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<Tags> dataList;
-    String searchKeyWord;
 
 
     public HashtagsSearchFragment() {
@@ -68,6 +65,20 @@ public class HashtagsSearchFragment extends BaseFragment {
     private void intiUi(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
+    }
+
+    private void intiClickListener() {
+        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                loadHashTagDataData();
+                return true;
+            }
+            return false;
+        });
+
+        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+            loadHashTagDataData();
+        });
 
     }
 
@@ -75,59 +86,59 @@ public class HashtagsSearchFragment extends BaseFragment {
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
-            showProgressDialog(true);
-            Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
-            searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
-        }else{
-            Utils.showLoger("Fragment is Inactive");
-
+            loadHashTagDataData();
+            intiClickListener();
         }
     }
 
-    @Override
-    protected void loadData() {
+    private void loadHashTagDataData() {
 
         dataList = new ArrayList<>();
         showProgressDialog(true);
         TagsListHandler.setTagsResponseData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     dataList = response.getData();
-                    populateData();
+                    populateHashTagData();
                 }
             } else {
                 if (response.getMessage() != null) {
                     Utils.showToast(mActivity, "Error " + response.getMessage());
-
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(mActivity, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
                 }
             }
         });
 
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("keyword", searchKeyWord);
-            jsonObject.put("page_no", 0);
-            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST,  AppURL.SEARCH_TAG_LIST, jsonObject);
+            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
+            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
+            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_TAG_LIST, jsonObject);
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }
     }
 
-    @Override
-    protected void populateData() {
+    private void populateHashTagData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
         HashTagListAdapter adapter = new HashTagListAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);
     }
 
+    @Override
+    protected void loadData() {
+    }
 
+    @Override
+    protected void populateData() {
+    }
+
+
+    @Override
+    public void onClick(View v) {
+
+    }
 }
