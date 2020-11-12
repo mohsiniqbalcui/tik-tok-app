@@ -18,8 +18,6 @@ import com.cybexo.socialapp.model.user.User;
 import java.util.ArrayList;
 import java.util.Random;
 
-import butterknife.ButterKnife;
-
 
 public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyViewHolder> {
     private ArrayList<User> dataList;
@@ -145,7 +143,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
     public class ProgressHolder extends MyViewHolder {
         ProgressHolder(View itemView) {
             super(itemView);
-            ButterKnife.bind(this, itemView);
+//            ButterKnife.bind(this, itemView);
         }
 
         @Override

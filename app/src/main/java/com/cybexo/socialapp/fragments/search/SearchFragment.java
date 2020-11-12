@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
 
@@ -69,6 +70,7 @@ public class SearchFragment extends BaseFragment {
         clickListener();
         loadData();
 
+
     }
 
     private void clickListener() {
@@ -93,6 +95,18 @@ public class SearchFragment extends BaseFragment {
         tagsRecyclerView = view.findViewById(R.id.tagsRecyclerView);
         edSearchView = view.findViewById(R.id.edSearchView);
         searchData = edSearchView.getText().toString().trim();
+
+        edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                searchData = edSearchView.getText().toString().trim();
+                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+                intent.putExtra("searchData",searchData);
+                mActivity.startActivity(intent);
+                Utils.showLoger("Press search option ");
+                return true;
+            }
+            return false;
+        });
 
     }
 

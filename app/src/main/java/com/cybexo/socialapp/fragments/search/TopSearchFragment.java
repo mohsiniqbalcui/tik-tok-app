@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -18,7 +19,6 @@ import com.cybexo.socialapp.adapter.search.UserListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.TagsListHandler;
 import com.cybexo.socialapp.handler.TopListHandler;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.common.VideoModel;
@@ -67,9 +67,18 @@ public class TopSearchFragment extends BaseFragment {
 
     private void intiUI(View view) {
         mActivity = getActivity();
+        intitView(view);
+        intiClickListener();
+    }
+
+    private void intitView(View view) {
         recyclerViewVideo = view.findViewById(R.id.recyclerViewVideo);
         recyclerViewSound = view.findViewById(R.id.recyclerViewSound);
         recyclerViewUser = view.findViewById(R.id.recyclerViewUser);
+
+    }
+
+    private void intiClickListener() {
 
     }
 
@@ -78,16 +87,24 @@ public class TopSearchFragment extends BaseFragment {
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
-            Utils.showLoger("Fragment is active " + SearchTabsActivity.edSearchView.getText().toString());
-            searchKeyWord = SearchTabsActivity.edSearchView.getText().toString();
-        } else {
-            Utils.showLoger("Fragment is Inactive");
+            loadTopSearchData();
 
+            SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    loadTopSearchData();
+                    return true;
+                }
+                return false;
+            });
+
+            SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+                loadTopSearchData();
+            });
         }
     }
 
-    @Override
-    protected void loadData() {
+    private void loadTopSearchData() {
+
         musicDataList = new ArrayList<>();
         videoDataList = new ArrayList<>();
         userDataList = new ArrayList<>();
@@ -95,7 +112,6 @@ public class TopSearchFragment extends BaseFragment {
         TopListHandler.setTopResponseData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     if (response.getData().getSongs() != null) {
                         musicDataList = response.getData().getSongs();
@@ -106,7 +122,7 @@ public class TopSearchFragment extends BaseFragment {
                     if (response.getData().getVideos() != null) {
                         videoDataList = response.getData().getVideos();
                     }
-                    populateData();
+                    populateTOpSearchData();
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -118,21 +134,31 @@ public class TopSearchFragment extends BaseFragment {
         });
         try {
             JSONObject jsonObject = new JSONObject();
-
+            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
             TopListHandler.topResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_LIST, jsonObject);
-            Utils.showLoger("soundMainCategoryData MusicApiHandler " + AppURL.SEARCH_LIST);
 
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }
-
     }
 
-    @Override
-    protected void populateData() {
+    private void populateTOpSearchData() {
         populateSoundData();
         populateUserData();
         populateVideoData();
+    }
+
+    @Override
+    protected void loadData() {
+        loadTopSearchData();
+
+    }
+
+
+
+    @Override
+    protected void populateData() {
+
 
     }
 

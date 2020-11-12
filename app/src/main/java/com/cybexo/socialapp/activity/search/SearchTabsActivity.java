@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -21,10 +22,9 @@ import com.cybexo.socialapp.utils.Utils;
 import com.google.android.material.tabs.TabLayout;
 
 public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener {
-
-    ImageView imgSearch;
+// todo replace public static with interface
+    public static  ImageView imgSearch;
     public static EditText edSearchView;
-    String passString;
     String searchKeyword;
 
     @Override
@@ -71,8 +71,8 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
 
     private void initView() {
         imgSearch.setOnClickListener(this);
-        passString = edSearchView.getText().toString();
         edSearchView.setText(searchKeyword);
+
 
     }
 
@@ -84,11 +84,7 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
 
     @Override
     public void onClick(View v) {
-        if (v.getId() == R.id.imgSearch) {
-            Utils.showToast(this, "Search items Click");
 
-
-        }
     }
 
 }

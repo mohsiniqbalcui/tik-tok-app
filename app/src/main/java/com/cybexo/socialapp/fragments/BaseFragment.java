@@ -6,6 +6,7 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -33,7 +34,6 @@ public abstract class BaseFragment extends Fragment implements ProgressBarInterF
     }
 
     abstract protected void populateData();
-
     abstract protected void loadData();
 
     @Nullable
@@ -121,7 +121,7 @@ public abstract class BaseFragment extends Fragment implements ProgressBarInterF
         try {
             if (getView() != null) {
                 if (show) {
-                    getView().findViewById(R.id.progressBar).setVisibility(View.VISIBLE);
+          getView().findViewById(R.id.progressBar).setVisibility(View.VISIBLE);
                 } else {
                     getView().findViewById(R.id.progressBar).setVisibility(View.GONE);
                 }
