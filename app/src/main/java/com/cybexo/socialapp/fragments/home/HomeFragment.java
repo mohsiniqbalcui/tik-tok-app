@@ -7,11 +7,14 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 
 import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
+import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
@@ -33,8 +36,9 @@ public class HomeFragment extends BaseFragment {
 //    DiscreteScrollView discreteScrollView;
     HomeVideoListAdapter adapter;
     ViewPager2 view_pager_stories;
+//    RecyclerView recyclerView;
 
-    
+
 
     public HomeFragment() {
         // Required empty public constructor
@@ -77,6 +81,7 @@ public class HomeFragment extends BaseFragment {
 //        discreteScrollView = view.findViewById(R.id.discreteScrollView);
 //        loadData();
         view_pager_stories= view.findViewById(R.id.view_pager_stories);
+//        recyclerView= view.findViewById(R.id.recyclerView);
     }
 
     @Override
@@ -121,6 +126,11 @@ public class HomeFragment extends BaseFragment {
     protected void populateData() {
 //         adapter = new HomeVideoListAdapter(dataList, mActivity);
 //        discreteScrollView.setAdapter(adapter);
+
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+         adapter = new HomeVideoListAdapter(dataList, mActivity);
+        view_pager_stories.setAdapter(adapter);
     }
 
     @Override
@@ -133,17 +143,17 @@ public class HomeFragment extends BaseFragment {
     public void onResume() {
         Utils.showLoger("onResume.......................");
         super.onResume();
-
-
     }
 
     @Override
-    public void onPause() {
+    public void onPause() {  super.onPause();
         Utils.showLoger("onPause.......................");
-        super.onPause();
+
         if (adapter!=null){
-            adapter.notifyItemChanged(HomeVideoListAdapter.dataPosition);
+//            adapter.notifyItemChanged(HomeVideoListAdapter.dataPosition);
+            adapter.stopmusic();
 
         }
+
     }
 }
