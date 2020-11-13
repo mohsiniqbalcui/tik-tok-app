@@ -210,13 +210,9 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     private void playMusic() {
         try {
-
             mPlayer.setDataSource(getApplicationContext(), musicURI);
-
         } catch (IllegalArgumentException e) {
-
             Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
         } catch (SecurityException e) {
 
             Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
