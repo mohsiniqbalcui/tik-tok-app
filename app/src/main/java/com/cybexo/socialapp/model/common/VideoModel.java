@@ -1,5 +1,7 @@
 package com.cybexo.socialapp.model.common;
 
+import android.widget.ImageView;
+
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.model.user.User;
 
@@ -13,6 +15,7 @@ public class VideoModel {
     private ArrayList<Tags> tagsOnVideo;
     private Integer privacy;
     private Integer allow_comments;
+    private ImageView video_thumbnail;
     private Integer allow_duet_and_read;
     private Integer is_like=0;
     private Integer total_likes;
@@ -115,5 +118,13 @@ public class VideoModel {
 
     public void setTagsOnVideo(ArrayList<Tags> tagsOnVideo) {
         this.tagsOnVideo = tagsOnVideo;
+    }
+
+    public ImageView getVideo_thumbnail() {
+        return video_thumbnail;
+    }
+
+    public void setVideo_thumbnail(ImageView video_thumbnail) {
+        this.video_thumbnail = video_thumbnail;
     }
 }

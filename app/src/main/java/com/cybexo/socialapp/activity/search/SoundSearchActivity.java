@@ -53,6 +53,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private ImageSlider imageSlider;
     ImageView imgBack, imgSearch;
     private boolean isFavApiCall;
+    SoundCategoryAdapter adapter;
     private boolean isDiscover;
     private boolean isSearch;
     TextView txtMySound;
@@ -335,7 +336,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+         adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
@@ -468,6 +469,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     @Override
     protected void onResume() {
         super.onResume();
+
     }
 
     @Override
@@ -476,7 +478,9 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         if (mPlayer != null && mPlayer.isPlaying()) {
             mPlayer.stop();
         }
-
+        Utils.showLoger("onPause..............................................................");
+        if (adapter!=null)
+            adapter.stopMusic();
     }
 
 }

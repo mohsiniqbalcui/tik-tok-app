@@ -12,17 +12,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.tags.Tags;
 
 import java.util.ArrayList;
 import java.util.Random;
 
 // inner adapter
 public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVideosListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<Tags> dataList;
     public FragmentActivity mActivity;
     Random rand = new Random();
 
-    public HashTagsVideosListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity) {
+    public HashTagsVideosListAdapter(ArrayList<Tags> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
     }
