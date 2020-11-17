@@ -14,6 +14,8 @@ import com.cybexo.socialapp.fragments.search.SoundsSearchFragment;
 import com.cybexo.socialapp.fragments.search.TopSearchFragment;
 import com.cybexo.socialapp.fragments.search.UserSearchFragment;
 import com.cybexo.socialapp.fragments.search.VideosSearchFragment;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
+import com.cybexo.socialapp.utils.Utils;
 
 
 public class SearchActivityViewPagerAdapter extends FragmentPagerAdapter {
@@ -29,7 +31,7 @@ public class SearchActivityViewPagerAdapter extends FragmentPagerAdapter {
 
     @Override
     public Fragment getItem(int position) {
-// todo tab text size should be same
+        // todo tab text size should be same
         if (position == 0) {
             return TopSearchFragment.newInstance("");
         } else if ((position == 1)) {
@@ -51,7 +53,7 @@ public class SearchActivityViewPagerAdapter extends FragmentPagerAdapter {
 
     @Override
     public int getCount() {
-        // Show 2 total pages.
+        // Show 5 total pages.
         return 5;
     }
 }

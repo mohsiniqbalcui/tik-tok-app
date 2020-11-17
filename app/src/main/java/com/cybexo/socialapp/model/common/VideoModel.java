@@ -1,23 +1,23 @@
 package com.cybexo.socialapp.model.common;
 
+import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.model.user.User;
 
-import java.io.Serializable;
+import java.util.ArrayList;
 
-public class VideoModel implements Serializable {
+public class VideoModel {
     private Integer id;
     private Integer user_id;
     private String video_url;
-    private String description;
     private String video_thumbnail;
-    private String tags;
+    private String description;
+    private ArrayList<Tags> tagsOnVideo;
     private Integer privacy;
     private Integer allow_comments;
     private Integer allow_duet_and_read;
     private Integer is_like=0;
     private Integer total_likes;
     private Integer total_comments;
-    private Integer total_shares;
     private User user;
 
     public Integer getId() {
@@ -52,13 +52,7 @@ public class VideoModel implements Serializable {
         this.description = description;
     }
 
-    public String getTags() {
-        return tags;
-    }
 
-    public void setTags(String tags) {
-        this.tags = tags;
-    }
 
     public Integer getPrivacy() {
         return privacy;
@@ -116,12 +110,12 @@ public class VideoModel implements Serializable {
         this.user = user;
     }
 
-    public Integer getTotal_shares() {
-        return total_shares;
+    public ArrayList<Tags> getTagsOnVideo() {
+        return tagsOnVideo;
     }
 
-    public void setTotal_shares(Integer total_shares) {
-        this.total_shares = total_shares;
+    public void setTagsOnVideo(ArrayList<Tags> tagsOnVideo) {
+        this.tagsOnVideo = tagsOnVideo;
     }
 
     public String getVideo_thumbnail() {

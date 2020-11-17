@@ -38,20 +38,7 @@ public final class BackgroundTask {
     private BackgroundTask() {
     }
 
-    /**
-     * Execute a runnable after the given delay.
-     *
-     * @param runnable the task to execute
-     * @param delay    the time from now to delay execution, in milliseconds
-     *                 <p>
-     *                 if <code>delay</code> is strictly positive and the current
-     *                 executor does not support scheduling (if
-     *                 Executor has been called with such an
-     *                 executor)
-     * @return Future associated to the running task
-     * @throws IllegalArgumentException if the current executor set by Executor
-     *                                  does not support scheduling
-     */
+
     private static Future<?> directExecute(Runnable runnable, long delay) {
         Future<?> future = null;
         if (delay > 0) {
@@ -73,17 +60,6 @@ public final class BackgroundTask {
         return future;
     }
 
-    /**
-     * Execute a task after (at least) its delay <strong>and</strong> after all
-     * tasks added with the same non-null <code>serial</code> (if any) have
-     * completed execution.
-     *
-     * @param task the task to execute
-     * @throws IllegalArgumentException if <code>task.delay</code> is strictly positive and the
-     *                                  current executor does not support scheduling (if
-     *                                  Executor has been called with such an
-     *                                  executor)
-     */
     public static synchronized void execute(Task task) {
         Future<?> future = null;
         if (task.serial == null || !hasRunning(task.serial)) {
@@ -97,14 +73,6 @@ public final class BackgroundTask {
         }
     }
 
-    /**
-     * Indicates whether a task with the specified <code>serial</code> has been
-     * submitted to the executor.
-     *
-     * @param serial the serial queue
-     * @return <code>true</code> if such a task has been submitted,
-     * <code>false</code> otherwise
-     */
     private static boolean hasRunning(String serial) {
         for (Task task : TASKS) {
             if (task.executionAsked && serial.equals(task.serial)) {
@@ -114,13 +82,6 @@ public final class BackgroundTask {
         return false;
     }
 
-    /**
-     * Retrieve and remove the first task having the specified
-     * <code>serial</code> (if any).
-     *
-     * @param serial the serial queue
-     * @return task if found, <code>null</code> otherwise
-     */
     private static Task take(String serial) {
         int len = TASKS.size();
         for (int i = 0; i < len; i++) {
@@ -131,14 +92,6 @@ public final class BackgroundTask {
         return null;
     }
 
-    /**
-     * Cancel all tasks having the specified <code>id</code>.
-     *
-     * @param id                    the cancellation identifier
-     * @param mayInterruptIfRunning <code>true</code> if the thread executing this task should be
-     *                              interrupted; otherwise, in-progress tasks are allowed to
-     *                              complete
-     */
     public static synchronized void cancelAllTask(String id, boolean mayInterruptIfRunning) {
         for (int i = TASKS.size() - 1; i >= 0; i--) {
             Task task = TASKS.get(i);
@@ -146,11 +99,7 @@ public final class BackgroundTask {
                 if (task.future != null) {
                     task.future.cancel(mayInterruptIfRunning);
                     if (!task.managed.getAndSet(true)) {
-                        /*
-                         * the task has been submitted to the executor, but its
-						 * execution has not started yet, so that its run()
-						 * method will never call postExecute()
-						 */
+
                         task.postExecute();
                     }
                 } else if (task.executionAsked) {
@@ -172,18 +121,6 @@ public final class BackgroundTask {
         private boolean executionAsked;
         private Future<?> future;
 
-        /*
-         * A task can be cancelled after it has been submitted to the executor
-         * but before its run() method is called. In that case, run() will never
-         * be called, hence neither will postExecute(): the tasks with the same
-         * serial identifier (if any) will never be submitted.
-         *
-         * Therefore, cancelAllTask() *must* call postExecute() if run() is not
-         * started.
-         *
-         * This flag guarantees that either cancelAllTask() or run() manages this
-         * task post execution, but not both.
-         */
         private AtomicBoolean managed = new AtomicBoolean();
 
         protected Task(String id, long delay, String serial) {

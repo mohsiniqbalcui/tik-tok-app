@@ -124,62 +124,12 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
 
                 Utils.showLoger("MyMusicActivity key " + key);
                 Utils.showLoger("MyMusicActivity value " + value);
-                if (key.equals("musicStart")) {
-
-                    mPlayer.reset();
-                    Uri myUri1 = Uri.parse(value);
-                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                    try {
-
-                        mPlayer.setDataSource(getApplicationContext(), myUri1);
-
-                    } catch (IllegalArgumentException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (SecurityException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (IllegalStateException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (IOException e) {
-
-                        e.printStackTrace();
-
-                    }
-
-                    try {
-
-                        mPlayer.prepare();
-
-                    } catch (IllegalStateException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-
-                    } catch (IOException e) {
-
-                        Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
-                    }
-                    mPlayer.start();
-                } else if (key.equals("musicStop")) {
-                    if (mPlayer.isPlaying()) {
-                        mPlayer.stop();
-                    }
-                } else if (key.equals("Done")) {
-                    if (mPlayer.isPlaying()) {
-                        mPlayer.stop();
-                    }
-
-                    Utils.showLoger("MyMusicActivity value "+value);
-                    Intent intent = new Intent();
-                    intent.putExtra(Constants.ARG_PARAM1, value);
-                    setResult(202, intent);
-                    finish();//finishing activity
-
-                }
+                Utils.showLoger("MyMusicActivity value " + value);
+                Intent intent = new Intent();
+                intent.putExtra(Constants.ARG_PARAM1, value);
+                intent.putExtra(Constants.ARG_PARAM2, key);
+                setResult(202, intent);
+                finish();
 
             }
         });

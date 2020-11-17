@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -30,12 +31,13 @@ import java.util.regex.Pattern;
 
 
 public class UsernameFragment extends BaseFragment implements View.OnClickListener {
-    String TAG = " UsernameFragment  ";
-    EditText edUsername;
-    FragmentActivity mActivity;
-    ImageView imgDone, imgBack;
-    TextView txtUserNameErrorMessage;
     Pattern pattern = Pattern.compile("[A-Za-z0-9_]+");
+    TextView txtUserNameErrorMessage,screenTitle;
+    String TAG = " UsernameFragment  ";
+    FragmentActivity mActivity;
+    EditText edUsername;
+    ImageView imgBack;
+    Button btnNext;
 
 // username my be username so it will be filterless in starting username
 
@@ -69,22 +71,23 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
     private void initUI(View view) {
         Utils.showLoger(TAG);
         mActivity = getActivity();
-        intiVIew(view);
+        intiView(view);
         initClickListeners();
     }
 
 
-    private void intiVIew(View view) {
-
+    private void intiView(View view) {
         txtUserNameErrorMessage = view.findViewById(R.id.txtUserNameErrorMessage);
         edUsername = view.findViewById(R.id.edUsername);
-        imgDone = view.findViewById(R.id.imgDone);
+        btnNext = view.findViewById(R.id.btnNext);
         imgBack = view.findViewById(R.id.imgBack);
+        screenTitle = view.findViewById(R.id.screenTitle);
+        screenTitle.setText("Enter your user name");
     }
 
     private void initClickListeners() {
         imgBack.setOnClickListener(this);
-        imgDone.setOnClickListener(this);
+        btnNext.setOnClickListener(this);
 
         edUsername.addTextChangedListener(new TextWatcher() {
             @Override
@@ -95,19 +98,23 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 edUsername.setFilters(Utils.isValidUserName()); // special character filter
                 if ((pattern.matcher(edUsername.getText().toString()).matches())
-                        && (edUsername.getText().toString().length() > 3)) {
+                        && (edUsername.getText().toString().length() > 2)) {
 
                     edUsername.getText().setFilters(new InputFilter[]{new InputFilter.LengthFilter(20)});
                     edUsername.setFilters(Utils.isValidUserName());
 
-                    if ((edUsername.getText().toString().trim().length() > 3) && (edUsername.getText().toString().length() > 13)) {
+                    if ((edUsername.getText().toString().trim().length() > 2) && (edUsername.getText().toString().length() > 20)) {
 
                         edUsername.getText().setFilters(new InputFilter[]{new InputFilter.LengthFilter(20)});
-                        imgDone.setImageResource(R.drawable.ic_tick);
+                        btnNext.setBackgroundResource(R.drawable.app_button_round_blue);
+
                     }
-                    imgDone.setImageResource(R.drawable.ic_tick);
+                    btnNext.setBackgroundResource(R.drawable.app_button_round_blue);
+                    txtUserNameErrorMessage.setVisibility(View.GONE);
                 } else {
-                    imgDone.setImageResource(R.drawable.ic_tick_gray);
+                    txtUserNameErrorMessage.setVisibility(View.VISIBLE);
+                    txtUserNameErrorMessage.setText(R.string.username_too_small);
+                    btnNext.setBackgroundResource(R.drawable.app_button_round_disable);
                 }
             }
 
@@ -140,15 +147,15 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
     public void onClick(View v) {
 
         switch (v.getId()) {
-            case R.id.imgDone:
+            case R.id.btnNext:
                 if (!edUsername.getText().toString().isEmpty()) {
 
                     edUsername.setFilters(Utils.isValidUserName());
-                    if (edUsername.getText().toString().trim().length() < 4) {
+                    if (edUsername.getText().toString().trim().length() < 2) {
                         txtUserNameErrorMessage.setText(R.string.username_too_small);
                     }
 
-                    if ((edUsername.getText().toString().trim().length() > 3) && (edUsername.getText().toString().trim().length() <= 20)) {
+                    if ((edUsername.getText().toString().trim().length() > 2) && (edUsername.getText().toString().trim().length() <= 20)) {
                         Utils.hideKeyboardFrom(mActivity);
                         checkUsernameAvalibale();
                     }
@@ -164,14 +171,14 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
 
     private void checkUsernameAvalibale() {
         showProgressDialog(true);
-        imgDone.setEnabled(false);
+        btnNext.setEnabled(false);
         edUsername.setEnabled(false);
         imgBack.setEnabled(false);
         imgBack.setEnabled(false);
         try {
             UsersHandler.setUserProfile(response -> {
                 showProgressDialog(false);
-                imgDone.setEnabled(true);
+                btnNext.setEnabled(true);
                 edUsername.setEnabled(true);
                 imgBack.setEnabled(true);
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -183,9 +190,9 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
                     if (response.getMessage() != null) {
                         txtUserNameErrorMessage.setText(R.string.Username_already_registered);
                         txtUserNameErrorMessage.setTextColor(Utils.getColor(mActivity, R.color.red));
-                        Utils.showToast(mActivity, R.string.Error + response.getMessage());
+                        Utils.showToast(mActivity, response.getMessage());
                     } else {
-                        Utils.showToast(mActivity, R.string.Error + Constants.Connection_Error);
+                        Utils.showToast(mActivity, Constants.Connection_Error);
                     }
                 }
             });

@@ -16,6 +16,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.search.UserListAdapter;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
@@ -28,7 +29,7 @@ public class DirectMessageFragment extends BaseFragment implements View.OnClickL
     TextView txtPageTitle;
     EditText edSearchView;
     RecyclerView recyclerView;
-    ArrayList<TemModel> dataList;
+    ArrayList<User> dataList;
 
 
     public DirectMessageFragment() {
@@ -84,7 +85,7 @@ public class DirectMessageFragment extends BaseFragment implements View.OnClickL
     protected void loadData() {
         dataList = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
+            User temModel = new User();
             dataList.add(temModel);
         }
         populateData();

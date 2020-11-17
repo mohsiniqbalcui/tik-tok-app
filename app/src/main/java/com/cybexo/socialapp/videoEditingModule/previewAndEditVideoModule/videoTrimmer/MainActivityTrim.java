@@ -53,7 +53,7 @@ public class MainActivityTrim extends AppCompatActivity implements View.OnClickL
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_trim);
 
-        btnTrimVideo = (Button) findViewById(R.id.btnTrimVideo);
+        btnTrimVideo =  findViewById(R.id.btnTrimVideo);
 
         btnTrimVideo.setOnClickListener(this);
     }

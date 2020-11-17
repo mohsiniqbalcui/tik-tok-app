@@ -8,7 +8,6 @@ import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.FragmentManager;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.fragments.auth.UsernameFragment;
@@ -86,12 +85,12 @@ public class SignUpActivity extends AppCompatActivity implements View.OnClickLis
     @Override
     public void onBackPressed() {
         super.onBackPressed();
-        FragmentManager fragmentManager = SignUpActivity.this.getSupportFragmentManager();
-        fragmentManager.getBackStackEntryCount();
-        Utils.showLoger("Count "+ fragmentManager.getBackStackEntryCount());
-        if (fragmentManager.getBackStackEntryCount()==0) {
-            finish();
-        }
+//        FragmentManager fragmentManager = SignUpActivity.this.getSupportFragmentManager();
+//        fragmentManager.getBackStackEntryCount();
+//        Utils.showLoger("Count "+ fragmentManager.getBackStackEntryCount());
+//        if (fragmentManager.getBackStackEntryCount()==0) {
+//            finish();
+//        }
 //        finish();
     }
 

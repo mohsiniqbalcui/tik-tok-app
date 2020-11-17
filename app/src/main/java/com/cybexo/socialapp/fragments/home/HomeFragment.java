@@ -7,31 +7,37 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 
 import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
+import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.VideoApiHandler;
-import com.cybexo.socialapp.interfaces.VideoListResponseListener;
 import com.cybexo.socialapp.model.common.VideoModel;
-import com.cybexo.socialapp.model.response.VideoListResponse;
 import com.cybexo.socialapp.utils.Utils;
 import com.yarolegovich.discretescrollview.DiscreteScrollView;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 
 
-public class HomeFragment extends BaseFragment implements View.OnClickListener {
+public class HomeFragment extends BaseFragment {
     private String TAG = " HomeFragment ";
     private FragmentActivity mActivity;
     ArrayList<VideoModel> dataList;
-    DiscreteScrollView discreteScrollView;
-    View followerLineView, followingLineView;
+//    DiscreteScrollView discreteScrollView;
+    HomeVideoListAdapter adapter;
+    ViewPager2 view_pager_stories;
+//    RecyclerView recyclerView;
+
 
 
     public HomeFragment() {
@@ -42,6 +48,7 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
     public static HomeFragment newInstance() {
         HomeFragment fragment = new HomeFragment();
         Bundle args = new Bundle();
+
         fragment.setArguments(args);
         return fragment;
     }
@@ -49,6 +56,7 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
     }
 
 
@@ -66,105 +74,86 @@ public class HomeFragment extends BaseFragment implements View.OnClickListener {
         Utils.showLoger(TAG);
         mActivity = getActivity();
         initView(view);
-        intiClickListener();
 
-        loadData();
     }
-
 
     private void initView(View view) {
-        followerLineView = view.findViewById(R.id.followerLineView);
-        followingLineView = view.findViewById(R.id.followingLineView);
-        discreteScrollView = view.findViewById(R.id.discreteScrollView);
-        discreteScrollView.getCurrentItem(); //returns adapter position of the currently selected item or -1 if adapter is empty.
-        discreteScrollView.scrollToPosition(0); //position becomes selected
-        discreteScrollView.smoothScrollToPosition(0); //position becomes selected with animated scroll
-
-    }
-
-    private void intiClickListener() {
-        discreteScrollView.setOnClickListener(this);
-        followerLineView.setOnClickListener(this);
-
-    }
-
-    @Override
-    public void onClick(View view) {
-        switch (view.getId()){
-            case R.id.followerLineView:
-                break;
-            case R.id.followingLineView:
-                break;
-        }
+//        discreteScrollView = view.findViewById(R.id.discreteScrollView);
+//        loadData();
+        view_pager_stories= view.findViewById(R.id.view_pager_stories);
+//        recyclerView= view.findViewById(R.id.recyclerView);
     }
 
     @Override
     protected void loadData() {
         Utils.showLoger(TAG + " loadData");
 
-        VideoApiHandler.setVideoListData(new VideoListResponseListener() {
-            @Override
-            public void onVideoListResponseListener(VideoListResponse response) {
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (response.getData() != null) {
-                        dataList = response.getData();
-                        if (dataList != null) {
-                            populateData();
-                        }
+        VideoApiHandler.setVideoListData(response -> {
+
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    if (dataList != null) {
+                        populateData();
                     }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(mActivity, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
                 }
             }
         });
-        if (Utils.isUserLogin(mActivity)) {
-            VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, new JSONObject());
-        } else {
-            VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, new JSONObject());
+        try {
+            JSONObject jsonObject = new JSONObject();
+            if (!Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERTOKEN).isEmpty()
+                    && !Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID).isEmpty()) {
+                // if user login
+                jsonObject.put("follower_type", 0);
+                VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_AUTH, jsonObject);
+            } else {
+                // visiting user
+                VideoApiHandler.videoListData(mActivity, Request.Method.POST, AppURL.VIDEO_LIST_WITH_OUT_AUTH, jsonObject);
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
     }
 
 
     @Override
     protected void populateData() {
-        HomeVideoListAdapter adapter = new HomeVideoListAdapter(dataList, mActivity, true);
-        discreteScrollView.setAdapter(adapter);
+//         adapter = new HomeVideoListAdapter(dataList, mActivity);
+//        discreteScrollView.setAdapter(adapter);
+
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+         adapter = new HomeVideoListAdapter(dataList, mActivity);
+        view_pager_stories.setAdapter(adapter);
     }
 
     @Override
     protected void fragmentBackPressed() {
+
     }
+
 
     @Override
     public void onResume() {
+        Utils.showLoger("onResume.......................");
         super.onResume();
-        Utils.showLoger(TAG + " onResume ");
     }
 
     @Override
-    public void onPause() {
-        super.onPause();
-        Utils.showLoger(TAG + " onPause");
-        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
+    public void onPause() {  super.onPause();
+        Utils.showLoger("onPause.......................");
+
+        if (adapter!=null){
+//            adapter.notifyItemChanged(HomeVideoListAdapter.dataPosition);
+            adapter.stopmusic();
+
+        }
+
     }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        Utils.showLoger(TAG + " onDestroyView");
-        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        Utils.showLoger(TAG + " onStop");
-        HomeVideoListAdapter.videoPlayerWidget.releaseAllVideos();
-    }
-
-
 }

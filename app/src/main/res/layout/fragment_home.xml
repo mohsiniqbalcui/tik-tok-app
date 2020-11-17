@@ -3,18 +3,33 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".fragments.home.HomeFragment">
 
 
 
-    <com.yarolegovich.discretescrollview.DiscreteScrollView
-        android:id="@+id/discreteScrollView"
-        app:dsv_orientation="vertical"
+<!--    <com.yarolegovich.discretescrollview.DiscreteScrollView-->
+<!--        android:id="@+id/discreteScrollView"-->
+<!--        app:dsv_orientation="vertical"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:padding="0dp"-->
+<!--        android:layout_height="match_parent" />-->
+
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/view_pager_stories"
         android:layout_width="match_parent"
-        android:paddingBottom="0dp"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+<!--    <androidx.recyclerview.widget.RecyclerView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:id="@+id/recyclerView"/>-->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -28,17 +43,14 @@
 
             <TextView
                 android:id="@+id/txtFollowing"
-                style="@style/smallTextStyle_regular"
-                android:layout_height="match_parent"
+                style="@style/smallTextStyle_regular_text_white"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:text="Following" />
 
             <View
-                android:id="@+id/followingLineView"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_1sdp"
-                android:visibility="gone"
-                android:background="@drawable/app_bg_gradient" />
+                android:background="@color/app_bg_white" />
         </LinearLayout>
 
 
@@ -50,16 +62,17 @@
 
             <TextView
                 android:id="@+id/txtForYou"
-                style="@style/smallTextStyle_regular"
+                style="@style/smallTextStyle_regular_text_white"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:text="For You" />
 
             <View
-                android:id="@+id/followerLineView"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_2sdp"
-                android:background="@drawable/app_bg_gradient"
-                android:visibility="visible" />
+                android:background="@color/app_bg_white"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
+
+
 </RelativeLayout>

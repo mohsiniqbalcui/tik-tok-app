@@ -2,7 +2,6 @@ package com.cybexo.socialapp.volley;
 
 import android.content.ContentValues;
 import android.content.Context;
-import android.util.Log;
 
 import com.android.volley.AuthFailureError;
 import com.android.volley.DefaultRetryPolicy;
@@ -53,7 +52,6 @@ public class GetDataFromServerVolley {
             returnResponse();
             return;
         }
-
 
         RequestQueue queue = Volley.newRequestQueue(context);
 
@@ -108,6 +106,10 @@ public class GetDataFromServerVolley {
             responseListener = null;
         }
     }
+
+
+
+
 //...........................................................................................................................//
 
     // for ContentValues
@@ -115,6 +117,7 @@ public class GetDataFromServerVolley {
         this.context = context;
         getData(context, url, contentValues, method, ServerResponseListener);
     }
+
     private void getData(final Context context, String url, final ContentValues contentValues, int method, ServerResponseListener ServerResponseListener) {
 
         Utils.showLoger(url);

@@ -34,6 +34,8 @@ public class BaseActivity extends AppCompatActivity {
             }else {
                 findViewById(R.id.progressBar).setVisibility(View.GONE);
             }
+        } else {
+            Utils.showLoger("progressBar null");
         }
     }
 

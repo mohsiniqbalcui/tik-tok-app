@@ -1,13 +1,11 @@
 package com.cybexo.socialapp.videoEditingModule;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.media.AudioManager;
@@ -42,6 +40,7 @@ import com.cybexo.socialapp.activity.search.SoundSearchActivity;
 import com.cybexo.socialapp.adapter.VideoFilterAdapter;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.CommonTwoButtonDialog;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.RecordingVideo;
 import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.filter.FilterType;
@@ -68,6 +67,8 @@ import com.googlecode.mp4parser.authoring.Track;
 import com.googlecode.mp4parser.authoring.builder.DefaultMp4Builder;
 import com.googlecode.mp4parser.authoring.container.mp4.MovieCreator;
 import com.googlecode.mp4parser.authoring.tracks.AppendTrack;
+import com.homesoft.encoder.Muxer;
+import com.homesoft.encoder.MuxingCompletionListener;
 import com.iammert.library.cameravideobuttonlib.CameraVideoButton;
 
 import org.jetbrains.annotations.NotNull;
@@ -96,41 +97,72 @@ import static com.potyvideo.library.utils.PathUtil.isMediaDocument;
 
 public class BaseCameraActivity extends BaseActivity implements View.OnClickListener, FFMpegCallback {
 
-    TextView txtTime_0_3x, txtTime_0_5x, txtTime_1x, txtTime_2x, txtTime_3x, txtSound,txt15, txt60;
-    private boolean isVideoTimeSelectionShow, isFlashOn,toggleClick,isEffetShow,is15_sec_selected;
-    protected int cameraWidth = 720, cameraHeight = 1450, videoWidth = 720, videoHeight = 1450, videoCount = 0;
-    public long startTime, endTime, currentVideoTime, remainingTime = Constants.VIDEO_TIME_ONE;
+    TextView txtTime_0_3x, txtTime_0_5x, txtTime_1x, txtTime_2x, txtTime_3x, txtSound;
     private String VIDEO_SAVING_FOLDER_NAME = "/cybexo_app/";
-    private static final String FILEPATH = "filepath";
-    private String filePath,VIDEO_SAVING_FILE_NAME = null;
-    private SampleCameraGLView sampleGLView;
-    public GPUCameraRecorder GPUCameraRecorder;
     private ArrayList<RecordingVideo> videoPartsPathList;
+    private static final String FILEPATH = "filepath";
     protected LensFacing lensFacing = LensFacing.BACK;
+    private boolean isVideoTimeSelectionShow = false;
     LinearLayout videoSpeedTimeLayout, toolsLayout;
     private boolean isSlowOrFastPLayAdded = true;
+    private String VIDEO_SAVING_FILE_NAME = null;
     LinearLayout videoProgressLayout, timeLayout;
     CameraVideoButton btn_animated_video_record;
+    public GPUCameraRecorder GPUCameraRecorder;
+    private SampleCameraGLView sampleGLView;
+    private boolean toggleClick = false;
+    private boolean isEffetShow = false;
+    private boolean isFlashOn = false;
     RecyclerView filterRecyclerView;
     Button btn_Done, btn_video_back;
+    private TextView txt15, txt60;
     private Uri selectedVideoUri;
     FileChannel mergeVideoPath;
-    SpinKitView progressBar;
-    private FFmpeg ffmpeg;
-    ImageView imgOpenGallery;
     GlFilter selectedGlFilter;
-    MediaPlayer mPlayer;
-    Uri musicURI;
+    boolean is15_sec_selected;
+    ImageView imgOpenGallery;
+    SpinKitView progressBar;
+    private String filePath;
+    private FFmpeg ffmpeg;
     int VIDEO_SPEED = 0;
+    MediaPlayer mPlayer;
     Button btn_flash;
+    Uri musicURI;
+
+//    protected int cameraWidth = 1280,
+//            cameraHeight = 720,
+//            videoWidth = 720,
+//            videoHeight = 1280,
+//            videoCount = 0;
+
+
+    protected int cameraWidth = 720,
+            cameraHeight = 1450,
+            videoWidth = 720,
+            videoHeight = 1450,
+            videoCount = 0;
+    public long startTime,
+            endTime,
+            currentVideoTime,
+            remainingTime = Constants.VIDEO_TIME_ONE;
+
 
     protected void onCreateActivity() {
         intiView();
+        setVideoAndCameraDiamentions();
         intiClickListener();
         populateVideoFilterList();
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
     }
 
+    private void setVideoAndCameraDiamentions() {
+//        DisplayMetrics displayMetrics = new DisplayMetrics();
+//        getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+//        cameraWidth = displayMetrics.widthPixels;
+//        cameraHeight = displayMetrics.heightPixels;
+//        cameraHeight = displayMetrics.heightPixels;
+//        cameraHeight = displayMetrics.heightPixels;
+    }
 
     private void populateVideoFilterList() {
         final List<FilterType> filterTypes = FilterType.createFilterList();
@@ -171,25 +203,23 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         videoSpeedTimeLayout = findViewById(R.id.videoSpeedTimeLayout);
         btn_animated_video_record = findViewById(R.id.btn_animated_video_record);
         updateVideoTimeUi(txtTime_1x, txtTime_0_5x, txtTime_0_3x, txtTime_2x, txtTime_3x);
+        btn_Done.setVisibility(View.INVISIBLE);
         loadFFMpegBinary();
 
     }
 
     private void playMusic() {
         try {
-
             mPlayer.setDataSource(getApplicationContext(), musicURI);
-
         } catch (IllegalArgumentException e) {
+            Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
+        } catch (SecurityException e) {
 
             Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
 
-        } catch (SecurityException e) {
-
-            Toast.makeText(getApplicationContext(), "You might not set the URI correctly!" + e.getMessage(), Toast.LENGTH_LONG).show();
-
         } catch (IllegalStateException e) {
-            Toast.makeText(getApplicationContext(), "You might not set the URI correctly!" + e.getMessage(), Toast.LENGTH_LONG).show();
+
+            Toast.makeText(getApplicationContext(), "You might not set the URI correctly!", Toast.LENGTH_LONG).show();
 
         } catch (IOException e) {
 
@@ -391,27 +421,30 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     }
 
     private void showDiscardClipDialog() {
-        CommonTwoButtonDialog commonTwoButtonDialog = new CommonTwoButtonDialog(this, "", "Discard the last clip?", "delete", "cancel", (action, value) -> {
-            if (action.equals("Done")) {
-                if (videoCount > 0) {
-                    --videoCount;
-                    btn_animated_video_record.setVisibility(View.VISIBLE);
-                    remainingTime = remainingTime + videoPartsPathList.get(videoCount).getVideoTime();
-                    btn_animated_video_record.setVideoDuration(remainingTime);
-                    videoPartsPathList.remove(videoCount);
-                    videoProgressLayout.removeViewAt(videoCount);
-                    if (musicURI != null) {
-                        if (is15_sec_selected) {
-                            mPlayer.seekTo((int) (Constants.VIDEO_TIME_ONE - remainingTime));
-                        } else {
-                            mPlayer.seekTo((int) (Constants.VIDEO_TIME_TWO - remainingTime));
+        CommonTwoButtonDialog commonTwoButtonDialog = new CommonTwoButtonDialog(this, "", "Discard the last clip?", "delete", "cancel", new CommonTwoValueListener() {
+            @Override
+            public void onCommonTwoValueListener(String action, String value) {
+                if (action.equals("Done")) {
+                    if (videoCount > 0) {
+                        --videoCount;
+                        btn_animated_video_record.setVisibility(View.VISIBLE);
+                        remainingTime = remainingTime + videoPartsPathList.get(videoCount).getVideoTime();
+                        btn_animated_video_record.setVideoDuration(remainingTime);
+                        videoPartsPathList.remove(videoCount);
+                        videoProgressLayout.removeViewAt(videoCount);
+                        if (musicURI != null) {
+                            if (is15_sec_selected) {
+                                mPlayer.seekTo((int) (Constants.VIDEO_TIME_ONE - remainingTime));
+                            } else {
+                                mPlayer.seekTo((int) (Constants.VIDEO_TIME_TWO - remainingTime));
+                            }
                         }
-                    }
 
-                    if (videoCount == 0) {
-                        btn_video_back.setVisibility(View.GONE);
-                        btn_Done.setVisibility(View.GONE);
-                        timeLayout.setVisibility(View.VISIBLE);
+                        if (videoCount == 0) {
+                            btn_video_back.setVisibility(View.GONE);
+                            btn_Done.setVisibility(View.GONE);
+                            timeLayout.setVisibility(View.VISIBLE);
+                        }
                     }
                 }
             }
@@ -422,9 +455,12 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     }
 
     private void showDiscardAllClipsDialog() {
-        CommonTwoButtonDialog commonTwoButtonDialog = new CommonTwoButtonDialog(this, "", "Discard current sound and recording progress?", "exit", "cancel", (action, value) -> {
-            if (action.equals("Done")) {
-                deleteTemporaryVideosFiles(new File(Environment.getExternalStorageDirectory(), "Social_app"));
+        CommonTwoButtonDialog commonTwoButtonDialog = new CommonTwoButtonDialog(this, "", "Discard current sound and recording progress?", "exit", "cancel", new CommonTwoValueListener() {
+            @Override
+            public void onCommonTwoValueListener(String action, String value) {
+                if (action.equals("Done")) {
+                    deleteTemporaryVideosFiles(new File(Environment.getExternalStorageDirectory(), "Social_app"));
+                }
             }
         });
 
@@ -434,7 +470,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     private void addViewInLayoutForVideo() {
         LinearLayout myLayout = new LinearLayout(this);
-        myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_bg_gradient));
+        myLayout.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.app_button_round_app_color));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.MATCH_PARENT, 1.0f
@@ -447,23 +483,16 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     @Override
     protected void onResume() {
         super.onResume();
-        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
-                checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ||
-                checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, 88888);
-        } else {
-            setUpCamera();
-            if (btn_video_back != null) {
-                btn_video_back.setVisibility(View.VISIBLE);
-                btn_Done.setVisibility(View.VISIBLE);
-                btn_animated_video_record.setVisibility(View.VISIBLE);
-                progressBar.setVisibility(View.GONE);
-                if (GPUCameraRecorder != null) {
+        setUpCamera();
+        if (btn_video_back != null) {
 
-                    if (selectedGlFilter != null) {
-                        GPUCameraRecorder.setFilter(selectedGlFilter);
-                    }
+//            btn_Done.setVisibility(View.VISIBLE);
+            btn_animated_video_record.setVisibility(View.VISIBLE);
+            progressBar.setVisibility(View.GONE);
+            if (GPUCameraRecorder != null) {
+
+                if (selectedGlFilter != null) {
+                    GPUCameraRecorder.setFilter(selectedGlFilter);
                 }
             }
         }
@@ -617,15 +646,36 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 .setCompressionMaxHeight(720F)
                 .setCompressionQuality(85)
                 .open();
+// images
+//        UwMediaPicker.Companion
+//                .with(this)                        // Activity or Fragment
+//                .setGalleryMode(UwMediaPicker.GalleryMode.ImageGallery) // GalleryMode: ImageGallery/VideoGallery/ImageAndVideoGallery, default is ImageGallery
+//                .setGridColumnCount(4)
+//                .setRequestCode(403)// Grid column count, default is 3
+//                .setMaxSelectableMediaCount(10)                         // Maximum selectable media count, default is null which means infinite
+//                .setLightStatusBar(true)                                // Is llight status bar enable, default is true
+//                .enableImageCompression(true)                // Is image compression enable, default is false
+//                .setCompressionMaxWidth(1280F)                // Compressed image's max width px, default is 1280
+//                .setCompressionMaxHeight(720F)                // Compressed image's max height px, default is 720
+//                .setCompressFormat(Bitmap.CompressFormat.JPEG)        // Compressed image's format, default is JPEG
+//                .setCompressionQuality(85)                // Image compression quality, default is 85
+//                .setCompressedFileDestinationPath(getAndroidMoviesFolder().getAbsolutePath() + "/" + new SimpleDateFormat("yyyyMM_dd-HHmmss").format(new Date()) + "images_to_video.mp4")    // Compressed image file's destination path, default is "${application.getExternalFilesDir(null).path}/Pictures"
+//                .open();
+
 
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        Utils.showLoger("BaseCameraActivity requestCode " + requestCode);
+        Utils.showLoger("BaseCameraActivity resultCode " + resultCode);
         if (requestCode == 203 && resultCode == 1) {
-            Utils.showLoger("BaseCameraActivity  Constants.TEST " + Constants.TEST);
+
+            Utils.showLoger("BaseCameraActivity  Constants.TEST " + Constants.SONG_PATH);
             if (data != null && data.getData() != null) {
+                Utils.showLoger("BaseCameraActivity ARG_PARAM1 " + data.getParcelableExtra(Constants.ARG_PARAM1));
+                Utils.showLoger("BaseCameraActivity ARG_PARAM2 " + data.getStringExtra(Constants.ARG_PARAM2));
                 musicURI = Uri.parse(data.getStringExtra(Constants.ARG_PARAM1));
                 if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
@@ -633,17 +683,24 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 }
 
             } else {
-                musicURI = Uri.parse(Constants.TEST);
+                musicURI = Uri.parse(Constants.SONG_PATH);
+                txtSound.setText(""+Constants.SONG_NAME);
                 if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();
                 }
+                Utils.showLoger("BaseCameraActivity data null ");
             }
         }
         if (data != null && resultCode == Activity.RESULT_OK && requestCode == 303) {
+            Utils.showLoger("BaseCameraActivity  requestCode  " + requestCode);
             String[] selectedVideosPathsList = data.getStringArrayExtra(UwMediaPicker.UwMediaPickerVideosArrayKey);
             if (selectedVideosPathsList != null && selectedVideosPathsList.length > 0) {
+                Utils.showLoger("selectedVideosPathsList " + selectedVideosPathsList[0]);
                 filePath = selectedVideosPathsList[0];
+                Utils.showLoger("videoFilePath " + filePath);
+//                openVideoPreviewsActivity(filePath, isSlowOrFastPLayAdded);
+
                 Intent intent = new Intent(getApplicationContext(), VideoTrimmerActivity.class);
                 intent.putExtra(Constants.ARG_PARAM1, filePath);
                 startActivity(intent);
@@ -652,12 +709,57 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             }
 
             progressBar.setVisibility(View.VISIBLE);
-            GPUCameraRecorder.stop();
-            GPUCameraRecorder.notifyOnDone();
+            if (GPUCameraRecorder != null) {
+                GPUCameraRecorder.stop();
+                GPUCameraRecorder.notifyOnDone();
+            }
+
             btn_Done.setVisibility(View.GONE);
             btn_video_back.setVisibility(View.GONE);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
+
+        }
+        if (data != null && resultCode == Activity.RESULT_OK && requestCode == 403) {
+
+            String[] selectedVideosPathsList = data.getStringArrayExtra(UwMediaPicker.UwMediaPickerImagesArrayKey);
+            Muxer muxer = new Muxer(getApplicationContext(), new File(getAndroidMoviesFolder().getAbsolutePath() + "/" + new SimpleDateFormat("yyyyMM_dd-HHmmss").format(new Date()) + "images_to_video.mp4"));
+            ArrayList<String> imagesList = new ArrayList<>();
+
+            for (int i = 0; i < selectedVideosPathsList.length; i++) {
+                imagesList.add(selectedVideosPathsList[i]);
+            }
+
+            progressBar.setVisibility(View.VISIBLE);
+            if (GPUCameraRecorder != null) {
+                GPUCameraRecorder.stop();
+                GPUCameraRecorder.notifyOnDone();
+            }
+
+            btn_Done.setVisibility(View.GONE);
+            btn_video_back.setVisibility(View.GONE);
+            videoSpeedTimeLayout.setVisibility(View.GONE);
+            btn_animated_video_record.setVisibility(View.GONE);
+            muxer.setOnMuxingCompletedListener(new MuxingCompletionListener() {
+                @Override
+                public void onVideoSuccessful(@NotNull File file) {
+                    Utils.showLoger(  "Video muxed - file path: ${file.absolutePath}");
+                }
+
+                @Override
+                public void onVideoError(@NotNull Throwable throwable) {
+              Utils.showLoger( "There was an error muxing the video");
+                }
+            });
+
+            Thread thread = new Thread() {
+                @Override
+                public void run() {
+                    muxer.mux(imagesList, R.raw.file_example);
+                }
+            };
+
+            thread.start();
 
         }
 
@@ -740,7 +842,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 }
             }
         } catch (GLException e) {
-            Log.e("CreateBitmap", "createBitmapFromGLSurface: " + e.getMessage(), e);
+            Utils.showLoger("createBitmapFromGLSurface: " + e.getMessage());
             return null;
         }
 
@@ -756,7 +858,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
-            Utils.showLoger("" + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -923,7 +1025,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void executeFastMotionVideoCommand(int speed) {
         Utils.showLoger("executeFastMotionVideoCommand " + speed);
         File moviesDir = Environment.getExternalStoragePublicDirectory(
-                "slow"
+                "cybexo_app"
         );
 
         String yourRealPath = getPath(getApplicationContext(), selectedVideoUri);
@@ -948,7 +1050,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void executeSlowMotionVideoCommand(int speed) {
         Utils.showLoger("executeSlowMotionVideoCommand " + speed);
         File moviesDir = Environment.getExternalStoragePublicDirectory(
-                "slow"
+                "cybexo_app"
         );
 
         String yourRealPath = getPath(getApplicationContext(), selectedVideoUri);
@@ -1081,13 +1183,13 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 @Override
                 public void onStart() {
 
-                    Log.d("TAG", "Started command : ffmpeg " + command);
+                    Utils.showLoger( "Started command : ffmpeg " + command);
 
                 }
 
                 @Override
                 public void onFinish() {
-                    Log.d("TAG", "Finished command : ffmpeg " + command);
+                    Utils.showLoger( "Finished command : ffmpeg " + command);
 
                 }
             });
@@ -1099,7 +1201,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void loadFFMpegBinary() {
         try {
             if (ffmpeg == null) {
-                Log.d("TAG", "ffmpeg : era nulo");
+                Utils.showLoger(  "ffmpeg : era nulo");
                 ffmpeg = FFmpeg.getInstance(this);
             }
             ffmpeg.loadBinary(new LoadBinaryResponseHandler() {
@@ -1109,14 +1211,13 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onSuccess() {
-                    Log.d("TAG", "ffmpeg : correct Loaded");
+                public void onSuccess() { Utils.showLoger( "ffmpeg : correct Loaded");
                 }
             });
         } catch (FFmpegNotSupportedException e) {
             showUnsupportedExceptionDialog();
         } catch (Exception e) {
-            Utils.showLoger("loadFFMpegBinary " + "EXception no controlada : " + e.getMessage());
+            Utils.showLoger("loadFFMpegBinary " + "EXception no controlada : " + e);
         }
     }
 

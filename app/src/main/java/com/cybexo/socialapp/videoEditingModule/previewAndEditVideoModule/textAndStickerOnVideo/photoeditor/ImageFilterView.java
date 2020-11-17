@@ -112,6 +112,7 @@ class ImageFilterView extends GLSurfaceView implements GLSurfaceView.Renderer {
         renderResult();
         if (isSaveImage) {
             final Bitmap mFilterBitmap = BitmapUtil.createBitmapFromGLSurface(this, gl);
+
             Log.e(TAG, "onDrawFrame: " + mFilterBitmap);
             isSaveImage = false;
             if (mOnSaveBitmap != null) {

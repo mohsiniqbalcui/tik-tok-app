@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:apmain_activity_gif_viep="http://schemas.android.com/apk/res-auto"
+
     android:layout_width="match_parent"
     android:layout_height="@dimen/_150sdp"
-    xmlns:app="http://schemas.android.com/tools"
     android:layout_margin="0.5dp"
+    android:padding="0.5dp"
     android:background="@color/app_bg_white">
 
+<RelativeLayout
+    android:layout_width="match_parent"
+    android:background="@color/colorBlack"
+    android:layout_height="match_parent">
     <ImageView
-        android:id="@+id/imgVideoThumb"
+        android:id="@+id/video_thumb"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="fitXY"
-        android:src="@drawable/placeholder" />
-
+        android:src="@drawable/video_placeholder_one"/>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -22,21 +25,22 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <com.like.LikeButton
+        <ImageView
             android:id="@+id/star_button"
             android:layout_width="@dimen/_12sdp"
             android:layout_height="@dimen/_12sdp"
-            app:circle_end_color="@color/colorWhite"
-            app:icon_size="@dimen/_8sdp"
-            app:icon_type="heart" />
+        android:src="@drawable/ic_fav_song" />
 
         <TextView
-            android:id="@+id/txtLikeCount"
+            android:id="@+id/txtLikedVideo"
             style="@style/tineTextStyle"
             android:layout_marginStart="@dimen/_3sdp"
             android:text="5.9k"
             android:textColor="@color/colorWhite" />
 
+
     </LinearLayout>
+
+</RelativeLayout>
 
 </RelativeLayout>

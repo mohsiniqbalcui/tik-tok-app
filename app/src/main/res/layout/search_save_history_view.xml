@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_15sdp"
+
+    android:orientation="horizontal">
+
+    <ImageView
+        android:layout_width="@dimen/_10sdp"
+        android:layout_height="@dimen/_10sdp"
+        android:src="@drawable/ic_wall_clock_history"
+        android:layout_marginStart="@dimen/_15sdp"
+
+        android:layout_gravity="center_vertical"
+        tools:ignore="ContentDescription" />
+
+    <TextView
+        android:id="@+id/searchHistory"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/black"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/_15sdp"/>
+
+    <ImageButton
+        android:id="@+id/removeBtn"
+        android:layout_width="@dimen/_5sdp"
+        android:layout_height="@dimen/_5sdp"
+        android:src="@drawable/ic_remove_history"
+        android:layout_gravity="center_vertical"
+        android:padding="@dimen/_15sdp"
+        android:layout_weight="0.1"
+        android:layout_marginEnd="@dimen/_15sdp"
+        tools:ignore="ContentDescription" />
+
+</LinearLayout>

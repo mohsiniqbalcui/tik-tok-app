@@ -30,12 +30,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     //Initialize al Views
     private void initViews() {
-        downloadPdf = (Button) findViewById(R.id.downloadPdf);
-        downloadDoc = (Button) findViewById(R.id.downloadDoc);
-        downloadZip = (Button) findViewById(R.id.downloadZip);
-        downloadVideo = (Button) findViewById(R.id.downloadVideo);
-        downloadMp3 = (Button) findViewById(R.id.downloadMp3);
-        openDownloadedFolder = (Button) findViewById(R.id.openDownloadedFolder);
+        downloadPdf =  findViewById(R.id.downloadPdf);
+        downloadDoc =  findViewById(R.id.downloadDoc);
+        downloadZip =  findViewById(R.id.downloadZip);
+        downloadVideo =  findViewById(R.id.downloadVideo);
+        downloadMp3 =  findViewById(R.id.downloadMp3);
+        openDownloadedFolder =  findViewById(R.id.openDownloadedFolder);
 
     }
 

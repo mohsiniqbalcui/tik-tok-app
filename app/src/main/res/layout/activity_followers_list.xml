@@ -34,7 +34,7 @@
                 android:paddingEnd="@dimen/_15sdp"
                 android:paddingBottom="@dimen/_5sdp"
                 android:paddingStart="@dimen/_15sdp"
-                android:text="Following"
+                android:text="Following 118"
                 android:textAllCaps="true"
                 android:textSize="@dimen/_10sdp"
                 android:textColor="@color/colorBlack"
@@ -51,7 +51,7 @@
                 android:paddingTop="@dimen/_5sdp"
                 android:paddingEnd="@dimen/_15sdp"
                 android:paddingBottom="@dimen/_5sdp"
-                android:text="Followers"
+                android:text="Followers 10"
                 android:textSize="@dimen/_10sdp"
                 android:textAllCaps="true"
                 android:textColor="@color/colorWhite" />
@@ -63,5 +63,5 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
     </LinearLayout>
-<include layout="@layout/progressbar_layout"/>
+
 </RelativeLayout>

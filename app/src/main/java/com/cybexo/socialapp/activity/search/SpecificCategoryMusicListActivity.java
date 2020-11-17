@@ -17,7 +17,6 @@ import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.adapter.sound.ApiSoundListAdapter;
-import com.cybexo.socialapp.adapter.sound.MyPhoneSoundListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.MusicApiHandler;
@@ -35,12 +34,13 @@ import java.util.ArrayList;
 
 public class SpecificCategoryMusicListActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " SpecificCategoryMusicListActivity ";
-    String categoryID,categoryName = " testing";
-    ArrayList<AudioModel> dataList;
     RecyclerView recyclerView;
-    TextView txtPageTitle;
-    MediaPlayer mPlayer;
     ImageView imgBack;
+    TextView txtPageTitle;
+    ArrayList<AudioModel> dataList;
+    String categoryName = " testing";
+    String categoryID = "";
+    MediaPlayer mPlayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,11 +50,14 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
         categoryID = getIntent().getStringExtra(Constants.ARG_PARAM2);
         intiUi();
 
+
+
+        
     }
 
     private void intiUi() {
-        Utils.showLoger(TAG);
         initView();
+
     }
 
     private void initView() {
@@ -64,27 +67,31 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
         txtPageTitle = findViewById(R.id.txtPageTitle);
         recyclerView = findViewById(R.id.recyclerView);
         txtPageTitle.setText(categoryName);
-        intiClickListener();
         loadData();
+        intiClickListener();
     }
 
     private void loadData() {
         Utils.showLoger(TAG + " loadData");
         showProgressDialog(true);
-        MusicApiHandler.setSpecificCategoryMusicListData(response -> {
-            showProgressDialog(false);
-            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                if (response.getData() != null) {
-                    dataList = response.getData().getSongs();
-                    if (dataList != null) {
-                        populateData(dataList);
+
+        MusicApiHandler.setSpecificCategoryMusicListData(new SpecificCategoryMusicListResponseListener() {
+            @Override
+            public void onMusicCategoryListResponseListener(SpecificCategoryResponse response) {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getData() != null) {
+                        dataList = response.getData().getSongs();
+                        if (dataList != null) {
+                            populateData(dataList);
+                        }
                     }
-                }
-            } else {
-                if (response.getMessage() != null) {
-                    Utils.showToast(SpecificCategoryMusicListActivity.this, getString(R.string.Error) + response.getMessage());
                 } else {
-                    Utils.showToast(SpecificCategoryMusicListActivity.this, getString(R.string.Error) + Constants.Connection_Error);
+                    if (response.getMessage() != null) {
+                        Utils.showToast(SpecificCategoryMusicListActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(SpecificCategoryMusicListActivity.this, "Error " + Constants.Connection_Error);
+                    }
                 }
             }
         });
@@ -106,9 +113,7 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
         imgBack.setOnClickListener(this);
     }
 
-
     private void populateData(ArrayList<AudioModel> songList) {
-        Utils.showLoger("populateData "+songList.size() );
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SpecificCategoryMusicListActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
         ApiSoundListAdapter adapter = new ApiSoundListAdapter(false, songList, SpecificCategoryMusicListActivity.this, new CommonTwoValueListener() {
@@ -177,10 +182,16 @@ public class SpecificCategoryMusicListActivity extends BaseActivity implements V
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()){
+        switch (view.getId()) {
             case R.id.imgBack:
+                mPlayer.stop();
                 finish();
                 break;
         }
+    }
+
+    public void onPause(){
+        super.onPause();
+        mPlayer.stop();
     }
 }

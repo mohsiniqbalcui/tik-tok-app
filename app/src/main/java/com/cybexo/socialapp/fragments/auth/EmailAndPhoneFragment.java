@@ -8,14 +8,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
-import android.widget.CheckBox;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 
 import com.android.volley.Request;
@@ -24,48 +23,31 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.FirebaseException;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
-import com.google.firebase.auth.FirebaseAuthSettings;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.auth.PhoneAuthCredential;
-import com.google.firebase.auth.PhoneAuthProvider;
-import com.rilixtech.widget.countrycodepicker.Country;
 import com.rilixtech.widget.countrycodepicker.CountryCodePicker;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.concurrent.TimeUnit;
-
 public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " EmailAndPhoneFragment ";
-    TextView btnEmail, btnPhone, screenTitle;
-    String mVerificationId = "", userFirebaseID = "";
-    EditText  edPhone,edOtp;
+
+    String mVerificationId = "", userFirebaseID = "", countrycode = "+92", phoneNum = "";
+    LinearLayout layoutOtp, layoutPhoneNumber, layoutEmail;
+    TextView btnEmail, btnPhone, screenTitle,txtErrorMessage;
+    CountryCodePicker countCodePicker;
+    EditText edPhone, edOtp,edEmail;
     FragmentActivity mActivity;
-    ImageView imgBack, imgDone;
     FirebaseAuth firebaseAuth;
     private boolean isEmail;
-    // Button btnResend;
-    String countrycode = "+92";
     int screenStatus = 0;
+    ImageView imgBack;
+    Button btnDone;
     User user;
-    String phoneNum = "";
-    LinearLayout layoutOtp;
-
-    CountryCodePicker countCodePicker;
-    CheckBox passwordHider;
-    CheckBox passwordHider1;
-
-
+// screenStatus =0 for send opt
+// screenStatus =1 for verified opt
     public EmailAndPhoneFragment() {
         // Required empty public constructor
     }
@@ -108,19 +90,22 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     }
 
     private void intiViews(View view) {
+        firebaseAuth = FirebaseAuth.getInstance();
         edOtp = view.findViewById(R.id.edOtp);
-        layoutOtp = view.findViewById(R.id.layoutshowotp);
+        edEmail = view.findViewById(R.id.edEmail);
         imgBack = view.findViewById(R.id.imgBack);
-        imgDone = view.findViewById(R.id.imgDone);
+        btnDone = view.findViewById(R.id.btnDone);
         edPhone = view.findViewById(R.id.edPhone);
         btnPhone = view.findViewById(R.id.btnPhone);
         btnEmail = view.findViewById(R.id.btnEmail);
+        layoutOtp = view.findViewById(R.id.layoutshowotp);
+        layoutEmail = view.findViewById(R.id.layoutEmail);
         screenTitle = view.findViewById(R.id.screenTitle);
         // btnResend = view.findViewById(R.id.btnResend);
-        countCodePicker =  view.findViewById(R.id.countCodePicker);
+        countCodePicker = view.findViewById(R.id.countCodePicker);
+        txtErrorMessage = view.findViewById(R.id.txtErrorMessage);
+        layoutPhoneNumber = view.findViewById(R.id.layoutPhoneNumber);
         setPhoneButtonProperty();
-
-        firebaseAuth = FirebaseAuth.getInstance();
 
     }
 
@@ -128,8 +113,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         btnEmail.setOnClickListener(this);
         btnPhone.setOnClickListener(this);
         imgBack.setOnClickListener(this);
-        imgDone.setOnClickListener(this);
-        //    btnResend.setOnClickListener(this);
+        btnDone.setOnClickListener(this);
 
         edPhone.addTextChangedListener(new TextWatcher() {
             @Override
@@ -140,11 +124,39 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
             public void onTextChanged(CharSequence s, int start, int before, int count) {
 
                 if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
-                    imgDone.setImageResource(R.drawable.ic_tick);
-                    imgDone.setEnabled(true);
+                    btnDone.setBackgroundResource(R.drawable.app_button_round_blue);
+                    btnDone.setEnabled(true);
+                    txtErrorMessage.setVisibility(View.GONE);
+
                 } else {
-                    imgDone.setImageResource(R.drawable.ic_tick_gray);
-                    imgDone.setEnabled(false);
+                    txtErrorMessage.setVisibility(View.VISIBLE);
+                    txtErrorMessage.setText("Not valid phone number formate");
+                    btnDone.setBackgroundResource(R.drawable.app_button_round_disable);
+                    btnDone.setEnabled(false);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+        edEmail.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+                if (Utils.isValidEmail(edEmail)) {
+                    btnDone.setBackgroundResource(R.drawable.app_button_round_blue);
+                    btnDone.setEnabled(true);
+                    txtErrorMessage.setVisibility(View.GONE);
+                } else {
+                    txtErrorMessage.setVisibility(View.VISIBLE);
+                    txtErrorMessage.setText("Not valid email formate");
+                    btnDone.setBackgroundResource(R.drawable.app_button_round_disable);
+                    btnDone.setEnabled(false);
                 }
             }
 
@@ -161,7 +173,7 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (edOtp.getText().toString().length() > 5) {
-                    imgDone.setBackgroundResource(R.drawable.ic_tick_green);
+                    btnDone.setBackgroundResource(R.drawable.app_button_round_blue);
                 }
             }
 
@@ -171,16 +183,11 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
             }
         });
 
-        countCodePicker.setOnCountryChangeListener(new CountryCodePicker.OnCountryChangeListener() {
-            @Override
-            public void onCountrySelected(Country selectedCountry) {
-                Toast.makeText(getActivity(), "Updated " + selectedCountry.getPhoneCode(), Toast.LENGTH_SHORT).show();
-                Utils.showLoger("countCodePicker : " + selectedCountry.getPhoneCode());
-                countrycode = "+" + selectedCountry.getPhoneCode();
-
-            }
+        countCodePicker.setOnCountryChangeListener(selectedCountry -> {
+            Toast.makeText(getActivity(), "Updated " + selectedCountry.getPhoneCode(), Toast.LENGTH_SHORT).show();
+            Utils.showLoger("countCodePicker : " + selectedCountry.getPhoneCode());
+            countrycode = "+" + selectedCountry.getPhoneCode();
         });
-
 
 
     }
@@ -204,35 +211,50 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
             case R.id.btnPhone:
                 setPhoneButtonProperty();
                 break;
-            case R.id.imgDone:
-                /*empty number valiation added*/
-                if (edPhone.getText().toString().isEmpty()) {
-                    ////  edPhone.setError("phone number missing");
-                    //Utils.showToast(getContext(),"");
-
-                    return;
-                }
-                if (screenStatus == 0) {
-
-                    phoneNum = countrycode + edPhone.getText().toString().trim();
-                    Utils.showLoger(TAG+"phoneNum  " + phoneNum);
-
-                    if (phoneNum.length()>=10){
-                        if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
-                            checkNumberFromAPi(phoneNum);
+            case R.id.btnDone:
+                if (!isEmail){
+                    if (edPhone.getText().toString().isEmpty()) {
+                        edPhone.setError("Phone number missing");
+                        return;
+                    }
+                    if (screenStatus == 0) {
+                        phoneNum = countrycode + edPhone.getText().toString().trim();
+                        Utils.showLoger(TAG + "phoneNum  " + phoneNum);
+                        if (phoneNum.length() >= 10) {
+                            if (PhoneNumberUtils.isGlobalPhoneNumber(edPhone.getText().toString().trim())) {
+                                checkNumberOrEmailFromAPi(isEmail,phoneNum);
+                            } else {
+                                Utils.showToast(mActivity, "Not Valid Number");
+                            }
                         } else {
                             Utils.showToast(mActivity, "Not Valid Number");
                         }
-                    }else{
-                        Utils.showToast(mActivity, "Not Valid Number");
                     }
-                }
-                if (screenStatus == 1) {
-                    if (edOtp.getText().toString().length() > 5) {
-                        verifiyCode();
+                    if (screenStatus == 1) {
+                        if (edOtp.getText().toString().length() > 5) {
+                            checkOtpThroughApi(edOtp.getText().toString().trim());
+                        }
                     }
+                }else {
+                    if (edEmail.getText().toString().isEmpty()) {
+                        edEmail.setError("Email missing");
+                        return;
+                    }
+                    if (screenStatus == 0) {
+                        if (Utils.isValidEmail(edEmail)) {
+                            checkNumberOrEmailFromAPi(isEmail, edEmail.getText().toString());
+                        } else {
+                            Utils.showToast(mActivity, "Not Valid Email");
+                        }
+                    }
+                    if (screenStatus == 1) {
+                        if (edOtp.getText().toString().length() > 5) {
+                            checkOtpThroughApi(edOtp.getText().toString().trim());
+                        }
 
+                    }
                 }
+
                 break;
             case R.id.imgBack:
                 mActivity.onBackPressed();
@@ -242,177 +264,78 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
     }
 
 
-    private void checkNumberFromAPi(String number) {
+    private void checkNumberOrEmailFromAPi(boolean isEmail, String value) {
         showProgressDialog(true);
-        imgDone.setEnabled(false);
+        btnDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse response) {
-                    showProgressDialog(false);
+            UsersHandler.setUserProfile(response -> {
+                showProgressDialog(false);
+                btnDone.setEnabled(true);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
 
-                    if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        /*this will send otp message*/
-                        imgDone.setEnabled(true);
-                        imgDone.setBackgroundResource(R.drawable.ic_tick_green);
+                    screenStatus = 1;
+                    btnDone.setBackgroundResource(R.drawable.app_button_round_disable);
+                    btnDone.setText("verify");
+                    edOtp.setVisibility(View.VISIBLE);
+                    layoutOtp.setVisibility(View.VISIBLE);
+                } else {
 
-                        sendOtpFromFirebase();
+                    if (response.getMessage() != null) {
+                        Utils.showToast(mActivity, response.getMessage());
                     } else {
-                        //error message
-                        if (response.getMessage() != null) {
-                            Utils.showToast(mActivity, " " + response.getMessage());
-                        } else {
-                            Utils.showToast(mActivity, " " + Constants.Connection_Error);
-                        }
+                        Utils.showToast(mActivity,  Constants.Connection_Error);
                     }
                 }
             });
             JSONObject object = new JSONObject();
             object.put("id", user.getId());
-            object.put("phone", number);
+            String url ="";
+
+            if (isEmail){
+                object.put("email", value);
+                url =AppURL.CHECK_EAIL;
+            }else {
+                object.put("phone", value);
+                url =AppURL.CHECK_PHONENUMBER;
+            }
+
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_PHONENUMBER, object);
+            UsersHandler.UserProfile(mActivity, Request.Method.POST, url, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
     }
 
 
-    private void signInWithPhoneAuthCredential(PhoneAuthCredential credential) {
-        firebaseAuth.signInWithCredential(credential)
-                .addOnCompleteListener(mActivity, new OnCompleteListener<AuthResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task) {
-                        if (task.isSuccessful()) {
-                            Utils.showLoger(TAG + "signInWithCredential: success");
-                            FirebaseUser firebaseUser = task.getResult().getUser();
-                            Utils.showLoger("FirebaseUser   " + firebaseUser.getUid());
-                            userFirebaseID = firebaseUser.getUid().toString();
-                            Utils.showLoger("userFirebaseID   " + userFirebaseID);
-                            edOtp.setEnabled(false);
-                            layoutOtp.setEnabled(false);
-                            edPhone.setEnabled(false);
-                            screenStatus = 2;
-
-                            //   btnResend.setClickable(false);
-                            //    btnResend.setVisibility(View.INVISIBLE);
-                            user.setUser_firebase_id(userFirebaseID);
-                            user.setPhone(phoneNum); // phone with code
-                            Utils.switchToFragmentUsingAnimation(mActivity, DOBFragment.newInstance(user, isEmail), true, "", true);
-
-                        } else {
-
-                            Utils.showLoger(TAG + "signInWithCredential:failure " + task.getException());
-                            if (task.getException() instanceof FirebaseAuthInvalidCredentialsException) {
-                                Utils.showToast(mActivity, task.getException().getMessage());
-                            }
-                        }
-                    }
-                });
-    }
-
-
     private void setPhoneButtonProperty() {
+        txtErrorMessage.setVisibility(View.GONE);
         isEmail = false;
-        btnPhone.setBackgroundResource(R.drawable.phone_active_round_bg);
+        btnPhone.setBackgroundResource(R.drawable.left_round__darker_bg);
         btnEmail.setBackgroundResource(R.drawable.email_inactive_round_bg);
         btnPhone.setTextColor(Utils.getColor(mActivity, R.color.colorWhite));
         btnEmail.setTextColor(Utils.getColor(mActivity, R.color.colorBlack));
-        edPhone.setVisibility(View.VISIBLE);
-        screenTitle.setText("Enter your Phone number");
-        edPhone.setText("");
-//        edEmail.setText("");
-        imgDone.setBackgroundResource(R.drawable.ic_tick_gray);
+        layoutPhoneNumber.setVisibility(View.VISIBLE);
+        layoutEmail.setVisibility(View.GONE);
+        screenTitle.setText("Enter your phone number");
+        btnDone.setBackgroundResource(R.drawable.app_button_round_disable);
 
     }
 
 
     private void setEmailButtonProperty() {
         isEmail = true;
-        btnEmail.setBackgroundResource(R.drawable.email_active_round_bg);
-        btnPhone.setBackgroundResource(R.drawable.phone_inactive_round_bg);
+        txtErrorMessage.setVisibility(View.GONE);
+        btnEmail.setBackgroundResource(R.drawable.right_round_darker_bg);
+        btnPhone.setBackgroundResource(R.drawable.left_round_white_bg);
         btnEmail.setTextColor(Utils.getColor(mActivity, R.color.colorWhite));
         btnPhone.setTextColor(Utils.getColor(mActivity, R.color.colorBlack));
-        edPhone.setVisibility(View.GONE);
-        screenTitle.setText("Enter your Email Address");
-        edPhone.setText("");
-        imgDone.setBackgroundResource(R.drawable.ic_tick_gray);
+        layoutPhoneNumber.setVisibility(View.GONE);
+        layoutEmail.setVisibility(View.VISIBLE);
+        screenTitle.setText("Enter your email address");
+        btnDone.setBackgroundResource(R.drawable.app_button_round_disable);
 
 
-    }
-
-
-
-    private void sendOtpFromFirebase() {
-        Toast.makeText(mActivity, ""+phoneNum, Toast.LENGTH_SHORT).show();
-        PhoneAuthProvider.getInstance().verifyPhoneNumber(
-                phoneNum, 60L /*timeout*/, TimeUnit.SECONDS,
-                mActivity, new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-
-                    @Override
-                    public void onCodeSent(String mverificationId,
-                                           PhoneAuthProvider.ForceResendingToken forceResendingToken) {
-                        mVerificationId = mverificationId;
-                        Utils.showLoger("mVerificationId  " + mVerificationId);
-                        screenStatus = 1;
-                        imgDone.setImageResource(R.drawable.ic_tick_gray);
-
-                        // btnResend.setClickable(false);
-                        //   btnResend.setVisibility(View.INVISIBLE);
-                        edOtp.setVisibility(View.VISIBLE);
-                        layoutOtp.setVisibility(View.VISIBLE);
-                    }
-
-                    @Override
-                    public void onVerificationCompleted(PhoneAuthCredential phoneAuthCredential) {
-                        // Sign in with the credential
-
-                        Utils.showLoger("onVerificationCompleted phoneAuthCredential  ");
-                        signInWithPhoneAuthCredential(phoneAuthCredential);
-                    }
-
-                    @Override
-                    public void onVerificationFailed(FirebaseException e) {
-                        Utils.showLoger("onVerificationFailed  " + e.getMessage());
-                        Utils.showToast(mActivity, e.getMessage());
-
-                    }
-
-                });
-
-    }
-
-
-    private void verifiyCode() {
-        // The test phone number and code should be whitelisted in the console.
-//        String phoneNumber = edPhone.getText().toString();
-        String smsCode = edOtp.getText().toString();
-
-        firebaseAuth = FirebaseAuth.getInstance();
-
-        FirebaseAuthSettings firebaseAuthSettings = firebaseAuth.getFirebaseAuthSettings();
-        firebaseAuthSettings.setAutoRetrievedSmsCodeForPhoneNumber(phoneNum, smsCode);
-
-        PhoneAuthProvider phoneAuthProvider = PhoneAuthProvider.getInstance();
-        phoneAuthProvider.verifyPhoneNumber(
-                phoneNum,
-                60L,
-                TimeUnit.SECONDS,
-                mActivity,
-                new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
-                    @Override
-                    public void onVerificationCompleted(PhoneAuthCredential credential) {
-                        Utils.showLoger("onVerificationCompleted .... ");
-
-                        signInWithPhoneAuthCredential(credential);
-                    }
-
-                    @Override
-                    public void onVerificationFailed(@NonNull FirebaseException e) {
-
-                    }
-                });
     }
 
     @Override
@@ -420,4 +343,33 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
         mActivity.onBackPressed();
     }
 
+
+    private void checkOtpThroughApi(String otp) {
+        showProgressDialog(true);
+        try {
+            UsersHandler.setUserProfile(response -> {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getData() != null) {
+                        Utils.switchToFragmentUsingAnimation(mActivity, DOBFragment.newInstance(response.getData(), isEmail), true, "", true);
+                    }
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(mActivity, response.getMessage());
+                    } else {
+                        Utils.showToast(mActivity, Constants.Connection_Error);
+                    }
+                }
+            });
+            JSONObject object = new JSONObject();
+            object.put("user_id", user.getId());
+            object.put("otp", otp);
+            object.put("device_id", Utils.getDiviceId(mActivity));
+            object.put("device_type", 1);
+            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_OTP, object);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
 }

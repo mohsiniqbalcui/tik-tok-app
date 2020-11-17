@@ -17,9 +17,9 @@
         <LinearLayout
             android:id="@+id/bottom_bar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_60sdp"
+            android:layout_height="@dimen/_50sdp"
             android:layout_alignParentBottom="true"
-            android:background="@drawable/bottom_bar_bg"
+            android:background="@color/app_bg_white"
             android:weightSum="5">
 
             <FrameLayout style="@style/bottom_bar_frame_style">
@@ -37,12 +37,22 @@
                     android:src="@drawable/ic_search_inactive" />
             </FrameLayout>
 
-            <FrameLayout style="@style/bottom_bar_frame_style">
+            <RelativeLayout style="@style/bottom_bar_frame_style">
                 <ImageView
                     android:id="@+id/imgBottomVideo"
+                    android:layout_height="@dimen/_120sdp"
+                    android:layout_width="@dimen/_120sdp"
                     style="@style/bottom_bar_image_style"
-                    android:src="@drawable/ic_vedio_inactive" />
-            </FrameLayout>
+
+                    android:src="@drawable/ic_logo_" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_18sdp"
+                    android:text="+"/>
+            </RelativeLayout>
 
             <FrameLayout style="@style/bottom_bar_frame_style">
                 <ImageView

@@ -37,5 +37,15 @@
             android:src="@drawable/ic_add_user"
             android:tint="@color/app_color_2"
             android:visibility="gone" />
+        <TextView
+            android:id="@+id/txtDone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="@string/menu_done"
+            android:textColor="@color/text_blue"
+            android:textSize="@dimen/_12sdp" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

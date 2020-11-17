@@ -86,36 +86,25 @@ public class VideoServer extends Activity {
         mCameraManager = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
 
 
-        btnchangeCamra.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                if (b) {
-                    camraID = "1";
-                } else {
-                    camraID = "3";
-                }
-                if (cameraDevice != null) {
-                    cameraDevice.close();
-                }
-                openCamera(camraID);
+        btnchangeCamra.setOnCheckedChangeListener((compoundButton, b) -> {
+            if (b) {
+                camraID = "1";
+            } else {
+                camraID = "3";
             }
+            if (cameraDevice != null) {
+                cameraDevice.close();
+            }
+            openCamera(camraID);
         });
 
-        btnFlash.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                switchFlashLight(b);
-            }
-        });
+        btnFlash.setOnCheckedChangeListener((compoundButton, b) -> switchFlashLight(b));
 
-        btnButyMode.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                if (b) {
-                    Utils.showToast(VideoServer.this, "Beauty mode on");
-                } else {
-                    Utils.showToast(VideoServer.this, "Beauty mode Off");
-                }
+        btnButyMode.setOnCheckedChangeListener((compoundButton, b) -> {
+            if (b) {
+                Utils.showToast(VideoServer.this, "Beauty mode on");
+            } else {
+                Utils.showToast(VideoServer.this, "Beauty mode Off");
             }
         });
         txtSound.setOnClickListener(new View.OnClickListener() {

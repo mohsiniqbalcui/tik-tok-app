@@ -6,21 +6,17 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
-import com.cybexo.socialapp.adapter.NotificationListAdapter;
-import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.MusicApiHandler;
 import com.cybexo.socialapp.interfaces.MusicCategoryListResponseListener;
 import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.common.AudioModel;
 import com.cybexo.socialapp.model.response.MusicCategoryResponse;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -86,12 +82,12 @@ public class MusicCategoryActivity extends BaseActivity implements View.OnClickL
     }
 
     private void populateData(ArrayList<MusicCategory> dataList) {
-            Utils.showLoger("populateData "+dataList.size());
+        Utils.showLoger("populateData "+dataList.size());
 
-            GridLayoutManager gridLayoutManager = new GridLayoutManager(MusicCategoryActivity.this, 1);
-            recyclerView.setLayoutManager(gridLayoutManager);
-            SoundCategoryListAdapter adapter = new SoundCategoryListAdapter(dataList, MusicCategoryActivity.this);
-            recyclerView.setAdapter(adapter);
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(MusicCategoryActivity.this, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        SoundCategoryListAdapter adapter = new SoundCategoryListAdapter(dataList, MusicCategoryActivity.this);
+        recyclerView.setAdapter(adapter);
 
     }
 
