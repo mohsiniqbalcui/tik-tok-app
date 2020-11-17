@@ -47,7 +47,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
-        
+
         this.mActivity = mActivity;
     }
 
