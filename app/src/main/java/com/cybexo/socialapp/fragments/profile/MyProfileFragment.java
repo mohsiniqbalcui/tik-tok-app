@@ -186,19 +186,19 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     @Override
     protected void populateData() {
-<<<<<<< HEAD
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            VideoModel temModel = new VideoModel();
-            videosDataList.add(temModel);
-        }
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
-        recyclerView.setNestedScrollingEnabled(false);
-        recyclerView.setHasFixedSize(false);
-        recyclerView.setAdapter(adapter);
-=======
+//<<<<<<< HEAD
+//        videosDataList = new ArrayList<>();
+//        for (int i = 0; i < 15; i++) {
+//            VideoModel temModel = new VideoModel();
+//            videosDataList.add(temModel);
+//        }
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setHasFixedSize(false);
+//        recyclerView.setAdapter(adapter);
+//=======
 //        videosDataList = new ArrayList<>();
 //        for (int i = 0; i < 15; i++) {
 //            TemModel temModel = new TemModel();
@@ -210,7 +210,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 //        recyclerView.setNestedScrollingEnabled(false);
 //        recyclerView.setHasFixedSize(false);
 //        recyclerView.setAdapter(adapter);
->>>>>>> feature/OtherUserProfile
+//>>>>>>> feature/OtherUserProfile
     }
 
     @Override

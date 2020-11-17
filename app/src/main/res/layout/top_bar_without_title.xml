@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_35sdp"
+    app:cardBackgroundColor="@color/colorWhite">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_35sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_12sdp">
+
+        <ImageView
+            android:id="@+id/imgBack"
+            style="@style/top_bar_ioc_style"
+            android:src="@drawable/ic_back_white"
+            android:tint="@color/app_color_2" />
+
+        <TextView
+            android:id="@+id/txtPageTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="@string/Find_Friends"
+            android:textColor="@color/text_blue"
+            android:textSize="@dimen/_12sdp" />
+
+        <ImageView
+            android:id="@+id/adduser"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:src="@drawable/ic_add_user"
+            android:tint="@color/app_color_2"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/txtDone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/montserrat_bold"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="@string/menu_done"
+            android:textColor="@color/text_blue"
+            android:textSize="@dimen/_12sdp" />
+
+        <ImageView
+            android:id="@+id/forward"
+            style="@style/top_bar_ioc_style"
+            android:src="@drawable/ic_forward_icon"
+            android:layout_alignParentRight="true"
+            android:tint="@color/app_color_2" />
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

@@ -11,13 +11,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-<<<<<<< HEAD
-import com.cybexo.socialapp.model.common.TemModel;
-import com.cybexo.socialapp.model.common.VideoModel;
-=======
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
->>>>>>> feature/OtherUserProfile
 
 import java.util.ArrayList;
 import java.util.Random;

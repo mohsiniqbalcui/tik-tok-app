@@ -23,7 +23,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
+import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
@@ -233,6 +235,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 favoriteSongs(dataList.get(position).getId(), 0);
             }
 
+        });
+
+        holder.mView.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });
 
     }

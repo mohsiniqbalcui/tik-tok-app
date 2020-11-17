@@ -177,18 +177,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
             populateData();
         }
 
-
-<<<<<<< HEAD
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            VideoModel temModel = new VideoModel();
-            videosDataList.add(temModel);
-        }
-        populateData();
-=======
-
-//        populateData();
->>>>>>> feature/OtherUserProfile
     }
 
 
