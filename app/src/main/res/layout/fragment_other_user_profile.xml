@@ -55,7 +55,7 @@
 
                         <TextView
                             android:id="@+id/txtUserName"
-                            android:text="@string/tem_userName"
+
                             android:singleLine="true"
                             android:maxLines="1"
                             style="@style/smallTextStyle_semibold"
@@ -84,7 +84,6 @@
                         <TextView
                             android:id="@+id/txtFollowingCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="25.6k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
@@ -104,7 +103,6 @@
                         <TextView
                             android:id="@+id/txtFollowerCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="13.5k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
@@ -126,7 +124,6 @@
                             style="@style/mediumTextStyle_semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="256k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
@@ -181,7 +178,6 @@
                     android:layout_marginTop="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_30sdp"
                     android:gravity="center"
-                    android:text="@string/tem_text_short"
                     android:textColor="@color/colorBlack" />
 
             </LinearLayout>

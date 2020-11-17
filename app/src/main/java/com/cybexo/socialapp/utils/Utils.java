@@ -236,6 +236,15 @@ public class Utils {
                 .placeholder(R.drawable.prf)
                 .into(imageView);
     }
+    public static void loadVideoThumb(final Context mActivity, String url, ImageView imageView) {
+        showLoger("loadUserProfile   url " + url);
+        Glide
+                .with(mActivity)
+                .load(url)
+                .centerCrop()
+                .placeholder(R.drawable.video_placeholder_one)
+                .into(imageView);
+    }
 
     public static void enableDisableView(View view, boolean enabled) {
         view.setEnabled(enabled);

@@ -60,7 +60,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     private void intiUi() {
         Utils.showLoger(TAG);
-        Utils.showLoger("user id "+userID);
         initView();
         loadData();
     }
@@ -80,11 +79,14 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         txtFollowingCount = findViewById(R.id.txtFollowingCount);
         layoutFollowStatus = findViewById(R.id.layoutFollowStatus);
         videoPlayerWidget = findViewById(R.id.mpw_video_player);
+        txtPageTitle.setText("");
         intiClickListener();
 
     }
 
     private void intiClickListener() {
+        btnMessage.setEnabled(false);
+        layoutFollowStatus.setEnabled(false);
         imgBack.setOnClickListener(this);
         btnMessage.setOnClickListener(this);
         layoutFollowStatus.setOnClickListener(this);
@@ -118,22 +120,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-//                    Utils.enableDisableView(myProfileParentLayout, true);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-
-                        if (userResponse.getData() != null) {
-                            user = userResponse.getData();
-                            setUserData(user);
-
-                        } else {
-
-                        }
-                    } else {
-
+            UsersHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (userResponse.getData() != null) {
+                        user = userResponse.getData();
+                        setUserData(user);
                     }
                 }
             });
@@ -150,23 +142,28 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     private void setUserData(User user) {
 
+        btnMessage.setEnabled(true);
+        layoutFollowStatus.setEnabled(true);
+
         if (user.getCover_video() != null)
             playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
 
+        if (user.getName() != null){
+            txtUserName.setText("@"+user.getName());
+        }
+
+
         if (user.getUsername() != null)
-            txtUserName.setText(user.getUsername());
+            txtPageTitle.setText(user.getUsername());
 
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
 
-        if (user.getFollowers_count() != null)
-            txtFollowerCount.setText(user.getFollowers_count());
+            txtFollowerCount.setText(""+user.getTotal_followers());
 
-        if (user.getFollowing_count() != null)
-            txtFollowingCount.setText(user.getFollowing_count());
+            txtFollowingCount.setText(""+user.getTotal_following());
 
-        if (user.getLikes_count() != null)
-            txtLikesCount.setText(user.getLikes_count());
+            txtLikesCount.setText(""+user.getTotal_likes());
 
         Glide
                 .with(this)
@@ -175,14 +172,23 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
+        if (user.getVideos()!=null){
+            videosDataList=user.getVideos();
+            populateData();
+        }
 
 
+<<<<<<< HEAD
         videosDataList = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
             VideoModel temModel = new VideoModel();
             videosDataList.add(temModel);
         }
         populateData();
+=======
+
+//        populateData();
+>>>>>>> feature/OtherUserProfile
     }
 
 

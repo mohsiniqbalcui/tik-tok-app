@@ -186,6 +186,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     @Override
     protected void populateData() {
+<<<<<<< HEAD
         videosDataList = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
             VideoModel temModel = new VideoModel();
@@ -197,6 +198,19 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         recyclerView.setNestedScrollingEnabled(false);
         recyclerView.setHasFixedSize(false);
         recyclerView.setAdapter(adapter);
+=======
+//        videosDataList = new ArrayList<>();
+//        for (int i = 0; i < 15; i++) {
+//            TemModel temModel = new TemModel();
+//            videosDataList.add(temModel);
+//        }
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setHasFixedSize(false);
+//        recyclerView.setAdapter(adapter);
+>>>>>>> feature/OtherUserProfile
     }
 
     @Override
@@ -253,14 +267,14 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
 
-        if (user.getFollowers_count() != null)
-            txtFollowerCount.setText(user.getFollowers_count());
+        if (user.getTotal_followers() != null)
+            txtFollowerCount.setText(user.getTotal_followers());
 
-        if (user.getFollowing_count() != null)
-            txtFollowingCount.setText(user.getFollowing_count());
+        if (user.getTotal_following() != null)
+            txtFollowingCount.setText(user.getTotal_following());
 
-        if (user.getLikes_count() != null)
-            txtLikesCount.setText(user.getLikes_count());
+        if (user.getTotal_likes() != null)
+            txtLikesCount.setText(user.getTotal_likes());
 
         Glide
                 .with(mActivity)

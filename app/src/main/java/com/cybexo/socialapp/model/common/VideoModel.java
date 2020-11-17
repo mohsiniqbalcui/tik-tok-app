@@ -11,11 +11,11 @@ public class VideoModel {
     private Integer id;
     private Integer user_id;
     private String video_url;
+    private String video_thumbnail;
     private String description;
     private ArrayList<Tags> tagsOnVideo;
     private Integer privacy;
     private Integer allow_comments;
-    private ImageView video_thumbnail;
     private Integer allow_duet_and_read;
     private Integer is_like=0;
     private Integer total_likes;
@@ -120,11 +120,11 @@ public class VideoModel {
         this.tagsOnVideo = tagsOnVideo;
     }
 
-    public ImageView getVideo_thumbnail() {
+    public String getVideo_thumbnail() {
         return video_thumbnail;
     }
 
-    public void setVideo_thumbnail(ImageView video_thumbnail) {
+    public void setVideo_thumbnail(String video_thumbnail) {
         this.video_thumbnail = video_thumbnail;
     }
 }

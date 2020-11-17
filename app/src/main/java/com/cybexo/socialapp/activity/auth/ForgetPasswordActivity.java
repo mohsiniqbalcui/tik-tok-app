@@ -343,31 +343,28 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         showProgressDialog(true);
         Utils.enableDisableView(forgetPasswordLayout, false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    Utils.enableDisableView(forgetPasswordLayout, false);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        Utils.showToast(ForgetPasswordActivity.this, "Password updated successfully ");
-                        if (userResponse.getData() != null) {
-                            Utils.showLoger("user id : " + userResponse.getData().getId());
-                            Utils.showLoger("user token : " + userResponse.getData().getId());
-                            Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERID,
-                                    userResponse.getData().getId().toString());
-                            Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERTOKEN,
-                                    userResponse.getToken());
-                            Intent i = new Intent(ForgetPasswordActivity.this, HomeActivity.class);
-                            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                            startActivity(i);
-                            finish();
-                        }
+            UsersHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                Utils.enableDisableView(forgetPasswordLayout, false);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    Utils.showToast(ForgetPasswordActivity.this, "Password updated successfully ");
+                    if (userResponse.getData() != null) {
+                        Utils.showLoger("user id : " + userResponse.getData().getId());
+                        Utils.showLoger("user token : " + userResponse.getData().getId());
+                        Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERID,
+                                userResponse.getData().getId().toString());
+                        Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERTOKEN,
+                                userResponse.getToken());
+                        Intent i = new Intent(ForgetPasswordActivity.this, HomeActivity.class);
+                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(i);
+                        finish();
+                    }
+                } else {
+                    if (userResponse.getMessage() != null) {
+                        Utils.showToast(ForgetPasswordActivity.this, "Error " + userResponse.getMessage());
                     } else {
-                        if (userResponse.getMessage() != null) {
-                            Utils.showToast(ForgetPasswordActivity.this, "Error " + userResponse.getMessage());
-                        } else {
-                            Utils.showToast(ForgetPasswordActivity.this, "Error " + Constants.Connection_Error);
-                        }
+                        Utils.showToast(ForgetPasswordActivity.this, "Error " + Constants.Connection_Error);
                     }
                 }
             });

@@ -48,17 +48,14 @@ public class SplashActivity extends AppCompatActivity {
                 .repeat(0)
                 .playOn(logo);
         printHashKey(this);
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                        && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                    myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                    fetchUserdata(myId);
-                } else {
-                    startAuthActivity();
-                    finish();
-                }
+        new Handler().postDelayed(() -> {
+            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
+                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
+                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
+                fetchUserdata(myId);
+            } else {
+                startAuthActivity();
+                finish();
             }
         }, 1000);
 
@@ -76,12 +73,12 @@ public class SplashActivity extends AppCompatActivity {
                 MessageDigest md = MessageDigest.getInstance("SHA");
                 md.update(signature.toByteArray());
                 String hashKey = new String(Base64.encode(md.digest(), 0));
-                Log.i("printHashKey()",  hashKey);
+            Utils.showLoger(" printHashKey() "+  hashKey);
             }
         } catch (NoSuchAlgorithmException e) {
-            Log.e( "printHashKey()", e.getMessage());
+            Utils.showLoger(" printHashKey() "+  e.getMessage());
         } catch (Exception e) {
-            Log.e( "printHashKey()", e.getMessage());
+            Utils.showLoger(" printHashKey() "+  e.getMessage());
         }
     }
     private void fetchUserdata(String myId) {
