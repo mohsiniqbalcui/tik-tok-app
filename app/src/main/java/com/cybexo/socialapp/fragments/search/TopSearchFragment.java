@@ -84,10 +84,10 @@ public class TopSearchFragment extends BaseFragment {
     }
 
     private void populateVideoData() {
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-        recyclerViewVideo.setLayoutManager(gridLayoutManager);
-        VideosAdapter adapter = new VideosAdapter(videoDataList, mActivity);
-        recyclerViewVideo.setAdapter(adapter);
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerViewVideo.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(videoDataList, mActivity);
+//        recyclerViewVideo.setAdapter(adapter);
     }
 
     private void populateTagsData() {

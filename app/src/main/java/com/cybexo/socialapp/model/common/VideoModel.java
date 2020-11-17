@@ -9,6 +9,7 @@ public class VideoModel {
     private Integer id;
     private Integer user_id;
     private String video_url;
+    private String video_thumbnail;
     private String description;
     private ArrayList<Tags> tagsOnVideo;
     private Integer privacy;
@@ -115,5 +116,13 @@ public class VideoModel {
 
     public void setTagsOnVideo(ArrayList<Tags> tagsOnVideo) {
         this.tagsOnVideo = tagsOnVideo;
+    }
+
+    public String getVideo_thumbnail() {
+        return video_thumbnail;
+    }
+
+    public void setVideo_thumbnail(String video_thumbnail) {
+        this.video_thumbnail = video_thumbnail;
     }
 }

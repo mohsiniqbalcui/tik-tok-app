@@ -62,10 +62,10 @@ public class VideosSearchFragment extends BaseFragment {
     }
     @Override
     protected void populateData() {
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        VideosAdapter adapter = new VideosAdapter(dataList, mActivity);
-        recyclerView.setAdapter(adapter);
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(dataList, mActivity);
+//        recyclerView.setAdapter(adapter);
 
     }
 

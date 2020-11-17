@@ -11,17 +11,20 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UsersHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -43,7 +46,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
     FragmentActivity mActivity;
 
     MxVideoPlayerWidget videoPlayerWidget;
-    ArrayList<TemModel> videosDataList;
+    ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowStatus;
     RecyclerView recyclerView;
     CircleImageView imgUserProfile;
@@ -130,23 +133,20 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
         Utils.enableDisableView(myProfileParentLayout, false);
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    Utils.enableDisableView(myProfileParentLayout, true);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+            UsersHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                Utils.enableDisableView(myProfileParentLayout, true);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
 
-                        if (userResponse.getData() != null) {
-                            user = userResponse.getData();
-                            setUserData(user);
+                    if (userResponse.getData() != null) {
+                        user = userResponse.getData();
+                        setUserData(user);
 
-                        } else {
-
-                        }
                     } else {
 
                     }
+                } else {
+
                 }
             });
             JSONObject object = new JSONObject();
@@ -171,14 +171,14 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
 
-        if (user.getFollowers_count() != null)
-            txtFollowerCount.setText(user.getFollowers_count());
+        if (user.getTotal_followers() != null)
+            txtFollowerCount.setText(user.getTotal_followers());
 
-        if (user.getFollowing_count() != null)
-            txtFollowingCount.setText(user.getFollowing_count());
+        if (user.getTotal_following() != null)
+            txtFollowingCount.setText(user.getTotal_following());
 
-        if (user.getLikes_count() != null)
-            txtLikesCount.setText(user.getLikes_count());
+        if (user.getTotal_likes() != null)
+            txtLikesCount.setText(user.getTotal_likes());
 
         Glide
                 .with(mActivity)
@@ -187,22 +187,30 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
-        if (user.getName() != null)
+        if (user.getName() != null){
             txtDisplayName.setText(user.getName());
-        else txtDisplayName.setText(user.getUsername());
 
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            videosDataList.add(temModel);
+        }else {
+            txtDisplayName.setText(user.getUsername());
         }
-        populateData();
+
+
+  if (user.getVideos()!=null){
+      videosDataList = user.getVideos();
+      populateData();
+  }
     }
 
 
     @Override
     protected void populateData() {
-
+        Utils.showLoger("populateData");
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+        recyclerView.setNestedScrollingEnabled(false);
+        recyclerView.setHasFixedSize(false);
+        recyclerView.setAdapter(adapter);
     }
 
     @Override
