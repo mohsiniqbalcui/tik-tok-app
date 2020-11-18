@@ -39,6 +39,7 @@ public class SoundListAdapter extends RecyclerView.Adapter<SoundListAdapter.MyVi
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 //        todo change image view into audio player
         holder.music_name.setText(dataList.get(position).getName());
+        holder.album_name.setText(dataList.get(position).getAlbum_name());
 
     }
 
@@ -52,12 +53,13 @@ public class SoundListAdapter extends RecyclerView.Adapter<SoundListAdapter.MyVi
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
-        TextView music_name;
+        TextView music_name, album_name;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             music_name = mView.findViewById(R.id.music_name);
+            album_name = mView.findViewById(R.id.album_name);
         }
     }
 

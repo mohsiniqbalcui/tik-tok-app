@@ -28,6 +28,7 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewVideo"
                 style="@style/commonRecyclerViewStyle"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:layout_marginBottom="@dimen/_10sdp" />
         </LinearLayout>
 

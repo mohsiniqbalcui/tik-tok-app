@@ -124,7 +124,6 @@ public class SearchFragment extends BaseFragment {
 
 
     private void prepareData(ArrayList<Tags> dataList) {
-        ArrayList<VideoModel> preparedDataListVideos = new ArrayList<>();
         ArrayList<Tags> preparedDataList = new ArrayList<>();
 
         for (int i = 0; i < dataList.size(); i++) {
@@ -137,7 +136,7 @@ public class SearchFragment extends BaseFragment {
             preparedDataList.add(videoTagObj);
             if (dataList.get(i).getVideos() != null) {
                 for (int j = 0; j < dataList.get(i).getVideos().size(); j++) {
-                    VideoModel videosListObj = new VideoModel();
+                    Tags videosListObj = new Tags();
                     videosListObj.setId(dataList.get(i).getVideos().get(j).getId());
                     videosListObj.setVideo_thumbnail(dataList.get(i).getVideos().get(j).getVideo_thumbnail());
                     videosListObj.setAllow_comments(dataList.get(i).getVideos().get(j).getAllow_comments());
@@ -149,7 +148,7 @@ public class SearchFragment extends BaseFragment {
                     videosListObj.setTagsOnVideo(dataList.get(i).getVideos().get(j).getTagsOnVideo());
 
 
-                    preparedDataListVideos.add(videosListObj);
+                    preparedDataList.add(videosListObj);
 
 
                 }
@@ -157,7 +156,7 @@ public class SearchFragment extends BaseFragment {
 
         }
 
-     //   populateData(preparedDataList);
+        populateDataVideos(preparedDataList);
         Utils.showLoger("populateData");
     }
 
@@ -173,7 +172,7 @@ public class SearchFragment extends BaseFragment {
                     tagListData = response.getData();
                     Utils.showLoger("tagListData " + tagListData);
 
-                    populateData();
+                    prepareData(tagListData);
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -195,6 +194,11 @@ public class SearchFragment extends BaseFragment {
     @Override
     protected void populateData() {
         //   populateLiveStremerData();
+      //  populateTagsListData();
+    }
+
+
+    private void populateDataVideos(ArrayList<Tags> listVideoTagsData ){
         populateTagsListData();
     }
 

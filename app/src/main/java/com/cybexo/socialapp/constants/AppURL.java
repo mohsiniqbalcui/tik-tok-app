@@ -29,6 +29,7 @@ public class AppURL {
     public static final String SEARCH_VIDEOS_LIST = BASEURL + "user/search/videos";
     public static final String SEARCH_LIST = BASEURL + "user/search";
     public static final String SEARCH_TOP_TEN = BASEURL + "user/search/top-10-tags-with-video";
+    public static final String VIDEOS_AGAINST_SOUNDS = BASEURL + "user/videos-against-song";
 
     public static final String SEARCH_TAG_WITH_OBJECT_LIST = BASEURL + "user/search/tag-with-object";
 
