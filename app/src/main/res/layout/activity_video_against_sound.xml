@@ -32,10 +32,22 @@
 
 
                     <ImageView
+                        android:id="@+id/musicImageID"
                         android:layout_width="@dimen/_85sdp"
                         android:layout_height="@dimen/_105sdp"
                         android:scaleType="fitXY"
+                        android:visibility="gone"
                         android:src="@drawable/placeholder" />
+
+                    <ImageView
+                        android:id="@+id/hashTagID"
+                        android:layout_width="@dimen/_85sdp"
+                        android:layout_height="@dimen/_105sdp"
+                        android:scaleType="fitXY"
+                        android:visibility="gone"
+                        android:src="@drawable/hashtag" />
+
+
                 </RelativeLayout>
 
                 <LinearLayout

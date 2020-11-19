@@ -24,7 +24,7 @@
             android:layout_height="match_parent"
             android:background="@drawable/spinner_round_bg"
             android:gravity="center"
-            android:text="Tab to view   more content "
+            android:text="Tab to view more content "
             android:textColor="@color/text_lighter" />
 
 

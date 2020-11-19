@@ -37,31 +37,29 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
     private String TAG = " VideoAgainstSoundActivity ";
     ArrayList<VideoAgainstSoundModel> dataList;
 
-    private int song_id;
-    private String songName, songAlbumName;
+
+    private String songName, songAlbumName, song_id;
     TextView txtPageTitle, txtSongName, txtAlbumName;
     RecyclerView recyclerView;
-    private VideosAgainstSoundAdapter adapter;
-    SwipeRefreshLayout swipeRefresh;
-    private int currentPage = PAGE_START;
-    private boolean isLastPage = false;
-    private int totalPages = 1;
-    private boolean isLoading = false;
-    int itemCount = 0;
-    private ImageView imgBack;
+    private ImageView imgBack, musicImageID, hashTagID;
+    private boolean isHashTag;
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video_against_sound);
 
         Intent mIntent = getIntent();
-        song_id = mIntent.getIntExtra(Constants.ARG_PARAM1, 0);
-        songName = mIntent.getStringExtra(Constants.ARG_PARAM1);
-        songAlbumName = mIntent.getStringExtra(Constants.ARG_PARAM2);
-
-        Utils.showLoger("songID "+ song_id);
-        Utils.showLoger("songName "+ songName);
-        Utils.showLoger("songAlbumName "+ songAlbumName);
+        song_id = mIntent.getStringExtra(Constants.ARG_PARAM1);
+        songName = mIntent.getStringExtra(Constants.ARG_PARAM2);
+        songAlbumName = mIntent.getStringExtra(Constants.ARG_PARAM3);
+        isHashTag = mIntent.getBooleanExtra(Constants.ARG_PARAM4,true);
+        Utils.showLoger("songID " + song_id);
+        Utils.showLoger("songName " + songName);
+        Utils.showLoger("songAlbumName " + songAlbumName);
+        Utils.showLoger("isHashTag " + isHashTag);
         intiUi();
     }
 
@@ -77,14 +75,23 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
         txtSongName = findViewById(R.id.songName);
         txtAlbumName = findViewById(R.id.albumName);
         imgBack = findViewById(R.id.imgBack);
+        musicImageID = findViewById(R.id.musicImageID);
+        hashTagID = findViewById(R.id.hashTagID);
         txtSongName.setText(songName);
         txtAlbumName.setText(songAlbumName);
-        recyclerView.setHasFixedSize(true);
-        dataList = new ArrayList<>();
+
+        if (isHashTag){
+            hashTagID.setVisibility(View.GONE);
+            musicImageID.setVisibility(View.VISIBLE);
+        }else{
+            hashTagID.setVisibility(View.VISIBLE);
+            musicImageID.setVisibility(View.GONE);
+        }
         initClickListener();
     }
 
     private void initClickListener() {
+        recyclerView.setHasFixedSize(true);
         imgBack.setOnClickListener(this);
     }
 
@@ -97,7 +104,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
                     dataList = response.getData();
-                    Utils.showLoger("dataList loadData "+ dataList);
+                    Utils.showLoger("dataList loadData " + dataList);
                     populateData();
                 }
             } else {
@@ -108,12 +115,21 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
                 }
             }
         });
-
+        String apiUrl = "";
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("song_id", song_id);
+
+            if (isHashTag) {  // for sound api for music
+                apiUrl = AppURL.VIDEOS_AGAINST_SOUNDS;
+                jsonObject.put("song_id", song_id);
+            } else {//for hastTag api for music
+                apiUrl = AppURL.VIDEOS_AGAINST_SOUNDS;
+                jsonObject.put("song_id", song_id);
+            }
+
             jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
-            VideoApiHandler.videoAgainstSoundListData(this, Request.Method.POST, AppURL.VIDEOS_AGAINST_SOUNDS, jsonObject);
+
+            VideoApiHandler.videoAgainstSoundListData(this, Request.Method.POST, apiUrl, jsonObject);
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }
@@ -122,7 +138,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
     private void populateData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
-        adapter = new VideosAgainstSoundAdapter(dataList, this);
+        VideosAgainstSoundAdapter adapter = new VideosAgainstSoundAdapter(dataList, this);
         recyclerView.setAdapter(adapter);
     }
 

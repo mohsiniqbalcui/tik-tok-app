@@ -18,13 +18,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.SearchTabsActivity;
+import com.cybexo.socialapp.activity.search.SoundSearchActivity;
 import com.cybexo.socialapp.adapter.search.HashTagsVideosResponseAdapter;
 import com.cybexo.socialapp.adapter.search.SearchLiveStreamerAdapter;
+import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.TagsListHandler;
 import com.cybexo.socialapp.handler.TopListHandler;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.TagsListResponse;
 import com.cybexo.socialapp.model.common.TemModel;
@@ -47,6 +50,7 @@ public class SearchFragment extends BaseFragment {
     EditText edSearchView;
     ImageView imgSearch;
     String searchData;
+    HashTagsVideosResponseAdapter adapter;
 
     public SearchFragment() {
 
@@ -89,14 +93,11 @@ public class SearchFragment extends BaseFragment {
     private void clickListener() {
 
 
-        imgSearch.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                searchData = edSearchView.getText().toString().trim();
-                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
-                intent.putExtra("searchData", searchData);
-                mActivity.startActivity(intent);
-            }
+        imgSearch.setOnClickListener(v -> {
+            searchData = edSearchView.getText().toString().trim();
+            Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+            intent.putExtra("searchData", searchData);
+            mActivity.startActivity(intent);
         });
 
     }
@@ -122,44 +123,6 @@ public class SearchFragment extends BaseFragment {
 
     }
 
-
-    private void prepareData(ArrayList<Tags> dataList) {
-        ArrayList<Tags> preparedDataList = new ArrayList<>();
-
-        for (int i = 0; i < dataList.size(); i++) {
-            // preparing Category header
-            Tags videoTagObj = new Tags();
-            videoTagObj.setId(dataList.get(i).getId());
-            videoTagObj.setName(dataList.get(i).getName());
-            videoTagObj.setStatus(dataList.get(i).getStatus());
-
-            preparedDataList.add(videoTagObj);
-            if (dataList.get(i).getVideos() != null) {
-                for (int j = 0; j < dataList.get(i).getVideos().size(); j++) {
-                    Tags videosListObj = new Tags();
-                    videosListObj.setId(dataList.get(i).getVideos().get(j).getId());
-                    videosListObj.setVideo_thumbnail(dataList.get(i).getVideos().get(j).getVideo_thumbnail());
-                    videosListObj.setAllow_comments(dataList.get(i).getVideos().get(j).getAllow_comments());
-                    videosListObj.setAllow_duet_and_read(dataList.get(i).getVideos().get(j).getAllow_duet_and_read());
-                    videosListObj.setDescription(dataList.get(i).getVideos().get(j).getDescription());
-                    videosListObj.setPrivacy(dataList.get(i).getVideos().get(j).getPrivacy());
-                    videosListObj.setIs_like(dataList.get(i).getVideos().get(j).getIs_like());
-                    videosListObj.setTotal_comments(dataList.get(i).getVideos().get(j).getTotal_comments());
-                    videosListObj.setTagsOnVideo(dataList.get(i).getVideos().get(j).getTagsOnVideo());
-
-
-                    preparedDataList.add(videosListObj);
-
-
-                }
-            }
-
-        }
-
-        populateDataVideos(preparedDataList);
-        Utils.showLoger("populateData");
-    }
-
     @Override
     protected void loadData() {
         liveStreamerDataList = new ArrayList<>();
@@ -172,7 +135,7 @@ public class SearchFragment extends BaseFragment {
                     tagListData = response.getData();
                     Utils.showLoger("tagListData " + tagListData);
 
-                    prepareData(tagListData);
+                    populateDataVideos();
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -198,7 +161,7 @@ public class SearchFragment extends BaseFragment {
     }
 
 
-    private void populateDataVideos(ArrayList<Tags> listVideoTagsData ){
+    private void populateDataVideos(){
         populateTagsListData();
     }
 
@@ -209,6 +172,8 @@ public class SearchFragment extends BaseFragment {
                 = new LinearLayoutManager(mActivity, LinearLayoutManager.VERTICAL, false);
         tagsRecyclerView.setLayoutManager(horizontalLayoutManagaer);
         tagsRecyclerView.setAdapter(adapter);
+
+
 
     }
 

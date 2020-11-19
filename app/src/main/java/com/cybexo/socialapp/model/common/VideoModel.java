@@ -11,6 +11,7 @@ public class VideoModel {
     private Integer id;
     private Integer user_id;
     private String video_url;
+    private String song_id;
     private String video_thumbnail;
     private String description;
     private ArrayList<Tags> tagsOnVideo;
@@ -55,6 +56,13 @@ public class VideoModel {
     }
 
 
+    public String getSong_id() {
+        return song_id;
+    }
+
+    public void setSong_id(String song_id) {
+        this.song_id = song_id;
+    }
 
     public Integer getPrivacy() {
         return privacy;
