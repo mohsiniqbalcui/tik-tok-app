@@ -239,7 +239,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.mView.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            intent.putExtra(Constants.ARG_PARAM1, Integer.parseInt(dataList.get(position).getId()) );
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
             intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getAlbum_name());
             intent.putExtra(Constants.ARG_PARAM4, true);

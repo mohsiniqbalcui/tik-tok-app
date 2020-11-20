@@ -52,7 +52,10 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
             intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
             intent.putExtra(Constants.ARG_PARAM3, dataList.size()+" Videos");
+            Utils.showLoger("ARG_PARAM3 "+dataList.size() );
+
             intent.putExtra(Constants.ARG_PARAM4, false);
+
             mActivity.startActivity(intent);
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });

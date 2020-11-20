@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
+import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
@@ -27,12 +28,14 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
    public String hashName;
+   int tagId;
 
 
-    public HashTagsVideosListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity,String hashName) {
+    public HashTagsVideosListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity,String hashName,int tag_id) {
         this.dataList = dataList;
         this.mActivity = mActivity;
         this.hashName = hashName;
+        this.tagId = tag_id;
     }
 
     @NonNull
@@ -45,13 +48,19 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+
+        if (dataList.get(position).getVideo_thumbnail() != null) {
+            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+        }
+        holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
+
         holder.moreContentView.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            intent.putExtra(Constants.ARG_PARAM1, tagId);
             intent.putExtra(Constants.ARG_PARAM2, hashName);
             intent.putExtra(Constants.ARG_PARAM3, dataList.size()+" Videos");
+            Utils.showLoger("ARG_PARAM3"+dataList.size() );
             intent.putExtra(Constants.ARG_PARAM4, false);
-
             mActivity.startActivity(intent);
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });

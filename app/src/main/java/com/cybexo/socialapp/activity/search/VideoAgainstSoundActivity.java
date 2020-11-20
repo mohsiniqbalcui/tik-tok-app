@@ -39,7 +39,8 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
     ArrayList<VideoAgainstSoundModel> dataList;
 
 
-    private String songName, songAlbumName, song_id;
+    private String songName, songAlbumName;
+    int song_id;
     TextView txtPageTitle, txtSongName, txtAlbumName;
     private LinearLayout addFavorite;
     RecyclerView recyclerView;
@@ -54,7 +55,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
         setContentView(R.layout.activity_video_against_sound);
 
         Intent mIntent = getIntent();
-        song_id = mIntent.getStringExtra(Constants.ARG_PARAM1);
+        song_id = mIntent.getIntExtra(Constants.ARG_PARAM1,0);
         songName = mIntent.getStringExtra(Constants.ARG_PARAM2);
         songAlbumName = mIntent.getStringExtra(Constants.ARG_PARAM3);
         isHashTag = mIntent.getBooleanExtra(Constants.ARG_PARAM4,true);
@@ -90,6 +91,8 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
             hashTagID.setVisibility(View.VISIBLE);
             musicImageID.setVisibility(View.GONE);
             addFavorite.setVisibility(View.GONE);
+        //    txtAlbumName.setVisibility(View.INVISIBLE);
+
         }
         initClickListener();
     }
@@ -127,9 +130,8 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
                 apiUrl = AppURL.VIDEOS_AGAINST_SOUNDS;
                 jsonObject.put("song_id", song_id);
             } else {
-                apiUrl = AppURL.SEARCH_TAG_LIST;
-                jsonObject.put("keyword", songName);
-                jsonObject.put("page_no", Constants.API_PAGE_NUMBER_KEY);
+                apiUrl = AppURL.VIDEOS_AGAINST_TAGS;
+                jsonObject.put("tag_id", song_id);
             }
 
             jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
