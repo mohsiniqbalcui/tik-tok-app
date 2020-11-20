@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.android.volley.Request;
@@ -40,6 +41,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
 
     private String songName, songAlbumName, song_id;
     TextView txtPageTitle, txtSongName, txtAlbumName;
+    private LinearLayout addFavorite;
     RecyclerView recyclerView;
     private ImageView imgBack, musicImageID, hashTagID;
     private boolean isHashTag;
@@ -76,6 +78,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
         txtAlbumName = findViewById(R.id.albumName);
         imgBack = findViewById(R.id.imgBack);
         musicImageID = findViewById(R.id.musicImageID);
+        addFavorite = findViewById(R.id.addFavorite);
         hashTagID = findViewById(R.id.hashTagID);
         txtSongName.setText(songName);
         txtAlbumName.setText(songAlbumName);
@@ -86,6 +89,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
         }else{
             hashTagID.setVisibility(View.VISIBLE);
             musicImageID.setVisibility(View.GONE);
+            addFavorite.setVisibility(View.GONE);
         }
         initClickListener();
     }
@@ -119,12 +123,13 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
         try {
             JSONObject jsonObject = new JSONObject();
 
-            if (isHashTag) {  // for sound api for music
+            if (isHashTag) {
                 apiUrl = AppURL.VIDEOS_AGAINST_SOUNDS;
                 jsonObject.put("song_id", song_id);
-            } else {//for hastTag api for music
-                apiUrl = AppURL.VIDEOS_AGAINST_SOUNDS;
-                jsonObject.put("song_id", song_id);
+            } else {
+                apiUrl = AppURL.SEARCH_TAG_LIST;
+                jsonObject.put("keyword", songName);
+                jsonObject.put("page_no", Constants.API_PAGE_NUMBER_KEY);
             }
 
             jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
