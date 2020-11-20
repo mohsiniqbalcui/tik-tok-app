@@ -35,6 +35,7 @@
     <string name="followers_count_following_count">13.3k Followers . 680 Vidoes</string>
     <string name="Following">Following</string>
     <string name="Follow">Follow</string>
+    <string name="Follower">Follower</string>
     <string name="Likes">Likes</string>
     <string name="display_username">\@waleedali</string>
     <string name="change_photo">Change Photo</string>

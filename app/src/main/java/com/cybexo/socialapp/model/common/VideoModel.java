@@ -3,9 +3,10 @@ package com.cybexo.socialapp.model.common;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.model.user.User;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class VideoModel {
+public class VideoModel   implements Serializable {
     private Integer id;
     private Integer user_id;
     private String video_url;

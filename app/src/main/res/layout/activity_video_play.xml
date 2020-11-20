@@ -3,14 +3,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/black"
+
     tools:context=".activity.videos.VideoPlayActivity">
 
-    <hb.xvideoplayer.MxVideoPlayerWidget
-        android:id="@+id/mpw_video_player"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/view_pager_stories"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:minHeight="@dimen/_120sdp" />
-
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <ImageView
+        android:id="@+id/imgBack"
+        android:layout_margin="@dimen/_16sdp"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:src="@drawable/ic_back_white"/>
 </RelativeLayout>

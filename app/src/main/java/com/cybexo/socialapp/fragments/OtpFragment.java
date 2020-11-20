@@ -18,7 +18,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.auth.DOBFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -178,7 +178,7 @@ public class OtpFragment extends BaseFragment implements View.OnClickListener {
         showProgressDialog(true);
         imgDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse response) {
                     showProgressDialog(false);
@@ -201,7 +201,7 @@ public class OtpFragment extends BaseFragment implements View.OnClickListener {
             object.put("otp", otp);
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_OTP, object);
+            UserHandler.UserProfile(mActivity, Request.Method.POST, AppURL.CHECK_OTP, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

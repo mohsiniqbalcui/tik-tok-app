@@ -50,4 +50,8 @@ public class BaseActivity extends AppCompatActivity {
         if (txtErrorMsg != null)
             txtErrorMsg.setVisibility(View.GONE);
     }
+    protected void showErrorMsg() {
+        if (txtErrorMsg != null)
+            txtErrorMsg.setVisibility(View.VISIBLE);
+    }
 }

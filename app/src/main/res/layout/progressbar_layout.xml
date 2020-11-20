@@ -16,6 +16,14 @@
         android:layout_centerHorizontal="true"
         app:SpinKit_Color="@color/app_color_1" />
 
+    <ImageView
+        android:id="@+id/txtErrorMsg"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_error_img"
+        android:layout_centerInParent="true"/>
+
 
 
 </RelativeLayout>

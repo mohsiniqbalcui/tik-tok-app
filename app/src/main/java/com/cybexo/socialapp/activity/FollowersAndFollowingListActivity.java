@@ -1,42 +1,57 @@
 package com.cybexo.socialapp.activity;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
+
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.FollowersAndFollowingListAdapter;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.adapter.search.UserListAdapter;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.handler.UserListHandler;
+import com.cybexo.socialapp.model.response.FollowerUserList;
 import com.cybexo.socialapp.utils.Utils;
+
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 
 
-public class FollowersAndFollowingListActivity extends AppCompatActivity implements View.OnClickListener {
+public class FollowersAndFollowingListActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " FollowersListActivity ";
     TextView btnFollowing, btnFollowers, txtPageTitle;
     ImageView addUser, imgBack;
     RecyclerView recyclerView;
+    ArrayList<FollowerUserList> dataList;
     boolean isFollowing;
-    ArrayList<TemModel> dataList;
+    private int userID;
+    int follower = 0;
 
-    
+    // 1 for follower
+    // 0 for following
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_followers_list);
+        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
         intiUI();
     }
 
     private void intiUI() {
         Utils.showLoger(TAG);
         initView();
-        clickListners();
+        clickListeners();
         addUser.setVisibility(View.VISIBLE);
         setFollowingButtonProperty();
     }
@@ -49,7 +64,8 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
         addUser = findViewById(R.id.adduser);
         imgBack = findViewById(R.id.imgBack);
     }
-    private void clickListners() {
+
+    private void clickListeners() {
         btnFollowing.setOnClickListener(this);
         btnFollowers.setOnClickListener(this);
         addUser.setOnClickListener(this);
@@ -57,26 +73,51 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
     }
 
 
-    private void populateData() {
+    protected void loadData() {
+        dataList = new ArrayList<>();
+        showProgressDialog(true);
+        UserListHandler.setFollowerUserResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    populateData();
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + response.getMessage());
+
+                } else {
+                    Utils.showToast(FollowersAndFollowingListActivity.this, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+        try {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("follower", follower);
+            jsonObject.put("user_id", userID);
+            UserListHandler.followerUserResponseData(this, Request.Method.POST, AppURL.FOLLOW_UNFOLLOW_LIST, jsonObject);
+        } catch (Exception e) {
+            Utils.showLoger(e.getMessage());
+        }
+
+    }
+
+
+    protected void populateData() {
+        if (dataList.size()==0){
+            showErrorMsg();
+        }else {
+            hideErrorMsg();
+        }
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        FollowersAndFollowingListAdapter adapter = new FollowersAndFollowingListAdapter(dataList, this, isFollowing);
-        recyclerView.setNestedScrollingEnabled(false);
-        recyclerView.setHasFixedSize(false);
+        FollowersAndFollowingListAdapter adapter = new FollowersAndFollowingListAdapter(dataList, this,isFollowing);
         recyclerView.setAdapter(adapter);
     }
 
 
-    private void loadData() {
-        dataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            dataList.add(temModel);
-        }
-        populateData();
-
-    }
-
+    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
@@ -98,6 +139,7 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
 
     private void setFollowingButtonProperty() {
         isFollowing = true;
+        follower = 1;
         btnFollowing.setBackgroundResource(R.drawable.following_active_round_bg);
         btnFollowers.setBackgroundResource(R.drawable.followers_inactive_round_bg);
         btnFollowing.setTextColor(Utils.getColor(this, R.color.colorWhite));
@@ -108,6 +150,7 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
 
     private void setFollowersButtonProperty() {
         isFollowing = false;
+        follower = 0;
         btnFollowers.setBackgroundResource(R.drawable.followers_active_round_bg);
         btnFollowing.setBackgroundResource(R.drawable.following_inactive_round_bg);
         btnFollowers.setTextColor(Utils.getColor(this, R.color.colorWhite));
@@ -116,3 +159,5 @@ public class FollowersAndFollowingListActivity extends AppCompatActivity impleme
         loadData();
     }
 }
+
+//es email 9181

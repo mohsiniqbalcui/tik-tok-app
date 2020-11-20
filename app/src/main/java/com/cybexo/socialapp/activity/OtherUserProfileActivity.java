@@ -1,9 +1,11 @@
 package com.cybexo.socialapp.activity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -16,9 +18,9 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.handler.CommonApiHandler;
+import com.cybexo.socialapp.handler.UserHandler;
+import com.cybexo.socialapp.handler.VideoApiHandler;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -35,24 +37,27 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 public class OtherUserProfileActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " OtherUserProfileActivity ";
 
-    ImageView imgBack;
     TextView txtPageTitle, txtUserName, txtFollowingCount,
-            txtFollowerCount, txtLikesCount, txtBio;
+            txtFollowerCount, txtLikesCount, txtBio, txtLikedVideo, txtMyVideo;
+
+    LinearLayout layoutFollower,layoutFollowing;
 
     MxVideoPlayerWidget videoPlayerWidget;
+    ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowStatus;
     CircleImageView imgUserProfile;
     RecyclerView recyclerView;
-    Button btnMessage;
-    ArrayList<VideoModel> videosDataList;
     private int userID;
+    Button btnMessage;
+    ImageView imgBack;
     User user;
+    ArrayList<VideoModel> likedVideodataList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_other_user_profile);
-        userID = getIntent().getIntExtra(Constants.ARG_PARAM1,0);
+        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
         intiUi();
 
 
@@ -62,17 +67,22 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         Utils.showLoger(TAG);
         initView();
         loadData();
+        setMyVideoButtonProperty();
     }
 
 
     private void initView() {
         txtBio = findViewById(R.id.txtBio);
         imgBack = findViewById(R.id.imgBack);
+        txtMyVideo = findViewById(R.id.txtMyVideo);
         btnMessage = findViewById(R.id.btnMessage);
         txtUserName = findViewById(R.id.txtUserName);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         recyclerView = findViewById(R.id.recyclerView);
         txtLikesCount = findViewById(R.id.txtLikesCount);
+        txtLikedVideo = findViewById(R.id.txtLikedVideo);
+        layoutFollower = findViewById(R.id.layoutFollower);
+        layoutFollowing = findViewById(R.id.layoutFollowing);
         imgUserProfile = findViewById(R.id.imgUserProfile);
 
         txtFollowerCount = findViewById(R.id.txtFollowerCount);
@@ -88,7 +98,11 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         btnMessage.setEnabled(false);
         layoutFollowStatus.setEnabled(false);
         imgBack.setOnClickListener(this);
+        txtLikedVideo.setOnClickListener(this);
+        txtMyVideo.setOnClickListener(this);
         btnMessage.setOnClickListener(this);
+        layoutFollower.setOnClickListener(this);
+        layoutFollowing.setOnClickListener(this);
         layoutFollowStatus.setOnClickListener(this);
 
 
@@ -103,8 +117,41 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 break;
             case R.id.btnMessage:
                 break;
-            case R.id.layoutFollowStatus:
+            case R.id.layoutFollower:
+            case R.id.layoutFollowing:
+                startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
                 break;
+            case R.id.layoutFollowStatus:
+                followAndUnfollowUser(1);
+                break;
+            case R.id.txtLikedVideo:
+              setSavedVideoButtonProperty();
+                break;
+            case R.id.txtMyVideo:
+                setMyVideoButtonProperty();
+                break;
+        }
+    }
+
+    private void followAndUnfollowUser(int status) {
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(OtherUserProfileActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(OtherUserProfileActivity.this, "Error " + Constants.Connection_Error);
+                    }
+                }
+            });
+            JSONObject object = new JSONObject();
+            object.put("status", status);
+            object.put("user_id", userID);
+            CommonApiHandler.commonResponse(OtherUserProfileActivity.this, object, AppURL.FOLLOW_UNFOLLOW, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
     }
 
@@ -117,10 +164,9 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
 
     protected void loadData() {
-
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
+            UserHandler.setUserProfile(userResponse -> {
                 showProgressDialog(false);
                 if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (userResponse.getData() != null) {
@@ -131,8 +177,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
             });
             JSONObject object = new JSONObject();
             object.put("id", userID);
-            UsersHandler.UserProfile(OtherUserProfileActivity.this, Request.Method.POST, AppURL.USER_PROFILE, object);
-
+            UserHandler.UserProfile(OtherUserProfileActivity.this, Request.Method.POST, AppURL.USER_PROFILE, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -144,26 +189,21 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
         btnMessage.setEnabled(true);
         layoutFollowStatus.setEnabled(true);
-
         if (user.getCover_video() != null)
             playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
 
-        if (user.getName() != null){
-            txtUserName.setText("@"+user.getName());
+        if (user.getName() != null) {
+            txtUserName.setText("@" + user.getName());
         }
 
 
         if (user.getUsername() != null)
             txtPageTitle.setText(user.getUsername());
-
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
-
-            txtFollowerCount.setText(""+user.getTotal_followers());
-
-            txtFollowingCount.setText(""+user.getTotal_following());
-
-            txtLikesCount.setText(""+user.getTotal_likes());
+        txtFollowerCount.setText("" + user.getTotal_followers());
+        txtFollowingCount.setText("" + user.getTotal_following());
+        txtLikesCount.setText("" + user.getTotal_likes());
 
         Glide
                 .with(this)
@@ -172,14 +212,11 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
-        if (user.getVideos()!=null){
-            videosDataList=user.getVideos();
-            populateData();
+        if (user.getVideos() != null) {
+            videosDataList = user.getVideos();
+            populateData(videosDataList);
         }
 
-
-
-//        populateData();
     }
 
 
@@ -191,12 +228,70 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     }
 
-    protected void populateData() {
+    protected void populateData(ArrayList<VideoModel> dataList) {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
-        VideosAdapter adapter = new VideosAdapter(videosDataList, this);
+        VideosAdapter adapter = new VideosAdapter(dataList, this);
         recyclerView.setNestedScrollingEnabled(false);
         recyclerView.setHasFixedSize(false);
         recyclerView.setAdapter(adapter);
     }
+
+
+    private void setMyVideoButtonProperty() {
+        if (videosDataList!=null)
+        populateData(videosDataList);
+
+        txtMyVideo.setBackgroundResource(R.drawable.left_round__darker_bg);
+        txtLikedVideo.setBackgroundResource(R.drawable.right_rounded_white_bg);
+
+        txtMyVideo.setTextColor(Utils.getColor(this, R.color.colorWhite));
+        txtLikedVideo.setTextColor(Utils.getColor(this, R.color.text_darker));
+    }
+
+
+    private void setSavedVideoButtonProperty() {
+        if (likedVideodataList!=null && likedVideodataList.size()>0){
+            populateData(likedVideodataList);
+        }else {
+            loadLikedVideoData();
+        }
+        txtMyVideo.setBackgroundResource(R.drawable.left_round_white_bg);
+        txtLikedVideo.setBackgroundResource(R.drawable.right_round_darker_bg);
+        txtMyVideo.setTextColor(Utils.getColor(this, R.color.text_darker));
+        txtLikedVideo.setTextColor(Utils.getColor(this, R.color.colorWhite));
+    }
+
+
+    private void loadLikedVideoData() {
+        likedVideodataList = new ArrayList<>();
+        showProgressDialog(true);
+        VideoApiHandler.setVideoListData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    likedVideodataList = response.getData();
+                    populateData(likedVideodataList);
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(this, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(this, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+
+        try {
+
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("user_id", userID);
+
+            VideoApiHandler.videoListData(this, Request.Method.POST, AppURL.LIKED_VIDEO_LIST_BY_ID, jsonObject);
+        } catch (Exception e) {
+            Utils.showLoger("Exception      ............."+e.getMessage());
+        }
+    }
+
+
 }

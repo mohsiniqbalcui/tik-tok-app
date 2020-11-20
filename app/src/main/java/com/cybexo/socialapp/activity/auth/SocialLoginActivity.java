@@ -13,7 +13,7 @@ import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.utils.Utils;
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
@@ -177,7 +177,7 @@ public class SocialLoginActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger(TAG + "socialLoginSignUpUser");
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
+            UserHandler.setUserProfile(userResponse -> {
                 showProgressDialog(false);
                 if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (userResponse.getData() != null) {
@@ -217,7 +217,7 @@ public class SocialLoginActivity extends BaseActivity implements View.OnClickLis
             object.put("name", user.getDisplayName());
             object.put("device_id", Utils.getDiviceId(this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(this, Request.Method.POST, AppURL.SOCIAL_LOGIN, object);
+            UserHandler.UserProfile(this, Request.Method.POST, AppURL.SOCIAL_LOGIN, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

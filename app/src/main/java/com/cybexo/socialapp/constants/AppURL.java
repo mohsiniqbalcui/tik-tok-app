@@ -40,6 +40,9 @@ public class AppURL {
     public static final String VERIFY_OTP_VIA_NUMBER = BASEURL + "user/verify-otp-forget-password-phone";
     public static final String RESET_PASSWORD_VIA_EAIL = BASEURL + "user/reset-password";
     public static final String RESET_PASSWORD_VIA_NUMBER = BASEURL + "user/reset-password-phone";
+    public static final String FOLLOW_UNFOLLOW = BASEURL + "user/follow-unfollow";
+    public static final String FOLLOW_UNFOLLOW_LIST = BASEURL + "user/list-follow-unfollow";
+    public static final String LIKED_VIDEO_LIST_BY_ID = BASEURL + "user/listing-of-liked-videos";
 
 
 }

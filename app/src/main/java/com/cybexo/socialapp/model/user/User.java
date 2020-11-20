@@ -7,6 +7,8 @@ import java.util.ArrayList;
 
 public class User implements Serializable {
     private Integer id;
+    private Integer user_id;
+    private Integer follower_id;
     private String name;
     private String email;
     private String username;
@@ -17,6 +19,7 @@ public class User implements Serializable {
     private String date_of_birth;
     private String OTP;
     private Integer is_verified;
+    private Integer is_follow;
     private Integer status;
     private Integer is_registered;
     private String device_id;
@@ -234,6 +237,30 @@ public class User implements Serializable {
         this.total_followers = total_followers;
     }
 
+    public Integer getUser_id() {
+        return user_id;
+    }
+
+    public void setUser_id(Integer user_id) {
+        this.user_id = user_id;
+    }
+
+    public Integer getFollower_id() {
+        return follower_id;
+    }
+
+    public void setFollower_id(Integer follower_id) {
+        this.follower_id = follower_id;
+    }
+
+    public Integer getIs_follow() {
+        return is_follow;
+    }
+
+    public void setIs_follow(Integer is_follow) {
+        this.is_follow = is_follow;
+    }
+
     public static class UserResponse {
 
         private String status;
@@ -281,6 +308,8 @@ public class User implements Serializable {
         public void setToken(String token) {
             this.token = token;
         }
+
+
 
 
 
