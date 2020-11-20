@@ -75,7 +75,11 @@ public abstract class BaseFragment extends Fragment implements ProgressBarInterF
     }
 
 
-    protected void hideErrorMsg() {
+    protected void hideErrorImg() {
+        if (txtErrorMsg != null)
+            txtErrorMsg.setVisibility(View.GONE);
+    }
+    protected void showErrorImg() {
         if (txtErrorMsg != null)
             txtErrorMsg.setVisibility(View.GONE);
     }
@@ -100,16 +104,13 @@ public abstract class BaseFragment extends Fragment implements ProgressBarInterF
         super.onResume();
         getView().setFocusableInTouchMode(true);
         getView().requestFocus();
-        getView().setOnKeyListener(new View.OnKeyListener() {
-            @Override
-            public boolean onKey(View v, int keyCode, KeyEvent event) {
-                if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
-                    fragmentBackPressed();
+        getView().setOnKeyListener((v, keyCode, event) -> {
+            if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
+                fragmentBackPressed();
 
-                    return true;
-                }
-                return false;
+                return true;
             }
+            return false;
         });
 
     }
@@ -120,6 +121,7 @@ public abstract class BaseFragment extends Fragment implements ProgressBarInterF
     protected void showProgressDialog(boolean show) {
         try {
             if (getView() != null) {
+                hideErrorImg();
                 if (show) {
           getView().findViewById(R.id.progressBar).setVisibility(View.VISIBLE);
                 } else {

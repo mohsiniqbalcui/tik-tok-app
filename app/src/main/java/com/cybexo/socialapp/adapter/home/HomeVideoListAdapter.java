@@ -267,7 +267,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");
             String shareMessage = "\n" + videoModel.getDescription() + "\n";
-            shareMessage = shareMessage + "http://cybexo.net/ticktok/social_media_app_tiktok/storage/app/" + videoModel.getVideo_url();
+            shareMessage = shareMessage + AppURL.STORAGE_BASEURL+ videoModel.getVideo_url();
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
             mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
         } catch (Exception e) {

@@ -33,10 +33,8 @@ public class HomeFragment extends BaseFragment {
     private String TAG = " HomeFragment ";
     private FragmentActivity mActivity;
     ArrayList<VideoModel> dataList;
-//    DiscreteScrollView discreteScrollView;
     HomeVideoListAdapter adapter;
     ViewPager2 view_pager_stories;
-//    RecyclerView recyclerView;
 
 
 
@@ -48,7 +46,6 @@ public class HomeFragment extends BaseFragment {
     public static HomeFragment newInstance() {
         HomeFragment fragment = new HomeFragment();
         Bundle args = new Bundle();
-
         fragment.setArguments(args);
         return fragment;
     }

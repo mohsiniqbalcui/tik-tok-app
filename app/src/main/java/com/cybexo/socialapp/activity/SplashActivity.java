@@ -8,7 +8,6 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
-import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,7 +19,7 @@ import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.interfaces.UserResponseListener;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -84,7 +83,7 @@ public class SplashActivity extends AppCompatActivity {
     private void fetchUserdata(String myId) {
         Utils.hideKeyboardFrom(SplashActivity.this);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
+            UserHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -101,7 +100,7 @@ public class SplashActivity extends AppCompatActivity {
             });
             JSONObject object = new JSONObject();
             object.put("id", myId);
-            UsersHandler.UserProfile(SplashActivity.this, Request.Method.POST, AppURL.USER_PROFILE, object);
+            UserHandler.UserProfile(SplashActivity.this, Request.Method.POST, AppURL.USER_PROFILE, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

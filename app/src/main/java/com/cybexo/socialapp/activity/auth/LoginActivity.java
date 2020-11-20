@@ -22,7 +22,7 @@ import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.utils.Utils;
 import com.daimajia.androidanimations.library.Techniques;
 import com.daimajia.androidanimations.library.YoYo;
@@ -253,7 +253,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         btnLogin.setEnabled(false);
         Utils.hideKeyboardFrom(LoginActivity.this);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
+            UserHandler.setUserProfile(userResponse -> {
                 showProgressDialog(false);
                 btnLogin.setEnabled(true);
 
@@ -289,7 +289,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
             object.put("login_type", login_type);
             object.put("device_type", 1);
 
-            UsersHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
+            UserHandler.UserProfile(LoginActivity.this, Request.Method.POST, AppURL.CHECK_LOGIN, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
