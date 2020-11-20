@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,20 +12,27 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
+import com.cybexo.socialapp.model.tags.Tags;
+import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.Random;
 
 // inner adapter
 public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVideosListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
-    Random rand = new Random();
+   public String hashName;
 
-    public HashTagsVideosListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity) {
+
+    public HashTagsVideosListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity,String hashName) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        this.hashName = hashName;
     }
 
     @NonNull
@@ -37,6 +45,16 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+        holder.moreContentView.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            intent.putExtra(Constants.ARG_PARAM2, hashName);
+            intent.putExtra(Constants.ARG_PARAM3, dataList.size()+" Videos");
+            intent.putExtra(Constants.ARG_PARAM4, false);
+
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+        });
         if (position == dataList.size()-1) {
             holder.moreContentView.setVisibility(View.VISIBLE);
             holder.imgVideoThumb.setVisibility(View.GONE);

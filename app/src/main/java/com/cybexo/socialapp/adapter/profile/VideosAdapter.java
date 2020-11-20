@@ -1,17 +1,21 @@
 package com.cybexo.socialapp.adapter.profile;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;
+import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -38,21 +42,11 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-
-        int int_random = rand.nextInt(10);
-        if (int_random % 3 == 0) {
-            holder.video_thumb.setImageResource(R.drawable.video_placeholder_one);
-        } else {
-//            holder.video_thumb.setGifResource("url:https://66.media.tumblr.com/00ba49bb9e8a0f00c66e70322fae3c41/tumblr_pa5rk4M9Y71qhu3vxo2_r2_1280.gifv");
-            holder.video_thumb.setImageResource(R.drawable.video_placeholder_two);
+        if (dataList.get(position).getVideo_thumbnail() != null) {
+            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.video_thumb);
         }
-//        holder.mGifView.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class));
-//                MxVideoPlayerWidget.startFullscreen(mActivity, MxVideoPlayerWidget.class, mActivity.getString(R.string.test_videoUrl), "video name");
-//            }
-//        });
+        holder.txtLikedVideo.setText("" + dataList.get(position).getTotal_likes());
+        holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
 
     }
 
@@ -65,15 +59,17 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-//        GIFView mGifView;
+        //        GIFView mGifView;
         View mView;
         ImageView video_thumb;
+        TextView txtLikedVideo;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             this.video_thumb = mView.findViewById(R.id.video_thumb);
-//            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
+            this.txtLikedVideo = mView.findViewById(R.id.txtLikedVideo);
+
         }
     }
 

@@ -10,7 +10,7 @@ public class MusicCategory {
     private String name;
     private int status;
 
-    // for inner datat
+    // for inner data
     private String category_id;
     private String album_name;
     private String artist;

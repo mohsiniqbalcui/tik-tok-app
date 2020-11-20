@@ -55,11 +55,12 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private String SAVE_IN_PHONE_PATH = "Exo_Social_Save_Video";
     private String SAVE_IN_DRAFT_PATH = ".Exo_Social_Draft_Video";
     public static String filePath = "";
+    LinearLayout layout_video_privicy, layout_public,
+            layout_friends, layout_only_me;
     ImageView imgThumb, imgBack, imgAddTags;
     TextView txtPageTitle, imgChangeThumb, txtTags;
     EditText txtDescription;
     Button btnSaveInDraft, btnSaveInPhone, btnPublish, btnHash;
-    LinearLayout layout_video_privicy, layout_public, layout_friends, layout_only_me;
     Switch switch_duet_react, switch_allow_comment;
     RadioButton radio_public, radio_friends, radio_only_me;
     ArrayList<Tags> selectTagsDataList;
@@ -71,9 +72,6 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     // 0 for public
     //1 for friends
     //2 for only me
-
-
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -155,26 +153,30 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 101) {
-            Uri uri = data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI");
-            long position = data.getLongExtra("org.buffer.android.thumby.EXTRA_THUMBNAIL_POSITION", 0);
-            Utils.showLoger("uri " + uri);
-            imgThumb.setImageURI(uri);
-            Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, uri, position,
-                    200, 200);
-            imgThumb.setImageBitmap(bitmap);
-        } else if (requestCode == 505) {
-            Utils.showLoger(TAG + " resultCode " + resultCode);
-            Utils.showLoger(TAG + " requestCode " + requestCode);
-            selectTagsDataList = (ArrayList<Tags>) data.getSerializableExtra(Constants.ARG_PARAM1);
-            Utils.showLoger(" data.putExtra(Constants.ARG_PARAM1, data.getSerializableExtra(Constants.ARG_PARAM1)) " + data.putExtra(Constants.ARG_PARAM1, data.getSerializableExtra(Constants.ARG_PARAM1)));
-            String tags = "";
-            for (int i = 0; i < selectTagsDataList.size(); i++) {
-                tags = tags + "#" + selectTagsDataList.get(i).getName()+"   ";
-            }
-            txtTags.setText(tags);
+        if(data!=null){
+            if (requestCode == 101) {
+                if(data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI")!=null){
+                    Uri uri = data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI");
+                    long position = data.getLongExtra("org.buffer.android.thumby.EXTRA_THUMBNAIL_POSITION", 0);
+                    Utils.showLoger("uri " + uri);
+                    imgThumb.setImageURI(uri);
+                    Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, uri, position,
+                            200, 200);
+                    imgThumb.setImageBitmap(bitmap);
+                }
 
+            } else if (requestCode == 505) {
+                if (data.getSerializableExtra(Constants.ARG_PARAM1)!=null){
+                    selectTagsDataList = (ArrayList<Tags>) data.getSerializableExtra(Constants.ARG_PARAM1);
+                    String tags = "";
+                    for (int i = 0; i < selectTagsDataList.size(); i++) {
+                        tags = tags + "#" + selectTagsDataList.get(i).getName()+"   ";
+                    }
+                    txtTags.setText(tags);
+                }
+            }
         }
+
     }
 
     @Override
@@ -315,9 +317,9 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             } else {
                 copyFile(src, dst);
             }
+            Utils.showToast(this, "Video Saved");
         } catch (Exception e) {
             showProgressDialog(false);
-            Utils.showToast(this, "Try Again");
             e.printStackTrace();
         }
     }

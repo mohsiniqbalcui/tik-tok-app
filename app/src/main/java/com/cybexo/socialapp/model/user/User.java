@@ -1,9 +1,14 @@
 package com.cybexo.socialapp.model.user;
 
+import com.cybexo.socialapp.model.common.VideoModel;
+
 import java.io.Serializable;
+import java.util.ArrayList;
 
 public class User implements Serializable {
     private Integer id;
+    private Integer user_id;
+    private Integer follower_id;
     private String name;
     private String email;
     private String username;
@@ -14,6 +19,7 @@ public class User implements Serializable {
     private String date_of_birth;
     private String OTP;
     private Integer is_verified;
+    private Integer is_follow;
     private Integer status;
     private Integer is_registered;
     private String device_id;
@@ -24,9 +30,26 @@ public class User implements Serializable {
     private String youtube;
     private String twitter;
     private String instagram;
-    private Integer following_count;
-    private Integer followers_count;
-    private Integer likes_count;
+    private Integer total_following;
+    private Integer total_followers;
+    private Integer total_likes;
+    private ArrayList<VideoModel> videos;
+
+    public ArrayList<VideoModel> getVideos() {
+        return videos;
+    }
+
+    public void setVideos(ArrayList<VideoModel> videos) {
+        this.videos = videos;
+    }
+
+    public Integer getTotal_likes() {
+        return total_likes;
+    }
+
+    public void setTotal_likes(Integer total_likes) {
+        this.total_likes = total_likes;
+    }
 
     public Integer getStatus() {
         return status;
@@ -196,28 +219,46 @@ public class User implements Serializable {
         this.instagram = instagram;
     }
 
-    public Integer getFollowing_count() {
-        return following_count;
+
+
+    public Integer getTotal_following() {
+        return total_following;
     }
 
-    public void setFollowing_count(Integer following_count) {
-        this.following_count = following_count;
+    public void setTotal_following(Integer total_following) {
+        this.total_following = total_following;
     }
 
-    public Integer getFollowers_count() {
-        return followers_count;
+    public Integer getTotal_followers() {
+        return total_followers;
     }
 
-    public void setFollowers_count(Integer followers_count) {
-        this.followers_count = followers_count;
+    public void setTotal_followers(Integer total_followers) {
+        this.total_followers = total_followers;
     }
 
-    public Integer getLikes_count() {
-        return likes_count;
+    public Integer getUser_id() {
+        return user_id;
     }
 
-    public void setLikes_count(Integer likes_count) {
-        this.likes_count = likes_count;
+    public void setUser_id(Integer user_id) {
+        this.user_id = user_id;
+    }
+
+    public Integer getFollower_id() {
+        return follower_id;
+    }
+
+    public void setFollower_id(Integer follower_id) {
+        this.follower_id = follower_id;
+    }
+
+    public Integer getIs_follow() {
+        return is_follow;
+    }
+
+    public void setIs_follow(Integer is_follow) {
+        this.is_follow = is_follow;
     }
 
     public static class UserResponse {
@@ -267,6 +308,8 @@ public class User implements Serializable {
         public void setToken(String token) {
             this.token = token;
         }
+
+
 
 
 

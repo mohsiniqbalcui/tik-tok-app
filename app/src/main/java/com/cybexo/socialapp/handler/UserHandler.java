@@ -11,7 +11,7 @@ import com.cybexo.socialapp.volley.VolleyUtils;
 import org.json.JSONObject;
 
 
-public class UsersHandler {
+public class UserHandler {
     private static UserResponseListener userResponseListener;
 // api call
     public static void UserProfile(final Context context, int method, String Url, JSONObject jsonObject) {
@@ -35,7 +35,7 @@ public class UsersHandler {
 
     public static void setUserProfile(UserResponseListener userResponseListener) {
 
-        UsersHandler.userResponseListener = userResponseListener;
+        UserHandler.userResponseListener = userResponseListener;
     }
 }
 

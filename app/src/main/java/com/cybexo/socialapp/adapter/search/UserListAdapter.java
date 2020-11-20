@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.user.User;
@@ -59,6 +62,14 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
         holder.onBind(position);
         holder.name.setText(dataList.get(position).getName());
         holder.userName.setText("@" + dataList.get(position).getUsername());
+
+        holder.userName.setText(dataList.get(position).getUsername());
+        holder.mView.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+        });
 
     }
 

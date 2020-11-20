@@ -24,8 +24,7 @@ import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -207,7 +206,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
         showProgressDialog(true);
         btnDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
+            UserHandler.setUserProfile(userResponse -> {
                 showProgressDialog(false);
                 btnDone.setEnabled(true);
                 if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -245,7 +244,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
 
             object.put("device_id", Utils.getDiviceId(mActivity));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
+            UserHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_REGISTER, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }

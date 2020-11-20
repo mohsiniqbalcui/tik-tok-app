@@ -16,7 +16,6 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.fragment.app.FragmentActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
@@ -26,11 +25,10 @@ import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.profileandsettings.FavActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
-import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.handler.UsersHandler;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
@@ -165,7 +163,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         Utils.enableDisableView(myProfileParentLayout, false);
         showProgressDialog(true);
         try {
-            UsersHandler.setUserProfile(userResponse -> {
+            UserHandler.setUserProfile(userResponse -> {
                 showProgressDialog(false);
                 Utils.enableDisableView(myProfileParentLayout, true);
                 if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -177,7 +175,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             });
             JSONObject object = new JSONObject();
             object.put("id", myId);
-            UsersHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
+            UserHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -186,17 +184,31 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     @Override
     protected void populateData() {
-        videosDataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            VideoModel temModel = new VideoModel();
-            videosDataList.add(temModel);
-        }
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
-        recyclerView.setNestedScrollingEnabled(false);
-        recyclerView.setHasFixedSize(false);
-        recyclerView.setAdapter(adapter);
+//<<<<<<< HEAD
+//        videosDataList = new ArrayList<>();
+//        for (int i = 0; i < 15; i++) {
+//            VideoModel temModel = new VideoModel();
+//            videosDataList.add(temModel);
+//        }
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setHasFixedSize(false);
+//        recyclerView.setAdapter(adapter);
+//=======
+//        videosDataList = new ArrayList<>();
+//        for (int i = 0; i < 15; i++) {
+//            TemModel temModel = new TemModel();
+//            videosDataList.add(temModel);
+//        }
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setHasFixedSize(false);
+//        recyclerView.setAdapter(adapter);
+//>>>>>>> feature/OtherUserProfile
     }
 
     @Override
@@ -253,14 +265,14 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
 
-        if (user.getFollowers_count() != null)
-            txtFollowerCount.setText(user.getFollowers_count());
+        if (user.getTotal_followers() != null)
+            txtFollowerCount.setText(user.getTotal_followers());
 
-        if (user.getFollowing_count() != null)
-            txtFollowingCount.setText(user.getFollowing_count());
+        if (user.getTotal_following() != null)
+            txtFollowingCount.setText(user.getTotal_following());
 
-        if (user.getLikes_count() != null)
-            txtLikesCount.setText(user.getLikes_count());
+        if (user.getTotal_likes() != null)
+            txtLikesCount.setText(user.getTotal_likes());
 
         Glide
                 .with(mActivity)
@@ -291,8 +303,6 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         txtMyVideo.setTextColor(Utils.getColor(mActivity, R.color.colorWhite));
         txtLikedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
         txtSavedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
-
-
     }
 
     private void setLikedVideoButtonProperty() {

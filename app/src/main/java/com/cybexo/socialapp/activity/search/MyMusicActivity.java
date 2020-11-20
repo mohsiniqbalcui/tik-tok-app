@@ -32,7 +32,6 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     TextView txtPageTitle;
     Cursor cursor;
     RecyclerView recyclerView;
-    CommonTwoValueListener commonTwoValueListener;
     MediaPlayer mPlayer;
 
 
@@ -46,6 +45,8 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     private void intUi() {
         Utils.showLoger(TAG);
         intiView();
+        setData();
+        intiClickLisetener();
     }
 
     private void intiView() {
@@ -53,9 +54,7 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
         imgBack = findViewById(R.id.imgBack);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         recyclerView = findViewById(R.id.recyclerView);
-        setData();
-        intiClickLisetener();
-//
+
 
     }
 
@@ -93,7 +92,6 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
                 null);
         ArrayList<AudioModel> songs = new ArrayList<AudioModel>();
         while (cursor.moveToNext()) {
-            Utils.showLoger("c  moveToNext ");
             AudioModel audioModel = new AudioModel();
             String artist = cursor.getString(1);
             String name = cursor.getString(0);
@@ -104,15 +102,12 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
             audioModel.setAlbum_name(album);
             audioModel.setArtist(artist);
             audioModel.setPath(path);
-            Utils.showLoger("Name :" + name + " " + " Album :" + album);
-            Utils.showLoger("Path :" + path + " " + " Artist :" + artist);
 
             songs.add(audioModel);
         }
         if (songs != null) {
             populateData(songs);
         }
-        Utils.showLoger("songs size :  " + songs.size());
     }
 
     private void populateData(ArrayList<AudioModel> songList) {
@@ -122,9 +117,6 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
-                Utils.showLoger("MyMusicActivity key " + key);
-                Utils.showLoger("MyMusicActivity value " + value);
-                Utils.showLoger("MyMusicActivity value " + value);
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, value);
                 intent.putExtra(Constants.ARG_PARAM2, key);
@@ -144,10 +136,8 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     @Override
     public void onClick(View v) {
 
-        switch (v.getId()) {
-            case R.id.imgBack:
-                finish();
-                break;
+        if (v.getId() == R.id.imgBack) {
+            finish();
         }
     }
 }

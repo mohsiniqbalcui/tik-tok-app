@@ -43,9 +43,7 @@ public class VideoCommentsActivity extends AppCompatActivity implements View.OnC
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.imgBack:
-                break;
+        if (v.getId() == R.id.imgBack) {
         }
     }
 }

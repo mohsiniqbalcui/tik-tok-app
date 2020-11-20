@@ -23,9 +23,7 @@ import com.cybexo.socialapp.activity.BaseActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.handler.UsersHandler;
-import com.cybexo.socialapp.interfaces.UserResponseListener;
-import com.cybexo.socialapp.model.user.User;
+import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.utils.Utils;
 import com.rilixtech.widget.countrycodepicker.CountryCodePicker;
 
@@ -258,7 +256,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         showProgressDialog(true);
         btnDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(response -> {
+            UserHandler.setUserProfile(response -> {
                 showProgressDialog(false);
                 btnDone.setEnabled(true);
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -289,7 +287,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
             }
             object.put("device_id", Utils.getDiviceId(ForgetPasswordActivity.this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, apiUrl, object);
+            UserHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, apiUrl, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -299,7 +297,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         showProgressDialog(true);
         btnDone.setEnabled(false);
         try {
-            UsersHandler.setUserProfile(response -> {
+            UserHandler.setUserProfile(response -> {
                 showProgressDialog(false);
                 btnDone.setEnabled(true);
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -332,7 +330,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
             object.put("otp", edOtp.getText());
             object.put("device_id", Utils.getDiviceId(ForgetPasswordActivity.this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, apiUrl, object);
+            UserHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, apiUrl, object);
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -343,31 +341,28 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
         showProgressDialog(true);
         Utils.enableDisableView(forgetPasswordLayout, false);
         try {
-            UsersHandler.setUserProfile(new UserResponseListener() {
-                @Override
-                public void onUserResponseListener(User.UserResponse userResponse) {
-                    showProgressDialog(false);
-                    Utils.enableDisableView(forgetPasswordLayout, false);
-                    if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                        Utils.showToast(ForgetPasswordActivity.this, "Password updated successfully ");
-                        if (userResponse.getData() != null) {
-                            Utils.showLoger("user id : " + userResponse.getData().getId());
-                            Utils.showLoger("user token : " + userResponse.getData().getId());
-                            Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERID,
-                                    userResponse.getData().getId().toString());
-                            Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERTOKEN,
-                                    userResponse.getToken());
-                            Intent i = new Intent(ForgetPasswordActivity.this, HomeActivity.class);
-                            i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                            startActivity(i);
-                            finish();
-                        }
+            UserHandler.setUserProfile(userResponse -> {
+                showProgressDialog(false);
+                Utils.enableDisableView(forgetPasswordLayout, false);
+                if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    Utils.showToast(ForgetPasswordActivity.this, "Password updated successfully ");
+                    if (userResponse.getData() != null) {
+                        Utils.showLoger("user id : " + userResponse.getData().getId());
+                        Utils.showLoger("user token : " + userResponse.getData().getId());
+                        Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERID,
+                                userResponse.getData().getId().toString());
+                        Utils.storeValuesInSharedPreferences(ForgetPasswordActivity.this, Constants.USERTOKEN,
+                                userResponse.getToken());
+                        Intent i = new Intent(ForgetPasswordActivity.this, HomeActivity.class);
+                        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(i);
+                        finish();
+                    }
+                } else {
+                    if (userResponse.getMessage() != null) {
+                        Utils.showToast(ForgetPasswordActivity.this, "Error " + userResponse.getMessage());
                     } else {
-                        if (userResponse.getMessage() != null) {
-                            Utils.showToast(ForgetPasswordActivity.this, "Error " + userResponse.getMessage());
-                        } else {
-                            Utils.showToast(ForgetPasswordActivity.this, "Error " + Constants.Connection_Error);
-                        }
+                        Utils.showToast(ForgetPasswordActivity.this, "Error " + Constants.Connection_Error);
                     }
                 }
             });
@@ -386,7 +381,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
             object.put("password", edPassword.getText().toString());
             object.put("device_id", Utils.getDiviceId(this));
             object.put("device_type", 1);
-            UsersHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, apiUrl, object);
+            UserHandler.UserProfile(ForgetPasswordActivity.this, Request.Method.POST, apiUrl, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

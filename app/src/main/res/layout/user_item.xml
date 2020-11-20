@@ -2,19 +2,23 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <LinearLayout
-        android:layout_marginTop="@dimen/_5sdp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_50sdp"
         android:layout_marginStart="@dimen/_16sdp"
+
         android:layout_marginEnd="@dimen/_16sdp"
         android:gravity="center_vertical">
 
         <ImageView
-
-            android:layout_width="@dimen/_40sdp"
-            android:layout_height="@dimen/_40sdp"
+            android:id="@+id/userImage"
+            android:layout_width="@dimen/_35sdp"
+            android:layout_height="@dimen/_35sdp"
             android:src="@drawable/ic_profile_active" />
 
         <LinearLayout
@@ -25,50 +29,51 @@
             android:orientation="vertical">
 
             <TextView
-                android:textSize="@dimen/_12sdp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:id="@+id/txtUserNameDisplay"
+                android:text=""
+                style="@style/smallTextStyle_regular_text_darker"
                 android:layout_marginStart="@dimen/_5sdp"
-                android:fontFamily="@font/montserrat_bold"
-                android:gravity="center_vertical"
-                android:text="Waleed ALi"
-                android:textColor="@color/colorBlack" />
+                android:gravity="center_vertical" />
 
             <TextView
-                android:textSize="@dimen/_12sdp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:text=""
+                android:id="@+id/txtUserName"
+                style="@style/tineTextStyle"
                 android:layout_marginStart="@dimen/_5sdp"
-                android:fontFamily="@font/montserrat_regular"
                 android:gravity="center_vertical"
-                android:text="\@waleed.ali"
+
                 android:textColor="@color/text_lighter" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btnMessage"
-            android:layout_width="@dimen/_90sdp"
-            android:layout_height="@dimen/_25sdp"
+            android:layout_width="@dimen/_75sdp"
+            android:layout_height="@dimen/_15sdp"
             android:layout_marginStart="@dimen/_10sdp"
             android:background="@drawable/app_button_round_gray_color"
-            android:text="Messsage"
             android:fontFamily="@font/montserrat_regular"
+            android:text="Messsage"
             android:textAllCaps="false"
             android:textColor="@color/colorWhite"
-            android:textSize="@dimen/_12sdp" />
+            android:textSize="@dimen/_10sdp" />
 
         <Button
             android:id="@+id/btnFollowing"
-            android:layout_width="@dimen/_90sdp"
-            android:layout_height="@dimen/_25sdp"
+            android:layout_width="@dimen/_75sdp"
+            android:layout_height="@dimen/_20sdp"
             android:layout_marginStart="@dimen/_10sdp"
-            android:fontFamily="@font/montserrat_regular"
             android:background="@drawable/app_button_round_app_color"
+            android:fontFamily="@font/montserrat_regular"
             android:text="@string/Following"
             android:textAllCaps="false"
             android:textColor="@color/colorWhite"
-            android:textSize="@dimen/_12sdp"
+            android:textSize="@dimen/_10sdp"
             android:visibility="gone" />
     </LinearLayout>
-
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:alpha="0.5"
+        android:background="@color/black_overlay"/>
+</LinearLayout>
 </RelativeLayout>

@@ -47,6 +47,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
+
         this.mActivity = mActivity;
     }
 
@@ -167,10 +168,17 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.userProfileImage.setOnClickListener(v -> {
             if (dataList.get(position).getUser() != null) {
-                Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
-                mActivity.startActivity(intent);
-                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+
+                if (Utils.isUserLogin(mActivity)) {
+                    Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+                    intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
+                    mActivity.startActivity(intent);
+                    mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+                } else {
+                    Utils.showAuthDialog(mActivity, false);
+                    stopmusic();
+                }
+
             }
 
         });
@@ -259,7 +267,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");
             String shareMessage = "\n" + videoModel.getDescription() + "\n";
-            shareMessage = shareMessage + "http://cybexo.net/ticktok/social_media_app_tiktok/storage/app/" + videoModel.getVideo_url();
+            shareMessage = shareMessage + AppURL.STORAGE_BASEURL+ videoModel.getVideo_url();
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
             mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
         } catch (Exception e) {

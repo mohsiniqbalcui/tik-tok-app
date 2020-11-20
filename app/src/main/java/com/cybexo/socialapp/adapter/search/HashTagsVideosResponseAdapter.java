@@ -1,8 +1,12 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,19 +15,26 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.tags.Tags;
+import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
 
+import okhttp3.internal.Util;
+
 
 public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTagsVideosResponseAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    CommonTwoValueListener commonTwoValueListener;
+    private ArrayList<Tags> dataList;
     public FragmentActivity mActivity;
 
 
-    public HashTagsVideosResponseAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity) {
+    public HashTagsVideosResponseAdapter(ArrayList<Tags> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+
     }
 
     @NonNull
@@ -37,12 +48,12 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         populateData(position,holder.recyclerView);
-
+        holder.txtHashTag.setText(dataList.get(position).getName());
 
     }
 
     private void populateData(int position, RecyclerView recyclerView) {
-        HashTagsVideosListAdapter adapter = new HashTagsVideosListAdapter(dataList, mActivity);
+        HashTagsVideosListAdapter adapter = new HashTagsVideosListAdapter(dataList.get(position).getVideos(), mActivity,dataList.get(position).getName());
         LinearLayoutManager horizontalLayoutManagaer
                 = new LinearLayoutManager(mActivity, LinearLayoutManager.HORIZONTAL, false);
         recyclerView.setLayoutManager(horizontalLayoutManagaer);
@@ -60,6 +71,10 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView txtHashTag;
         RecyclerView recyclerView;
+        TextView moreContentView;
+        ImageView imgVideoThumb;
+        RelativeLayout videosContent;
+        LinearLayout tags_layout;
         View mView;
 
         MyViewHolder(View view) {
@@ -67,6 +82,11 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
             this.mView = view;
             this.txtHashTag = mView.findViewById(R.id.txtHashTag);
             this.recyclerView = mView.findViewById(R.id.recyclerView);
+            this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
+//            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
+            this.moreContentView = mView.findViewById(R.id.moreContentView);
+            this.videosContent = mView.findViewById(R.id.videosContent);
+            this.tags_layout = mView.findViewById(R.id.tags_layout);
         }
     }
 
