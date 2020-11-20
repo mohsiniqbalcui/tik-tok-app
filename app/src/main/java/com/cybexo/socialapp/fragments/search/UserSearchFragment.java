@@ -1,13 +1,18 @@
 package com.cybexo.socialapp.fragments.search;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -19,31 +24,41 @@ import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.MusicApiHandler;
 import com.cybexo.socialapp.handler.TagsListHandler;
 import com.cybexo.socialapp.handler.UserListHandler;
+import com.cybexo.socialapp.interfaces.PaginationListener;
 import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
+import com.daimajia.androidanimations.library.sliders.SlideInUpAnimator;
 
 import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
 
-public class UserSearchFragment extends BaseFragment {
+
+public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<User> dataList;
     String searchKeyWord;
+    private UserListAdapter adapter;
+    SwipeRefreshLayout swipeRefresh;
+    private int currentPage = PAGE_START;
+    private boolean isLastPage = false;
+    private int totalPages = 1;
+    private boolean isLoading = false;
+    int itemCount = 0;
 
 
     public UserSearchFragment() {
     }
 
-    public static UserSearchFragment newInstance(String param1) {
-        UserSearchFragment fragment = new UserSearchFragment();
-        Bundle args = new Bundle();
-        fragment.setArguments(args);
-        return fragment;
+
+
+    public static UserSearchFragment newInstance() {
+        return new UserSearchFragment();
     }
 
     @Override
@@ -51,12 +66,24 @@ public class UserSearchFragment extends BaseFragment {
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.common_recyclerview_layout, container, false);
         initUI(view);
+
         return view;
     }
 
     private void initUI(View view) {
         mActivity = getActivity();
+        dataList = new ArrayList<>();
         recyclerView = view.findViewById(R.id.recyclerView);
+        recyclerView.setHasFixedSize(true);
+        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                loadUserSearchData();
+                Utils.showLoger("Press search option ");
+                return true;
+            }
+            return false;
+        });
+
 
     }
 
@@ -64,6 +91,8 @@ public class UserSearchFragment extends BaseFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
     }
 
     @Override
@@ -76,29 +105,46 @@ public class UserSearchFragment extends BaseFragment {
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
-            Utils.showLoger("Fragment is active "+ SearchTabsActivity.edSearchView.getText().toString());
-            searchKeyWord= SearchTabsActivity.edSearchView.getText().toString();
-        }else{
-            Utils.showLoger("Fragment is Inactive");
-
+            searchKeyWord = SearchTabsActivity.edSearchView.getText().toString();
+            loadUserSearchData();
         }
     }
 
-    @Override
-    protected void loadData() {
-        dataList = new ArrayList<>();
+    private void loadUserSearchData() {
+
         showProgressDialog(true);
         UserListHandler.setUserResponseData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
-                    dataList = response.getData();
+                    dataList.addAll(response.getData());
+                    totalPages= response.getTotal_pages();
+                    if (currentPage==0){
+                        populateUserSearchData();
 
-                    populateData();
+                    }else {
+                        adapter.notifyDataSetChanged();
+                    }
 
+                    /**
+                     //         * manage progress view
+                     //         */
+                  /*  if (currentPage != PAGE_START) adapter.removeLoading();
+                    adapter.addItems(dataList);
+                    swipeRefresh.setRefreshing(false);
 
+                    // check weather is last page or not
+                    if (currentPage < totalPage) {
+                        adapter.addLoading();
+                    } else {
+                        isLastPage = true;
+                    }
+                    isLoading = false;
+*/
                 }
+
+
             } else {
                 if (response.getMessage() != null) {
                     Utils.showToast(mActivity, "Error " + response.getMessage());
@@ -112,30 +158,79 @@ public class UserSearchFragment extends BaseFragment {
                 }
             }
         });
-        String apiUrl = "";
+
         try {
             JSONObject jsonObject = new JSONObject();
 
-            apiUrl = AppURL.SEARCH_USERS_LIST;
             jsonObject.put("keyword", searchKeyWord);
-            jsonObject.put("page_no", 0);
-
-
-            UserListHandler.userResponseData(mActivity, Request.Method.POST, apiUrl, jsonObject);
-            Utils.showLoger("soundMainCategoryData MusicApiHandler " + apiUrl);
+            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, currentPage);
+            UserListHandler.userResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_USERS_LIST, jsonObject);
 
         } catch (Exception e) {
             Utils.showLoger(e.getMessage());
         }
+    }
+
+    private void populateUserSearchData() {
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(mActivity);
+        recyclerView.setLayoutManager(linearLayoutManager);
+
+
+
+        /**
+         * add scroll listener while user reach in bottom load more will call
+         */
+        recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
+            @Override
+            protected void loadMoreItems() {
+                //    isLoading = true;
+                currentPage++;
+                loadUserSearchData();
+            }
+
+            @Override
+            public boolean isLastPage() {
+
+                if (currentPage == totalPages){
+                    return true;
+                }else {
+                    return false;
+                }
+
+            }
+
+            @Override
+            public boolean isLoading() {
+                return isLoading;
+            }
+        });
+        adapter = new UserListAdapter(dataList, mActivity);
+        recyclerView.setAdapter(adapter);
+        swipeRefresh.setRefreshing(false);
+    }
+
+    @Override
+    protected void loadData() {
+
+
+
+    }
+
+
+    @Override
+    protected void populateData() {
+
 
     }
 
     @Override
-    protected void populateData() {
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        UserListAdapter adapter = new UserListAdapter(dataList, mActivity);
-        recyclerView.setAdapter(adapter);
+    public void onRefresh() {
+        itemCount = 0;
+        currentPage = PAGE_START;
+        isLastPage = false;
+        adapter.clear();
+        loadUserSearchData();
     }
+
 
 }

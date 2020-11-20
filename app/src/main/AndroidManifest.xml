@@ -30,7 +30,8 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".activity.videos.SelectTagsForVideoActivity"></activity>
+        <activity android:name=".activity.search.VideoAgainstSoundActivity"></activity>
+        <activity android:name=".activity.videos.SelectTagsForVideoActivity" />
         <activity
             android:name=".activity.profileandsettings.FavActivity"
             android:screenOrientation="portrait"
@@ -132,17 +133,17 @@
             android:name=".activity.home.HomeActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="stateUnchanged"></activity>
+            android:windowSoftInputMode="stateUnchanged" />
         <activity
             android:name=".activity.auth.LoginActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize"></activity>
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.auth.AuthActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize"></activity>
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.auth.SignUpActivity"
             android:screenOrientation="portrait"

@@ -30,6 +30,7 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UserHandler;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.auth.FirebaseAuth;
@@ -48,7 +49,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private String TAG = " MyProfileFragment ";
     MxVideoPlayerWidget videoPlayerWidget;
     private FragmentActivity mActivity;
-    ArrayList<TemModel> videosDataList;
+    ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowers;
     CircleImageView imgUserProfile;
     ImageView findUser, imgMore;
@@ -183,6 +184,19 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     @Override
     protected void populateData() {
+//<<<<<<< HEAD
+//        videosDataList = new ArrayList<>();
+//        for (int i = 0; i < 15; i++) {
+//            VideoModel temModel = new VideoModel();
+//            videosDataList.add(temModel);
+//        }
+//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+//        recyclerView.setLayoutManager(gridLayoutManager);
+//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+//        recyclerView.setNestedScrollingEnabled(false);
+//        recyclerView.setHasFixedSize(false);
+//        recyclerView.setAdapter(adapter);
+//=======
 //        videosDataList = new ArrayList<>();
 //        for (int i = 0; i < 15; i++) {
 //            TemModel temModel = new TemModel();
@@ -194,6 +208,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 //        recyclerView.setNestedScrollingEnabled(false);
 //        recyclerView.setHasFixedSize(false);
 //        recyclerView.setAdapter(adapter);
+//>>>>>>> feature/OtherUserProfile
     }
 
     @Override

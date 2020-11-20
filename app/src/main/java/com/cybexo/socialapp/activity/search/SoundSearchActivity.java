@@ -4,8 +4,11 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -50,6 +53,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     private ImageSlider imageSlider;
     ImageView imgBack, imgSearch;
     private boolean isFavApiCall;
+    SoundCategoryAdapter adapter;
     private boolean isDiscover;
     private boolean isSearch;
     TextView txtMySound;
@@ -72,13 +76,17 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         intiView();
         clickListener();
         initSlider();
+        initClickListener();
         searchHistorySaved();
         setDiscoveryButtonProperty();
         loadData(edSearchView.getText().toString(), isSearch);
         if (!Utils.isUserLogin(this)) {
             favAndDiscoveryLayout.setVisibility(View.GONE);
         }
+
+
     }
+
 
     private void intiView() {
         imgBack = findViewById(R.id.imgBack);
@@ -91,18 +99,60 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         recyclerView = findViewById(R.id.recyclerView);
         recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
         favAndDiscoveryLayout = findViewById(R.id.favAndDiscoveryLayout);
+        mPlayer = new MediaPlayer();
     }
 
     private void searchHistorySaved() {
         saveSearchHistoryList = new ArrayList<>();
         edSearchView.setOnFocusChangeListener((view, b) -> {
+
             imageSlider.setVisibility(View.GONE);
             favAndDiscoveryLayout.setVisibility(View.GONE);
             recyclerView.setVisibility(View.GONE);
             loadDataSearchSaved();
+
+
         });
+        edSearchView.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+
+                recyclerViewSearch.setVisibility(View.VISIBLE);
+                recyclerView.setVisibility(View.GONE);
+
+            }
+        });
+
+
     }
 
+    private void initClickListener() {
+        edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                Utils.showLoger("SearchTabsActivity intiClickListener ");
+                updateSearchView(true);
+                Utils.hideKeyboardFrom(this);
+                if (!edSearchView.getText().toString().isEmpty()) {
+                    loadData(edSearchView.getText().toString(), isSearch);
+                    insertItem(edSearchView.getText().toString());
+                }
+
+
+                return true;
+            }
+            return false;
+        });
+    }
 
     private void loadDataSearchSaved() {
         Utils.showLoger("loadDataSearchSaved  ");
@@ -128,7 +178,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         hashSet.addAll(saveSearchHistoryList);
         saveSearchHistoryList.clear();
         saveSearchHistoryList.addAll(hashSet);
-       // Collections.reverse(saveSearchHistoryList);
+        // Collections.reverse(saveSearchHistoryList);
         recyclerViewSearch.setAdapter(searchSavingAdapter);
     }
 
@@ -286,7 +336,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+         adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
@@ -419,6 +469,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     @Override
     protected void onResume() {
         super.onResume();
+
     }
 
     @Override
@@ -427,7 +478,9 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         if (mPlayer != null && mPlayer.isPlaying()) {
             mPlayer.stop();
         }
-
+        Utils.showLoger("onPause..............................................................");
+        if (adapter!=null)
+            adapter.stopMusic();
     }
 
 }

@@ -1,18 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".fragments.search.TopSearchFragment">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewTags"
-        style="@style/commonRecyclerViewStyle"
-        android:layout_marginBottom="@dimen/_10sdp" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewVideo"
-        style="@style/commonRecyclerViewStyle" />
+        <LinearLayout
+            style="@style/vertical_linear_layout"
+            android:layout_width="match_parent">
 
-</LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewSound"
+                style="@style/commonRecyclerViewStyle"
+                android:layout_marginBottom="@dimen/_10sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewUser"
+                style="@style/commonRecyclerViewStyle"
+                android:layout_marginBottom="@dimen/_10sdp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewVideo"
+                style="@style/commonRecyclerViewStyle"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp" />
+        </LinearLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+    <include layout="@layout/progressbar_layout"/>
+</RelativeLayout>

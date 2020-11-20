@@ -7,6 +7,7 @@ public class Constants {
     public static final String USERID = "USERID";
     public static String SONG_PATH = "";
     public static String SONG_NAME = "";
+    public static String API_PAGE_NUMBER_KEY = "page_no";
     public static boolean IS_FROM_POST = false;
 
 
@@ -19,6 +20,7 @@ public class Constants {
     public static final String ARG_PARAM1 = "param1";
     public static final String ARG_PARAM2 = "param2";
     public static final String ARG_PARAM3 = "param3";
+    public static final String ARG_PARAM4 = "param4";
 
 
     public static final long VIDEO_TIME_ONE = 15000;

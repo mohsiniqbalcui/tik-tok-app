@@ -1,54 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-
-
     android:layout_width="@dimen/_90sdp"
     android:layout_height="@dimen/_135sdp"
     android:layout_margin="1dp">
 
-
-    <ImageView
-        android:id="@+id/imgVideoThumb"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_135sdp"
-        android:background="@drawable/video_placeholder_one"
-        android:visibility="visible" />
-
-    <TextView
-        android:id="@+id/moreContentView"
-        android:background="@drawable/spinner_round_bg"
-        style="@style/smallTextStyle_regular_text_white"
+    <RelativeLayout
+        android:id="@+id/videosContent"
         android:layout_width="@dimen/_90sdp"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="Tab to view   more content "
-        android:textColor="@color/text_lighter"/>
+        android:layout_height="@dimen/_135sdp">
 
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="@dimen/_8sdp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <com.like.LikeButton
-            android:id="@+id/star_button"
-            android:layout_width="@dimen/_12sdp"
-            android:layout_height="@dimen/_12sdp"
-            app:circle_end_color="@color/colorWhite"
-            app:icon_size="@dimen/_8sdp"
-            app:icon_type="heart" />
+        <ImageView
+            android:id="@+id/imgVideoThumb"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_135sdp"
+            android:background="@drawable/video_placeholder_one"
+            android:visibility="visible" />
 
         <TextView
-            style="@style/tineTextStyle"
-            android:layout_marginStart="@dimen/_3sdp"
-            android:text="5.9k"
-            android:textColor="@color/colorWhite" />
+            android:id="@+id/moreContentView"
+            style="@style/smallTextStyle_regular_text_white"
+            android:layout_width="@dimen/_90sdp"
+            android:layout_height="match_parent"
+            android:background="@drawable/spinner_round_bg"
+            android:gravity="center"
+            android:text="Tab to view more content "
+            android:textColor="@color/text_lighter" />
 
-    </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.like.LikeButton
+                android:id="@+id/star_button"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                app:circle_end_color="@color/colorWhite"
+                app:icon_size="@dimen/_8sdp"
+                app:icon_type="heart" />
+
+            <TextView
+                style="@style/tineTextStyle"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:text="5.9k"
+                android:textColor="@color/colorWhite" />
+
+        </LinearLayout>
+    </RelativeLayout>
 </RelativeLayout>

@@ -45,7 +45,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     MyViewHolder myViewHolder;
     public static int dataPosition = 0;
 
-    
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
 

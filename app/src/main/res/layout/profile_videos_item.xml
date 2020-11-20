@@ -1,46 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
 
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="@dimen/_150sdp"
     android:layout_margin="0.5dp"
-    android:padding="0.5dp"
-    android:background="@color/app_bg_white">
+    android:background="@color/app_bg_white"
+    android:padding="0.5dp">
 
-<RelativeLayout
-    android:layout_width="match_parent"
-    android:background="@color/colorBlack"
-    android:layout_height="match_parent">
-    <ImageView
-        android:id="@+id/video_thumb"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="fitXY"
-        android:src="@drawable/video_placeholder_one"/>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="@dimen/_8sdp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:background="@color/colorBlack">
 
         <ImageView
+            android:id="@+id/video_thumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:src="@drawable/video_placeholder_two" />
+
+
+        <com.like.LikeButton
             android:id="@+id/star_button"
             android:layout_width="@dimen/_12sdp"
             android:layout_height="@dimen/_12sdp"
-        android:src="@drawable/ic_fav_song" />
+            app:circle_end_color="@color/colorWhite"
+            app:icon_size="@dimen/_8sdp"
+            app:icon_type="heart" />
 
-        <TextView
-            android:id="@+id/txtLikedVideo"
-            style="@style/tineTextStyle"
-            android:layout_marginStart="@dimen/_3sdp"
-            android:text="5.9k"
-            android:textColor="@color/colorWhite" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="@dimen/_8sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/txtLikedVideo"
+                style="@style/tineTextStyle"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:text="5.9k"
+                android:textColor="@color/colorWhite" />
 
-</RelativeLayout>
+            <TextView
+                style="@style/tineTextStyle"
+                android:layout_marginStart="@dimen/_3sdp"
+                android:text="5.9k"
+                android:textColor="@color/colorWhite" />
 
+
+        </LinearLayout>
+
+    </RelativeLayout>
 </RelativeLayout>

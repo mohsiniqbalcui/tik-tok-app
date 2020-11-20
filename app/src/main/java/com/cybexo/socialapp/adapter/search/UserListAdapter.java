@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -26,6 +27,10 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
     public FragmentActivity mActivity;
     Random rand = new Random();
 
+    private static final int VIEW_TYPE_LOADING = 0;
+    private static final int VIEW_TYPE_NORMAL = 1;
+    private boolean isLoaderVisible = false;
+
     public UserListAdapter(ArrayList<User> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
@@ -34,15 +39,30 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.search_user_item, parent, false);
-        return new MyViewHolder(view);
+//        View view = LayoutInflater.from(parent.getContext())
+//                .inflate(R.layout.search_user_item, parent, false);
+//        return new MyViewHolder(view);
+
+        switch (viewType) {
+            case VIEW_TYPE_NORMAL:
+                return new MyViewHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.search_user_item, parent, false));
+            case VIEW_TYPE_LOADING:
+                return new ProgressHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.progressbar_layout, parent, false));
+            default:
+                return null;
+        }
     }
+
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
+        holder.onBind(position);
         holder.name.setText(dataList.get(position).getName());
+        holder.userName.setText("@" + dataList.get(position).getUsername());
+
         holder.userName.setText(dataList.get(position).getUsername());
         holder.mView.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
@@ -54,17 +74,60 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
     }
 
     @Override
-    public int getItemCount() {
-        if (dataList != null) {
-            return dataList.size();
+    public int getItemViewType(int position) {
+        // return position;
+        if (isLoaderVisible) {
+            return position == dataList.size() - 1 ? VIEW_TYPE_LOADING : VIEW_TYPE_NORMAL;
+        } else {
+            return VIEW_TYPE_NORMAL;
         }
-        return 0;
+    }
+
+
+    @Override
+    public int getItemCount() {
+//        if (dataList != null) {
+//            return dataList.size();
+//        }
+//        return 0;
+        return dataList == null ? 0 : dataList.size();
+    }
+
+    public void addItems(ArrayList<User> dataList) {
+        dataList.addAll(dataList);
+        notifyDataSetChanged();
+    }
+
+    public void addLoading() {
+        isLoaderVisible = true;
+        dataList.add(new User());
+        notifyItemInserted(dataList.size() - 1);
+    }
+
+    public void removeLoading() {
+        isLoaderVisible = false;
+        int position = dataList.size() - 1;
+        User item = getItem(position);
+        if (item != null) {
+            dataList.remove(position);
+            notifyItemRemoved(position);
+        }
+    }
+
+    public void clear() {
+        dataList.clear();
+        notifyDataSetChanged();
+    }
+
+    User getItem(int position) {
+        return dataList.get(position);
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
         TextView name;
         TextView userName;
+        private int mCurrentPosition;
 
         MyViewHolder(View view) {
             super(view);
@@ -72,13 +135,32 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
             name = view.findViewById(R.id.name);
             userName = view.findViewById(R.id.userName);
         }
+
+        protected void clear() {
+
+        }
+        public void onBind(int position) {
+            mCurrentPosition = position;
+            clear();
+        }
+
+        public int getCurrentPosition() {
+            return mCurrentPosition;
+        }
+
     }
 
-    @Override
-    public int getItemViewType(int position) {
-        return position;
-    }
 
+    public class ProgressHolder extends MyViewHolder {
+        ProgressHolder(View itemView) {
+            super(itemView);
+//            ButterKnife.bind(this, itemView);
+        }
+
+        @Override
+        protected void clear() {
+        }
+    }
 
 }
 

@@ -6,6 +6,7 @@ import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Environment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,7 +23,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
+import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
@@ -44,14 +47,16 @@ import java.util.ArrayList;
 
 
 public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdapter.MyViewHolder> {
-    private ArrayList<MusicCategory> dataList;
-    public FragmentActivity mActivity;
     CommonTwoValueListener commonTwoValueListener;
-    MediaPlayer mPlayer;
+    private ArrayList<MusicCategory> dataList;
+    boolean isUserLogin, isFavApiCall;
+    public FragmentActivity mActivity;
     int prePosition = -1;
-    Uri myUri1;
+    MediaPlayer mPlayer;
+    boolean songFound;
+    File cacheDir;
     String path;
-    boolean isUserLogin,isFavApiCall;
+    Uri myUri1;
 
     public SoundCategoryAdapter(boolean isFavApiCall, ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
         this.dataList = dataList;
@@ -74,7 +79,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-//        populateData(position, holder.recyclerView);
         if (!isUserLogin) {
             holder.btn_Fav.setVisibility(View.GONE);
         }
@@ -87,11 +91,8 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         } else {
             holder.category_Layout.setVisibility(View.GONE);
             holder.music_layout.setVisibility(View.VISIBLE);
-
             holder.txtSoundName.setText(dataList.get(position).getName());
-            //holder.txtSoundAlbumb.setText(dataList.get(position).getArtist());
             holder.txtSoundAlbumb.setText(dataList.get(position).getAlbum_name());
-         //   holder.txtSoundTime.setText(dataList.get(position).());
 
         }
 
@@ -105,44 +106,90 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         });
 
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            holder.loader.setVisibility(View.VISIBLE);
-            new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getName(), holder.btn_Done);
-            if (isChecked) {
-                dataList.get(position).setPlaySound(true);
-                try {
-
-                    mPlayer.reset();
-                    Utils.showLoger("song url " + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
-                    myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
-                    mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                    mPlayer.setDataSource(mActivity, myUri1);
-                    dataList.get(position).setPlaySound(true);
-                    // mPlayer.prepare();
-                    mPlayer.setOnPreparedListener(mp -> mp.start());
-                    mPlayer.prepareAsync();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                if (prePosition != -1 && prePosition != position) {
-                    dataList.get(prePosition).setPlaySound(false);
-                    holder.btn_Done.setVisibility(View.GONE);
-                }
-                //    holder.btn_Done.setVisibility(View.VISIBLE);
-              /*  YoYo.with(Techniques.BounceInRight)
-                        .duration(500)
-                        .repeat(0)
-                        .playOn(holder.btn_Done);*/
-            } else {
-                holder.btn_Done.setVisibility(View.GONE);
-                if (prePosition == position) {
-                    if (mPlayer.isPlaying()) {
-                        mPlayer.stop();
-                        dataList.get(position).setPlaySound(false);
-                    }
+            songFound = false;
+            String path = Environment.getExternalStorageDirectory().toString() + "/EXOSocialFolder";
+            Utils.showLoger("Path: " + path);
+            File directory = new File(path);
+            File[] files = directory.listFiles();
+            for (File file : files) {
+                if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
+                    songFound = true;
+                    holder.btn_Done.setVisibility(View.VISIBLE);
+                    break;
                 } else {
-                    dataList.get(prePosition).setPlaySound(false);
+                    songFound = false;
                 }
             }
+
+
+            if (songFound) {
+                myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                if (isChecked) {
+                    dataList.get(position).setPlaySound(true);
+                    try {
+                        mPlayer.reset();
+                        myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                        mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                        mPlayer.setDataSource(mActivity, myUri1);
+                        dataList.get(position).setPlaySound(true);
+                        mPlayer.setOnPreparedListener(mp -> mp.start());
+                        mPlayer.prepareAsync();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                    if (prePosition != -1 && prePosition != position) {
+                        dataList.get(prePosition).setPlaySound(false);
+                        holder.btn_Done.setVisibility(View.GONE);
+                    }
+                } else {
+                    holder.btn_Done.setVisibility(View.GONE);
+                    if (prePosition == position) {
+                        if (mPlayer.isPlaying()) {
+                            mPlayer.stop();
+                            dataList.get(position).setPlaySound(false);
+                        }
+
+                    } else {
+                        dataList.get(prePosition).setPlaySound(false);
+                    }
+                }
+
+            } else {
+                holder.loader.setVisibility(View.VISIBLE);
+                new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getName(), holder.btn_Done);
+                if (isChecked) {
+                    dataList.get(position).setPlaySound(true);
+                    try {
+
+                        mPlayer.reset();
+                        Utils.showLoger("song url " + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                        myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                        mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                        mPlayer.setDataSource(mActivity, myUri1);
+                        dataList.get(position).setPlaySound(true);
+                        mPlayer.setOnPreparedListener(mp -> mp.start());
+                        mPlayer.prepareAsync();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                    if (prePosition != -1 && prePosition != position) {
+                        dataList.get(prePosition).setPlaySound(false);
+                        holder.btn_Done.setVisibility(View.GONE);
+                    }
+                } else {
+                    holder.btn_Done.setVisibility(View.GONE);
+                    if (prePosition == position) {
+                        if (mPlayer.isPlaying()) {
+                            mPlayer.stop();
+                            dataList.get(position).setPlaySound(false);
+                        }
+                    } else {
+                        dataList.get(prePosition).setPlaySound(false);
+                    }
+                }
+            }
+
+
             if (prePosition == position) {
                 notifyDataSetChanged();
             } else {
@@ -157,17 +204,22 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
             }
+            if (songFound) {
+                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), String.valueOf(Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url())));
+            } else {
+                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), Uri.parse(path).toString());
+                Utils.showToast(view.getContext(), "Path" + path);
+            }
 
-            commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), Uri.parse(path).toString());
-            Utils.showToast(view.getContext(), "Path" + path);
+
         });
 
         if (dataList.get(position).getSong_is_favorite() == 1) {
             holder.btn_Fav.setChecked(true);
         } else {
-            if (isFavApiCall){
+            if (isFavApiCall) {
                 holder.btn_Fav.setChecked(true);
-            }else {
+            } else {
                 holder.btn_Fav.setChecked(false);
             }
         }
@@ -185,6 +237,33 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         });
 
+        holder.mView.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            Utils.showLoger("dataList.get(position).getId() "+dataList.get(position).getId());
+
+            intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
+            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getAlbum_name());
+            intent.putExtra(Constants.ARG_PARAM4, true);
+            Utils.showLoger("songId setOnClickListener "+ dataList.get(position).getId());
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+        });
+
+    }
+
+    public static String getFileName(Uri uri) {
+        try {
+            String path = uri.getLastPathSegment();
+            assert path != null;
+            String songName = path.substring(path.lastIndexOf("/") + 1);
+            Utils.showLoger("song_name " + songName);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return "unknown";
     }
 
     private void favoriteSongs(String song_id, int status) {
@@ -218,14 +297,14 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        LinearLayout category_Layout, music_layout;
-        ToggleButton toggle_audio;
         TextView txtSoundCategoryType, txtSoundCategoryAll;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
-        View mView;
-        Button btn_Done;
+        LinearLayout category_Layout, music_layout;
+        ToggleButton toggle_audio;
         ToggleButton btn_Fav;
         ProgressBar loader;
+        Button btn_Done;
+        View mView;
 
         MyViewHolder(View view) {
             super(view);
@@ -278,8 +357,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             @Override
             protected void onPreExecute() {
                 super.onPreExecute();
-                Utils.showLoger("onPreExecute.........................................................");
-                //  showDialog(DIALOG_DOWNLOAD_PROGRESS);
             }
 
             @Override
@@ -287,18 +364,14 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 int count;
                 try {
 
-                    File cacheDir = new File(android.os.Environment.getExternalStorageDirectory(), "EXOSocialFolder");
+                    cacheDir = new File(android.os.Environment.getExternalStorageDirectory(), "EXOSocialFolder");
                     if (!cacheDir.exists())
                         cacheDir.mkdirs();
 
-                    long time = System.currentTimeMillis();
                     File f = new File(cacheDir, "" + "" + soundName + ".mp3");
                     path = String.valueOf(f);
-                    Utils.showLoger("Path of file :" + path);
-                    Utils.showLoger("Uri of file : " + Uri.fromFile(new File(path)));
 
                     URL url = new URL(String.valueOf(myUri1));
-                    Utils.showLoger("url of file" + url);
                     InputStream input = new BufferedInputStream(url.openStream());
                     OutputStream output = new FileOutputStream(f);
 
@@ -306,8 +379,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     long total = 0;
                     while ((count = input.read(data)) != -1) {
                         total++;
-                        Log.e("while", "A" + total);
-
                         output.write(data, 0, count);
                     }
 
@@ -322,12 +393,10 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
             protected void onProgressUpdate(String... progress) {
                 Utils.showLoger("ANDRO_ASYNC " + progress[0]);
-                //     mProgressDialog.setProgress(Integer.parseInt(progress[0]));
             }
 
             @Override
             protected void onPostExecute(String unused) {
-                //      dismissDialog(DIALOG_DOWNLOAD_PROGRESS);
                 buttonProgressBar.setVisibility(View.GONE);
                 Utils.showLoger(" Download Completed " + unused);
                 btn_done.setVisibility(View.VISIBLE);
@@ -338,6 +407,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     @Override
     public long getItemId(int position) {
         return position;
+    }
+
+
+    public void stopMusic() {
+        if (mPlayer.isPlaying()) {
+            mPlayer.stop();
+        }
     }
 
 }

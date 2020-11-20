@@ -1,5 +1,7 @@
 package com.cybexo.socialapp.model.common;
 
+import android.widget.ImageView;
+
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.model.user.User;
 
@@ -10,6 +12,7 @@ public class VideoModel   implements Serializable {
     private Integer id;
     private Integer user_id;
     private String video_url;
+    private String song_id;
     private String video_thumbnail;
     private String description;
     private ArrayList<Tags> tagsOnVideo;
@@ -54,6 +57,13 @@ public class VideoModel   implements Serializable {
     }
 
 
+    public String getSong_id() {
+        return song_id;
+    }
+
+    public void setSong_id(String song_id) {
+        this.song_id = song_id;
+    }
 
     public Integer getPrivacy() {
         return privacy;
