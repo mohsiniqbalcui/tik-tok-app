@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -21,6 +22,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.profileandsettings.FavActivity;
@@ -55,13 +58,14 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     ImageView findUser, imgMore;
     RecyclerView recyclerView;
     Button btnEditProfile;
-    String myId = "";
+    private int userID;
     User user;
     RelativeLayout myProfileParentLayout;
     TextView txtUserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount,
             txtBio, txtDisplayName, txtLikedVideo,
             txtSavedVideo, txtMyVideo;
+    LinearLayout layoutFollower,layoutFollowing;
 
     public MyProfileFragment() {
     }
@@ -99,7 +103,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         Utils.showLoger(TAG);
         intiView(view);
         clickListener();
-        myId = Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID);
+        userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
         // TODO remove when functionality implemented
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -126,6 +130,8 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         btnEditProfile = view.findViewById(R.id.btnEditProfile);
         imgUserProfile = view.findViewById(R.id.imgUserProfile);
         txtDisplayName = view.findViewById(R.id.txtDisplayName);
+        layoutFollower = view.findViewById(R.id.layoutFollower);
+        layoutFollowing = view.findViewById(R.id.layoutFollowing);
         layoutFollowers = view.findViewById(R.id.layoutFollowers);
         txtFollowerCount = view.findViewById(R.id.txtFollowerCount);
         videoPlayerWidget = view.findViewById(R.id.mpw_video_player);
@@ -141,6 +147,8 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         txtSavedVideo.setOnClickListener(this);
         layoutFollowers.setOnClickListener(this);
         btnEditProfile.setOnClickListener(this);
+        layoutFollowing.setOnClickListener(this);
+        layoutFollower.setOnClickListener(this);
         txtUserName.setOnClickListener(view -> {
             ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
             ClipData clip = ClipData.newPlainText("userName", txtUserName.getText().toString());
@@ -174,7 +182,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 }
             });
             JSONObject object = new JSONObject();
-            object.put("id", myId);
+            object.put("id", userID);
             UserHandler.UserProfile(mActivity, Request.Method.POST, AppURL.USER_PROFILE, object);
 
         } catch (JSONException e) {
@@ -241,6 +249,10 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             case R.id.imgMore:
                 // TODO temporary logout
                 logoutUser();
+                break;
+            case R.id.layoutFollower:
+            case R.id.layoutFollowing:
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
                 break;
         }
     }

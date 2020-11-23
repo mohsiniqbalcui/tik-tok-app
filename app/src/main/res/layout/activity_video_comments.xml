@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/topLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginTop="@dimen/_100sdp"
-    android:id="@+id/topLayout"
-    android:background="@color/transparent"
+    android:layout_marginTop="@dimen/_150sdp"
+    android:background="@drawable/app_dialog_bg_white"
+    android:paddingBottom="@dimen/_20sdp"
+    android:windowSoftInputMode="adjustPan|adjustResize"
     tools:context=".activity.VideoCommentsActivity">
 
     <LinearLayout
         android:layout_width="@dimen/_300sdp"
         android:layout_height="match_parent"
-        android:background="@color/app_bg_white"
+
         android:orientation="vertical">
 
         <LinearLayout
@@ -22,7 +24,7 @@
 
             <TextView
                 android:id="@+id/commentCount"
-                style="@style/tineTextStyle_regular"
+                style="@style/smallTextStyle"
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text=""
@@ -40,37 +42,41 @@
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
-            android:layout_width="match_parent"
             style="@style/commonRecyclerViewStyle"
+            android:layout_width="match_parent"
             android:layout_height="@dimen/_500sdp"
             android:layout_weight="1" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
             android:background="@drawable/app_edit_gray_border_round_transparent"
             android:orientation="horizontal">
 
             <EditText
+
                 android:id="@+id/edComment"
                 style="@style/tineTextStyle_regular"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@color/transparent"
+                android:hint="Add comment"
                 android:minHeight="@dimen/_35sdp"
                 android:paddingStart="@dimen/_15sdp"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
                 android:textColor="@color/colorBlack"
-                android:background="@color/transparent"
-                android:hint="Enter Comment" />
+                android:textColorHint="@color/gray" />
 
             <ImageView
                 android:id="@+id/imgSend"
-                android:layout_width="@dimen/_12sdp"
-                android:layout_height="@dimen/_12sdp"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:layout_gravity="bottom"
                 android:layout_marginTop="@dimen/_5sdp"
-                android:layout_marginEnd="@dimen/_5sdp"
-                android:layout_marginBottom="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_7sdp"
+                android:layout_marginBottom="@dimen/_7sdp"
                 android:src="@drawable/ic_direct" />
         </LinearLayout>
 

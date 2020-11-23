@@ -42,12 +42,11 @@ import hb.xvideoplayer.MxVideoPlayerWidget;
 public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdapter.MyViewHolder> {
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
-    MyViewHolder myViewHolder;
     public static int dataPosition = 0;
+    MyViewHolder myViewHolder;
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
-
         this.mActivity = mActivity;
     }
 
@@ -61,7 +60,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-
         setVideoData(holder, position);
         dataPosition = position;
         myViewHolder=holder;
@@ -76,16 +74,14 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         return 0;
     }
 
-    public static void stopVideo() {
 
-    }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView songName, txtUserName, txtVideoDescription, txtTags,
                 txtLikesCount,txtCommentCount;
         MxVideoPlayerWidget videoPlayerWidget;
         CircleImageView userProfileImage;
-        ImageView imgShare, imgComment;
+        ImageView imgShare, imgComment,imgFollowStatus;
         LikeButton btnLike;
         View topLayer;
         View mView;
@@ -101,6 +97,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.imgComment = mView.findViewById(R.id.imgComment);
             this.txtUserName = mView.findViewById(R.id.txtUserName);
             this.txtLikesCount = mView.findViewById(R.id.txtLikesCount);
+            this.imgFollowStatus = mView.findViewById(R.id.imgFollowStatus);
             this.txtCommentCount = mView.findViewById(R.id.txtCommentCount);
             this.userProfileImage = mView.findViewById(R.id.userProfileImage);
             this.videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
@@ -116,6 +113,17 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     private void clickListener(MyViewHolder holder, int position) {
         holder.imgShare.setOnClickListener(v -> shareVideo(dataList.get(position)));
+        holder.imgFollowStatus.setOnClickListener(v -> {
+            if (dataList.get(position).getUser().getIs_follow()==0){
+                followAndUnfollowUser(1,dataList.get(position).getUser().getId(),position);
+                holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+            }else {
+                followAndUnfollowUser(0,dataList.get(position).getUser().getId(),position);
+                holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+            }
+
+        });
+
 
         holder.btnLike.setOnLikeListener(new OnLikeListener() {
             @Override
@@ -192,8 +200,13 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
 
-        if (dataList.get(position).getUser() != null) {
+        if (dataList.get(position).getUser().getUsername() != null) {
             holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
+        }
+        if (dataList.get(position).getUser().getIs_follow() ==0) {
+            holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+        }else {
+            holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
         }
 
         holder.txtVideoDescription.setText(dataList.get(position).getDescription());
@@ -211,13 +224,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         holder.txtCommentCount.setText(dataList.get(position).getTotal_comments()+"");
 
 
-        if (dataList.get(position).getIs_like() == 1) {
-            holder.btnLike.setLiked(true);
-
-        } else {
-            holder.btnLike.setLiked(false);
-
-        }
+        holder.btnLike.setLiked(dataList.get(position).getIs_like() == 1);
     }
 
     private void likeAndUnlikeVideo(Integer videoID, int isLike) {
@@ -237,7 +244,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         }
     }
 
-
     private void showVideoCommentsDialog(Integer videoId) {
 
         DisplayMetrics displayMetrics = new DisplayMetrics();
@@ -255,6 +261,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         videoCommentsDialog.show();
 
     }
+
     public  void stopmusic(){
         Utils.showLoger("stopmusic call ");
         myViewHolder.videoPlayerWidget.releaseAllVideos();
@@ -278,6 +285,31 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     @Override
     public long getItemId(int position) {
         return super.getItemId(position);
+    }
+
+    private void followAndUnfollowUser( int status, int usID,int position) {
+
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    dataList.get(position).getUser().setIs_follow(status);
+
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(mActivity, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                    }
+                }
+            });
+            JSONObject object = new JSONObject();
+            object.put("status", status);
+            object.put("user_id", usID);
+            CommonApiHandler.commonResponse(mActivity, object, AppURL.FOLLOW_UNFOLLOW, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
     }
 }
 
