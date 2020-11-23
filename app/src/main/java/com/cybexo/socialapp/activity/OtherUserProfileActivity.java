@@ -51,7 +51,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     Button btnMessage;
     ImageView imgBack;
     User user;
-    ArrayList<VideoModel> likedVideodataList;
+    ArrayList<VideoModel> likedVideoDataList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,8 +59,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         setContentView(R.layout.fragment_other_user_profile);
         userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
         intiUi();
-
-
     }
 
     private void intiUi() {
@@ -84,7 +82,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         layoutFollower = findViewById(R.id.layoutFollower);
         layoutFollowing = findViewById(R.id.layoutFollowing);
         imgUserProfile = findViewById(R.id.imgUserProfile);
-
         txtFollowerCount = findViewById(R.id.txtFollowerCount);
         txtFollowingCount = findViewById(R.id.txtFollowingCount);
         layoutFollowStatus = findViewById(R.id.layoutFollowStatus);
@@ -96,16 +93,14 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     private void intiClickListener() {
         btnMessage.setEnabled(false);
-        layoutFollowStatus.setEnabled(false);
         imgBack.setOnClickListener(this);
-        txtLikedVideo.setOnClickListener(this);
         txtMyVideo.setOnClickListener(this);
         btnMessage.setOnClickListener(this);
+        layoutFollowStatus.setEnabled(false);
+        txtLikedVideo.setOnClickListener(this);
         layoutFollower.setOnClickListener(this);
         layoutFollowing.setOnClickListener(this);
         layoutFollowStatus.setOnClickListener(this);
-
-
     }
 
     @Override
@@ -137,8 +132,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         try {
             CommonApiHandler.setCommonResponse(response -> {
 
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                } else {
+                if (!response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getMessage() != null) {
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + response.getMessage());
                     } else {
@@ -251,8 +245,8 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
 
     private void setSavedVideoButtonProperty() {
-        if (likedVideodataList!=null && likedVideodataList.size()>0){
-            populateData(likedVideodataList);
+        if (likedVideoDataList !=null && likedVideoDataList.size()>0){
+            populateData(likedVideoDataList);
         }else {
             loadLikedVideoData();
         }
@@ -264,14 +258,14 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
 
     private void loadLikedVideoData() {
-        likedVideodataList = new ArrayList<>();
+        likedVideoDataList = new ArrayList<>();
         showProgressDialog(true);
         VideoApiHandler.setVideoListData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
-                    likedVideodataList = response.getData();
-                    populateData(likedVideodataList);
+                    likedVideoDataList = response.getData();
+                    populateData(likedVideoDataList);
                 }
             } else {
                 if (response.getMessage() != null) {

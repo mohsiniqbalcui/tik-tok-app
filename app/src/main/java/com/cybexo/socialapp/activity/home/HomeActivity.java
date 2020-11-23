@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.fragments.home.HomeFragment;
+import com.cybexo.socialapp.fragments.notifications.NotificationFragment;
 import com.cybexo.socialapp.fragments.profile.MyProfileFragment;
 import com.cybexo.socialapp.fragments.search.SearchFragment;
 import com.cybexo.socialapp.utils.Utils;
@@ -142,8 +143,8 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             imgBottomVideo.setImageResource(R.drawable.ic_logo_);
             imgBottomNotification.setImageResource(R.drawable.ic_notification_active);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
-      //      replaceFragment(NotificationFragment.newInstance());
-            replaceFragment(HomeFragment.newInstance());
+            replaceFragment(NotificationFragment.newInstance());
+//            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 5) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);

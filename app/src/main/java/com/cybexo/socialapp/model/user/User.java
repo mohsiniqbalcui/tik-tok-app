@@ -7,6 +7,8 @@ import java.util.ArrayList;
 
 public class User implements Serializable {
     private Integer id;
+    private Integer is_friend;
+    private Integer is_following;
     private Integer user_id;
     private Integer follower_id;
     private String name;
@@ -34,6 +36,22 @@ public class User implements Serializable {
     private Integer total_followers;
     private Integer total_likes;
     private ArrayList<VideoModel> videos;
+
+    public Integer getIs_friend() {
+        return is_friend;
+    }
+
+    public void setIs_friend(Integer is_friend) {
+        this.is_friend = is_friend;
+    }
+
+    public Integer getIs_following() {
+        return is_following;
+    }
+
+    public void setIs_following(Integer is_following) {
+        this.is_following = is_following;
+    }
 
     public ArrayList<VideoModel> getVideos() {
         return videos;
