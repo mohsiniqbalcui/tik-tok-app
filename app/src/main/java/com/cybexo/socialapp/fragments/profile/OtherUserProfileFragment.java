@@ -46,10 +46,11 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
     MxVideoPlayerWidget videoPlayerWidget;
     ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowStatus;
-    RecyclerView recyclerView;
     CircleImageView imgUserProfile;
-    Button btnMessage;
+    RecyclerView recyclerView;
     ImageView imgFollowStatus;
+    Button btnMessage;
+    boolean isFollow;
 
     RelativeLayout myProfileParentLayout;
     TextView txtuserName, txtFollowingCount,
@@ -103,6 +104,7 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
         txtLikesCount = view.findViewById(R.id.txtLikesCount);
         imgUserProfile = view.findViewById(R.id.imgUserProfile);
         txtDisplayName = view.findViewById(R.id.txtDisplayName);
+        imgFollowStatus = view.findViewById(R.id.imgFollowStatus);
         txtFollowerCount = view.findViewById(R.id.txtFollowerCount);
         videoPlayerWidget = view.findViewById(R.id.mpw_video_player);
         txtFollowingCount = view.findViewById(R.id.txtFollowingCount);
@@ -159,6 +161,17 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
     }
 
     private void setUserData(User user) {
+        if (user.getIs_follow() == 1) {
+            isFollow=true;
+
+        } else {
+            isFollow=true;
+        }
+        if (user.getIs_friend() == 1) {
+            btnMessage.setVisibility(View.VISIBLE);
+        } else {
+            btnMessage.setVisibility(View.GONE);
+        }
 
         if (user.getCover_video() != null)
             playProfileVideo(AppURL.MEDIA_BASEURL + user.getCover_video());
@@ -185,18 +198,18 @@ public class OtherUserProfileFragment extends BaseFragment implements View.OnCli
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
-        if (user.getName() != null){
+        if (user.getName() != null) {
             txtDisplayName.setText(user.getName());
 
-        }else {
+        } else {
             txtDisplayName.setText(user.getUsername());
         }
 
 
-  if (user.getVideos()!=null){
-      videosDataList = user.getVideos();
-      populateData();
-  }
+        if (user.getVideos() != null) {
+            videosDataList = user.getVideos();
+            populateData();
+        }
     }
 
 
