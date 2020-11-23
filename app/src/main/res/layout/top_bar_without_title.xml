@@ -54,6 +54,7 @@
             style="@style/top_bar_ioc_style"
             android:src="@drawable/ic_forward_icon"
             android:layout_alignParentRight="true"
+            android:visibility="gone"
             android:tint="@color/app_color_2" />
     </RelativeLayout>
 </androidx.cardview.widget.CardView>
