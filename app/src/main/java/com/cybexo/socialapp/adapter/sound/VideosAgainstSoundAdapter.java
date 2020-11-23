@@ -24,11 +24,11 @@ import com.cybexo.socialapp.utils.Utils;
 import java.util.ArrayList;
 
 public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgainstSoundAdapter.MyViewHolder> {
-    private ArrayList<VideoAgainstSoundModel> dataList;
+    private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
 
 
-    public VideosAgainstSoundAdapter(ArrayList<VideoAgainstSoundModel> dataList, FragmentActivity mActivity) {
+    public VideosAgainstSoundAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
     }
@@ -45,8 +45,8 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         Utils.showLoger("onBindViewHolder " + position);
 
-        if (dataList.get(position).getVideoThumbnail() != null) {
-            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideoThumbnail(), holder.imgVideoThumb);
+        if (dataList.get(position).getVideo_thumbnail() != null) {
+            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
         }
 
         holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));

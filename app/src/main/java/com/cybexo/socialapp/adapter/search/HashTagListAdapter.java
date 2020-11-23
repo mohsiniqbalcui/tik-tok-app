@@ -47,12 +47,11 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
         holder.txtTagsCount.setText(dataList.get(position).getTags_videos_count() + " views");
         holder.mView.setOnClickListener(v -> {
 
-            Utils.showToast(mActivity, dataList.get(position).getName());
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
             intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
-            intent.putExtra(Constants.ARG_PARAM3, dataList.size()+" Videos");
-            Utils.showLoger("ARG_PARAM3 "+dataList.size() );
+            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getTags_videos_count()+" Videos");
+            Utils.showLoger("ARG_PARAM3 "+dataList.get(position).getTags_videos_count() );
 
             intent.putExtra(Constants.ARG_PARAM4, false);
 

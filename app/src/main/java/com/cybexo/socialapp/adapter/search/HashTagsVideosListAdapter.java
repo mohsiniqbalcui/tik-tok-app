@@ -19,6 +19,7 @@ import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
+import com.like.LikeButton;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -58,8 +59,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
             intent.putExtra(Constants.ARG_PARAM1, tagId);
             intent.putExtra(Constants.ARG_PARAM2, hashName);
-            intent.putExtra(Constants.ARG_PARAM3, dataList.size()+" Videos");
-            Utils.showLoger("ARG_PARAM3"+dataList.size() );
+            intent.putExtra(Constants.ARG_PARAM3, "");
             intent.putExtra(Constants.ARG_PARAM4, false);
             mActivity.startActivity(intent);
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
@@ -67,9 +67,12 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
         if (position == dataList.size()-1) {
             holder.moreContentView.setVisibility(View.VISIBLE);
             holder.imgVideoThumb.setVisibility(View.GONE);
+            holder.star_button.setVisibility(View.GONE);
+            holder.tinyText.setVisibility(View.GONE);
         } else {
             holder.moreContentView.setVisibility(View.GONE);
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
+
         }
 
 
@@ -85,9 +88,10 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
 //        GIFView mGifView;
-        TextView moreContentView;
+        TextView moreContentView, tinyText;
         ImageView imgVideoThumb;
         View mView;
+        LikeButton star_button;
 
         MyViewHolder(View view) {
             super(view);
@@ -95,6 +99,8 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
 //            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
             this.moreContentView = mView.findViewById(R.id.moreContentView);
+            this.star_button = mView.findViewById(R.id.star_button);
+            this.tinyText = mView.findViewById(R.id.tinyText);
         }
     }
 

@@ -43,5 +43,6 @@
             android:layout_marginTop="@dimen/_10sdp" />
     </LinearLayout>
 
+    <include layout="@layout/progressbar_layout"/>
 
 </RelativeLayout>
