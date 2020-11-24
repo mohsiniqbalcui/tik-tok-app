@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.chat.DirectMessageActivity;
 import com.cybexo.socialapp.adapter.NotificationListAdapter;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.utils.Utils;
@@ -27,6 +28,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
     RecyclerView recyclerView;
     ImageView imgDirect;
     ArrayList<TemModel> dataList;
+    private int userID;
 
     public NotificationFragment() {
     }
@@ -55,6 +57,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         mActivity = getActivity();
         intiView(view);
         initClickListener();
+        userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
 
 
     }
@@ -84,7 +87,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
     protected void populateData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        NotificationListAdapter adapter = new NotificationListAdapter(dataList, mActivity);
+        NotificationListAdapter adapter = new NotificationListAdapter(dataList, mActivity, userID);
         recyclerView.setAdapter(adapter);
     }
 

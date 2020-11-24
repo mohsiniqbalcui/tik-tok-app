@@ -5,6 +5,7 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
+import android.os.Message;
 import android.provider.Settings;
 import android.text.Html;
 import android.text.InputFilter;
@@ -34,8 +35,12 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.AuthDialog;
 import com.cybexo.socialapp.dialog.CommonTwoButtonDialog;
 import com.cybexo.socialapp.interfaces.ProgressBarInterFace;
+import com.cybexo.socialapp.model.user.User;
 import com.daimajia.androidanimations.library.Techniques;
 import com.daimajia.androidanimations.library.YoYo;
+import com.google.gson.Gson;
+
+import org.json.JSONObject;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
