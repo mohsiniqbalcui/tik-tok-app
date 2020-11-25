@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,6 +19,11 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.utils.Utils;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.iid.InstanceIdResult;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.ArrayList;
 
@@ -27,6 +33,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ImageView imgDirect;
+    String userToken;
     ArrayList<TemModel> dataList;
     private int userID;
 
@@ -58,6 +65,23 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         intiView(view);
         initClickListener();
         userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
+
+
+        FirebaseInstanceId.getInstance().getInstanceId()
+                .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<InstanceIdResult> task) {
+
+                        if (task.isSuccessful()){
+                            String token=task.getResult().getToken();
+                            Utils.showLoger("onComplete: Token: "+token);
+                        }else{
+                            Utils.showLoger("Token generation failed");
+                        }
+                        }
+
+
+                });
 
 
     }
