@@ -33,7 +33,6 @@ import okhttp3.internal.Util;
 
 public class NotificationListAdapter extends RecyclerView.Adapter<NotificationListAdapter.MyViewHolder> {
     private ArrayList<TemModel> dataList;
-    private ArrayList<FollowerUserList> dataListFollow;
     public FragmentActivity mActivity;
     Random rand = new Random();
     private int userId;

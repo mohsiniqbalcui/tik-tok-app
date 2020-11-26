@@ -26,6 +26,7 @@ import com.google.firebase.iid.InstanceIdResult;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 
 public class NotificationFragment extends BaseFragment implements View.OnClickListener {
@@ -65,25 +66,24 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         intiView(view);
         initClickListener();
         userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
+        getFirebaseMessagingToken();
 
 
-        FirebaseInstanceId.getInstance().getInstanceId()
-                .addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<InstanceIdResult> task) {
+    }
 
-                        if (task.isSuccessful()){
-                            String token=task.getResult().getToken();
-                            Utils.showLoger("onComplete: Token: "+token);
-                        }else{
-                            Utils.showLoger("Token generation failed");
-                        }
-                        }
-
-
-                });
-
-
+    public void getFirebaseMessagingToken ( ) {
+        FirebaseMessaging.getInstance ().getToken ()
+                .addOnCompleteListener ( task -> {
+                    if (!task.isSuccessful ()) {
+                        Utils.showLoger("Fetching FCM registration token failed"+ task.getException());
+                        return;
+                    }
+                    if (null != task.getResult ()) {
+                        // Get new FCM registration token
+                        String firebaseMessagingToken = Objects.requireNonNull ( task.getResult () );
+                        Utils.showLoger("onComplete: Token: " + firebaseMessagingToken);
+                    }
+                } );
     }
 
 

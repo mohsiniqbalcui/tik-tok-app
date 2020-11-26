@@ -2,11 +2,16 @@ package com.cybexo.socialapp.FireBase;
 
 import android.app.Notification;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.graphics.Color;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
@@ -20,31 +25,48 @@ public class FCMMessagingService extends FirebaseMessagingService {
         super.onMessageReceived(remoteMessage);
         Utils.showLoger("onMessageReceived Called");
 
-        Utils.showLoger("onMessageReceived: Message received from"+ remoteMessage.getFrom());
+        Utils.showLoger("onMessageReceived: Message received from " + remoteMessage.getFrom());
 
-        if (remoteMessage.getNotification()!= null){
+        if (remoteMessage.getNotification() != null) {
             String title = remoteMessage.getNotification().getTitle();
             String body = remoteMessage.getNotification().getBody();
+            String click_action = remoteMessage.getNotification().getClickAction();
+            Utils.showLoger("Message Notification click_action "+  click_action);
 
-            Notification notification = new NotificationCompat.Builder(this,FCM_CHANNEL_ID)
-                    .setSmallIcon(R.drawable.ic_message_icon)
-                    .setContentTitle(title)
-                    .setContentText(body)
-                    .build();
+            sendNotification(title, body, click_action);
 
-            NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            manager.notify(1002, notification);
         }
 
-        if (remoteMessage.getData().size() > 0){
-            Utils.showLoger("onMessageReceivedData: Data size: " + remoteMessage.getData().size() );
+        if (remoteMessage.getData().size() > 0) {
+            Utils.showLoger("onMessageReceivedData: Data size: " + remoteMessage.getData().size());
 
-            for (String key : remoteMessage.getData().keySet()){
-                Utils.showLoger("onMessageReceived key: "+ key + " Data: " + remoteMessage.getData().get(key));
+            Utils.showLoger("onMessageReceivedData Key values " + remoteMessage.getData().keySet());
 
+            if (remoteMessage.getData().get("type")!= null){
+                String key = (remoteMessage.getData().get("type"));
+                Utils.showLoger("onMessageReceived type: " + key);
             }
             Utils.showLoger("onMessageReceivedData: " + remoteMessage.getData().toString());
         }
+    }
+
+    private void sendNotification(String title, String body, String click_action) {
+        Intent i = new Intent(this, OtherUserProfileActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    //    i.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 1002, i, PendingIntent.FLAG_ONE_SHOT);
+
+        Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_message_icon)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setColor(Color.BLUE)
+                .setAutoCancel(true)
+                .setContentIntent(pendingIntent)
+                .build();
+
+        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        manager.notify(1002, notification);
     }
 
     @Override
@@ -56,6 +78,6 @@ public class FCMMessagingService extends FirebaseMessagingService {
     @Override
     public void onNewToken(@NonNull String s) {
         super.onNewToken(s);
-        Utils.showLoger("onDeletedMessages Called " + s);
+        Utils.showLoger("onNewToken Called " + s);
     }
 }
