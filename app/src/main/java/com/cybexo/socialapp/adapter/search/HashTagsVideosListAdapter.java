@@ -49,21 +49,27 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+        if (dataList.get(position)!= null){
 
-        if (dataList.get(position).getVideo_thumbnail() != null) {
-            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+            if (dataList.get(position).getVideo_thumbnail() != null) {
+                Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+            }
+            holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
+
+            holder.moreContentView.setOnClickListener(v -> {
+                Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+                intent.putExtra(Constants.ARG_PARAM1, tagId);
+                intent.putExtra(Constants.ARG_PARAM2, hashName);
+                intent.putExtra(Constants.ARG_PARAM3, "");
+                intent.putExtra(Constants.ARG_PARAM4, false);
+                mActivity.startActivity(intent);
+                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+            });
         }
-        holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
 
-        holder.moreContentView.setOnClickListener(v -> {
-            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, tagId);
-            intent.putExtra(Constants.ARG_PARAM2, hashName);
-            intent.putExtra(Constants.ARG_PARAM3, "");
-            intent.putExtra(Constants.ARG_PARAM4, false);
-            mActivity.startActivity(intent);
-            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-        });
+
+
+
         if (position == dataList.size()-1) {
             holder.moreContentView.setVisibility(View.VISIBLE);
             holder.imgVideoThumb.setVisibility(View.GONE);

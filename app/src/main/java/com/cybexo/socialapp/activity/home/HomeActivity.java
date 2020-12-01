@@ -9,13 +9,25 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.home.HomeFragment;
 import com.cybexo.socialapp.fragments.notifications.NotificationFragment;
 import com.cybexo.socialapp.fragments.profile.MyProfileFragment;
 import com.cybexo.socialapp.fragments.search.SearchFragment;
+import com.cybexo.socialapp.handler.CommonApiHandler;
+import com.cybexo.socialapp.handler.NotificationHandler;
 import com.cybexo.socialapp.utils.Utils;
 import com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity;
+import com.google.firebase.messaging.FirebaseMessaging;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Objects;
 
 public class HomeActivity extends AppCompatActivity implements View.OnClickListener {
     ImageView imgBottomHome, imgBottomSearch, imgBottomVideo,
@@ -36,11 +48,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         initView();
         initListener();
         changeICons(1);
-
-
-
-
-        
+        getFirebaseMessagingToken();
     }
 
     private void initView() {
@@ -57,6 +65,49 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         imgBottomSearch.setOnClickListener(this);
         imgBottomProfile.setOnClickListener(this);
         imgBottomNotification.setOnClickListener(this);
+
+    }
+
+    public void getFirebaseMessagingToken() {
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        Utils.showLoger("Fetching FCM registration token failed" + task.getException());
+                        return;
+                    }
+                    if (null != task.getResult()) {
+                        String newFcmTOKEN = Objects.requireNonNull(task.getResult());
+                        String oldFcmTOKEN = Utils.retrieveValuesFromSharedPreferences(this, Constants.FCMTOKEN);
+                        Utils.showLoger("FcmToken : "+newFcmTOKEN);
+                        if (!newFcmTOKEN.equals(oldFcmTOKEN)) {
+                            Utils.showLoger("Token Not Same");
+                            Utils.storeValuesInSharedPreferences(this, Constants.FCMTOKEN,newFcmTOKEN);
+                            updateNewFcmToken(newFcmTOKEN);
+                        }
+
+                    }
+                });
+    }
+
+    private void updateNewFcmToken(String fcmToken) {
+        CommonApiHandler.setCommonResponse(response -> {
+
+            if (!response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getMessage() != null) {
+                    Utils.showToast(this, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(this, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+        try {
+
+            JSONObject object = new JSONObject();
+            object.put("fcm_token", fcmToken);
+            CommonApiHandler.commonResponse(this, object, AppURL.UPDATE_FCM_TOKEN, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
 
     }
 
@@ -130,7 +181,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             FragmentManager fm = getSupportFragmentManager();
-            for(int i = 0; i < fm.getBackStackEntryCount(); ++i) {
+            for (int i = 0; i < fm.getBackStackEntryCount(); ++i) {
                 fm.popBackStack();
             }
             Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);

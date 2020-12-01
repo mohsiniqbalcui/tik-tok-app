@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -53,6 +55,10 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     }
 
     private void populateData(int position, RecyclerView recyclerView) {
+        Utils.showLoger("dataList size befor "+dataList.size());
+        VideoModel temVideo = new VideoModel();
+        dataList.get(position).getVideos().add(temVideo);
+        Utils.showLoger("dataList size after "+dataList.size());
         HashTagsVideosListAdapter adapter = new HashTagsVideosListAdapter(dataList.get(position).getVideos(), mActivity,dataList.get(position).getName(),dataList.get(position).getId());
         LinearLayoutManager horizontalLayoutManagaer
                 = new LinearLayoutManager(mActivity, LinearLayoutManager.HORIZONTAL, false);

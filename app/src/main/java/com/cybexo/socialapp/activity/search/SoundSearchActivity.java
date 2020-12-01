@@ -336,7 +336,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
         Utils.showLoger("SoundSearchActivity populateData  ");
         GridLayoutManager gridLayoutManager = new GridLayoutManager(SoundSearchActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-         adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
+        adapter = new SoundCategoryAdapter(isFavApiCall, preparedDataList, SoundSearchActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
@@ -479,7 +479,7 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
             mPlayer.stop();
         }
         Utils.showLoger("onPause..............................................................");
-        if (adapter!=null)
+        if (adapter != null)
             adapter.stopMusic();
     }
 
