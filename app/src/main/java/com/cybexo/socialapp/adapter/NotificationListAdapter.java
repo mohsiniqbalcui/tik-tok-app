@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
@@ -76,6 +77,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             Utils.showLoger("Notification type Follow");
             holder.btnFollowBack.setVisibility(View.VISIBLE);
             holder.btnMessage.setVisibility(View.GONE);
+            holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
             holder.btnFollowBack.setOnClickListener(v -> {
                 holder.btnFollowBack.setVisibility(View.GONE);
                 holder.btnMessage.setVisibility(View.VISIBLE);
@@ -88,11 +90,13 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             });
         } else if (dataList.get(position).getType_id() == TYPE_COMMENT_NOTIFICATION) {
             Utils.showLoger("Notification type Comment Videos");
+            holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
             holder.btnFollowBack.setVisibility(View.GONE);
 
         } else if (dataList.get(position).getType_id() == TYPE_LIKE_NOTIFICATION) {
             Utils.showLoger("Notification type Like Videos");
+            holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
             holder.btnFollowBack.setVisibility(View.GONE);
 
@@ -138,6 +142,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
         Button btnFollowBack, btnMessage;
+        TextView startFollowing;
         ImageView imgVideoThumb;
         LinearLayout otherUserProfile;
 
@@ -148,6 +153,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             btnMessage = mView.findViewById(R.id.btnMessage);
             imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
             otherUserProfile = mView.findViewById(R.id.otherUserProfile);
+            startFollowing = mView.findViewById(R.id.startFollowing);
         }
     }
 
