@@ -33,6 +33,7 @@ public class AppURL {
     public static final String VIDEOS_AGAINST_TAGS = BASEURL + "user/search/tag-video";
 
     public static final String NOTIFICATION_LIST = BASEURL + "user/notificationlist";
+    public static final String UPDATE_FCM_TOKEN = BASEURL + "user/update-fcm-token";
 
 
 

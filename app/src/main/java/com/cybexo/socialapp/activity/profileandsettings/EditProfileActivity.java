@@ -399,7 +399,6 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
                 okhttp3.Response response = client.newCall(request).execute();
                 Utils.showLoger("response " + response.body());
 
-
                 if (response.body() != null) {
                     sResponse = response.body().string();
                     Utils.showLoger("sResponse " + sResponse);

@@ -18,6 +18,7 @@
             android:src="@drawable/ic_user_profile" />
 
         <LinearLayout
+            android:id="@+id/otherUserProfile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_5sdp"

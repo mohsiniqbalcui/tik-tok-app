@@ -208,6 +208,7 @@ public class Utils {
         preferences.putString(key, value);
     }
 
+
     public static String retrieveValuesFromSharedPreferences(Context context, String key) {
         PreferencesUtils preferences = PreferencesUtils.getInstance(context);
         String value = preferences.getString(key, "");

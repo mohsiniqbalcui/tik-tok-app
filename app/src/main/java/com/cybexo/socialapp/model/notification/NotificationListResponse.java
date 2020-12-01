@@ -2,16 +2,14 @@
 package com.cybexo.socialapp.model.notification;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class NotificationListResponse {
 
     private String status;
     private String message;
-    private Integer responseCode;
-    private ArrayList<Notification> data = null;
+    private Integer response_code;
+    private ArrayList<NotificationModel> data = null;
+
 
     public String getStatus() {
         return status;
@@ -29,20 +27,19 @@ public class NotificationListResponse {
         this.message = message;
     }
 
-    public Integer getResponseCode() {
-        return responseCode;
+    public Integer getResponse_code() {
+        return response_code;
     }
 
-    public void setResponseCode(Integer responseCode) {
-        this.responseCode = responseCode;
+    public void setResponse_code(Integer response_code) {
+        this.response_code = response_code;
     }
 
-    public ArrayList<Notification> getData() {
+    public ArrayList<NotificationModel> getData() {
         return data;
     }
 
-    public void setData(ArrayList<Notification> data) {
+    public void setData(ArrayList<NotificationModel> data) {
         this.data = data;
     }
-
 }

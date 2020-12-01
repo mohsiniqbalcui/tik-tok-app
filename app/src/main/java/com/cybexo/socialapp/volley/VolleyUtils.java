@@ -32,10 +32,6 @@ public class VolleyUtils {
     }
 
 
-
-
-
-
     public static MusicCategoryResponse getMusicCategoryResponse(String thisResponse) {
         MusicCategoryResponse response = null;
         try {
@@ -115,7 +111,6 @@ public class VolleyUtils {
     }
 
 
-
     public static BannerResponse getBannerResponse(String thisResponse) {
         BannerResponse response = null;
         try {
@@ -139,6 +134,7 @@ public class VolleyUtils {
         }
         return response;
     }
+
     public static FollowerUserListResponse getFollowerUserListResponse(String thisResponse) {
         FollowerUserListResponse response = null;
         try {

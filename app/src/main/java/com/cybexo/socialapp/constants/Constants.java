@@ -4,6 +4,7 @@ public class Constants {
 
     public static final String DEBUG_KEY = "DEBUG_KEY";
     public static final String USERTOKEN = "USERTOKEN";
+    public static final String FCMTOKEN = "FCMTOKEN";
     public static final String USERID = "USERID";
     public static String SONG_PATH = "";
     public static String SONG_NAME = "";
@@ -26,6 +27,13 @@ public class Constants {
     public static final long VIDEO_TIME_ONE = 15000;
     public static final long VIDEO_TIME_TWO = 60000;
     public static final long VIEW_ANIMATION_TIME = 300;
+
+    public static final int TYPE_FOLLOW_NOTIFICATION = 1;
+    public static final int TYPE_MESSAGE_NOTIFICATION = 2;
+    public static final int TYPE_COMMENT_NOTIFICATION = 3;
+    public static final int TYPE_LIKE_NOTIFICATION = 4;
+    public static final int TYPE_TAG_COMMENT_NOTIFICATION = 5;
+    public static final int TYPE_TIKTOK_NOTIFICATION = 6;
 
 
 }

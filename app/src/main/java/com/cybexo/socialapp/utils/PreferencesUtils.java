@@ -44,5 +44,8 @@ public class PreferencesUtils {
             editor.clear().commit();
         }
     }
+     public void getFCMToken(){
+
+     }
 
 }
