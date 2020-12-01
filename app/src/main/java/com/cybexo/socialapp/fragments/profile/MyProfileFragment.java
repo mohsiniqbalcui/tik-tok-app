@@ -104,6 +104,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         intiView(view);
         clickListener();
         userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
+        Utils.showLoger("userID "+ userID);
         // TODO remove when functionality implemented
         new Handler().postDelayed(new Runnable() {
             @Override

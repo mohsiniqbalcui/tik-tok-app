@@ -115,7 +115,6 @@ public class SearchFragment extends BaseFragment {
                 Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
                 intent.putExtra("searchData", searchData);
                 mActivity.startActivity(intent);
-                Utils.showLoger("Press search option ");
                 return true;
             }
             return false;

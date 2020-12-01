@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.common.AudioModel;
 
@@ -40,6 +43,16 @@ public class SoundListAdapter extends RecyclerView.Adapter<SoundListAdapter.MyVi
 //        todo change image view into audio player
         holder.music_name.setText(dataList.get(position).getName());
         holder.album_name.setText(dataList.get(position).getAlbum_name());
+
+        holder.mView.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, Integer.parseInt(dataList.get(position).getId()) );
+            intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
+            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getAlbum_name());
+            intent.putExtra(Constants.ARG_PARAM4, true);
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+        });
 
     }
 

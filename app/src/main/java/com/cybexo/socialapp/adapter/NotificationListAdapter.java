@@ -1,28 +1,58 @@
 package com.cybexo.socialapp.adapter;
 
+import android.app.PendingIntent;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.handler.CommonApiHandler;
+import com.cybexo.socialapp.model.notification.NotificationModel;
+import com.cybexo.socialapp.utils.Utils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Random;
 
+import static com.cybexo.socialapp.constants.Constants.TYPE_COMMENT_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_FOLLOW_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_TAG_COMMENT_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_TIKTOK_NOTIFICATION;
+
 
 public class NotificationListAdapter extends RecyclerView.Adapter<NotificationListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<NotificationModel> dataList;
     public FragmentActivity mActivity;
     Random rand = new Random();
+    private int userId;
+    int follower = 1;
 
-    public NotificationListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity) {
+    // for Follow  = 1
+    // for Message Sending = 2
+    // Commented on Videos = 3
+    // Like Videos = 4
+    // tags you in a comment = 5
+    // tiktok team = 6
+
+    public NotificationListAdapter(ArrayList<NotificationModel> dataList, FragmentActivity mActivity, int userId) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        this.userId = userId;
     }
 
     @NonNull
@@ -36,8 +66,65 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
+        holder.otherUserProfile.setOnClickListener(v -> {
+            Intent i = new Intent(mActivity, OtherUserProfileActivity.class);
+            i.putExtra(Constants.ARG_PARAM1, dataList.get(position).getReciver_id());
+            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            mActivity.startActivity(i);
+        });
+        if (dataList.get(position).getType_id() == TYPE_FOLLOW_NOTIFICATION) {
+            Utils.showLoger("Notification type Follow");
+            holder.btnFollowBack.setVisibility(View.VISIBLE);
+            holder.btnMessage.setVisibility(View.GONE);
+            holder.btnFollowBack.setOnClickListener(v -> {
+                holder.btnFollowBack.setVisibility(View.GONE);
+                holder.btnMessage.setVisibility(View.VISIBLE);
+                followAndUnfollowUser(1);
+            });
+
+            holder.btnMessage.setOnClickListener(v -> {
+                Utils.showToast(mActivity, "Send Message to this User");
+
+            });
+        } else if (dataList.get(position).getType_id() == TYPE_COMMENT_NOTIFICATION) {
+            Utils.showLoger("Notification type Comment Videos");
+            holder.imgVideoThumb.setVisibility(View.VISIBLE);
+            holder.btnFollowBack.setVisibility(View.GONE);
+
+        } else if (dataList.get(position).getType_id() == TYPE_LIKE_NOTIFICATION) {
+            Utils.showLoger("Notification type Like Videos");
+            holder.imgVideoThumb.setVisibility(View.VISIBLE);
+            holder.btnFollowBack.setVisibility(View.GONE);
+
+        }else if (dataList.get(position).getType_id() == TYPE_TAG_COMMENT_NOTIFICATION) {
+            Utils.showLoger("Notification type TAG Videos");
+
+        } else if (dataList.get(position).getType_id() == TYPE_TIKTOK_NOTIFICATION) {
+            Utils.showLoger("Notification type TIKTOK Team");
+        }
 
 
+    }
+
+    private void followAndUnfollowUser(int status) {
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+
+                if (!response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(mActivity, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                    }
+                }
+            });
+            JSONObject object = new JSONObject();
+            object.put("status", status);
+            object.put("user_id", userId);
+            CommonApiHandler.commonResponse(mActivity, object, AppURL.FOLLOW_UNFOLLOW, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -50,10 +137,17 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
+        Button btnFollowBack, btnMessage;
+        ImageView imgVideoThumb;
+        LinearLayout otherUserProfile;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            btnFollowBack = mView.findViewById(R.id.btnFollowBack);
+            btnMessage = mView.findViewById(R.id.btnMessage);
+            imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
+            otherUserProfile = mView.findViewById(R.id.otherUserProfile);
         }
     }
 

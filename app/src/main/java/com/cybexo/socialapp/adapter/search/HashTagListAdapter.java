@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,10 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.model.common.VideoAgainstSoundResponse;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -40,7 +45,19 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
 
         holder.tagsName.setText("#" +dataList.get(position).getName());
         holder.txtTagsCount.setText(dataList.get(position).getTags_videos_count() + " views");
-        holder.mView.setOnClickListener(v -> Utils.showToast(mActivity, dataList.get(position).getName()));
+        holder.mView.setOnClickListener(v -> {
+
+            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
+            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getTags_videos_count()+" Videos");
+            Utils.showLoger("ARG_PARAM3 "+dataList.get(position).getTags_videos_count() );
+
+            intent.putExtra(Constants.ARG_PARAM4, false);
+
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+        });
 
 
 

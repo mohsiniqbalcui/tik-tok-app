@@ -1,6 +1,8 @@
 package com.cybexo.socialapp.model;
 
-public class VideoAgainstSoundModel {
+import java.io.Serializable;
+
+public class VideoAgainstSoundModel implements Serializable {
 
     private Integer id;
     private Integer userId;

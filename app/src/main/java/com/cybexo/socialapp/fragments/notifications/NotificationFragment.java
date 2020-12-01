@@ -1,6 +1,7 @@
 package com.cybexo.socialapp.fragments.notifications;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,29 +12,40 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.chat.DirectMessageActivity;
 import com.cybexo.socialapp.adapter.NotificationListAdapter;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
-import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.handler.NotificationHandler;
+import com.cybexo.socialapp.model.notification.NotificationModel;
 import com.cybexo.socialapp.utils.Utils;
+import com.google.firebase.messaging.FirebaseMessaging;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 
 public class NotificationFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " NotificationFragment ";
+    ArrayList<NotificationModel> dataList;
+    NotificationListAdapter adapter;
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ImageView imgDirect;
-    ArrayList<TemModel> dataList;
+    private int userID;
+    String userToken;
 
     public NotificationFragment() {
     }
 
 
     public static NotificationFragment newInstance() {
-
         return new NotificationFragment();
     }
 
@@ -61,18 +73,9 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
 
 
     private void intiView(View view) {
+        userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
         recyclerView = view.findViewById(R.id.recyclerView);
         imgDirect = view.findViewById(R.id.imgDirect);
-    }
-
-    @Override
-    protected void loadData() {
-        dataList = new ArrayList<>();
-        for (int i = 0; i < 15; i++) {
-            TemModel temModel = new TemModel();
-            dataList.add(temModel);
-        }
-        populateData();
     }
 
     private void initClickListener() {
@@ -81,12 +84,39 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
     }
 
     @Override
+    protected void loadData() {
+        dataList = new ArrayList<>();
+        showProgressDialog(true);
+        NotificationHandler.setNotificationResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    populateData();
+
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+
+        NotificationHandler.notificationResponseData(mActivity, Request.Method.POST, AppURL.NOTIFICATION_LIST, new JSONObject());
+
+    }
+
+
+    @Override
     protected void populateData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        NotificationListAdapter adapter = new NotificationListAdapter(dataList, mActivity);
+        NotificationListAdapter adapter = new NotificationListAdapter(dataList, mActivity, userID);
         recyclerView.setAdapter(adapter);
     }
+
 
     @Override
     protected void fragmentBackPressed() {
@@ -101,4 +131,6 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
                 break;
         }
     }
+
+
 }

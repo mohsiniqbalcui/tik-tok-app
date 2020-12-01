@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
+import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.VideoAgainstSoundModel;
@@ -23,11 +24,11 @@ import com.cybexo.socialapp.utils.Utils;
 import java.util.ArrayList;
 
 public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgainstSoundAdapter.MyViewHolder> {
-    private ArrayList<VideoAgainstSoundModel> dataList;
+    private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
 
 
-    public VideosAgainstSoundAdapter(ArrayList<VideoAgainstSoundModel> dataList, FragmentActivity mActivity) {
+    public VideosAgainstSoundAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
     }
@@ -41,8 +42,16 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
     }
 
     @Override
-    public void onBindViewHolder(@NonNull VideosAgainstSoundAdapter.MyViewHolder holder, final int position) {
+    public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         Utils.showLoger("onBindViewHolder " + position);
+
+        if (dataList.get(position).getVideo_thumbnail() != null) {
+            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+        }
+
+        holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
+
+
     }
 
     @Override
@@ -56,7 +65,7 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
         View mView;
-        ImageView music_thumb;
+        ImageView music_thumb,imgVideoThumb;
         TextView musicCategoryName;
 
         MyViewHolder(View view) {
@@ -64,6 +73,7 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
             this.mView = view;
             this.music_thumb = mView.findViewById(R.id.music_thumb);
             this.musicCategoryName = mView.findViewById(R.id.musicCategoryName);
+            this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
 
         }
     }

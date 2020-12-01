@@ -4,56 +4,73 @@
     android:layout_height="wrap_content">
 
     <LinearLayout
-        android:layout_marginTop="@dimen/_5sdp"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_50sdp"
         android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_5sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:gravity="center_vertical">
 
         <ImageView
 
-            android:layout_width="@dimen/_40sdp"
-            android:layout_height="@dimen/_40sdp"
+            android:layout_width="@dimen/_30sdp"
+            android:layout_height="@dimen/_30sdp"
             android:src="@drawable/ic_user_profile" />
 
         <LinearLayout
+            android:id="@+id/otherUserProfile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
             android:layout_marginStart="@dimen/_5sdp"
+            android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="vertical">
 
             <TextView
-                android:textSize="@dimen/_10sdp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="center_vertical"
                 android:text="Waleed ALi"
-                android:textColor="@color/colorBlack" />
+                android:textColor="@color/colorBlack"
+                android:textSize="@dimen/_10sdp" />
 
-            <TextView
-                android:textSize="@dimen/_10sdp"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_5sdp"
-                android:fontFamily="@font/montserrat_regular"
-                android:gravity="center_vertical"
-                android:text="\@waleed.ali"
-                android:textColor="@color/text_lighter" />
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:fontFamily="@font/montserrat_regular"
+                    android:gravity="center_vertical"
+                    android:text="started following you."
+                    android:textColor="@color/text_lighter"
+                    android:textSize="@dimen/_8sdp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:fontFamily="@font/montserrat_regular"
+                    android:gravity="center_vertical"
+                    android:text="45m"
+                    android:textColor="@color/text_lighter"
+                    android:textSize="@dimen/_8sdp" />
+
+            </LinearLayout>
         </LinearLayout>
 
         <Button
-            android:id="@+id/btnMessage"
-            android:layout_width="@dimen/_50sdp"
-            android:layout_height="@dimen/_25sdp"
+            android:id="@+id/btnFollowBack"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_20sdp"
             android:layout_marginStart="@dimen/_10sdp"
             android:background="@drawable/app_button_round_app_color"
             android:fontFamily="@font/montserrat_regular"
-            android:text="Follow"
+            android:text="Follow back"
             android:textAllCaps="false"
             android:textColor="@color/colorWhite"
             android:textSize="@dimen/_10sdp" />
@@ -63,12 +80,31 @@
             android:layout_width="@dimen/_90sdp"
             android:layout_height="@dimen/_25sdp"
             android:layout_marginStart="@dimen/_10sdp"
-            android:fontFamily="@font/montserrat_regular"
             android:background="@drawable/app_button_round_app_color"
+            android:fontFamily="@font/montserrat_regular"
             android:text="@string/Following"
             android:textAllCaps="false"
             android:textColor="@color/colorWhite"
             android:textSize="@dimen/_12sdp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:background="@drawable/app_button_round_app_color"
+            android:fontFamily="@font/montserrat_regular"
+            android:text="@string/Message"
+            android:textAllCaps="false"
+            android:textColor="@color/colorWhite"
+            android:textSize="@dimen/_10sdp"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/imgVideoThumb"
+            android:layout_width="@dimen/_35sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:background="@drawable/video_placeholder_one"
             android:visibility="gone" />
     </LinearLayout>
 

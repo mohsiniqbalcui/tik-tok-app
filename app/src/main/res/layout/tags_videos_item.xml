@@ -45,6 +45,7 @@
                 app:icon_type="heart" />
 
             <TextView
+                android:id="@+id/tinyText"
                 style="@style/tineTextStyle"
                 android:layout_marginStart="@dimen/_3sdp"
                 android:text="5.9k"

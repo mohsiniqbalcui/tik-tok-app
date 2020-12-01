@@ -237,15 +237,12 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         });
 
-        holder.mView.setOnClickListener(v -> {
+        holder.musicData.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
-            Utils.showLoger("dataList.get(position).getId() "+dataList.get(position).getId());
-
+            intent.putExtra(Constants.ARG_PARAM1, Integer.parseInt(dataList.get(position).getId()) );
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
             intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getAlbum_name());
             intent.putExtra(Constants.ARG_PARAM4, true);
-            Utils.showLoger("songId setOnClickListener "+ dataList.get(position).getId());
             mActivity.startActivity(intent);
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });
@@ -299,7 +296,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView txtSoundCategoryType, txtSoundCategoryAll;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
-        LinearLayout category_Layout, music_layout;
+        LinearLayout category_Layout, music_layout, musicData;
         ToggleButton toggle_audio;
         ToggleButton btn_Fav;
         ProgressBar loader;
@@ -320,6 +317,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             this.btn_Fav = view.findViewById(R.id.btn_Fav);
             this.btn_Done = view.findViewById(R.id.btn_Done);
             this.music_layout = view.findViewById(R.id.music_layout);
+            this.musicData = view.findViewById(R.id.musicData);
             this.toggle_audio = view.findViewById(R.id.toggle_audio);
             this.txtSoundTime = mView.findViewById(R.id.txtSoundTime);
             this.txtSoundName = mView.findViewById(R.id.txtSoundName);

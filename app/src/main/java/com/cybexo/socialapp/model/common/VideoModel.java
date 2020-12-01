@@ -8,7 +8,7 @@ import com.cybexo.socialapp.model.user.User;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-public class VideoModel   implements Serializable {
+public class VideoModel implements Serializable {
     private Integer id;
     private Integer user_id;
     private String video_url;

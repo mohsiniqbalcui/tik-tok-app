@@ -61,10 +61,14 @@ dependencies {
     //size
     implementation 'com.intuit.sdp:sdp-android:1.0.6'
     // add the Firebase SDK for Google Analytics
-    implementation 'com.google.firebase:firebase-analytics:17.6.0'
+    implementation platform('com.google.firebase:firebase-bom:26.1.0')
+    implementation 'com.google.firebase:firebase-analytics:18.0.0'
+
     // google firebase auth
-    implementation 'com.google.firebase:firebase-auth:19.4.0'
-    implementation 'com.google.android.gms:play-services-auth:18.1.0'
+    implementation 'com.google.firebase:firebase-auth:20.0.1'
+    implementation 'com.google.android.gms:play-services-auth:19.0.0'
+    implementation 'com.google.firebase:firebase-messaging:21.0.0'
+    implementation 'com.google.firebase:firebase-installations:16.3.4'
     // design
     implementation 'com.google.android.material:material:1.2.1'
     // like animation
@@ -145,6 +149,11 @@ dependencies {
     implementation "androidx.viewpager2:viewpager2:1.1.0-alpha01"
     implementation 'com.google.android.exoplayer:exoplayer:2.10.4'
 
+
     // pusher for chat
     implementation 'com.pusher:pusher-java-client:2.2.1'
+
 }
+
+apply plugin: 'com.google.gms.google-services'
+

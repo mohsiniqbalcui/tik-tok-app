@@ -20,6 +20,6 @@
             android:layout_height="match_parent"
             />
     <!--</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>-->
-<!--    <include layout="@layout/progressbar_layout"/>-->
+        <include layout="@layout/progressbar_layout"/>
 
 </RelativeLayout>
