@@ -50,14 +50,19 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
             holder.btnMessage.setVisibility(View.VISIBLE);
         }
 
-        holder.mView.setOnClickListener(v -> {
-            Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
-            mActivity.startActivity(intent);
-            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
-        });
-        holder.txtUserNameDisplay.setText(dataList.get(position).getUser().getName());
-        holder.txtUserName.setText("@"+dataList.get(position).getUser().getUsername());
+        if (dataList.get(position).getUser()!=null){
+
+            holder.mView.setOnClickListener(v -> {
+                Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
+                mActivity.startActivity(intent);
+                mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+            });
+            holder.txtUserNameDisplay.setText(dataList.get(position).getUser().getName());
+            holder.txtUserName.setText("@"+dataList.get(position).getUser().getUsername());
+
+        }
+
 
     }
 

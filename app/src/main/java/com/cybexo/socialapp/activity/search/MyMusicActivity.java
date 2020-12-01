@@ -131,6 +131,9 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if(mPlayer!=null){
+            mPlayer.stop();
+        }
     }
 
     @Override
@@ -138,6 +141,7 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
 
         if (v.getId() == R.id.imgBack) {
             finish();
+
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.chat.ChatActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -40,24 +42,25 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     TextView txtPageTitle, txtUserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount, txtBio, txtLikedVideo, txtMyVideo;
 
-    LinearLayout layoutFollower,layoutFollowing;
+    LinearLayout layoutFollower, layoutFollowing;
 
     MxVideoPlayerWidget videoPlayerWidget;
     ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowStatus;
     CircleImageView imgUserProfile;
     RecyclerView recyclerView;
-    private int userID;
+    private String userID;
     Button btnMessage;
-    ImageView imgBack;
+    ImageView imgBack, imgFollowStatus;
     User user;
     ArrayList<VideoModel> likedVideoDataList;
+    public String myId = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_other_user_profile);
-        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
+        userID = getIntent().getStringExtra(Constants.ARG_PARAM1);
         intiUi();
     }
 
@@ -82,11 +85,15 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         layoutFollower = findViewById(R.id.layoutFollower);
         layoutFollowing = findViewById(R.id.layoutFollowing);
         imgUserProfile = findViewById(R.id.imgUserProfile);
+        imgFollowStatus = findViewById(R.id.imgFollowStatus);
         txtFollowerCount = findViewById(R.id.txtFollowerCount);
         txtFollowingCount = findViewById(R.id.txtFollowingCount);
         layoutFollowStatus = findViewById(R.id.layoutFollowStatus);
         videoPlayerWidget = findViewById(R.id.mpw_video_player);
         txtPageTitle.setText("");
+        if (Utils.retrieveValuesFromSharedPreferences(OtherUserProfileActivity.this, Constants.USERID) != null) {
+            myId = Utils.retrieveValuesFromSharedPreferences(OtherUserProfileActivity.this, Constants.USERID);
+        }
         intiClickListener();
 
     }
@@ -97,12 +104,14 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         txtMyVideo.setOnClickListener(this);
         btnMessage.setOnClickListener(this);
         layoutFollowStatus.setEnabled(false);
+        layoutFollowStatus.setEnabled(false);
         txtLikedVideo.setOnClickListener(this);
         layoutFollower.setOnClickListener(this);
         layoutFollowing.setOnClickListener(this);
         layoutFollowStatus.setOnClickListener(this);
     }
 
+    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
@@ -111,16 +120,31 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 overridePendingTransition(R.anim.dialog_slide_bottom, R.anim.dialog_slide_bottom);
                 break;
             case R.id.btnMessage:
+                startActivity(new Intent(OtherUserProfileActivity.this, ChatActivity.class).putExtra(Constants.ARG_PARAM1,userID).putExtra(Constants.ARG_PARAM2,user.getUsername()).putExtra(Constants.ARG_PARAM3,user.getProfile_image()));
                 break;
             case R.id.layoutFollower:
             case R.id.layoutFollowing:
                 startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
                 break;
             case R.id.layoutFollowStatus:
-                followAndUnfollowUser(1);
+                if (user.getIs_follow() == 1) {
+                    followAndUnfollowUser(0);
+                    user.setTotal_followers(user.getTotal_followers() - 1);
+                    txtFollowerCount.setText(user.getTotal_followers() + "");
+                    imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+
+                    user.setIs_follow(0);
+                } else {
+                    followAndUnfollowUser(1);
+                    user.setTotal_followers(user.getTotal_followers() + 1);
+                    txtFollowerCount.setText(user.getTotal_followers() + "");
+                    imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+                    user.setIs_follow(1);
+                }
+                loadData();
                 break;
             case R.id.txtLikedVideo:
-              setSavedVideoButtonProperty();
+                setSavedVideoButtonProperty();
                 break;
             case R.id.txtMyVideo:
                 setMyVideoButtonProperty();
@@ -134,6 +158,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
                 if (!response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getMessage() != null) {
+                        user.setIs_follow(status);
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + response.getMessage());
                     } else {
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + Constants.Connection_Error);
@@ -189,7 +214,23 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         if (user.getName() != null) {
             txtUserName.setText("@" + user.getName());
         }
+        if (user.getIs_follow() == 0) {
+            imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+        } else {
+            imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
 
+        }
+        Utils.showLoger("userID "+userID);
+        Utils.showLoger("myId "+myId);
+        if (userID.equals(myId)){
+            btnMessage.setVisibility(View.GONE);
+            layoutFollowStatus.setVisibility(View.GONE);
+        }
+        if (user.getIs_friend() == 1) {
+            btnMessage.setVisibility(View.VISIBLE);
+        } else {
+            btnMessage.setVisibility(View.GONE);
+        }
 
         if (user.getUsername() != null)
             txtPageTitle.setText(user.getUsername());
@@ -233,8 +274,8 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
 
     private void setMyVideoButtonProperty() {
-        if (videosDataList!=null)
-        populateData(videosDataList);
+        if (videosDataList != null)
+            populateData(videosDataList);
 
         txtMyVideo.setBackgroundResource(R.drawable.left_round__darker_bg);
         txtLikedVideo.setBackgroundResource(R.drawable.right_rounded_white_bg);
@@ -245,9 +286,9 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
 
     private void setSavedVideoButtonProperty() {
-        if (likedVideoDataList !=null && likedVideoDataList.size()>0){
+        if (likedVideoDataList != null && likedVideoDataList.size() > 0) {
             populateData(likedVideoDataList);
-        }else {
+        } else {
             loadLikedVideoData();
         }
         txtMyVideo.setBackgroundResource(R.drawable.left_round_white_bg);
@@ -283,7 +324,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
             VideoApiHandler.videoListData(this, Request.Method.POST, AppURL.LIKED_VIDEO_LIST_BY_ID, jsonObject);
         } catch (Exception e) {
-            Utils.showLoger("Exception      ............."+e.getMessage());
+            Utils.showLoger("Exception      ............." + e.getMessage());
         }
     }
 

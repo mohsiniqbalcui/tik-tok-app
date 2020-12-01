@@ -66,7 +66,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
         holder.userName.setText(dataList.get(position).getUsername());
         holder.mView.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            intent.putExtra(Constants.ARG_PARAM1, String.valueOf(dataList.get(position).getId()));
             mActivity.startActivity(intent);
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });

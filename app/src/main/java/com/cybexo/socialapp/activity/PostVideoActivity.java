@@ -386,7 +386,11 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     builder.addFormDataPart("tags[]", selectTagsDataList.get(i).getName());
                 }
                 builder.addFormDataPart("privacy", "0");
-                builder.addFormDataPart("allow_comments", "1");
+                if (switch_allow_comment.isChecked()){
+                    builder.addFormDataPart("allow_comments", "1");
+                }else {
+                    builder.addFormDataPart("allow_comments", "0");
+                }
                 builder.addFormDataPart("allow_duet_and_read", "1");
                 builder.addFormDataPart("device_id", Utils.getDiviceId(PostVideoActivity.this));
                 builder.addFormDataPart("device_type", "1");
