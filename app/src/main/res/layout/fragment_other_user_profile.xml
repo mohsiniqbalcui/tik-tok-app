@@ -169,7 +169,7 @@
                             android:layout_width="@dimen/_13sdp"
                             android:layout_height="@dimen/_13sdp"
                             android:layout_centerInParent="true"
-                            android:src="@drawable/ic_following_user" />
+                            android:src="@drawable/ic_add_circle" />
                     </RelativeLayout>
 
                 </LinearLayout>
@@ -216,7 +216,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Saved Video"
+                    android:text="Liked Video"
                     android:textColor="@color/colorWhite" />
             </LinearLayout>
             <androidx.recyclerview.widget.RecyclerView

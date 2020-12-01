@@ -21,6 +21,7 @@ public class VideoModel   implements Serializable {
     private Integer allow_duet_and_read;
     private Integer is_like=0;
     private Integer total_likes;
+
     private Integer total_comments;
     private User user;
 
@@ -136,4 +137,5 @@ public class VideoModel   implements Serializable {
     public void setVideo_thumbnail(String video_thumbnail) {
         this.video_thumbnail = video_thumbnail;
     }
+
 }

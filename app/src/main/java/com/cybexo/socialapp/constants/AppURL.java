@@ -49,6 +49,9 @@ public class AppURL {
     public static final String FOLLOW_UNFOLLOW = BASEURL + "user/follow-unfollow";
     public static final String FOLLOW_UNFOLLOW_LIST = BASEURL + "user/list-follow-unfollow";
     public static final String LIKED_VIDEO_LIST_BY_ID = BASEURL + "user/listing-of-liked-videos";
+    public static final String SEND_MESSAGE = BASEURL + "user/send/message";
+    public static final String CHAT_LIST = BASEURL + "user/chat_list";
+    public static final String CHAT_WITH_ID = BASEURL + "user/chat_with_id";
 
 
 }

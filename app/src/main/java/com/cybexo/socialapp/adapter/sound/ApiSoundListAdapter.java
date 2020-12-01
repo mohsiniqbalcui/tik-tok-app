@@ -39,15 +39,14 @@ import java.util.Random;
 
 public class ApiSoundListAdapter extends RecyclerView.Adapter<ApiSoundListAdapter.MyViewHolder> {
 
+    CommonTwoValueListener commonTwoValueListener;
     private ArrayList<AudioModel> dataList;
     public FragmentActivity mActivity;
-    CommonTwoValueListener commonTwoValueListener;
-    Random rand = new Random();
     int prePosition = -1;
     boolean isLocalMusic;
     MediaPlayer mPlayer;
-    Uri myUri1;
     String path;
+    Uri myUri1;
 
     public ApiSoundListAdapter(boolean isLocalMusic, ArrayList<AudioModel> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
         this.dataList = dataList;

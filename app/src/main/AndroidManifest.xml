@@ -30,7 +30,11 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".activity.search.VideoAgainstSoundActivity"></activity>
+        <activity android:name=".activity.chat.ChatActivity"></activity>
+        <activity android:name=".activity.chat.ChatListActivity">
+
+        </activity>
+        <activity android:name=".activity.search.VideoAgainstSoundActivity" />
         <activity android:name=".activity.videos.SelectTagsForVideoActivity" />
         <activity
             android:name=".activity.profileandsettings.FavActivity"
@@ -88,13 +92,11 @@
             android:name=".activity.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:windowSoftInputMode="adjustResize">  <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter></activity>
         <activity
             android:name=".activity.chat.DirectMessageActivity"
             android:screenOrientation="portrait"
