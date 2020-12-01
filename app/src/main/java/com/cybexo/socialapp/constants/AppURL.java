@@ -32,6 +32,10 @@ public class AppURL {
     public static final String VIDEOS_AGAINST_SOUNDS = BASEURL + "user/videos-against-song";
     public static final String VIDEOS_AGAINST_TAGS = BASEURL + "user/search/tag-video";
 
+    public static final String NOTIFICATION_LIST = BASEURL + "user/notificationlist";
+
+
+
     public static final String SEARCH_TAG_WITH_OBJECT_LIST = BASEURL + "user/search/tag-with-object";
 
 

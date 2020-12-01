@@ -19,6 +19,7 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.handler.UserListHandler;
 import com.cybexo.socialapp.model.common.TemModel;
+import com.cybexo.socialapp.model.notification.Notification;
 import com.cybexo.socialapp.model.response.FollowerUserList;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -32,13 +33,13 @@ import okhttp3.internal.Util;
 
 
 public class NotificationListAdapter extends RecyclerView.Adapter<NotificationListAdapter.MyViewHolder> {
-    private ArrayList<TemModel> dataList;
+    private ArrayList<Notification> dataList;
     public FragmentActivity mActivity;
     Random rand = new Random();
     private int userId;
     int follower = 1;
 
-    public NotificationListAdapter(ArrayList<TemModel> dataList, FragmentActivity mActivity, int userId) {
+    public NotificationListAdapter(ArrayList<Notification> dataList, FragmentActivity mActivity, int userId) {
         this.dataList = dataList;
         this.mActivity = mActivity;
         this.userId = userId;
@@ -57,8 +58,8 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
         holder.btnFollowBack.setOnClickListener(v -> {
             Utils.showToast(mActivity, "User Follow");
             holder.btnFollowBack.setVisibility(View.GONE);
-            holder.btnMessage.setVisibility(View.VISIBLE);
-            holder.imgVideoThumb.setVisibility(View.GONE);
+            holder.btnMessage.setVisibility(View.GONE);
+            holder.imgVideoThumb.setVisibility(View.VISIBLE);
             followAndUnfollowUser(1);
 
         });

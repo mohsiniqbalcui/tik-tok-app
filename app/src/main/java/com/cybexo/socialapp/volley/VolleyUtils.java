@@ -9,6 +9,7 @@ import com.cybexo.socialapp.model.common.CommonResponse;
 import com.cybexo.socialapp.model.common.SpecificCategoryResponse;
 import com.cybexo.socialapp.model.common.VideoAgainstSoundResponse;
 import com.cybexo.socialapp.model.common.VideoCommentResponse;
+import com.cybexo.socialapp.model.notification.NotificationListResponse;
 import com.cybexo.socialapp.model.response.FollowerUserListResponse;
 import com.cybexo.socialapp.model.response.MusicCategoryResponse;
 import com.cybexo.socialapp.model.response.VideoListResponse;
@@ -155,6 +156,18 @@ public class VolleyUtils {
         try {
             Gson gson = new Gson();
             response = gson.fromJson(thisResponse, TagsListResponse.class);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+
+    public static NotificationListResponse getNotificationListResponse(String thisResponse) {
+        NotificationListResponse response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, NotificationListResponse.class);
         } catch (Exception ex) {
             ex.printStackTrace();
             Utils.showLoger(" Exception  " + ex.getMessage());

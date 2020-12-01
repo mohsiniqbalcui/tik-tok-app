@@ -27,7 +27,7 @@ public class FCMMessagingService extends FirebaseMessagingService {
         super.onMessageReceived(remoteMessage);
         Utils.showLoger("onMessageReceived Called");
 
-        Utils.showLoger("onMessageReceived: Message received from " + remoteMessage.getFrom());
+        Utils.showLoger("onMessageReceived: Message received from " + remoteMessage.getData());
 
         if (remoteMessage.getNotification() != null) {
             String title = remoteMessage.getNotification().getTitle();
@@ -35,7 +35,7 @@ public class FCMMessagingService extends FirebaseMessagingService {
             String body = remoteMessage.getNotification().getBody();
             Utils.showLoger("Message Notification body "+  body);
             String click_action = remoteMessage.getNotification().getClickAction();
-            Utils.showLoger("Message Notification click_action "+  click_action);
+            Utils.showLoger("Message Notification click action "+  click_action);
 
           //  sendNotification(title, body, click_action);
 
