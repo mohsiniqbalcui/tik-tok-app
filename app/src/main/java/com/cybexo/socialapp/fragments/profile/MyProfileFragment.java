@@ -17,22 +17,22 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
-import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
+import com.cybexo.socialapp.activity.chat.ChatListActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
 import com.cybexo.socialapp.activity.profileandsettings.FavActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
+import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UserHandler;
-import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -65,7 +65,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             txtFollowerCount, txtLikesCount,
             txtBio, txtDisplayName, txtLikedVideo,
             txtSavedVideo, txtMyVideo;
-    LinearLayout layoutFollower,layoutFollowing;
+    LinearLayout layoutFollower, layoutFollowing;
 
     public MyProfileFragment() {
     }
@@ -199,12 +199,12 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 //            VideoModel temModel = new VideoModel();
 //            videosDataList.add(temModel);
 //        }
-//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-//        recyclerView.setLayoutManager(gridLayoutManager);
-//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
-//        recyclerView.setNestedScrollingEnabled(false);
-//        recyclerView.setHasFixedSize(false);
-//        recyclerView.setAdapter(adapter);
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
+        recyclerView.setNestedScrollingEnabled(false);
+        recyclerView.setHasFixedSize(false);
+        recyclerView.setAdapter(adapter);
 //=======
 //        videosDataList = new ArrayList<>();
 //        for (int i = 0; i < 15; i++) {
@@ -249,11 +249,14 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 break;
             case R.id.imgMore:
                 // TODO temporary logout
-                logoutUser();
+
+                mActivity.startActivity(new Intent(mActivity, ChatListActivity.class));
+
                 break;
             case R.id.layoutFollower:
             case R.id.layoutFollowing:
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
+                logoutUser();
+//                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
                 break;
         }
     }

@@ -29,12 +29,12 @@ import java.util.ArrayList;
 
 public class SelectTagsForVideoActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = "SelectTagsForVideoActivity";
+    public static  ArrayList<Tags> selectDataList;
     TextView txtPageTitle,txtDone;
-    EditText edSearchView;
     ImageView imgBack, imgSearch;
     RecyclerView recyclerView;
     ArrayList<Tags> dataList;
-    public static  ArrayList<Tags> selectDataList;
+    EditText edSearchView;
 
 
     @Override
@@ -86,6 +86,7 @@ public class SelectTagsForVideoActivity extends BaseActivity implements View.OnC
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.imgBack:
+                finish();
                 break;
             case R.id.imgSearch:
                 loadData();
@@ -136,7 +137,7 @@ public class SelectTagsForVideoActivity extends BaseActivity implements View.OnC
             }else {
                 url=AppURL.SEARCH_TAG_LIST;
             }
-            jsonObject.put("page_no", 0);
+            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
             TagsListHandler.tagsResponseData(this, Request.Method.POST, url, jsonObject);
 
         } catch (Exception e) {

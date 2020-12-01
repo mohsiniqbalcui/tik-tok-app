@@ -17,6 +17,7 @@
     <string name="dob_title">When\'s your birthday?</string>
     <string name="email_lable">email</string>
     <string name="phone_lable">Phone number</string>
+    <string name="short_text">Lorem  sed diam voluptua. At vero eos</string>
     <string name="tem_text">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos</string>
     <string name="tem_text_medium">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore</string>
     <string name="opt_lable_info">A 6 digit OTP has been send to 3xx-xxxxxxx</string>

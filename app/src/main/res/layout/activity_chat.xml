@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg_white2"
+
+    tools:context=".activity.chat.ChatActivity">
+
+    <LinearLayout
+        android:layout_above="@+id/meesageLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:background="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_35sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/_12sdp"
+            android:paddingEnd="@dimen/_12sdp">
+
+            <ImageView
+                android:id="@+id/imgBack"
+                style="@style/top_bar_ioc_style"
+                android:src="@drawable/ic_back_white"
+                android:tint="@color/app_color_2" />
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/imgUserProfile"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:src="@drawable/ic_user_profile"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/txtPageTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="start"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:text="Waleed Ali"
+                android:textColor="@color/text_blue"
+                android:textSize="@dimen/_12sdp" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/meesageLayout"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+android:layout_margin="@dimen/_10sdp"
+        android:background="@drawable/app_edit_gray_border_round_transparent"
+        android:orientation="horizontal">
+
+        <EditText
+
+            android:id="@+id/edMessage"
+            style="@style/tineTextStyle_regular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/transparent"
+            android:hint="Add Message"
+            android:minHeight="@dimen/_35sdp"
+            android:paddingStart="@dimen/_15sdp"
+            android:textColor="@color/colorBlack"
+            android:textColorHint="@color/gray" />
+
+        <ImageView
+            android:id="@+id/imgSend"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_gravity="bottom"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_7sdp"
+            android:layout_marginBottom="@dimen/_7sdp"
+            android:src="@drawable/ic_direct" />
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,242 @@
+package com.cybexo.socialapp.activity.chat;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.volley.Request;
+import com.bumptech.glide.Glide;
+import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.adapter.chat.ChatAdapter;
+import com.cybexo.socialapp.constants.AppURL;
+import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.handler.ChatListHandler;
+import com.cybexo.socialapp.handler.CommonApiHandler;
+import com.cybexo.socialapp.model.common.MessageModel;
+import com.cybexo.socialapp.model.response.MessageListResponseData;
+import com.cybexo.socialapp.utils.Utils;
+import com.pusher.client.Pusher;
+import com.pusher.client.PusherOptions;
+import com.pusher.client.channel.Channel;
+import com.pusher.client.channel.PusherEvent;
+import com.pusher.client.channel.SubscriptionEventListener;
+import com.pusher.client.connection.ConnectionEventListener;
+import com.pusher.client.connection.ConnectionState;
+import com.pusher.client.connection.ConnectionStateChange;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+import de.hdodenhof.circleimageview.CircleImageView;
+
+public class ChatActivity extends BaseActivity implements View.OnClickListener {
+    String  userName = "", profileURL = "";
+    private String TAG = "ChatActivity";
+    ArrayList<MessageListResponseData> dataList;
+    CircleImageView imgUserProfile;
+    ImageView imgBack, imgSend;
+    RecyclerView recyclerView;
+    TextView txtPageTitle;
+    EditText edMessage;
+    int userID, myId,chatId;
+    String messageText="";
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_chat);
+        receivingDataFromBundle();
+        intiUi();
+    }
+
+    private void receivingDataFromBundle() {
+        userID = getIntent().getIntExtra(Constants.ARG_PARAM1,0);
+        userName = getIntent().getStringExtra(Constants.ARG_PARAM2);
+        profileURL = getIntent().getStringExtra(Constants.ARG_PARAM3);
+        chatId = getIntent().getIntExtra(Constants.ARG_PARAM4,0);
+        myId = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(this, Constants.USERID));
+
+    }
+
+    private void intiUi() {
+        imgBack = findViewById(R.id.imgBack);
+        imgSend = findViewById(R.id.imgSend);
+        edMessage = findViewById(R.id.edMessage);
+        recyclerView = findViewById(R.id.recyclerView);
+        txtPageTitle = findViewById(R.id.txtPageTitle);
+        imgUserProfile = findViewById(R.id.imgUserProfile);
+        intiSocket();
+        loadData();
+        setChatData();
+        intiClickListener();
+    }
+
+    private void setChatData() {
+        txtPageTitle.setText(userName);
+        Glide
+                .with(this)
+                .load(AppURL.MEDIA_BASEURL + profileURL)
+                .centerCrop()
+                .placeholder(R.drawable.ic_user_profile_orange)
+                .into(imgUserProfile);
+
+    }
+
+    private void intiClickListener() {
+        imgBack.setOnClickListener(this);
+        imgSend.setOnClickListener(this);
+
+    }
+
+    private void loadData() {
+        dataList = new ArrayList<>();
+
+        showProgressDialog(true);
+        ChatListHandler.setMessageListResponseData(response -> {
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList = response.getData();
+                    populateData();
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(ChatActivity.this, "Error " + response.getMessage());
+
+                } else {
+                    if (response.getMessage() != null) {
+                        Utils.showToast(ChatActivity.this, "Error " + response.getMessage());
+                    } else {
+                        Utils.showToast(ChatActivity.this, "Error " + Constants.Connection_Error);
+                    }
+                }
+            }
+        });
+        try {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("chat_id",chatId);
+            ChatListHandler.messageResponseData(ChatActivity.this, Request.Method.POST, AppURL.CHAT_WITH_ID, jsonObject);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    private void populateData() {
+        Utils.showLoger("populateData " + dataList.size());
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(ChatActivity.this, 1);
+        recyclerView.setLayoutManager(gridLayoutManager);
+        ChatAdapter adapter = new ChatAdapter(dataList, ChatActivity.this);
+        recyclerView.setAdapter(adapter);
+        recyclerView.smoothScrollToPosition(dataList.size()-1);
+    }
+
+
+    @Override
+    public void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.imgBack:
+                finish();
+                break;
+            case R.id.imgSend:
+                if (!edMessage.getText().toString().isEmpty()) {
+                    messageText =   edMessage.getText().toString();
+                    edMessage.setText("");
+                    sendMessage();
+                } else {
+                    Utils.showToast(this, "message required");
+                }
+
+                break;
+        }
+    }
+
+    private void sendMessage() {
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+
+//                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+//                } else {
+//                    if (response.getMessage() != null) {
+//                        Utils.showToast(ChatActivity.this, "Error " + response.getMessage());
+//                    } else {
+//                        Utils.showToast(ChatActivity.this, "Error " + Constants.Connection_Error);
+//                    }
+//                }
+            });
+            JSONObject object = new JSONObject();
+            object.put("message", messageText);
+            object.put("created_at", System.currentTimeMillis());
+            object.put("sender_id", myId);
+            object.put("reciver_id", userID);
+            object.put("chat_id", chatId);
+            CommonApiHandler.commonResponse(ChatActivity.this, object, AppURL.SEND_MESSAGE, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    private void intiSocket() {
+        imgBack = findViewById(R.id.imgBack);
+
+        PusherOptions options = new PusherOptions();
+        options.setCluster("ap2");
+        Pusher pusher = new Pusher("d2c39519bb1763b14c6b", options);
+        pusher.connect(new ConnectionEventListener() {
+            @Override
+            public void onConnectionStateChange(ConnectionStateChange change) {
+                Utils.showLoger("Pusher State changed from " + change.getPreviousState() +
+                        " to " + change.getCurrentState());
+            }
+
+            @Override
+            public void onError(String message, String code, Exception e) {
+                Utils.showLoger("Pusher There was a problem connecting! " +
+                        "\ncode: " + code +
+                        "\nmessage: " + message +
+                        "\nException: " + e
+                );
+            }
+        }, ConnectionState.ALL);
+
+
+        Channel channel = pusher.subscribe("sent_message");
+        channel.bind("SendMessage", new SubscriptionEventListener() {
+            @Override
+            public void onEvent(PusherEvent event) {
+//                JSONObject reader = new JSONObject();
+
+                Utils.showLoger("Pusher Received event with data: " + event.toString());
+                Utils.showLoger("Pusher Received event with data: " + event.getData().toString());
+                try {
+                    JSONObject obj = new JSONObject(event.getData().toString());
+                    MessageListResponseData teMessageModel = new MessageListResponseData();
+                    String messageString = obj.getString("new_message");
+                    JSONObject objMessage = new JSONObject(messageString);
+                    teMessageModel.setMessage(objMessage.getString("message"));
+                    teMessageModel.setUser_id(objMessage.getInt("user_id"));
+                    teMessageModel.setCreated_at(objMessage.getString("created_at"));
+                dataList.add(teMessageModel);
+                runOnUiThread(() -> populateData());
+
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+
+            }
+        });
+
+    }
+
+
+}
