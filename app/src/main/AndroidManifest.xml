@@ -3,11 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.cybexo.socialapp">
 
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
     <uses-feature android:name="android.hardware.camera" />
 
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -20,6 +21,7 @@
         android:protectionLevel="normal" />
 
     <application
+        android:name=".services.App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@drawable/ic_logo_"
@@ -27,14 +29,24 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:name=".services.App"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".activity.chat.ChatActivity"></activity>
-        <activity android:name=".activity.chat.ChatListActivity">
 
-        </activity>
+
+        <uses-library
+            android:name="com.google.android.wearable"
+            android:required="false" />
+        <!--
+               Set to true if your app is Standalone, that is, it does not require the handheld
+               app to run.
+        -->
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="false" />
+
+        <activity android:name=".activity.chat.ChatActivity" />
+        <activity android:name=".activity.chat.ChatListActivity" />
         <activity android:name=".activity.search.VideoAgainstSoundActivity" />
         <activity android:name=".activity.videos.SelectTagsForVideoActivity" />
         <activity
@@ -65,6 +77,11 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".activity.videos.VideoPlayFromNotificationActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity android:name=".videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity" />
         <activity android:name=".videoEditingModule.previewAndEditVideoModule.PlayerActivity" />
         <activity android:name=".videoEditingModule.previewAndEditVideoModule.PreviewAndEditVideoActivity" />
@@ -95,12 +112,14 @@
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
 
-        <service android:name=".FireBase.FCMMessagingService"
+        <service
+            android:name=".firebase.FCMService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -171,21 +190,17 @@
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />
-
         <meta-data
             android:name="firebase_messaging_auto_init_enabled"
-            android:value="false"/>
-
+            android:value="false" />
         <meta-data
             android:name="firebase_analytics_collection_enabled"
-            android:value="false"/>
+            android:value="false" />
 
         <activity
             android:name="com.facebook.FacebookActivity"
             android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
             android:label="@string/app_name" />
-
-
     </application>
 
 </manifest>

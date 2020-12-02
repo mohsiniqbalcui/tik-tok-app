@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity.auth;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.PhoneNumberUtils;
@@ -171,6 +172,7 @@ public class ForgetPasswordActivity extends BaseActivity implements View.OnClick
 
     }
 
+    @SuppressLint("NonConstantResourceId")
     @Override
     public void onClick(View v) {
         switch (v.getId()) {

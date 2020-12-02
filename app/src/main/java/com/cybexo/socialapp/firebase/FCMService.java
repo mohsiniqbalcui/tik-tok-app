@@ -1,4 +1,4 @@
-package com.cybexo.socialapp.FireBase;
+package com.cybexo.socialapp.firebase;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -12,20 +12,19 @@ import androidx.core.app.NotificationCompat;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
 import static com.cybexo.socialapp.services.App.FCM_CHANNEL_ID;
 
-public class FCMMessagingService extends FirebaseMessagingService {
+public class FCMService extends FirebaseMessagingService {
 
-    String key;
+    String notificationTypeKey;
+
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
-        Utils.showLoger("onMessageReceived Called");
 
         Utils.showLoger("onMessageReceived: Message received from " + remoteMessage.getData());
 
@@ -36,9 +35,6 @@ public class FCMMessagingService extends FirebaseMessagingService {
             Utils.showLoger("Message Notification body "+  body);
             String click_action = remoteMessage.getNotification().getClickAction();
             Utils.showLoger("Message Notification click action "+  click_action);
-
-          //  sendNotification(title, body, click_action);
-
         }
 
         if (remoteMessage.getData().size() > 0) {
@@ -47,10 +43,10 @@ public class FCMMessagingService extends FirebaseMessagingService {
             Utils.showLoger("onMessageReceivedData Key values " + remoteMessage.getData().keySet());
 
             if (remoteMessage.getData().get("type")!= null){
-                key = (remoteMessage.getData().get("type"));
-                Utils.showLoger("onMessageReceived type: " + key);
+                notificationTypeKey = (remoteMessage.getData().get("type"));
+                Utils.showLoger("onMessageReceived type: " + notificationTypeKey);
 
-                switch (key) {
+                switch (notificationTypeKey) {
                     case "Follow":
                         String title = remoteMessage.getNotification().getTitle();
                         String body = remoteMessage.getNotification().getBody();
