@@ -12,9 +12,16 @@ import androidx.core.app.NotificationCompat;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.constants.Constants;
+import com.cybexo.socialapp.model.notification.NotificationModel;
+import com.cybexo.socialapp.model.response.MessageListResponseData;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.Map;
 
 import static com.cybexo.socialapp.services.App.FCM_CHANNEL_ID;
 
@@ -25,22 +32,39 @@ public class FCMService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
+        Utils.showLoger("onMessageReceived: Message received from getData " + remoteMessage.getData().toString());
+        Utils.showLoger("onMessageReceived: Message received from getNotification " + remoteMessage.getNotification().toString());
 
-        Utils.showLoger("onMessageReceived: Message received from " + remoteMessage.getData());
 
         if (remoteMessage.getNotification() != null) {
             String title = remoteMessage.getNotification().getTitle();
             Utils.showLoger("Message Notification title "+  title);
             String body = remoteMessage.getNotification().getBody();
             Utils.showLoger("Message Notification body "+  body);
+            Utils.showLoger("Message Notification body data "+  remoteMessage.getNotification());
             String click_action = remoteMessage.getNotification().getClickAction();
             Utils.showLoger("Message Notification click action "+  click_action);
+            sendNotification(title,body, click_action);
         }
 
         if (remoteMessage.getData().size() > 0) {
             Utils.showLoger("onMessageReceivedData: Data size: " + remoteMessage.getData().size());
-
             Utils.showLoger("onMessageReceivedData Key values " + remoteMessage.getData().keySet());
+
+            Map<String, String> params = remoteMessage.getData();
+            JSONObject object = new JSONObject(params);
+            Utils.showLoger("JSON OBJECT" + object.toString());
+            try {
+                String sender = object.getString("sender");
+                JSONObject objSender = new JSONObject(sender);
+                String id = objSender.getString("id");
+                Utils.showLoger("sender ID" +id);
+
+
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
 
             if (remoteMessage.getData().get("type")!= null){
                 notificationTypeKey = (remoteMessage.getData().get("type"));
@@ -51,8 +75,7 @@ public class FCMService extends FirebaseMessagingService {
                         String title = remoteMessage.getNotification().getTitle();
                         String body = remoteMessage.getNotification().getBody();
                         String click_action = remoteMessage.getNotification().getClickAction();
-                        sendNotification(title,body, click_action);
-                        Utils.showLoger("Follow Notification");
+
                         break;
                     case "Like":
                         Utils.showLoger("Like Notification");
@@ -66,16 +89,15 @@ public class FCMService extends FirebaseMessagingService {
                 }
             }
 
-
-            Utils.showLoger("onMessageReceivedData: " + remoteMessage.getData().toString());
         }
     }
 
     private void sendNotification(String title, String body, String click_action) {
+
         Intent i = new Intent(this, OtherUserProfileActivity.class);
         i.putExtra(Constants.ARG_PARAM1, 3);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 1002, i, PendingIntent.FLAG_ONE_SHOT);
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
 
         Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_message_icon)
@@ -86,8 +108,8 @@ public class FCMService extends FirebaseMessagingService {
                 .setContentIntent(pendingIntent)
                 .build();
 
-        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        manager.notify(1002, notification);
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        manager.notify(1, notification);
     }
 
     @Override
