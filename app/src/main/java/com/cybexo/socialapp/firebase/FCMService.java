@@ -23,29 +23,32 @@ import org.json.JSONObject;
 
 import java.util.Map;
 
+import static com.cybexo.socialapp.constants.Constants.TYPE_COMMENT_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_FOLLOW_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 import static com.cybexo.socialapp.services.App.FCM_CHANNEL_ID;
 
 public class FCMService extends FirebaseMessagingService {
 
-    String notificationTypeKey;
 
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
+        Utils.showLoger("onMessageReceived" );
+
         Utils.showLoger("onMessageReceived: Message received from getData " + remoteMessage.getData().toString());
         Utils.showLoger("onMessageReceived: Message received from getNotification " + remoteMessage.getNotification().toString());
 
-
-        if (remoteMessage.getNotification() != null) {
-            String title = remoteMessage.getNotification().getTitle();
-            Utils.showLoger("Message Notification title "+  title);
-            String body = remoteMessage.getNotification().getBody();
-            Utils.showLoger("Message Notification body "+  body);
-            Utils.showLoger("Message Notification body data "+  remoteMessage.getNotification());
-            String click_action = remoteMessage.getNotification().getClickAction();
-            Utils.showLoger("Message Notification click action "+  click_action);
-            sendNotification(title,body, click_action);
-        }
+//        if (remoteMessage.getNotification() != null) {
+//            String title = remoteMessage.getNotification().getTitle();
+//            Utils.showLoger("Message Notification title " + title);
+//            String body = remoteMessage.getNotification().getBody();
+//            Utils.showLoger("Message Notification body " + body);
+//            Utils.showLoger("Message Notification body data " + remoteMessage.getNotification());
+//            String click_action = remoteMessage.getNotification().getClickAction();
+//            Utils.showLoger("Message Notification click action " + click_action);
+            //    sendNotification(title,body);
+ //       }
 
         if (remoteMessage.getData().size() > 0) {
             Utils.showLoger("onMessageReceivedData: Data size: " + remoteMessage.getData().size());
@@ -56,46 +59,45 @@ public class FCMService extends FirebaseMessagingService {
             Utils.showLoger("JSON OBJECT" + object.toString());
             try {
                 String sender = object.getString("sender");
+                int typeID = object.getInt("type_id");
                 JSONObject objSender = new JSONObject(sender);
                 String id = objSender.getString("id");
-                Utils.showLoger("sender ID" +id);
+                String title = objSender.getString("name");
 
+                switch (typeID) {
+                    case TYPE_FOLLOW_NOTIFICATION:
+                        String body = title + " is started following you";
+                        sendNotification(title, body, id);
+                        Utils.showLoger("Follow ");
+
+                        break;
+                    case TYPE_COMMENT_NOTIFICATION: {
+                        String commentVideo = title + " Commented on your video";
+                        sendNotification(title, commentVideo,id);
+                        Utils.showLoger("Comment video");
+                        break;
+                    }
+                    case TYPE_LIKE_NOTIFICATION: {
+                        String likeVideo = title + " liked your video";
+                        sendNotification(title, likeVideo, id);
+                        Utils.showLoger("Like video");
+                        break;
+                    }
+                }
 
 
             } catch (JSONException e) {
                 e.printStackTrace();
             }
 
-            if (remoteMessage.getData().get("type")!= null){
-                notificationTypeKey = (remoteMessage.getData().get("type"));
-                Utils.showLoger("onMessageReceived type: " + notificationTypeKey);
-
-                switch (notificationTypeKey) {
-                    case "Follow":
-                        String title = remoteMessage.getNotification().getTitle();
-                        String body = remoteMessage.getNotification().getBody();
-                        String click_action = remoteMessage.getNotification().getClickAction();
-
-                        break;
-                    case "Like":
-                        Utils.showLoger("Like Notification");
-                        break;
-                    case "Comment":
-                        Utils.showLoger("Comment Notification");
-                        break;
-                    default:
-                        Utils.showLoger("Other Notification");
-                        break;
-                }
-            }
-
         }
     }
 
-    private void sendNotification(String title, String body, String click_action) {
+    private void sendNotification(String title, String body, String senderID) {
+        Utils.showLoger("sendNotification" );
 
         Intent i = new Intent(this, OtherUserProfileActivity.class);
-        i.putExtra(Constants.ARG_PARAM1, 3);
+        i.putExtra(Constants.ARG_PARAM1, senderID);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
 
@@ -114,6 +116,7 @@ public class FCMService extends FirebaseMessagingService {
 
     @Override
     public void onDeletedMessages() {
+
         super.onDeletedMessages();
         Utils.showLoger("onDeletedMessages Called");
     }
