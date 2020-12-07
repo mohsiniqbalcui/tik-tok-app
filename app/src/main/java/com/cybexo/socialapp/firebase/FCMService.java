@@ -59,7 +59,7 @@ public class FCMService extends FirebaseMessagingService {
             Utils.showLoger("JSON OBJECT" + object.toString());
             try {
                 String sender = object.getString("sender");
-                int typeID = object.getInt("type_id");
+                String typeID = object.getString("type_id");
                 JSONObject objSender = new JSONObject(sender);
                 String id = objSender.getString("id");
                 String title = objSender.getString("name");

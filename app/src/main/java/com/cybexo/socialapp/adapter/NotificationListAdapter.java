@@ -30,10 +30,15 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import static com.cybexo.socialapp.constants.Constants.TYPE_COMMENT_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_COMMENT_NOTIFICATION_DATA;
 import static com.cybexo.socialapp.constants.Constants.TYPE_FOLLOW_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_FOLLOW_NOTIFICATION_DATA;
 import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION_DATA;
 import static com.cybexo.socialapp.constants.Constants.TYPE_TAG_COMMENT_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_TAG_COMMENT_NOTIFICATION_DATA;
 import static com.cybexo.socialapp.constants.Constants.TYPE_TIKTOK_NOTIFICATION;
+import static com.cybexo.socialapp.constants.Constants.TYPE_TIKTOK_NOTIFICATION_DATA;
 
 
 public class NotificationListAdapter extends RecyclerView.Adapter<NotificationListAdapter.MyViewHolder> {
@@ -67,7 +72,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 
-        if (dataList.get(position).getType_id() == TYPE_FOLLOW_NOTIFICATION) {
+        if (dataList.get(position).getType_id() == TYPE_FOLLOW_NOTIFICATION_DATA) {
             holder.btnFollowBack.setVisibility(View.VISIBLE);
             holder.btnMessage.setVisibility(View.GONE);
             holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
@@ -89,8 +94,8 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
                 Utils.showToast(mActivity, "Send Message to this User");
 
             });
-        } else if (dataList.get(position).getType_id() == TYPE_COMMENT_NOTIFICATION
-                || dataList.get(position).getType_id() == TYPE_LIKE_NOTIFICATION) {
+        } else if (dataList.get(position).getType_id() == TYPE_COMMENT_NOTIFICATION_DATA
+                || dataList.get(position).getType_id() == TYPE_LIKE_NOTIFICATION_DATA) {
             holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
             holder.senderName.setText(dataList.get(position).getSender().getName());
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
@@ -103,10 +108,10 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             });
 
 
-        } else if (dataList.get(position).getType_id() == TYPE_TAG_COMMENT_NOTIFICATION) {
+        } else if (dataList.get(position).getType_id() == TYPE_TAG_COMMENT_NOTIFICATION_DATA) {
             Utils.showLoger("Notification type TAG Videos");
 
-        } else if (dataList.get(position).getType_id() == TYPE_TIKTOK_NOTIFICATION) {
+        } else if (dataList.get(position).getType_id() == TYPE_TIKTOK_NOTIFICATION_DATA) {
             Utils.showLoger("Notification type TIKTOK Team");
         } else {
             Utils.showLoger("Notification else ");
