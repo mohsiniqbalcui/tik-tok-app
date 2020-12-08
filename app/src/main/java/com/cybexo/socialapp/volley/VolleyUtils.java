@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.volley;
 
+import com.cybexo.socialapp.model.ChatIdModel;
 import com.cybexo.socialapp.model.SoundMainCategoryResponse;
 import com.cybexo.socialapp.model.TagsListResponse;
 import com.cybexo.socialapp.model.TopListResponse;
@@ -9,11 +10,9 @@ import com.cybexo.socialapp.model.common.CommonResponse;
 import com.cybexo.socialapp.model.common.SpecificCategoryResponse;
 import com.cybexo.socialapp.model.common.VideoAgainstSoundResponse;
 import com.cybexo.socialapp.model.common.VideoCommentResponse;
-<<<<<<< HEAD
 import com.cybexo.socialapp.model.response.ChatListResponse;
-=======
 import com.cybexo.socialapp.model.notification.NotificationListResponse;
->>>>>>> origin/Develop/V0.1
+
 import com.cybexo.socialapp.model.response.FollowerUserListResponse;
 import com.cybexo.socialapp.model.response.MessageListResponse;
 import com.cybexo.socialapp.model.response.MusicCategoryResponse;
@@ -164,36 +163,6 @@ public class VolleyUtils {
         return response;
     }
 
-<<<<<<< HEAD
-    public static ChatListResponse getChatListResponse(String thisResponse) {
-        ChatListResponse response = null;
-        try {
-            Gson gson = new Gson();
-            response = gson.fromJson(thisResponse, ChatListResponse.class);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            Utils.showLoger(" Exception  " + ex.getMessage());
-        }
-        return response;
-    }
-    public static MessageListResponse getMessageListResponse(String thisResponse) {
-        MessageListResponse response = null;
-        try {
-            Gson gson = new Gson();
-            response = gson.fromJson(thisResponse, MessageListResponse.class);
-=======
-    public static NotificationListResponse getNotificationListResponse(String thisResponse) {
-        NotificationListResponse response = null;
-        try {
-            Gson gson = new Gson();
-            response = gson.fromJson(thisResponse, NotificationListResponse.class);
->>>>>>> origin/Develop/V0.1
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            Utils.showLoger(" Exception  " + ex.getMessage());
-        }
-        return response;
-    }
 
     public static TopListResponse getTopListResponse(String thisResponse) {
         TopListResponse response = null;
@@ -206,4 +175,56 @@ public class VolleyUtils {
         }
         return response;
     }
+    public static ChatListResponse getChatListResponse(String thisResponse) {
+        ChatListResponse response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, ChatListResponse.class);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+    public static NotificationListResponse getNotificationListResponse(String thisResponse) {
+        NotificationListResponse response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, NotificationListResponse.class);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+
+
+    public static MessageListResponse getMessageListResponse(String thisResponse) {
+        MessageListResponse response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, MessageListResponse.class);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+
+    public static ChatIdModel getChatIdModelResponse(String thisResponse) {
+        ChatIdModel response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, ChatIdModel.class);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+
+
 }

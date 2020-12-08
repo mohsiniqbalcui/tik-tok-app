@@ -120,7 +120,8 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 overridePendingTransition(R.anim.dialog_slide_bottom, R.anim.dialog_slide_bottom);
                 break;
             case R.id.btnMessage:
-                startActivity(new Intent(OtherUserProfileActivity.this, ChatActivity.class).putExtra(Constants.ARG_PARAM1,userID).putExtra(Constants.ARG_PARAM2,user.getUsername()).putExtra(Constants.ARG_PARAM3,user.getProfile_image()));
+
+                startActivity(new Intent(OtherUserProfileActivity.this, ChatActivity.class).putExtra(Constants.ARG_PARAM1,Integer.parseInt(userID)).putExtra(Constants.ARG_PARAM2,user.getUsername()).putExtra(Constants.ARG_PARAM3,user.getProfile_image()));
                 break;
             case R.id.layoutFollower:
             case R.id.layoutFollowing:

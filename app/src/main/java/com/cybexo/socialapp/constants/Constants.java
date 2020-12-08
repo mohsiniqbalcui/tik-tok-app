@@ -22,6 +22,7 @@ public class Constants {
     public static final String ARG_PARAM2 = "param2";
     public static final String ARG_PARAM3 = "param3";
     public static final String ARG_PARAM4 = "param4";
+    public static final String ARG_PARAM5 = "param5";
 
 
     public static final long VIDEO_TIME_ONE = 15000;

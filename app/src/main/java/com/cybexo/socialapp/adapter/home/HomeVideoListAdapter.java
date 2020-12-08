@@ -81,7 +81,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView songName, txtUserName, txtVideoDescription, txtTags,
-                txtLikesCount, txtCommentCount;
+                txtLikesCount, txtCommentCount,txtShareCount;
         MxVideoPlayerWidget videoPlayerWidget;
         CircleImageView userProfileImage;
         ImageView imgShare, imgComment, imgFollowStatus;
@@ -98,6 +98,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.imgShare = mView.findViewById(R.id.imgShare);
             this.topLayer = mView.findViewById(R.id.topLayer);
             this.imgComment = mView.findViewById(R.id.imgComment);
+            this.txtShareCount = mView.findViewById(R.id.txtShareCount);
             this.txtUserName = mView.findViewById(R.id.txtUserName);
             this.txtLikesCount = mView.findViewById(R.id.txtLikesCount);
             this.imgFollowStatus = mView.findViewById(R.id.imgFollowStatus);
@@ -180,6 +181,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         });
 
+
         holder.userProfileImage.setOnClickListener(v -> {
             if (dataList.get(position).getUser() != null) {
 
@@ -205,10 +207,12 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
-<<<<<<< HEAD
 if (dataList.get(position).getUser()!=null){
     if (dataList.get(position).getUser().getUsername() != null) {
         holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
+    }
+    if (dataList.get(position).getTotal_shares() != null) {
+        holder.txtShareCount.setText(dataList.get(position).getTotal_shares()+"");
     }
     String userId = String.valueOf(dataList.get(position).getUser().getId());
     if (userId.equals(myId)){
@@ -223,17 +227,7 @@ if (dataList.get(position).getUser()!=null){
     }
 }
 
-=======
 
-        if (dataList.get(position).getUser()!= null) {
-            holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
-            if (dataList.get(position).getUser().getIs_follow() ==0) {
-                holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
-            }else {
-                holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
-            }
-        }
->>>>>>> origin/Develop/V0.1
 
 
         holder.txtVideoDescription.setText(dataList.get(position).getDescription());
@@ -297,6 +291,15 @@ if (dataList.get(position).getUser()!=null){
 
     private void shareVideo(VideoModel videoModel) {
         try {
+            try {
+                CommonApiHandler.setCommonResponse(response -> {
+                });
+                JSONObject object = new JSONObject();
+                object.put("video_id", videoModel.getId());
+                CommonApiHandler.commonResponse(mActivity, object, AppURL.SHARE_VIDEO, Request.Method.POST);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Exo Social App ");

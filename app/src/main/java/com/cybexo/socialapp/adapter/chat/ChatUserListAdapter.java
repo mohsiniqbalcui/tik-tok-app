@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,17 +13,12 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.chat.ChatActivity;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.model.common.LastMessage;
-import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.response.ChatListResponseData;
-import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -34,7 +31,7 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
     public ChatUserListAdapter(ArrayList<ChatListResponseData> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
-        myId= Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
+        myId = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
     }
 
     @NonNull
@@ -48,22 +45,37 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        int friendId ;
-        String friendName ="";
-        if (dataList.get(position).getReciver().getId()==myId){
-            friendId=dataList.get(position).getSender().getId();
-            friendName=dataList.get(position).getSender().getUsername();
+        int friendId;
+        int friendOnlineStatus;
+        String friendName = "";
+        if (dataList.get(position).getReciver().getId() == myId) {
+            friendId = dataList.get(position).getSender().getId();
+            friendName = dataList.get(position).getSender().getUsername();
+            friendOnlineStatus = dataList.get(position).getSender().getOnline();
+        } else {
+            friendId = dataList.get(position).getReciver().getId();
+            friendName = dataList.get(position).getReciver().getUsername();
+            friendOnlineStatus = dataList.get(position).getReciver().getOnline();
+
+        }
+        if (dataList.get(position).getIs_read()==0){
+            holder.messageTopLayout.setBackgroundColor(Utils.getColor(mActivity,R.color.dim_gray));
         }else {
-            friendId=dataList.get(position).getReciver().getId();
-            friendName=dataList.get(position).getReciver().getUsername();
+            holder.messageTopLayout.setBackgroundColor(Utils.getColor(mActivity,R.color.app_bg_white));
+
         }
         String finalFriendName = friendName;
         holder.txtUserName.setText(friendName);
+        if (dataList.get(position).getLast_message() != null) {
+            holder.txtMessage.setText(dataList.get(position).getLast_message().getMessage());
+
+        }
         holder.mView.setOnClickListener(v ->
-                mActivity.startActivity(new Intent(mActivity, ChatActivity.class).putExtra(Constants.ARG_PARAM1,friendId)
-                .putExtra(Constants.ARG_PARAM2, finalFriendName)
-                .putExtra(Constants.ARG_PARAM3,"")
-                .putExtra(Constants.ARG_PARAM4,dataList.get(position).getId())));
+                mActivity.startActivity(new Intent(mActivity, ChatActivity.class).putExtra(Constants.ARG_PARAM1, friendId)
+                        .putExtra(Constants.ARG_PARAM2, finalFriendName)
+                        .putExtra(Constants.ARG_PARAM3, "")
+                        .putExtra(Constants.ARG_PARAM4, dataList.get(position).getId())
+                        .putExtra(Constants.ARG_PARAM5, friendOnlineStatus)));
 
     }
 
@@ -74,11 +86,11 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
     }
 
 
-
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
         CircleImageView userImage;
-        TextView txtUserName,txtMessage;
+        RelativeLayout messageTopLayout;
+        TextView txtUserName, txtMessage;
 
         MyViewHolder(View view) {
             super(view);
@@ -86,9 +98,11 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
             userImage = view.findViewById(R.id.userImage);
             txtMessage = view.findViewById(R.id.txtMessage);
             txtUserName = view.findViewById(R.id.txtUserName);
-
+            messageTopLayout = view.findViewById(R.id.messageTopLayout);
         }
     }
+
+
 
 
 }

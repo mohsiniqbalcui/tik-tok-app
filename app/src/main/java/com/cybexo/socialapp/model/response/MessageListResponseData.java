@@ -10,6 +10,15 @@ public class MessageListResponseData {
     private String updated_at;
     private String message;
     private User user;
+    MessageListResponseData last_message;
+
+    public MessageListResponseData getLast_message() {
+        return last_message;
+    }
+
+    public void setLast_message(MessageListResponseData last_message) {
+        this.last_message = last_message;
+    }
 
     public Integer getId() {
         return id;

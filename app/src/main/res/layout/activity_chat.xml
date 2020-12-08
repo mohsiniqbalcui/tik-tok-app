@@ -36,14 +36,25 @@
 
             <TextView
                 android:id="@+id/txtPageTitle"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="start"
                 android:layout_marginStart="@dimen/_10sdp"
                 android:text="Waleed Ali"
                 android:textColor="@color/text_blue"
+                android:textSize="@dimen/_12sdp" />
+            <TextView
+                android:id="@+id/txtOnlineStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/montserrat_regular"
+                android:gravity="start"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:text="Online"
+                android:textColor="@color/gray"
                 android:textSize="@dimen/_12sdp" />
 
         </LinearLayout>

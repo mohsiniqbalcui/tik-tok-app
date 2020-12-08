@@ -1,11 +1,12 @@
 package com.cybexo.socialapp.utils;
 
 import android.app.Activity;
+import android.app.ActivityManager;
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
-import android.os.Message;
 import android.provider.Settings;
 import android.text.Html;
 import android.text.InputFilter;
@@ -29,26 +30,28 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.AuthDialog;
 import com.cybexo.socialapp.dialog.CommonTwoButtonDialog;
+import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.interfaces.ProgressBarInterFace;
-import com.cybexo.socialapp.model.user.User;
 import com.daimajia.androidanimations.library.Techniques;
 import com.daimajia.androidanimations.library.YoYo;
-import com.google.gson.Gson;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.TimeZone;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
+import static android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_VISIBLE;
+import static android.content.Context.ACTIVITY_SERVICE;
 import static android.content.Context.INPUT_METHOD_SERVICE;
 
 
@@ -154,6 +157,84 @@ public class Utils {
         } else {
             textView.setText(Html.fromHtml(html));
         }
+    }
+    public static boolean isAppRunning(final Context context, final String packageName) {
+        final ActivityManager activityManager = (ActivityManager) context.getSystemService(ACTIVITY_SERVICE);
+        final List<ActivityManager.RunningAppProcessInfo> procInfos = activityManager.getRunningAppProcesses();
+        if (procInfos != null)
+        {
+            for (final ActivityManager.RunningAppProcessInfo processInfo : procInfos) {
+                if (processInfo.processName.equals(packageName)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    public static boolean isAppIsInBackground(Context context) {
+        if (android.os.Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
+        {
+            ActivityManager am = (ActivityManager) context.getSystemService(ACTIVITY_SERVICE);
+            ActivityManager.RunningTaskInfo foregroundTaskInfo = am.getRunningTasks(1).get(0);
+            String foregroundTaskPackageName = foregroundTaskInfo.topActivity.getPackageName();
+
+            return foregroundTaskPackageName.toLowerCase().equals(context.getPackageName().toLowerCase());
+        }
+        else
+        {
+            ActivityManager.RunningAppProcessInfo appProcessInfo = new ActivityManager.RunningAppProcessInfo();
+            ActivityManager.getMyMemoryState(appProcessInfo);
+            if (appProcessInfo.importance == IMPORTANCE_FOREGROUND || appProcessInfo.importance == IMPORTANCE_VISIBLE)
+            {
+                return true;
+            }
+
+            KeyguardManager km = (KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
+            // App is foreground, but screen is locked, so show notification
+            return km.inKeyguardRestrictedInputMode();
+        }
+    }
+    public static void changeUserOnlineStatus(Context context, int status) {
+        Utils.showLoger("changeUserOnlineStatus status "+status);
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+            });
+            JSONObject object = new JSONObject();
+            object.put("online", status);
+            CommonApiHandler.commonResponse(context, object, AppURL.ONLINE_STATUS_URL, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+//        if (status==1){
+//            try {
+//                CommonApiHandler.setCommonResponse(response -> {
+//                });
+//                JSONObject object = new JSONObject();
+//                object.put("online", status);
+//                CommonApiHandler.commonResponse(context, object, AppURL.ONLINE_STATUS_URL, Request.Method.POST);
+//            } catch (JSONException e) {
+//                e.printStackTrace();
+//            }
+//        }else {
+//            if (!isAppRunning(context,context.getPackageName())){
+//                Utils.showLoger("changeUserOnlineStatus isAppRunning not ");
+//
+//                try {
+//                    CommonApiHandler.setCommonResponse(response -> {
+//                    });
+//                    JSONObject object = new JSONObject();
+//                    object.put("online", status);
+//                    CommonApiHandler.commonResponse(context, object, AppURL.ONLINE_STATUS_URL, Request.Method.POST);
+//                } catch (JSONException e) {
+//                    e.printStackTrace();
+//                }
+//            }else {
+//                Utils.showLoger("changeUserOnlineStatus isAppRunning yes");
+//            }
+//        }
+//
+
+
     }
 
 

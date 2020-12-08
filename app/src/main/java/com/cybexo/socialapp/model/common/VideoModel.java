@@ -21,9 +21,18 @@ public class VideoModel implements Serializable {
     private Integer allow_duet_and_read;
     private Integer is_like=0;
     private Integer total_likes;
+    private Integer total_shares;
 
     private Integer total_comments;
     private User user;
+
+    public Integer getTotal_shares() {
+        return total_shares;
+    }
+
+    public void setTotal_shares(Integer total_shares) {
+        this.total_shares = total_shares;
+    }
 
     public Integer getId() {
         return id;
