@@ -4,7 +4,6 @@ import android.content.Context;
 
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.interfaces.TopListResponseListener;
-import com.cybexo.socialapp.model.TagsListResponse;
 import com.cybexo.socialapp.model.TopListResponse;
 import com.cybexo.socialapp.volley.GetDataFromServerVolley;
 import com.cybexo.socialapp.volley.VolleyUtils;

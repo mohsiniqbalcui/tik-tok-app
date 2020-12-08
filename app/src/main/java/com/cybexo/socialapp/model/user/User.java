@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 public class User implements Serializable {
     private Integer id;
+    private Integer online;
     private Integer is_friend;
     private Integer is_following;
     private Integer user_id;
@@ -237,7 +238,13 @@ public class User implements Serializable {
         this.instagram = instagram;
     }
 
+    public Integer getOnline() {
+        return online;
+    }
 
+    public void setOnline(Integer online) {
+        this.online = online;
+    }
 
     public Integer getTotal_following() {
         return total_following;

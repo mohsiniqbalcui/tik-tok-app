@@ -1,15 +1,26 @@
 package com.cybexo.socialapp.model.response;
 
+import com.cybexo.socialapp.model.common.LastMessage;
 import com.cybexo.socialapp.model.user.User;
 
 public class ChatListResponseData {
     private Integer id;
+    private Integer is_read;
     private Integer user1; // sender
     private Integer user2; // reciver
     private String created_at;
     private String updated_at;
     private User sender;
     private User reciver;
+    private LastMessage last_message;
+
+    public LastMessage getLast_message() {
+        return last_message;
+    }
+
+    public void setLast_message(LastMessage last_message) {
+        this.last_message = last_message;
+    }
 
     public Integer getId() {
         return id;
@@ -65,5 +76,13 @@ public class ChatListResponseData {
 
     public void setReciver(User reciver) {
         this.reciver = reciver;
+    }
+
+    public Integer getIs_read() {
+        return is_read;
+    }
+
+    public void setIs_read(Integer is_read) {
+        this.is_read = is_read;
     }
 }

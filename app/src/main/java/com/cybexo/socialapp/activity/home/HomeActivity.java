@@ -49,6 +49,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         initListener();
         changeICons(1);
         getFirebaseMessagingToken();
+        Utils.changeUserOnlineStatus(getApplicationContext(),1);
     }
 
     private void initView() {
@@ -212,5 +213,29 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         if (currentTAb == 3) {
             changeICons(1);
         }
+        Utils.changeUserOnlineStatus(getApplicationContext(),1);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Utils.showLoger("onDestroy home");
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+            });
+            JSONObject object = new JSONObject();
+            object.put("online", 0);
+            CommonApiHandler.commonResponse(this, object, AppURL.ONLINE_STATUS_URL, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Utils.showLoger("onDestroy home");
+        Utils.showLoger("app is in forground  "+ Utils.isAppIsInBackground(this));
+        Utils.changeUserOnlineStatus(getApplicationContext(),0);
     }
 }

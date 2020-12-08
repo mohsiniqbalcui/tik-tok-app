@@ -58,6 +58,10 @@ public class AppURL {
     public static final String SEND_MESSAGE = BASEURL + "user/send/message";
     public static final String CHAT_LIST = BASEURL + "user/chat_list";
     public static final String CHAT_WITH_ID = BASEURL + "user/chat_with_id";
+    public static final String ONLINE_STATUS_URL = BASEURL + "user/update_online_status";
+    public static final String READ_CHAT = BASEURL + "user/update_chat_is_read";
+    public static final String SHARE_VIDEO = BASEURL + "user/share-video";
+    public static final String CHECK_CHAT_ID = BASEURL + "user/check_chat_id";
 
 
 }

@@ -22,6 +22,7 @@ import com.cybexo.socialapp.interfaces.ChatListResponseListener;
 import com.cybexo.socialapp.model.common.LastMessage;
 import com.cybexo.socialapp.model.response.ChatListResponse;
 import com.cybexo.socialapp.model.response.ChatListResponseData;
+import com.cybexo.socialapp.model.response.MessageListResponseData;
 import com.cybexo.socialapp.utils.Utils;
 import com.pusher.client.Pusher;
 import com.pusher.client.PusherOptions;
@@ -40,19 +41,21 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-public class ChatListActivity extends BaseActivity {
+public class ChatListActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = "ChatListActivity";
     TextView txtOne, txtTwo, txtPageTitle;
     ArrayList<ChatListResponseData> dataList;
     RecyclerView recyclerView;
     ImageView imgBack;
     ImageView imgSend;
+    int myId;
+    ChatUserListAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat_list);
-
+        myId= Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(this, Constants.USERID));
         intiUi();
 
     }
@@ -70,32 +73,30 @@ public class ChatListActivity extends BaseActivity {
     }
 
     private void initClickListener() {
-//        imgBack.setOnClickListener(this);
+        imgBack.setOnClickListener(this);
     }
 
     private void loadData() {
         dataList = new ArrayList<>();
 
         showProgressDialog(true);
-        ChatListHandler.setChatListResponseData(new ChatListResponseListener() {
-            @Override
-            public void onChatListResponseListener(ChatListResponse response) {
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                    if (response.getData() != null) {
-                        dataList= response.getData();
-                        populateData();
+        ChatListHandler.setChatListResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    dataList= response.getData();
+                    populateData();
 
-                    }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(ChatListActivity.this, "Error " + response.getMessage());
+
                 } else {
                     if (response.getMessage() != null) {
                         Utils.showToast(ChatListActivity.this, "Error " + response.getMessage());
-
                     } else {
-                        if (response.getMessage() != null) {
-                            Utils.showToast(ChatListActivity.this, "Error " + response.getMessage());
-                        } else {
-                            Utils.showToast(ChatListActivity.this, "Error " + Constants.Connection_Error);
-                        }
+                        Utils.showToast(ChatListActivity.this, "Error " + Constants.Connection_Error);
                     }
                 }
             }
@@ -110,7 +111,7 @@ public class ChatListActivity extends BaseActivity {
 
         GridLayoutManager gridLayoutManager = new GridLayoutManager(ChatListActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        ChatUserListAdapter adapter = new ChatUserListAdapter(dataList, ChatListActivity.this);
+         adapter = new ChatUserListAdapter(dataList, ChatListActivity.this);
         recyclerView.setAdapter(adapter);
     }
 
@@ -149,86 +150,64 @@ public class ChatListActivity extends BaseActivity {
         }, ConnectionState.ALL);
 
 
-        Channel channel = pusher.subscribe("view-profile");
-        channel.bind("UserProfile", new SubscriptionEventListener() {
+        Channel channel = pusher.subscribe("chat_list");
+        channel.bind("ChatList", new SubscriptionEventListener() {
             @Override
             public void onEvent(PusherEvent event) {
-                Utils.showLoger("Pusher Received event with data: " + event.toString());
-                txtTwo.setText("view-profile data: " + event.toString());
+//                JSONObject reader = new JSONObject();
 
-            }
-        });
-
-//    channel.trigger("client-myEvent", "{\"myName\":\"Bob\"}");
-
-
-        Channel channe2 = pusher.subscribe("yo-view-profile");
-        channe2.bind("UserProfile", new SubscriptionEventListener() {
-            @Override
-            public void onEvent(PusherEvent event) {
-                Utils.showLoger("Pusher Received event with data: " + event.toString());
-                txtTwo.setText("yo-view-profile data: " + event.toString());
-            }
-        });
-
-
-//        PrivateChannel privateChannel = pusher.subscribePrivate("private-view-profile", new PrivateChannelEventListener() {
-//            @Override
-//            public void onAuthenticationFailure(String message, Exception e) {
-//                Utils.showLoger("onAuthenticationFailure "+e.getMessage());
-//            }
+                Utils.showLoger("ChatListActivity Pusher Received event with data toString: " + event.toString());
+                Utils.showLoger("ChatListActivity Pusher Received event with data: " + event.getData().toString());
+                try {
+                    JSONObject obj = new JSONObject(event.getData().toString());
+                    Utils.showLoger("obj "+obj);
+//                    int chat_id =obj.getInt("chat_id");
+//                    int reciver_id =obj.getInt("reciver_id");
 //
-//            @Override
-//            public void onSubscriptionSucceeded(String channelName) {
-//                Utils.showLoger("onSubscriptionSucceeded");
-//            }
 //
-//            @Override
-//            public void onEvent(PusherEvent event) {
-//                Utils.showLoger("onEvent"+event.getChannelName());
-//            }
-//        });
+//
+//                    if (myId == reciver_id) {
+//                        String messageString = obj.getString("new_message");
+//                        JSONObject objMessage = new JSONObject(messageString);
+//
+//                        ChatListResponseData teMessageModel = new ChatListResponseData();
+//                        teMessageModel.setId(chat_id);
+//
+//                        LastMessage lastMessage = new LastMessage();
+//                        lastMessage.setMessage(objMessage.getString("message"));
+//                        teMessageModel.setLast_message(lastMessage);
+//
+//
+//
+//
+//
+//                        dataList.add(teMessageModel);
+//                        runOnUiThread(() ->
+//                                adapter.notifyDataSetChanged()
+//                        );
+//                        recyclerView.smoothScrollToPosition(dataList.size() - 1);
+//                    }
 
-
-        imgBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                registerApp();
-
-            }
-        });
-
-
-    }
-    private void registerApp() {
-
-            CommonApiHandler.setCommonResponse(response -> {
-
-                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(ChatListActivity.this, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(ChatListActivity.this, "Error " + Constants.Connection_Error);
-                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
                 }
-            });
 
-            CommonApiHandler.commonResponse(ChatListActivity.this,  new JSONObject(), "https://cybexo.net/ticktok/social_media_app_tiktok/api/pusher/auth/205", Request.Method.POST);
-
+            }
+        });
     }
 
-//    @Override
-//    public void onClick(View v) {
-//        switch (v.getId()) {
-//            case R.id.imgBack:
-//                finish();
-//                break;
-//        }
-//    }
+    @Override
+    public void onClick(View v) {
+        switch (v.getId()) {
+            case R.id.imgBack:
+                finish();
+                break;
+        }
+    }
 
-
-    private void loadChatData() {
-
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadData();
     }
 }

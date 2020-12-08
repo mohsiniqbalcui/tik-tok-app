@@ -7,7 +7,6 @@ import com.cybexo.socialapp.interfaces.MusicCategoryListResponseListener;
 import com.cybexo.socialapp.interfaces.SoundMainCategoryResponseListener;
 import com.cybexo.socialapp.interfaces.SpecificCategoryMusicListResponseListener;
 import com.cybexo.socialapp.model.SoundMainCategoryResponse;
-import com.cybexo.socialapp.model.UserListResponse;
 import com.cybexo.socialapp.model.common.SpecificCategoryResponse;
 import com.cybexo.socialapp.model.response.MusicCategoryResponse;
 import com.cybexo.socialapp.volley.GetDataFromServerVolley;

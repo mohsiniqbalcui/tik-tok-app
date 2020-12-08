@@ -18,7 +18,8 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.ChatListHandler;
 import com.cybexo.socialapp.handler.CommonApiHandler;
-import com.cybexo.socialapp.model.common.MessageModel;
+import com.cybexo.socialapp.interfaces.ChatIdResponseListener;
+import com.cybexo.socialapp.model.ChatIdModel;
 import com.cybexo.socialapp.model.response.MessageListResponseData;
 import com.cybexo.socialapp.utils.Utils;
 import com.pusher.client.Pusher;
@@ -38,16 +39,17 @@ import java.util.ArrayList;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class ChatActivity extends BaseActivity implements View.OnClickListener {
-    String  userName = "", profileURL = "";
+    String userName = "", profileURL = "";
     private String TAG = "ChatActivity";
     ArrayList<MessageListResponseData> dataList;
     CircleImageView imgUserProfile;
     ImageView imgBack, imgSend;
     RecyclerView recyclerView;
-    TextView txtPageTitle;
+    TextView txtPageTitle, txtOnlineStatus;
     EditText edMessage;
-    int userID, myId,chatId;
-    String messageText="";
+    int userID, myId, chatId, online;
+    String messageText = "";
+    ChatAdapter adapter;
 
 
     @Override
@@ -59,29 +61,48 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
     }
 
     private void receivingDataFromBundle() {
-        userID = getIntent().getIntExtra(Constants.ARG_PARAM1,0);
+        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
         userName = getIntent().getStringExtra(Constants.ARG_PARAM2);
         profileURL = getIntent().getStringExtra(Constants.ARG_PARAM3);
-        chatId = getIntent().getIntExtra(Constants.ARG_PARAM4,0);
+        chatId = getIntent().getIntExtra(Constants.ARG_PARAM4, 0);
+        online = getIntent().getIntExtra(Constants.ARG_PARAM5, 0);
         myId = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(this, Constants.USERID));
 
     }
 
     private void intiUi() {
+        dataList = new ArrayList<>();
         imgBack = findViewById(R.id.imgBack);
         imgSend = findViewById(R.id.imgSend);
         edMessage = findViewById(R.id.edMessage);
         recyclerView = findViewById(R.id.recyclerView);
         txtPageTitle = findViewById(R.id.txtPageTitle);
         imgUserProfile = findViewById(R.id.imgUserProfile);
+        txtOnlineStatus = findViewById(R.id.txtOnlineStatus);
+        if (chatId == 0) {
+            getNewChatId();
+        } else {
+            readMessage();
+            loadData();
+        }
         intiSocket();
-        loadData();
+
         setChatData();
         intiClickListener();
+        Utils.changeUserOnlineStatus(getApplicationContext(), 1);
     }
+
 
     private void setChatData() {
         txtPageTitle.setText(userName);
+        if (online == 1) {
+            txtOnlineStatus.setTextColor(Utils.getColor(this, R.color.green));
+            txtOnlineStatus.setText("Online");
+
+        } else {
+            txtOnlineStatus.setText("Offline");
+            txtOnlineStatus.setTextColor(Utils.getColor(this, R.color.red));
+        }
         Glide
                 .with(this)
                 .load(AppURL.MEDIA_BASEURL + profileURL)
@@ -98,7 +119,6 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
     }
 
     private void loadData() {
-        dataList = new ArrayList<>();
 
         showProgressDialog(true);
         ChatListHandler.setMessageListResponseData(response -> {
@@ -122,7 +142,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
         });
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("chat_id",chatId);
+            jsonObject.put("chat_id", chatId);
             ChatListHandler.messageResponseData(ChatActivity.this, Request.Method.POST, AppURL.CHAT_WITH_ID, jsonObject);
         } catch (JSONException e) {
             e.printStackTrace();
@@ -134,9 +154,9 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
         Utils.showLoger("populateData " + dataList.size());
         GridLayoutManager gridLayoutManager = new GridLayoutManager(ChatActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        ChatAdapter adapter = new ChatAdapter(dataList, ChatActivity.this);
+        adapter = new ChatAdapter(dataList, ChatActivity.this);
         recyclerView.setAdapter(adapter);
-        recyclerView.smoothScrollToPosition(dataList.size()-1);
+        recyclerView.smoothScrollToPosition(dataList.size() - 1);
     }
 
 
@@ -148,7 +168,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
                 break;
             case R.id.imgSend:
                 if (!edMessage.getText().toString().isEmpty()) {
-                    messageText =   edMessage.getText().toString();
+                    messageText = edMessage.getText().toString();
                     edMessage.setText("");
                     sendMessage();
                 } else {
@@ -179,6 +199,17 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
             object.put("reciver_id", userID);
             object.put("chat_id", chatId);
             CommonApiHandler.commonResponse(ChatActivity.this, object, AppURL.SEND_MESSAGE, Request.Method.POST);
+            MessageListResponseData teMessageModel = new MessageListResponseData();
+            teMessageModel.setMessage(messageText);
+            teMessageModel.setUser_id(myId);
+            dataList.add(teMessageModel);
+            if (adapter!=null){
+                adapter.notifyDataSetChanged();
+                recyclerView.smoothScrollToPosition(dataList.size() - 1);
+            }else {
+                populateData();
+            }
+
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -225,18 +256,97 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
                     teMessageModel.setMessage(objMessage.getString("message"));
                     teMessageModel.setUser_id(objMessage.getInt("user_id"));
                     teMessageModel.setCreated_at(objMessage.getString("created_at"));
-                dataList.add(teMessageModel);
-                runOnUiThread(() -> populateData());
+                    if (!teMessageModel.getUser_id().equals(myId)) {
+                        dataList.add(teMessageModel);
+
+
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (adapter!=null){
+                                    adapter.notifyDataSetChanged();
+                                }else {
+                                    populateData();
+                                }
+
+                            }
+                        });
+
+                        recyclerView.smoothScrollToPosition(dataList.size() - 1);
+                    }
 
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
 
-
             }
         });
-
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+            });
+            JSONObject object = new JSONObject();
+            object.put("online", 0);
+            CommonApiHandler.commonResponse(this, object, AppURL.ONLINE_STATUS_URL, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
 
+    private void readMessage() {
+        try {
+            CommonApiHandler.setCommonResponse(response -> {
+
+            });
+            JSONObject object = new JSONObject();
+            object.put("chat_id", chatId);
+            object.put("is_read", 1);
+            CommonApiHandler.commonResponse(ChatActivity.this, object, AppURL.READ_CHAT, Request.Method.POST);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void getNewChatId() {
+Utils.showLoger("getNewChatId    ,,,,,,,");
+        try {
+           ChatListHandler.setChatIdResponseData(new ChatIdResponseListener() {
+               @Override
+               public void onChatIdResponseListener(ChatIdModel response) {
+                   if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                       Utils.showLoger("getNewChatId response "+response.toString());
+                       Utils.showLoger("getNewChatId response.getChat_id() "+response.getChat_id());
+                       Utils.showLoger("getNewChatId response.getResponse_code() "+response.getResponse_code());
+                       chatId = response.getChat_id();
+                       loadData();
+                   } else {
+                       if (response.getMessage() != null) {
+                           Utils.showToast(ChatActivity.this, "Error " + response.getMessage());
+                       } else {
+                           Utils.showToast(ChatActivity.this, "Error " + Constants.Connection_Error);
+                       }
+                   }
+               }
+           });
+            JSONObject object = new JSONObject();
+
+            if (myId>userID){
+                object.put("userOne", myId);
+                object.put("userTwo", userID);
+            }else {
+                object.put("userOne", userID);
+                object.put("userTwo", myId);
+            }
+
+            ChatListHandler.chatResponseData(ChatActivity.this,Request.Method.POST, AppURL.CHECK_CHAT_ID, object);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
 }
