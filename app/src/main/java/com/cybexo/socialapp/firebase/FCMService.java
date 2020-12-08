@@ -39,17 +39,6 @@ public class FCMService extends FirebaseMessagingService {
         Utils.showLoger("onMessageReceived: Message received from getData " + remoteMessage.getData().toString());
         Utils.showLoger("onMessageReceived: Message received from getNotification " + remoteMessage.getNotification().toString());
 
-//        if (remoteMessage.getNotification() != null) {
-//            String title = remoteMessage.getNotification().getTitle();
-//            Utils.showLoger("Message Notification title " + title);
-//            String body = remoteMessage.getNotification().getBody();
-//            Utils.showLoger("Message Notification body " + body);
-//            Utils.showLoger("Message Notification body data " + remoteMessage.getNotification());
-//            String click_action = remoteMessage.getNotification().getClickAction();
-//            Utils.showLoger("Message Notification click action " + click_action);
-            //    sendNotification(title,body);
- //       }
-
         if (remoteMessage.getData().size() > 0) {
             Utils.showLoger("onMessageReceivedData: Data size: " + remoteMessage.getData().size());
             Utils.showLoger("onMessageReceivedData Key values " + remoteMessage.getData().keySet());
@@ -62,24 +51,25 @@ public class FCMService extends FirebaseMessagingService {
                 String typeID = object.getString("type_id");
                 JSONObject objSender = new JSONObject(sender);
                 String id = objSender.getString("id");
-                String title = objSender.getString("name");
+              //  String title = objSender.getString("name");
+                String name = objSender.getString("name");
 
                 switch (typeID) {
                     case TYPE_FOLLOW_NOTIFICATION:
-                        String body = title + " is started following you";
-                        sendNotification(title, body, id);
+                        String title = name + " started following you";
+                        sendNotification(title, id);
                         Utils.showLoger("Follow ");
 
                         break;
                     case TYPE_COMMENT_NOTIFICATION: {
-                        String commentVideo = title + " Commented on your video";
-                        sendNotification(title, commentVideo,id);
+                        String commentVideo = name + " Commented on your video.";
+                        sendNotification(commentVideo,id);
                         Utils.showLoger("Comment video");
                         break;
                     }
                     case TYPE_LIKE_NOTIFICATION: {
-                        String likeVideo = title + " liked your video";
-                        sendNotification(title, likeVideo, id);
+                        String likeVideo = name + " liked your video";
+                        sendNotification(likeVideo, id);
                         Utils.showLoger("Like video");
                         break;
                     }
@@ -93,7 +83,7 @@ public class FCMService extends FirebaseMessagingService {
         }
     }
 
-    private void sendNotification(String title, String body, String senderID) {
+    private void sendNotification(String title,  String senderID) {
         Utils.showLoger("sendNotification" );
 
         Intent i = new Intent(this, OtherUserProfileActivity.class);
@@ -104,7 +94,7 @@ public class FCMService extends FirebaseMessagingService {
         Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_message_icon)
                 .setContentTitle(title)
-                .setContentText(body)
+                .setContentText("")
                 .setColor(Color.BLUE)
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent)

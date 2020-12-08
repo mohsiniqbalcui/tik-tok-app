@@ -1,21 +1,16 @@
 package com.cybexo.socialapp.activity;
 
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.NotificationCompat;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -41,36 +36,24 @@ import java.security.NoSuchAlgorithmException;
 import static com.cybexo.socialapp.constants.Constants.TYPE_COMMENT_NOTIFICATION;
 import static com.cybexo.socialapp.constants.Constants.TYPE_FOLLOW_NOTIFICATION;
 import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
-import static com.cybexo.socialapp.services.App.FCM_CHANNEL_ID;
 
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
-    String TAG = " SplashActivity ";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
         intiUi();
-
-
     }
 
     private void intiUi() {
-        android_id = Utils.getDiviceId(this);
         logo = findViewById(R.id.logo);
         animateLogo();
-//        printHashKey(this);
         checkNavigationFlow();
     }
 
-    private void animateLogo() {
-        YoYo.with(Techniques.ZoomIn)
-                .duration(500)
-                .repeat(0)
-                .playOn(logo);
-    }
 
     private void fetchUserdata(String myId) {
         Utils.hideKeyboardFrom(SplashActivity.this);
@@ -106,63 +89,75 @@ public class SplashActivity extends AppCompatActivity {
 
     private void checkNavigationFlow() {
         if (getIntent().getExtras() != null) {
-            for (String key : getIntent().getExtras().keySet()) {
-                Object value = getIntent().getExtras().get(key);
-                Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
+            getDataFromBundle();
+        } else {
+            checkUserLoginStatus();
+        }
+    }
+
+    private void checkUserLoginStatus() {
+        new Handler().postDelayed(() -> {
+            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
+                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
+                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
+                fetchUserdata(myId);
+            } else {
+                startAuthActivity();
+                finish();
             }
-            try {
-                JSONObject objSender = null;
+        }, 1000);
+    }
+
+    private void getDataFromBundle() {
+
+//        for (String key : getIntent().getExtras().keySet()) {
+//            Object value = getIntent().getExtras().get(key);
+//            Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
+//        }
+
+
+        try {
+            JSONObject objSender = new JSONObject();
+            if (getIntent().getExtras().get("sender") != null) {
+
                 objSender = new JSONObject(getIntent().getExtras().get("sender").toString());
 
-                // if notification related to user
-                String sender_id = getIntent().getExtras().getString("sender_id");
+                if (objSender != null) {
+                    Utils.showLoger("objSender " + objSender);
+                    String typeID = getIntent().getExtras().getString("type_id");
+
+                    // if notification related to user
+                    String sender_id = getIntent().getExtras().getString("sender_id");
+
+                    // if notification related to video
+                    String video_id = getIntent().getExtras().getString("video_id");
 
 
-                // if notification related to video
-                String video_id = getIntent().getExtras().getString("video_id");
-                String typeID = getIntent().getExtras().getString("type_id");
-
-
-                switch (typeID) {
-                    case TYPE_FOLLOW_NOTIFICATION:
-                        Intent userIntent = new Intent(this, OtherUserProfileActivity.class);
-                        userIntent.putExtra(Constants.ARG_PARAM1, sender_id);
-                        Utils.showLoger(TAG + "TYPE_FOLLOW_NOTIFICATION " + sender_id);
-                        startActivity(userIntent);
-                        break;
-                    case TYPE_COMMENT_NOTIFICATION:
-                    case TYPE_LIKE_NOTIFICATION: {
-                        Intent videoIntent = new Intent(this, VideoPlayFromNotificationActivity.class);
-                        videoIntent.putExtra(Constants.ARG_PARAM1, video_id);
-                         startActivity(videoIntent);
-                        break;
+                    switch (typeID) {
+                        case TYPE_FOLLOW_NOTIFICATION:
+                            Intent userIntent = new Intent(this, OtherUserProfileActivity.class);
+                            userIntent.putExtra(Constants.ARG_PARAM1, sender_id);
+                            startActivity(userIntent);
+                            break;
+                        case TYPE_COMMENT_NOTIFICATION:
+                        case TYPE_LIKE_NOTIFICATION: {
+                            Intent videoIntent = new Intent(this, VideoPlayFromNotificationActivity.class);
+                            videoIntent.putExtra(Constants.ARG_PARAM1, video_id);
+                            startActivity(videoIntent);
+                            break;
+                        }
                     }
-
                 }
-
-
-            } catch (JSONException e) {
-                e.printStackTrace();
             }
 
-        } else {
-            new Handler().postDelayed(() -> {
-                if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                        && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                    myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                    fetchUserdata(myId);
-                } else {
-                    startAuthActivity();
-                    finish();
-                }
-            }, 1000);
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
-
-
 
     }
 
     private void registerApp() {
+        android_id = Utils.getDiviceId(this);
         try {
             CommonApiHandler.setCommonResponse(response -> {
 
@@ -197,6 +192,14 @@ public class SplashActivity extends AppCompatActivity {
         } catch (Exception e) {
             Utils.showLoger(" printHashKey() " + e.getMessage());
         }
+    }
+
+
+    private void animateLogo() {
+        YoYo.with(Techniques.ZoomIn)
+                .duration(500)
+                .repeat(0)
+                .playOn(logo);
     }
 }
 
