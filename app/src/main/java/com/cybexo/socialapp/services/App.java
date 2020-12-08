@@ -4,16 +4,30 @@ import android.app.Application;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.content.BroadcastReceiver;
+import android.content.ComponentCallbacks;
 import android.content.Context;
+import android.content.ServiceConnection;
+import android.content.res.Configuration;
 import android.os.Build;
 
-public class App extends Application {
+import androidx.annotation.NonNull;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleObserver;
+import androidx.lifecycle.OnLifecycleEvent;
+
+import com.cybexo.socialapp.utils.Utils;
+
+public class App extends Application implements LifecycleObserver {
 
     public static final String FCM_CHANNEL_ID = "FCM_CHANNEL_ID";
+
+
 
     @Override
     public void onCreate() {
         super.onCreate();
+        Utils.showLoger("onCreate Application ");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
             NotificationChannel fcmChannel = new NotificationChannel(
@@ -23,5 +37,21 @@ public class App extends Application {
 
             notificationManager.createNotificationChannel(fcmChannel);
         }
+
+
+    }
+
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+    public void onAppBackgrounded() {
+        Utils.showLoger("onAppBackgrounded");
+    }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_START)
+    public void onAppForegrounded() {
+        Utils.showLoger("onAppForegrounded");
     }
 }
+
+
+

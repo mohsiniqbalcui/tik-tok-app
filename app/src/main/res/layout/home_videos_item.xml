@@ -73,6 +73,7 @@
             android:orientation="vertical">
 <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="@dimen/_50sdp"
+
     android:layout_height="@dimen/_50sdp">
 
     <de.hdodenhof.circleimageview.CircleImageView

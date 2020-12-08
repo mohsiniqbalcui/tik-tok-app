@@ -153,7 +153,10 @@ dependencies {
 
     // pusher for chat
     implementation 'com.pusher:pusher-java-client:2.2.1'
-    compileOnly 'com.google.android.wearable:wearable:2.6.0'
+
+
+
+    implementation "android.arch.lifecycle:extensions:1.1.0"
 
 }
 

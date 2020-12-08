@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.volley;
 
+import com.cybexo.socialapp.model.ChatIdModel;
 import com.cybexo.socialapp.model.SoundMainCategoryResponse;
 import com.cybexo.socialapp.model.TagsListResponse;
 import com.cybexo.socialapp.model.TopListResponse;
@@ -216,6 +217,19 @@ public class VolleyUtils {
         try {
             Gson gson = new Gson();
             response = gson.fromJson(thisResponse, MessageListResponse.class);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Utils.showLoger(" Exception  " + ex.getMessage());
+        }
+        return response;
+    }
+
+    public static ChatIdModel getChatIdModelResponse(String thisResponse) {
+        ChatIdModel response = null;
+        try {
+            Gson gson = new Gson();
+            response = gson.fromJson(thisResponse, ChatIdModel.class);
 
         } catch (Exception ex) {
             ex.printStackTrace();
