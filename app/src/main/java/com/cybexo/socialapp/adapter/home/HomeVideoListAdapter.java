@@ -207,6 +207,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+
 if (dataList.get(position).getUser()!=null){
     if (dataList.get(position).getUser().getUsername() != null) {
         holder.txtUserName.setText(dataList.get(position).getUser().getUsername());

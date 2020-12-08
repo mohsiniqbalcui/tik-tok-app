@@ -62,7 +62,6 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.MyViewHolder> 
 
     private void setMessageData(int position, TextView txtMessage, TextView txtMessageTime) {
         txtMessage.setText(dataList.get(position).getMessage());
-
         txtMessageTime.setText(dataList.get(position).getCreated_at());
 
 

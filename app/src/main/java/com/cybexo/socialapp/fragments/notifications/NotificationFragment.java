@@ -1,7 +1,6 @@
 package com.cybexo.socialapp.fragments.notifications;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,32 +13,29 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.activity.chat.DirectMessageActivity;
 import com.cybexo.socialapp.adapter.NotificationListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
+import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.handler.NotificationHandler;
 import com.cybexo.socialapp.model.notification.NotificationModel;
 import com.cybexo.socialapp.utils.Utils;
-import com.google.firebase.messaging.FirebaseMessaging;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 
 public class NotificationFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " NotificationFragment ";
     ArrayList<NotificationModel> dataList;
-    NotificationListAdapter adapter;
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ImageView imgDirect;
     private int userID;
-    String userToken;
 
     public NotificationFragment() {
     }
@@ -67,8 +63,6 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         mActivity = getActivity();
         intiView(view);
         initClickListener();
-
-
     }
 
 
@@ -93,7 +87,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
                 if (response.getData() != null) {
                     dataList = response.getData();
                     populateData();
-
+                    notificationReadAll();
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -108,6 +102,15 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
 
     }
 
+    protected void notificationReadAll() {
+
+        CommonApiHandler.setCommonResponse(response -> {
+        });
+
+        CommonApiHandler.commonResponse(mActivity, new
+                JSONObject(), AppURL.NOTIFICATION_READ_ALL, Request.Method.POST);
+
+    }
 
     @Override
     protected void populateData() {

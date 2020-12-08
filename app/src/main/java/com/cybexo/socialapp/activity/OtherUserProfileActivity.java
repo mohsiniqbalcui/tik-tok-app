@@ -60,7 +60,10 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_other_user_profile);
+
+
         userID = getIntent().getStringExtra(Constants.ARG_PARAM1);
+        Utils.showLoger("OtherUserProfileActivity receiver_id "+ userID);
         intiUi();
     }
 

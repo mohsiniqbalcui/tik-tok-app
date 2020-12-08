@@ -9,6 +9,7 @@ public class NotificationModel {
     private Integer video_id;
     private Integer is_view;
     private NotificationTypeData Notification_Type_Data;
+    private NotificationSender sender;
 
     public Integer getId() {
         return id;
@@ -65,5 +66,13 @@ public class NotificationModel {
 
     public void setNotification_Type_Data(NotificationTypeData notification_Type_Data) {
         Notification_Type_Data = notification_Type_Data;
+    }
+
+    public NotificationSender getSender() {
+        return sender;
+    }
+
+    public void setSender(NotificationSender sender) {
+        this.sender = sender;
     }
 }
