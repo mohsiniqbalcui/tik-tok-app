@@ -113,8 +113,6 @@ public class SplashActivity extends AppCompatActivity {
             try {
                 JSONObject objSender = null;
                 objSender = new JSONObject(getIntent().getExtras().get("sender").toString());
-                String username = objSender.getString("username");
-                String title = objSender.getString("name");
 
                 // if notification related to user
                 String sender_id = getIntent().getExtras().getString("sender_id");
@@ -122,31 +120,21 @@ public class SplashActivity extends AppCompatActivity {
 
                 // if notification related to video
                 String video_id = getIntent().getExtras().getString("video_id");
-
-
                 String typeID = getIntent().getExtras().getString("type_id");
 
-                Utils.showLoger(TAG + " username JSONObject " + username);
-                Utils.showLoger(TAG + " name JSONObject " + title);
-                Utils.showLoger(TAG + "sender_id " + sender_id);
-                Utils.showLoger(TAG + " id typeID " + typeID);
 
                 switch (typeID) {
                     case TYPE_FOLLOW_NOTIFICATION:
                         Intent userIntent = new Intent(this, OtherUserProfileActivity.class);
                         userIntent.putExtra(Constants.ARG_PARAM1, sender_id);
+                        Utils.showLoger(TAG + "TYPE_FOLLOW_NOTIFICATION " + sender_id);
                         startActivity(userIntent);
-
-                        userIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                        PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, userIntent, PendingIntent.FLAG_ONE_SHOT);
                         break;
                     case TYPE_COMMENT_NOTIFICATION:
                     case TYPE_LIKE_NOTIFICATION: {
                         Intent videoIntent = new Intent(this, VideoPlayFromNotificationActivity.class);
                         videoIntent.putExtra(Constants.ARG_PARAM1, video_id);
-                       // startActivity(videoIntent);
-                        videoIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                        PendingIntent videoPendingIntent = PendingIntent.getActivity(this, 1, videoIntent, PendingIntent.FLAG_ONE_SHOT);
+                         startActivity(videoIntent);
                         break;
                     }
 
@@ -158,19 +146,19 @@ public class SplashActivity extends AppCompatActivity {
             }
 
         } else {
-
+            new Handler().postDelayed(() -> {
+                if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
+                        && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
+                    myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
+                    fetchUserdata(myId);
+                } else {
+                    startAuthActivity();
+                    finish();
+                }
+            }, 1000);
         }
 
-        new Handler().postDelayed(() -> {
-            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                fetchUserdata(myId);
-            } else {
-                startAuthActivity();
-                finish();
-            }
-        }, 1000);
+
 
     }
 
