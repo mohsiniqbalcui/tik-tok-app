@@ -29,12 +29,20 @@ public class Constants {
     public static final long VIDEO_TIME_TWO = 60000;
     public static final long VIEW_ANIMATION_TIME = 300;
 
-    public static final int TYPE_FOLLOW_NOTIFICATION = 1;
-    public static final int TYPE_MESSAGE_NOTIFICATION = 2;
-    public static final int TYPE_COMMENT_NOTIFICATION = 3;
-    public static final int TYPE_LIKE_NOTIFICATION = 4;
-    public static final int TYPE_TAG_COMMENT_NOTIFICATION = 5;
-    public static final int TYPE_TIKTOK_NOTIFICATION = 6;
+    public static final String TYPE_FOLLOW_NOTIFICATION = "1";
+    public static final String TYPE_MESSAGE_NOTIFICATION = "2";
+    public static final String TYPE_COMMENT_NOTIFICATION = "3";
+    public static final String TYPE_LIKE_NOTIFICATION = "4";
+    public static final String TYPE_TAG_COMMENT_NOTIFICATION = "5";
+    public static final String TYPE_TIKTOK_NOTIFICATION = "6";
+
+
+    public static final int TYPE_FOLLOW_NOTIFICATION_DATA = 1;
+    public static final int TYPE_MESSAGE_NOTIFICATION_DATA = 2;
+    public static final int TYPE_COMMENT_NOTIFICATION_DATA = 3;
+    public static final int TYPE_LIKE_NOTIFICATION_DATA = 4;
+    public static final int TYPE_TAG_COMMENT_NOTIFICATION_DATA = 5;
+    public static final int TYPE_TIKTOK_NOTIFICATION_DATA = 6;
 
 
 }

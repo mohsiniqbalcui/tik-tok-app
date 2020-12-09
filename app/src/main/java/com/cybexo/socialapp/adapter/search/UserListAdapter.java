@@ -39,9 +39,6 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-//        View view = LayoutInflater.from(parent.getContext())
-//                .inflate(R.layout.search_user_item, parent, false);
-//        return new MyViewHolder(view);
 
         switch (viewType) {
             case VIEW_TYPE_NORMAL:

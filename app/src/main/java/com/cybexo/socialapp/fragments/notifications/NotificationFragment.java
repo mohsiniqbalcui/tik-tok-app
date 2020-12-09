@@ -15,6 +15,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.chat.ChatListActivity;
+import com.cybexo.socialapp.activity.SplashActivity;
+import com.cybexo.socialapp.activity.chat.DirectMessageActivity;
 import com.cybexo.socialapp.adapter.NotificationListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -32,13 +34,11 @@ import java.util.ArrayList;
 public class NotificationFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " NotificationFragment ";
     ArrayList<NotificationModel> dataList;
-    NotificationListAdapter adapter;
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ImageView imgDirect;
     TextView txtMessageCount;
     private int userID;
-    String userToken;
 
     public NotificationFragment() {
     }
@@ -67,8 +67,6 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         intiView(view);
         initClickListener();
         unReadMessageCount();
-
-
     }
 
 
@@ -96,7 +94,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
                 if (response.getData() != null) {
                     dataList = response.getData();
                     populateData();
-
+                    notificationReadAll();
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -111,6 +109,15 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
 
     }
 
+    protected void notificationReadAll() {
+
+        CommonApiHandler.setCommonResponse(response -> {
+        });
+
+        CommonApiHandler.commonResponse(mActivity, new
+                JSONObject(), AppURL.NOTIFICATION_READ_ALL, Request.Method.POST);
+
+    }
 
     @Override
     protected void populateData() {
