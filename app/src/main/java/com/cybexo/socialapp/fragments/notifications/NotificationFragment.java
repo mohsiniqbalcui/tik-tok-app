@@ -17,6 +17,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.chat.ChatListActivity;
 import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.activity.chat.DirectMessageActivity;
+import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.adapter.NotificationListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -116,6 +117,9 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
 
         CommonApiHandler.commonResponse(mActivity, new
                 JSONObject(), AppURL.NOTIFICATION_READ_ALL, Request.Method.POST);
+
+    //    HomeActivity.textNotificationCount.setText("");
+        HomeActivity.textNotificationCount.setVisibility(View.GONE);
 
     }
 
