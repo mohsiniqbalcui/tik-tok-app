@@ -155,8 +155,6 @@ public class SearchFragment extends BaseFragment {
 
     @Override
     protected void populateData() {
-        //   populateLiveStremerData();
-      //  populateTagsListData();
     }
 
 

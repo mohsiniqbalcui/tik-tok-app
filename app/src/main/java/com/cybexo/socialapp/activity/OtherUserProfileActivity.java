@@ -136,7 +136,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                     user.setTotal_followers(user.getTotal_followers() - 1);
                     txtFollowerCount.setText(user.getTotal_followers() + "");
                     imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
-
                     user.setIs_follow(0);
                 } else {
                     followAndUnfollowUser(1);
