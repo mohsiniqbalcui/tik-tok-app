@@ -5,6 +5,7 @@ public class CommonResponse {
     private String status;
     private String message;
     private String response_code;
+    private int chatsUnreadCount;
 
     public String getStatus() {
         return status;
@@ -29,5 +30,11 @@ public class CommonResponse {
         this.response_code = response_code;
     }
 
+    public int getChatsUnreadCount() {
+        return chatsUnreadCount;
+    }
 
+    public void setChatsUnreadCount(int chatsUnreadCount) {
+        this.chatsUnreadCount = chatsUnreadCount;
+    }
 }

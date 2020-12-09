@@ -198,6 +198,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
             object.put("sender_id", myId);
             object.put("reciver_id", userID);
             object.put("chat_id", chatId);
+            object.put("chat_id", chatId);
             CommonApiHandler.commonResponse(ChatActivity.this, object, AppURL.SEND_MESSAGE, Request.Method.POST);
             MessageListResponseData teMessageModel = new MessageListResponseData();
             teMessageModel.setMessage(messageText);

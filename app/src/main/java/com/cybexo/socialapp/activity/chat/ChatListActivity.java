@@ -42,14 +42,14 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 public class ChatListActivity extends BaseActivity implements View.OnClickListener {
+    ArrayList<ChatListResponseData> dataList;
     private String TAG = "ChatListActivity";
     TextView txtOne, txtTwo, txtPageTitle;
-    ArrayList<ChatListResponseData> dataList;
+    ChatUserListAdapter adapter;
     RecyclerView recyclerView;
     ImageView imgBack;
     ImageView imgSend;
     int myId;
-    ChatUserListAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -160,8 +160,35 @@ public class ChatListActivity extends BaseActivity implements View.OnClickListen
                 Utils.showLoger("ChatListActivity Pusher Received event with data: " + event.getData().toString());
                 try {
                     JSONObject obj = new JSONObject(event.getData().toString());
+
                     Utils.showLoger("obj "+obj);
-//                    int chat_id =obj.getInt("chat_id");
+                    int messageUnreadCount =obj.getInt("MessageUnreadCount");
+                    int chat_id =obj.getInt("chat_id");
+                    JSONObject new_message = new JSONObject(obj.get("new_message").toString());
+                    String message =new_message.getString("message");
+Utils.showLoger("MessageUnreadCount.................... "+messageUnreadCount);
+
+
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            for (int i =0; i<dataList.size();i++){
+                                if (dataList.get(i).getId()==chat_id){
+                                    dataList.get(i).setMessageUnreadCount(messageUnreadCount);
+                                    dataList.get(i).setIs_read(0);
+                                    dataList.get(i).getLast_message().setMessage(message);
+                                }
+                            }
+                            if (adapter!=null){
+                                adapter.notifyDataSetChanged();
+                                recyclerView.smoothScrollToPosition(dataList.size() - 1);
+                            }else {
+                                populateData();
+                            }
+
+                        }
+                    });
+
 //                    int reciver_id =obj.getInt("reciver_id");
 //
 //
@@ -190,6 +217,7 @@ public class ChatListActivity extends BaseActivity implements View.OnClickListen
 
                 } catch (JSONException e) {
                     e.printStackTrace();
+                    Utils.showLoger("JSONException "+e.getMessage());
                 }
 
             }
