@@ -62,6 +62,7 @@ public class AppURL {
     public static final String READ_CHAT = BASEURL + "user/update_chat_is_read";
     public static final String SHARE_VIDEO = BASEURL + "user/share-video";
     public static final String CHECK_CHAT_ID = BASEURL + "user/check_chat_id";
+    public static final String UNREAD_MESSAGE_COUNT = BASEURL + "user/unread_chat_count";
 
 
 }

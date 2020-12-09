@@ -6,6 +6,7 @@ import com.cybexo.socialapp.model.user.User;
 public class ChatListResponseData {
     private Integer id;
     private Integer is_read;
+    private int MessageUnreadCount;
     private Integer user1; // sender
     private Integer user2; // reciver
     private String created_at;
@@ -84,5 +85,13 @@ public class ChatListResponseData {
 
     public void setIs_read(Integer is_read) {
         this.is_read = is_read;
+    }
+
+    public Integer getMessageUnreadCount() {
+        return MessageUnreadCount;
+    }
+
+    public void setMessageUnreadCount(Integer messageUnreadCount) {
+        MessageUnreadCount = messageUnreadCount;
     }
 }

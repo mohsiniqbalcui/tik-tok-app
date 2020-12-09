@@ -59,7 +59,9 @@
             </LinearLayout>
 
 
+
         </LinearLayout>
+
 
         <View
             android:layout_width="match_parent"
@@ -67,4 +69,22 @@
             android:layout_marginTop="5dp"
             android:background="@color/divider_line_gray" />
     </LinearLayout>
+    <RelativeLayout
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_width="match_parent"
+        android:layout_marginEnd="@dimen/_50sdp"
+        android:layout_height="@dimen/_25sdp">
+
+        <TextView
+            android:id="@+id/txtMessageCount"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_width="@dimen/_20sdp"
+            android:gravity="center"
+            android:textSize="@dimen/_8sdp"
+            android:fontFamily="@font/montserrat_medium"
+            android:layout_alignParentEnd="true"
+            android:padding="@dimen/_2sdp"
+            android:background="@drawable/app_circle_blue_bg"
+            android:textColor="@color/app_bg_white" />
+    </RelativeLayout>
 </RelativeLayout>
