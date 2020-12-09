@@ -35,6 +35,7 @@ public class AppURL {
     public static final String NOTIFICATION_LIST = BASEURL + "user/notificationlist";
     public static final String NOTIFICATION_READ_ALL = BASEURL + "user/notification_read_all";
     public static final String NOTIFICATION_VIDEO_BY_ID = BASEURL + "user/notification_video_by_id";
+    public static final String UNREAD_NOTIFICATION_COUNT = BASEURL + "user/unread_notification_count";
     public static final String UPDATE_FCM_TOKEN = BASEURL + "user/update-fcm-token";
 
 
