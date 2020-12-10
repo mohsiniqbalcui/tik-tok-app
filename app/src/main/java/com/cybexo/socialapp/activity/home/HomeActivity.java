@@ -153,7 +153,8 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
                     textNotificationCount.setVisibility(View.GONE);
                 }
             } else {
-                textNotificationCount.setText(String.valueOf(Math.min(mNotificationCount, 99)));
+               // textNotificationCount.setText(String.valueOf(Math.min(mNotificationCount, 99)));
+                textNotificationCount.setText(String.valueOf((mNotificationCount+1)));
                 if (textNotificationCount.getVisibility() != View.VISIBLE) {
                     textNotificationCount.setVisibility(View.VISIBLE);
                 }

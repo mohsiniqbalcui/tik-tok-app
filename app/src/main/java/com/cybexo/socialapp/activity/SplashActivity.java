@@ -61,6 +61,7 @@ public class SplashActivity extends AppCompatActivity {
             UserHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
+                    Utils.showLoger("userResponse.getStatus() "+userResponse.getStatus());
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                         if (userResponse.getData() != null) {
                             startActivity(new Intent(SplashActivity.this, HomeActivity.class));
@@ -69,6 +70,7 @@ public class SplashActivity extends AppCompatActivity {
                             startAuthActivity();
                         }
                     } else {
+                        Utils.showLoger(" else  ");
                         startAuthActivity();
                     }
                 }
@@ -83,6 +85,8 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void startAuthActivity() {
+        Utils.clearAppCache(this);
+        Utils.showLoger("startAuthActivity else  ");
         startActivity(new Intent(SplashActivity.this, SocialLoginActivity.class));
         //startActivity(new Intent(SplashActivity.this, HomeActivity.class));
     }

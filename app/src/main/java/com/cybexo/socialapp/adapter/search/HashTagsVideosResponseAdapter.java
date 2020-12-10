@@ -56,8 +56,8 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
 
     private void populateData(int position, RecyclerView recyclerView) {
         Utils.showLoger("dataList size before "+dataList.size());
-        VideoModel temVideo = new VideoModel();
-        dataList.get(position).getVideos().add(temVideo);
+//        VideoModel temVideo = new VideoModel();
+//        dataList.get(position).getVideos().add(temVideo);
         Utils.showLoger("dataList size after "+dataList.size());
         HashTagsVideosListAdapter adapter = new HashTagsVideosListAdapter(dataList.get(position).getVideos(), mActivity,dataList.get(position).getName(),dataList.get(position).getId());
         LinearLayoutManager horizontalLayoutManagaer
