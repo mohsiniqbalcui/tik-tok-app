@@ -67,11 +67,11 @@ public class TopSearchFragment extends BaseFragment {
 
     private void intiUI(View view) {
         mActivity = getActivity();
-        intitView(view);
+        initView(view);
         intiClickListener();
     }
 
-    private void intitView(View view) {
+    private void initView(View view) {
         recyclerViewVideo = view.findViewById(R.id.recyclerViewVideo);
         recyclerViewSound = view.findViewById(R.id.recyclerViewSound);
         recyclerViewUser = view.findViewById(R.id.recyclerViewUser);

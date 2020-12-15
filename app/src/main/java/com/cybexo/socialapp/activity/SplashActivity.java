@@ -40,6 +40,7 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
+    public static final String TAG = " SplashActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +53,16 @@ public class SplashActivity extends AppCompatActivity {
         logo = findViewById(R.id.logo);
         animateLogo();
         checkNavigationFlow();
+        new Handler().postDelayed(() -> {
+            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
+                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
+                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
+                fetchUserdata(myId);
+            } else {
+                startAuthActivity();
+                finish();
+            }
+        }, 1000);
     }
 
 
@@ -94,9 +105,14 @@ public class SplashActivity extends AppCompatActivity {
     private void checkNavigationFlow() {
         if (getIntent().getExtras() != null) {
             getDataFromBundle();
-        } else {
-            checkUserLoginStatus();
+            for (String key : getIntent().getExtras().keySet()) {
+                Object value = getIntent().getExtras().get(key);
+                Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
+            }
         }
+//        else {
+//            checkUserLoginStatus();
+//        }
     }
 
     private void checkUserLoginStatus() {

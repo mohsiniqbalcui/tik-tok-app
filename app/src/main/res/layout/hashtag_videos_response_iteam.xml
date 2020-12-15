@@ -49,6 +49,7 @@
             android:layout_height="@dimen/_135sdp"
             android:layout_marginStart="@dimen/_1sdp"
             android:layout_toRightOf="@+id/videosContent"
+            android:visibility="gone"
             tools:ignore="UnknownId">
 
             <ImageView
