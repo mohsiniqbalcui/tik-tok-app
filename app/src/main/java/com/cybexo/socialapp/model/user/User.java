@@ -36,8 +36,13 @@ public class User implements Serializable {
     private Integer total_following;
     private Integer total_followers;
     private Integer total_likes;
+
     private Integer follower_count;
     private Integer video_count;
+
+    private Integer followersCount;
+    private Integer videosCount;
+
     private ArrayList<VideoModel> videos;
 
     public Integer getIs_friend() {
@@ -302,6 +307,22 @@ public class User implements Serializable {
 
     public void setIs_follow(Integer is_follow) {
         this.is_follow = is_follow;
+    }
+
+    public Integer getFollowersCount() {
+        return followersCount;
+    }
+
+    public void setFollowersCount(Integer followersCount) {
+        this.followersCount = followersCount;
+    }
+
+    public Integer getVideosCount() {
+        return videosCount;
+    }
+
+    public void setVideosCount(Integer videosCount) {
+        this.videosCount = videosCount;
     }
 
     public static class UserResponse {

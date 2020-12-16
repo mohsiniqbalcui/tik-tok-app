@@ -73,13 +73,13 @@ public class VideosSearchFragment extends BaseFragment {
     }
 
     private void intiClickListener() {
-        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                loadVideoSearchData();
-                return true;
-            }
-            return false;
-        });
+//        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+//            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+//                loadVideoSearchData();
+//                return true;
+//            }
+//            return false;
+//        });
 
         SearchTabsActivity.imgSearch.setOnClickListener(v -> {
             loadVideoSearchData();

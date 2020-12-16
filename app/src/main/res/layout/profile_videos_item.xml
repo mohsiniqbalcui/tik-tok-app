@@ -30,13 +30,11 @@
             android:layout_margin="@dimen/_8sdp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-            <com.like.LikeButton
+            <ImageView
                 android:id="@+id/star_button"
                 android:layout_width="@dimen/_12sdp"
                 android:layout_height="@dimen/_12sdp"
-                app:circle_end_color="@color/colorWhite"
-                app:icon_size="@dimen/_8sdp"
-                app:icon_type="heart" />
+             android:src="@drawable/heart_off"/>
 
             <TextView
                 android:id="@+id/txtLikedVideo"
@@ -45,11 +43,7 @@
                 android:text="5.9k"
                 android:textColor="@color/colorWhite" />
 
-            <TextView
-                style="@style/tineTextStyle"
-                android:layout_marginStart="@dimen/_3sdp"
-                android:text="5.9k"
-                android:textColor="@color/colorWhite" />
+
 
 
         </LinearLayout>

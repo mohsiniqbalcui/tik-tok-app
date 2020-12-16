@@ -16,6 +16,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.response.FollowerUserList;
+import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
 
@@ -41,6 +42,7 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+        String userId = String.valueOf(dataList.get(position).getUser().getId());
 //        holder.measurementName.setText(capitalize(dataList.get(position).getMeasurement_item().replace("_", " ")));
         if (isFollowing) {
             holder.btnFollowing.setVisibility(View.VISIBLE);
@@ -53,8 +55,9 @@ public class FollowersAndFollowingListAdapter extends RecyclerView.Adapter<Follo
         if (dataList.get(position).getUser()!=null){
 
             holder.mView.setOnClickListener(v -> {
+                Utils.showLoger("userId "+userId);
                 Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
-                intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getUser().getId());
+                intent.putExtra(Constants.ARG_PARAM1, userId);
                 mActivity.startActivity(intent);
                 mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
             });

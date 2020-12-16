@@ -96,7 +96,22 @@
 
     <string name="app_provider">com.demo.videotrimmer.provider</string>
 
-
+    <string name="about">About</string>
+    <string name="support">Support</string>
+    <string name="general">General</string>
+    <string name="share_profile">Share Profile</string>
+    <string name="account">Account</string>
+    <string name="version_1_00_0">Version 1.00.0</string>
+    <string name="link">link</string>
+    <string name="my_account">My Account</string>
+    <string name="phone_missing">phone number missing</string>
+    <string name="report_Problem">Report a Problem</string>
+    <string name="languages">Language</string>
+    <string name="safty_center">Safety Center</string>
+    <string name="terms">Terms and Condition</string>
+    <string name="privacy">Privacy Policy</string>
+    <string name="copyright">Copyright Policy</string>
+    <string name="free_up_space">Free up space</string>
     <string name="play">play</string>
     <string name="pause">pause</string>
     <string name="app_record">Record Video</string>
@@ -106,7 +121,16 @@
     <string name="facebook_app_id">352648835775777</string>
     <string name="default_notification_channel_id">FCM_CHANNEL_ID</string>
     <string name="fb_login_protocol_scheme">fb352648835775777</string>
-
+    <string name="title">title</string>
+    <string name="Phone_number">Phone number</string>
+    <string name="Email">Email</string>
+    <string name="Paaword">Paasword</string>
+    <string name="Security">Security</string>
+    <string name="SaveLoginInfo">Save Login Info</string>
+    <string name="Switch_to_Pro">Switch to Pro Account</string>
+    <string name="privacy_safety">Privacy and safety</string>
+    <string name="Balance">Balance</string>
+    <string name="Log_out">Log out</string>
     <string-array name="photo_editor_emoji">
 
         <!-- Smiles -->

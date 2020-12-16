@@ -25,15 +25,14 @@ import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
-import com.cybexo.socialapp.activity.chat.ChatListActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
-import com.cybexo.socialapp.activity.profileandsettings.FavActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.UserHandler;
+import com.cybexo.socialapp.handler.VideoApiHandler;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
@@ -59,7 +58,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     ImageView findUser, imgMore;
     RecyclerView recyclerView;
     Button btnEditProfile;
-    private int userID;
+    private String userID;
     User user;
     RelativeLayout myProfileParentLayout;
     TextView txtUserName, txtFollowingCount,
@@ -104,8 +103,8 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         Utils.showLoger(TAG);
         intiView(view);
         clickListener();
-        userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
-        Utils.showLoger("userID "+ userID);
+        userID = Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID);
+        Utils.showLoger("userID " + userID);
         // TODO remove when functionality implemented
         new Handler().postDelayed(new Runnable() {
             @Override
@@ -194,31 +193,13 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     @Override
     protected void populateData() {
-//<<<<<<< HEAD
-//        videosDataList = new ArrayList<>();
-//        for (int i = 0; i < 15; i++) {
-//            VideoModel temModel = new VideoModel();
-//            videosDataList.add(temModel);
-//        }
+
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
         VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
         recyclerView.setNestedScrollingEnabled(false);
         recyclerView.setHasFixedSize(false);
         recyclerView.setAdapter(adapter);
-//=======
-//        videosDataList = new ArrayList<>();
-//        for (int i = 0; i < 15; i++) {
-//            TemModel temModel = new TemModel();
-//            videosDataList.add(temModel);
-//        }
-//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-//        recyclerView.setLayoutManager(gridLayoutManager);
-//        VideosAdapter adapter = new VideosAdapter(videosDataList, mActivity);
-//        recyclerView.setNestedScrollingEnabled(false);
-//        recyclerView.setHasFixedSize(false);
-//        recyclerView.setAdapter(adapter);
-//>>>>>>> feature/OtherUserProfile
     }
 
     @Override
@@ -226,7 +207,8 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         switch (v.getId()) {
             case R.id.layoutFollowers:
 //                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class));
-                mActivity.startActivity(new Intent(mActivity, FavActivity.class));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
+
                 break;
             case R.id.findUser:
                 mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
@@ -254,8 +236,11 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
                 break;
             case R.id.layoutFollower:
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
+
+                break;
             case R.id.layoutFollowing:
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, false));
                 break;
         }
     }
@@ -272,7 +257,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private void setUserData(User user) {
         Utils.showLoger("setUserData getName : " + user.getName());
         Utils.showLoger("setUserData getUsername : " + user.getUsername());
-        if (user.getVideos()!=null){
+        if (user.getVideos() != null) {
             videosDataList = user.getVideos();
         }
 
@@ -283,13 +268,13 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             txtBio.setText(user.getDescription());
 
         if (user.getTotal_followers() != null)
-            txtFollowerCount.setText(user.getTotal_followers());
+            txtFollowerCount.setText(user.getTotal_followers() + "");
 
         if (user.getTotal_following() != null)
-            txtFollowingCount.setText(user.getTotal_following());
+            txtFollowingCount.setText(user.getTotal_following() + "");
 
         if (user.getTotal_likes() != null)
-            txtLikesCount.setText(user.getTotal_likes());
+            txtLikesCount.setText(user.getTotal_likes() + "");
 
         Glide
                 .with(mActivity)
@@ -312,6 +297,10 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     }
 
     private void setMyVideoButtonProperty() {
+        videosDataList = new ArrayList<>();
+    if ( user !=null && user.getVideos() != null) {
+            videosDataList = user.getVideos();
+        }
         populateData();
         txtMyVideo.setBackgroundResource(R.drawable.left_round__darker_bg);
         txtLikedVideo.setBackgroundColor(Utils.getColor(mActivity, R.color.colorWhite));
@@ -323,7 +312,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     }
 
     private void setLikedVideoButtonProperty() {
-        populateData();
+        LoadLikeAndSavedVideo(true);
         txtMyVideo.setBackgroundResource(R.drawable.left_round_white_bg);
         txtLikedVideo.setBackgroundColor(Utils.getColor(mActivity, R.color.text_darker));
         txtSavedVideo.setBackgroundResource(R.drawable.email_inactive_round_bg);
@@ -333,8 +322,43 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         txtSavedVideo.setTextColor(Utils.getColor(mActivity, R.color.text_darker));
     }
 
+    private void LoadLikeAndSavedVideo(boolean isLikedVideo) {
+        videosDataList = new ArrayList<>();
+        VideoApiHandler.setVideoListData(response -> {
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    videosDataList = response.getData();
+                    if (videosDataList != null) {
+                        populateData();
+                    }
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+        try {
+            JSONObject jsonObject = new JSONObject();
+            String apiUrl = "";
+            if (isLikedVideo) {
+                apiUrl = AppURL.LIST_OF_LIKED_BY_USER_ID;
+                jsonObject.put("user_id", userID);
+
+            } else {
+                apiUrl = AppURL.LIST_OF_SAVED_VIDEO;
+            }
+            VideoApiHandler.videoListData(mActivity, Request.Method.POST, apiUrl, jsonObject);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void setSavedVideoButtonProperty() {
-        populateData();
+        LoadLikeAndSavedVideo(false);
         txtMyVideo.setBackgroundResource(R.drawable.left_round_white_bg);
         txtLikedVideo.setBackgroundColor(Utils.getColor(mActivity, R.color.colorWhite));
         txtSavedVideo.setBackgroundResource(R.drawable.right_round_darker_bg);
