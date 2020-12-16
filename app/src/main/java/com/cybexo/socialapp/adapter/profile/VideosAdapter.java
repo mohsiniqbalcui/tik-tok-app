@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
+import com.cybexo.socialapp.adapter.search.UserListAdapter;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
@@ -24,7 +25,6 @@ import java.util.Random;
 public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHolder> {
     private ArrayList<VideoModel> dataList;
     public FragmentActivity mActivity;
-    Random rand = new Random();
 
     public VideosAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
 //        todo add isMyVideo key to make commen adapter for videos
@@ -37,7 +37,12 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.profile_videos_item, parent, false);
-        return new MyViewHolder(view);
+        return new MyViewHolder(view) {
+            @Override
+            protected void clear() {
+
+            }
+        };
     }
 
     @Override
@@ -57,12 +62,16 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
         }
         return 0;
     }
-
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public void clear() {
+        dataList.clear();
+        notifyDataSetChanged();
+    }
+    public abstract class MyViewHolder extends RecyclerView.ViewHolder {
         //        GIFView mGifView;
         View mView;
         ImageView video_thumb;
         TextView txtLikedVideo;
+        private int mCurrentPosition;
 
         MyViewHolder(View view) {
             super(view);
@@ -71,6 +80,13 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
             this.txtLikedVideo = mView.findViewById(R.id.txtLikedVideo);
 
         }
+
+        protected abstract void clear();
+
+        public void onBind(int position) {
+            mCurrentPosition = position;
+            clear();
+        }
     }
 
     @Override
@@ -78,6 +94,14 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
         return position;
     }
 
+    public class ProgressHolder extends VideosAdapter.MyViewHolder {
+        ProgressHolder(View itemView) {
+            super(itemView);
+        }
 
+        @Override
+        protected void clear() {
+        }
+    }
 }
 

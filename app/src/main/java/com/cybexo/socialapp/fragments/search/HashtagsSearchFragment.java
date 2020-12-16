@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -29,15 +30,19 @@ import java.util.ArrayList;
 import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
 
 
-public class HashtagsSearchFragment extends BaseFragment implements View.OnClickListener {
+public class HashtagsSearchFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<Tags> dataList;
+    HashTagListAdapter adapter;
+    String searchKeyWord;
+
+    // pagination
+    SwipeRefreshLayout swipeRefresh;
     private int currentPage = PAGE_START;
     private boolean isLastPage = false;
-    HashTagListAdapter adapter;
-    private int totalPages = 6;
     private boolean isLoading = false;
+    private int totalPages = 1;
 
 
     public HashtagsSearchFragment() {
@@ -51,9 +56,6 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-
-        }
     }
 
     @Override
@@ -64,7 +66,6 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-
         View view = inflater.inflate(R.layout.common_recyclerview_layout, container, false);
         intiUi(view);
         return view;
@@ -73,9 +74,10 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
     private void intiUi(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
+        initPagination();
     }
 
-    private void intiClickListener() {
+    private void initPagination() {
         SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 loadHashTagData();
@@ -84,18 +86,14 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
             return false;
         });
 
-        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
-            loadHashTagData();
-        });
-
     }
 
     @Override
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
         if (visible) {
+            searchKeyWord = SearchTabsActivity.edSearchView.getText().toString();
             loadHashTagData();
-            intiClickListener();
         }
     }
 
@@ -107,27 +105,15 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
-                    dataList = response.getData();
-                    totalPages = response.getTotal_pages();
-                    Utils.showLoger("Current Pages" + currentPage);
-                    if (currentPage == 0) {
+                    dataList.addAll(response.getData());
+                    totalPages= response.getTotal_pages();
+                    if (currentPage==0){
                         populateHashTagData();
 
-                    } else {
+                    }else {
                         adapter.notifyDataSetChanged();
-
-                        /*if (currentPage != PAGE_START) adapter.removeLoading();
-                        adapter.addItems(dataList);
-
-                        // check weather is last page or not
-                        if (currentPage < totalPages) {
-                            adapter.addLoading();
-                        } else {
-                            isLastPage = true;
-                        }
-                        isLoading = false;*/
                     }
-
+                    isLoading = false;
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -140,7 +126,7 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
 
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
+            jsonObject.put("keyword", searchKeyWord);
             jsonObject.put(Constants.API_PAGE_NUMBER_KEY, currentPage);
             TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_TAG_LIST, jsonObject);
         } catch (Exception e) {
@@ -149,13 +135,13 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
     }
 
     private void populateHashTagData() {
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
+        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
+        recyclerView.setLayoutManager(linearLayoutManager);
 
         /**
          * add scroll listener while user reach in bottom load more will call
          */
-        recyclerView.addOnScrollListener(new PaginationListener(gridLayoutManager) {
+        recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
             @Override
             protected void loadMoreItems() {
                 isLoading = true;
@@ -166,9 +152,9 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
             @Override
             public boolean isLastPage() {
 
-                if (currentPage == totalPages) {
+                if (currentPage == totalPages){
                     return true;
-                } else {
+                }else {
                     return false;
                 }
 
@@ -179,8 +165,11 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
                 return isLoading;
             }
         });
+
+
         adapter = new HashTagListAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);
+        swipeRefresh.setRefreshing(false);
     }
 
     @Override
@@ -191,9 +180,11 @@ public class HashtagsSearchFragment extends BaseFragment implements View.OnClick
     protected void populateData() {
     }
 
-
     @Override
-    public void onClick(View v) {
-
+    public void onRefresh() {
+        currentPage = PAGE_START;
+        isLastPage = false;
+        adapter.clear();
+       // loadHashTagData();
     }
 }

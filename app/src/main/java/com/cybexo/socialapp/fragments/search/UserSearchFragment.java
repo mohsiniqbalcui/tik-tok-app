@@ -161,6 +161,9 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
         GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity,1);
         recyclerView.setLayoutManager(linearLayoutManager);
 
+        /**
+         * add scroll listener while user reach in bottom load more will call
+         */
         recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
             @Override
             protected void loadMoreItems() {

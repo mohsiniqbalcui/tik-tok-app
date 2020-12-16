@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -20,6 +21,7 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.MusicApiHandler;
+import com.cybexo.socialapp.interfaces.OnSwipeTouchListener;
 import com.cybexo.socialapp.interfaces.PaginationListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.utils.Utils;
@@ -31,16 +33,21 @@ import java.util.ArrayList;
 import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
 
 
-public class SoundsSearchFragment extends BaseFragment {
+public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<MusicCategory> dataList;
+    private SoundCategoryAdapter adapter;
+    String searchKeyWord;
+
+    // pagination
+    SwipeRefreshLayout swipeRefresh;
     private int currentPage = PAGE_START;
-    private int totalPages = 1;
+    private boolean isLastPage = false;
     private boolean isLoading = false;
+    private int totalPages = 1;
 
     public SoundsSearchFragment() {
-        // Required empty public constructor
     }
 
     public static SoundsSearchFragment newInstance() {
@@ -69,7 +76,7 @@ public class SoundsSearchFragment extends BaseFragment {
     private void initUI(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
-
+        initPagination();
 
     }
 
@@ -78,12 +85,12 @@ public class SoundsSearchFragment extends BaseFragment {
         super.setMenuVisibility(visible);
         if (visible) {
             loadMusicSearchData();
-            initClickListener();
+            //initClickListener();
         }
 
     }
 
-    private void initClickListener() {
+    private void initPagination() {
         SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 Utils.showLoger("SearchTabsActivity intiClickListener ");
@@ -109,9 +116,15 @@ public class SoundsSearchFragment extends BaseFragment {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
-                    dataList = response.getData();
+                    dataList.addAll(response.getData());
                     totalPages= response.getTotal_pages();
-                    populateMusicSearchData();
+                    if (currentPage==0){
+                        populateMusicSearchData();
+
+                    }else {
+                        adapter.notifyDataSetChanged();
+                    }
+                    isLoading = false;
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -126,7 +139,7 @@ public class SoundsSearchFragment extends BaseFragment {
         try {
             JSONObject jsonObject = new JSONObject();
             jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
-            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, 0);
+            jsonObject.put(Constants.API_PAGE_NUMBER_KEY, currentPage);
 
             MusicApiHandler.soundMainCategoryData(mActivity, Request.Method.POST, AppURL.SEARCH_SONGS, jsonObject);
 
@@ -152,12 +165,15 @@ public class SoundsSearchFragment extends BaseFragment {
             mActivity.finish();
         });
 
+        /**
+         * add scroll listener while user reach in bottom load more will call
+         */
         recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
             @Override
             protected void loadMoreItems() {
-                //    isLoading = true;
+                isLoading = true;
                 currentPage++;
-
+                loadMusicSearchData();
             }
 
             @Override
@@ -177,6 +193,7 @@ public class SoundsSearchFragment extends BaseFragment {
             }
         });
         recyclerView.setAdapter(adapter);
+        swipeRefresh.setRefreshing(false);
 
     }
 
@@ -189,4 +206,11 @@ public class SoundsSearchFragment extends BaseFragment {
     }
 
 
+    @Override
+    public void onRefresh() {
+        currentPage = PAGE_START;
+        isLastPage = false;
+        adapter.clear();
+        loadMusicSearchData();
+    }
 }

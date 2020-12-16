@@ -26,6 +26,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
 import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
+import com.cybexo.socialapp.adapter.search.UserListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
@@ -57,6 +58,8 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     File cacheDir;
     String path;
     Uri myUri1;
+    //pagination
+    private boolean isLoaderVisible = false;
 
     public SoundCategoryAdapter(boolean isFavApiCall, ArrayList<MusicCategory> dataList, FragmentActivity mActivity, CommonTwoValueListener commonTwoValueListener) {
         this.dataList = dataList;
@@ -72,9 +75,25 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.sound_category_iteam, parent, false);
-        return new MyViewHolder(view);
+//        View view = LayoutInflater.from(parent.getContext())
+//                .inflate(R.layout.sound_category_iteam, parent, false);
+//        return new MyViewHolder(view);
+
+        switch (viewType) {
+            case Constants.VIEW_TYPE_NORMAL:
+                return new MyViewHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.sound_category_iteam, parent, false)) {
+                    @Override
+                    protected void clear() {
+
+                    }
+                };
+            case Constants.VIEW_TYPE_LOADING:
+                return new ProgressHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.progressbar_layout, parent, false));
+            default:
+                return null;
+        }
     }
 
     @Override
@@ -239,7 +258,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.musicData.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
-            intent.putExtra(Constants.ARG_PARAM1, Integer.parseInt(dataList.get(position).getId()) );
+            intent.putExtra(Constants.ARG_PARAM1, Integer.parseInt(dataList.get(position).getId()));
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
             intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getAlbum_name());
             intent.putExtra(Constants.ARG_PARAM4, true);
@@ -284,6 +303,14 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         }
     }
 
+    @Override
+    public int getItemViewType(int position) {
+        if (isLoaderVisible) {
+            return position == dataList.size() - 1 ? Constants.VIEW_TYPE_LOADING : Constants.VIEW_TYPE_NORMAL;
+        } else {
+            return Constants.VIEW_TYPE_NORMAL;
+        }
+    }
 
     @Override
     public int getItemCount() {
@@ -293,7 +320,12 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         return 0;
     }
 
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public void clear() {
+        dataList.clear();
+        notifyDataSetChanged();
+    }
+
+    public abstract class MyViewHolder extends RecyclerView.ViewHolder {
         TextView txtSoundCategoryType, txtSoundCategoryAll;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
         LinearLayout category_Layout, music_layout, musicData;
@@ -302,6 +334,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         ProgressBar loader;
         Button btn_Done;
         View mView;
+        private int mCurrentPosition;
 
         MyViewHolder(View view) {
             super(view);
@@ -323,11 +356,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             this.txtSoundName = mView.findViewById(R.id.txtSoundName);
             this.txtSoundAlbumb = mView.findViewById(R.id.txtSoundAlbumb);
         }
-    }
 
-    @Override
-    public int getItemViewType(int position) {
-        return position;
+        protected abstract void clear();
+
+        public void onBind(int position) {
+            mCurrentPosition = position;
+            clear();
+        }
     }
 
     public class DownloadTask {
@@ -411,6 +446,17 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     public void stopMusic() {
         if (mPlayer.isPlaying()) {
             mPlayer.stop();
+        }
+
+    }
+
+    public class ProgressHolder extends SoundCategoryAdapter.MyViewHolder {
+        ProgressHolder(View itemView) {
+            super(itemView);
+        }
+
+        @Override
+        protected void clear() {
         }
     }
 
