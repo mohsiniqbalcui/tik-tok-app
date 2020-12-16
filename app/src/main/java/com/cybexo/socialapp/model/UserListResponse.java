@@ -5,7 +5,6 @@ import com.cybexo.socialapp.model.user.User;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class UserListResponse {
@@ -16,7 +15,6 @@ public class UserListResponse {
     private Integer total_pages;
     private Integer response_code;
     private ArrayList<User> data = null;
-    private Map<String, Object> additionalProperties = new HashMap<String, Object>();
 
     public String getStatus() {
         return status;
@@ -59,10 +57,6 @@ public class UserListResponse {
         this.response_code = response_code;
     }
 
-    public void setAdditionalProperties(Map<String, Object> additionalProperties) {
-        this.additionalProperties = additionalProperties;
-    }
-
     public ArrayList<User> getData() {
         return data;
     }
@@ -71,12 +65,5 @@ public class UserListResponse {
         this.data = data;
     }
 
-    public Map<String, Object> getAdditionalProperties() {
-        return this.additionalProperties;
-    }
-
-    public void setAdditionalProperty(String name, Object value) {
-        this.additionalProperties.put(name, value);
-    }
 
 }

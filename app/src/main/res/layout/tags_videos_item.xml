@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/_90sdp"
     android:layout_height="@dimen/_135sdp"
-    android:layout_margin="1dp">
+    android:orientation="horizontal">
+
 
     <RelativeLayout
         android:id="@+id/videosContent"
@@ -53,4 +55,6 @@
 
         </LinearLayout>
     </RelativeLayout>
+
+
 </RelativeLayout>

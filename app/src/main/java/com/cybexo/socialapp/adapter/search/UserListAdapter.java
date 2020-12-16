@@ -17,6 +17,7 @@ import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.UserListData;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.user.User;
+import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -59,6 +60,10 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
         holder.onBind(position);
         holder.name.setText(dataList.get(position).getName());
         holder.userName.setText("@" + dataList.get(position).getUsername());
+        Utils.showLoger("followers "+ dataList.get(position).getFollower_count());
+        Utils.showLoger("Videos "+ dataList.get(position).getVideo_count());
+        holder.followersCount.setText(dataList.get(position).getFollower_count() + " Followers .");
+        holder.videosCount.setText(dataList.get(position).getVideo_count() + " Videos");
 
         holder.userName.setText(dataList.get(position).getUsername());
         holder.mView.setOnClickListener(v -> {
@@ -122,7 +127,7 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
-        TextView name;
+        TextView name, followersCount, videosCount;
         TextView userName;
         private int mCurrentPosition;
 
@@ -131,6 +136,8 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
             this.mView = view;
             name = view.findViewById(R.id.name);
             userName = view.findViewById(R.id.userName);
+            followersCount = view.findViewById(R.id.followersCount);
+            videosCount = view.findViewById(R.id.videosCount);
         }
 
         protected void clear() {

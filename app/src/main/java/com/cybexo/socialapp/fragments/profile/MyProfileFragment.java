@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.chat.ChatListActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
@@ -249,14 +250,12 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 break;
             case R.id.imgMore:
                 // TODO temporary logout
-
-                mActivity.startActivity(new Intent(mActivity, ChatListActivity.class));
+                logoutUser();
 
                 break;
             case R.id.layoutFollower:
             case R.id.layoutFollowing:
-                logoutUser();
-//                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
                 break;
         }
     }
@@ -273,7 +272,9 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private void setUserData(User user) {
         Utils.showLoger("setUserData getName : " + user.getName());
         Utils.showLoger("setUserData getUsername : " + user.getUsername());
-
+        if (user.getVideos()!=null){
+            videosDataList = user.getVideos();
+        }
 
         txtUserName.setText("@" + user.getUsername());
 

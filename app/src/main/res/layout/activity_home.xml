@@ -43,7 +43,6 @@
                     android:layout_height="@dimen/_120sdp"
                     android:layout_width="@dimen/_120sdp"
                     style="@style/bottom_bar_image_style"
-
                     android:src="@drawable/ic_logo_" />
                 <TextView
                     android:layout_width="wrap_content"
@@ -59,6 +58,19 @@
                     android:id="@+id/imgBottomNotification"
                     style="@style/bottom_bar_image_style"
                     android:src="@drawable/ic_notification_inactive" />
+
+                <TextView
+                    android:id="@+id/notification_badge"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginRight="@dimen/_8sdp"
+                    android:layout_gravity="right|end|top"
+                    android:background="@drawable/notification_badge_background"
+                    android:gravity="center"
+                    android:textColor="@color/blue"
+                    android:text="0"
+                    android:textSize="10sp"/>
             </FrameLayout>
 
 

@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -13,8 +14,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.chat.ChatListActivity;
 import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.activity.chat.DirectMessageActivity;
+import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.adapter.NotificationListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -35,6 +38,7 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ImageView imgDirect;
+    TextView txtMessageCount;
     private int userID;
 
     public NotificationFragment() {
@@ -63,13 +67,17 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         mActivity = getActivity();
         intiView(view);
         initClickListener();
+        unReadMessageCount();
     }
 
 
     private void intiView(View view) {
         userID = Integer.parseInt(Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID));
+        txtMessageCount = view.findViewById(R.id.txtMessageCount);
         recyclerView = view.findViewById(R.id.recyclerView);
         imgDirect = view.findViewById(R.id.imgDirect);
+        txtMessageCount.setVisibility(View.GONE);
+
     }
 
     private void initClickListener() {
@@ -110,6 +118,9 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
         CommonApiHandler.commonResponse(mActivity, new
                 JSONObject(), AppURL.NOTIFICATION_READ_ALL, Request.Method.POST);
 
+    //    HomeActivity.textNotificationCount.setText("");
+        HomeActivity.textNotificationCount.setVisibility(View.GONE);
+
     }
 
     @Override
@@ -130,10 +141,24 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.imgDirect:
-                mActivity.startActivity(new Intent(mActivity, DirectMessageActivity.class));
+                mActivity.startActivity(new Intent(mActivity, ChatListActivity.class));
                 break;
         }
     }
 
+    private void unReadMessageCount() {
+        CommonApiHandler.setCommonResponse(response -> {
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getChatsUnreadCount() == 0) {
+                    txtMessageCount.setVisibility(View.VISIBLE);
+                    txtMessageCount.setText(response.getChatsUnreadCount() + "");
 
+                } else {
+                    txtMessageCount.setVisibility(View.GONE);
+
+                }
+            }
+        });
+        CommonApiHandler.commonResponse(mActivity, new JSONObject(), AppURL.UNREAD_MESSAGE_COUNT, Request.Method.POST);
+    }
 }

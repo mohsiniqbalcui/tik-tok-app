@@ -47,7 +47,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     SwipeRefreshLayout swipeRefresh;
     private int currentPage = PAGE_START;
     private boolean isLastPage = false;
-    private int totalPages = 1;
+    private int totalPages = 9;
     private boolean isLoading = false;
     int itemCount = 0;
 
@@ -120,6 +120,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                 if (response.getData() != null) {
                     dataList.addAll(response.getData());
                     totalPages= response.getTotal_pages();
+                    Utils.showLoger("Current Pages"+ currentPage);
                     if (currentPage==0){
                         populateUserSearchData();
 
@@ -130,7 +131,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                     /**
                      //         * manage progress view
                      //         */
-                  /*  if (currentPage != PAGE_START) adapter.removeLoading();
+                   /* if (currentPage != PAGE_START) adapter.removeLoading();
                     adapter.addItems(dataList);
                     swipeRefresh.setRefreshing(false);
 
@@ -140,8 +141,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                     } else {
                         isLastPage = true;
                     }
-                    isLoading = false;
-*/
+                    isLoading = false;*/
                 }
 
 
@@ -172,7 +172,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     }
 
     private void populateUserSearchData() {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(mActivity);
+        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity,1);
         recyclerView.setLayoutManager(linearLayoutManager);
 
 

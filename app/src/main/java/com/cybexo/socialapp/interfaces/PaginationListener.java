@@ -1,6 +1,7 @@
 package com.cybexo.socialapp.interfaces;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -19,8 +20,13 @@ public abstract class PaginationListener extends RecyclerView.OnScrollListener {
     /**
      * Supporting only LinearLayoutManager for now.
      */
-    public PaginationListener(@NonNull LinearLayoutManager layoutManager) {
+    public PaginationListener(@NonNull GridLayoutManager layoutManager) {
         this.layoutManager = layoutManager;
+    }
+
+    @Override
+    public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+        super.onScrollStateChanged(recyclerView, newState);
     }
 
     @Override

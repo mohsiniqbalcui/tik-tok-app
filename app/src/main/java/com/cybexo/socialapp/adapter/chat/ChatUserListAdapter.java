@@ -64,6 +64,14 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
             holder.messageTopLayout.setBackgroundColor(Utils.getColor(mActivity,R.color.app_bg_white));
 
         }
+        holder.txtMessageCount.setText(dataList.get(position).getMessageUnreadCount()+"");
+//        if (dataList.get(position).getMessageUnreadCount()!=0){
+//            holder.txtMessageCount.setVisibility(View.VISIBLE);
+//
+//        }else {
+//            holder.txtMessageCount.setVisibility(View.GONE);
+//
+//        }
         String finalFriendName = friendName;
         holder.txtUserName.setText(friendName);
         if (dataList.get(position).getLast_message() != null) {
@@ -90,7 +98,7 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
         View mView;
         CircleImageView userImage;
         RelativeLayout messageTopLayout;
-        TextView txtUserName, txtMessage;
+        TextView txtUserName, txtMessage,txtMessageCount;
 
         MyViewHolder(View view) {
             super(view);
@@ -98,6 +106,7 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
             userImage = view.findViewById(R.id.userImage);
             txtMessage = view.findViewById(R.id.txtMessage);
             txtUserName = view.findViewById(R.id.txtUserName);
+            txtMessageCount = view.findViewById(R.id.txtMessageCount);
             messageTopLayout = view.findViewById(R.id.messageTopLayout);
         }
     }

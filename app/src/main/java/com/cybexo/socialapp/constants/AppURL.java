@@ -35,6 +35,7 @@ public class AppURL {
     public static final String NOTIFICATION_LIST = BASEURL + "user/notificationlist";
     public static final String NOTIFICATION_READ_ALL = BASEURL + "user/notification_read_all";
     public static final String NOTIFICATION_VIDEO_BY_ID = BASEURL + "user/notification_video_by_id";
+    public static final String UNREAD_NOTIFICATION_COUNT = BASEURL + "user/unread_notification_count";
     public static final String UPDATE_FCM_TOKEN = BASEURL + "user/update-fcm-token";
 
 
@@ -64,6 +65,7 @@ public class AppURL {
     public static final String READ_CHAT = BASEURL + "user/update_chat_is_read";
     public static final String SHARE_VIDEO = BASEURL + "user/share-video";
     public static final String CHECK_CHAT_ID = BASEURL + "user/check_chat_id";
+    public static final String UNREAD_MESSAGE_COUNT = BASEURL + "user/unread_chat_count";
 
 
 }
