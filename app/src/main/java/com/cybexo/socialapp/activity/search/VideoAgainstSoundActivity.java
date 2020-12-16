@@ -30,8 +30,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
-
 public class VideoAgainstSoundActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " VideoAgainstSoundActivity ";
     ArrayList<VideoModel> dataList;

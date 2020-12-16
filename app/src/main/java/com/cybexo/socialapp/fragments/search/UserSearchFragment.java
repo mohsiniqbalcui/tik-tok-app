@@ -7,7 +7,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
+import android.widget.AbsListView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -39,17 +41,19 @@ import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
 
 
 public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener {
+
+    private UserListAdapter adapter;
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<User> dataList;
     String searchKeyWord;
-    private UserListAdapter adapter;
+
+    // pagination
     SwipeRefreshLayout swipeRefresh;
     private int currentPage = PAGE_START;
     private boolean isLastPage = false;
-    private int totalPages = 1;
     private boolean isLoading = false;
-    int itemCount = 0;
+    private int totalPages = 1;
 
 
     public UserSearchFragment() {
@@ -74,16 +78,19 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
         mActivity = getActivity();
         dataList = new ArrayList<>();
         recyclerView = view.findViewById(R.id.recyclerView);
+        initPagination();
+
+    }
+
+    private void initPagination() {
         recyclerView.setHasFixedSize(true);
         SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 loadUserSearchData();
-                Utils.showLoger("Press search option ");
                 return true;
             }
             return false;
         });
-
 
     }
 
@@ -116,7 +123,6 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
         UserListHandler.setUserResponseData(response -> {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                Utils.showLoger("SERVER_RESPONSE_CODE_SUCCESS");
                 if (response.getData() != null) {
                     dataList.addAll(response.getData());
                     totalPages= response.getTotal_pages();
@@ -126,22 +132,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                     }else {
                         adapter.notifyDataSetChanged();
                     }
-
-                    /**
-                     //         * manage progress view
-                     //         */
-                  /*  if (currentPage != PAGE_START) adapter.removeLoading();
-                    adapter.addItems(dataList);
-                    swipeRefresh.setRefreshing(false);
-
-                    // check weather is last page or not
-                    if (currentPage < totalPage) {
-                        adapter.addLoading();
-                    } else {
-                        isLastPage = true;
-                    }
                     isLoading = false;
-*/
                 }
 
 
@@ -150,18 +141,13 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                     Utils.showToast(mActivity, "Error " + response.getMessage());
 
                 } else {
-                    if (response.getMessage() != null) {
-                        Utils.showToast(mActivity, "Error " + response.getMessage());
-                    } else {
-                        Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
-                    }
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
                 }
             }
         });
 
         try {
             JSONObject jsonObject = new JSONObject();
-
             jsonObject.put("keyword", searchKeyWord);
             jsonObject.put(Constants.API_PAGE_NUMBER_KEY, currentPage);
             UserListHandler.userResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_USERS_LIST, jsonObject);
@@ -172,18 +158,13 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     }
 
     private void populateUserSearchData() {
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(mActivity);
+        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity,1);
         recyclerView.setLayoutManager(linearLayoutManager);
 
-
-
-        /**
-         * add scroll listener while user reach in bottom load more will call
-         */
         recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
             @Override
             protected void loadMoreItems() {
-                //    isLoading = true;
+                isLoading = true;
                 currentPage++;
                 loadUserSearchData();
             }
@@ -204,6 +185,9 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                 return isLoading;
             }
         });
+
+
+
         adapter = new UserListAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);
         swipeRefresh.setRefreshing(false);
@@ -211,8 +195,6 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
 
     @Override
     protected void loadData() {
-
-
 
     }
 
@@ -225,7 +207,6 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
 
     @Override
     public void onRefresh() {
-        itemCount = 0;
         currentPage = PAGE_START;
         isLastPage = false;
         adapter.clear();

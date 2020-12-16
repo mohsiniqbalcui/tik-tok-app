@@ -125,7 +125,7 @@
 
             <TextView
                 style="@style/smallTextStyle_regular_text_white"
-                android:text="@string/Follow"
+                android:text="Follower"
                 android:textColor="@color/text_darker" />
 
         </LinearLayout>

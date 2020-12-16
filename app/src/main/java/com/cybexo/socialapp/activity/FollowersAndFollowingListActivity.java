@@ -33,8 +33,9 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     RecyclerView recyclerView;
     ArrayList<FollowerUserList> dataList;
     boolean isFollowing;
-    private int userID;
-    int follower = 0;
+    private String userID;
+    int follower = 1;
+    boolean isFollowerButton;
 
     // 1 for follower
     // 0 for following
@@ -44,7 +45,8 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_followers_list);
-        userID = getIntent().getIntExtra(Constants.ARG_PARAM1, 0);
+        userID = getIntent().getStringExtra(Constants.ARG_PARAM1);
+        isFollowerButton = getIntent().getBooleanExtra(Constants.ARG_PARAM2,false);
         intiUI();
     }
 
@@ -53,7 +55,12 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
         initView();
         clickListeners();
         addUser.setVisibility(View.VISIBLE);
-        setFollowingButtonProperty();
+        if (isFollowerButton){
+            setFollowersButtonProperty();
+        }else {
+         setFollowingButtonProperty();
+
+        }
     }
 
     private void initView() {
@@ -139,7 +146,7 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
 
     private void setFollowingButtonProperty() {
         isFollowing = true;
-        follower = 1;
+        follower = 0;
         btnFollowing.setBackgroundResource(R.drawable.following_active_round_bg);
         btnFollowers.setBackgroundResource(R.drawable.followers_inactive_round_bg);
         btnFollowing.setTextColor(Utils.getColor(this, R.color.colorWhite));
@@ -150,7 +157,7 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
 
     private void setFollowersButtonProperty() {
         isFollowing = false;
-        follower = 0;
+        follower = 1;
         btnFollowers.setBackgroundResource(R.drawable.followers_active_round_bg);
         btnFollowing.setBackgroundResource(R.drawable.following_inactive_round_bg);
         btnFollowers.setTextColor(Utils.getColor(this, R.color.colorWhite));

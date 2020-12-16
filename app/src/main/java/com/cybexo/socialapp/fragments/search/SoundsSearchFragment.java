@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
@@ -19,6 +20,7 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.MusicApiHandler;
+import com.cybexo.socialapp.interfaces.PaginationListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -26,11 +28,16 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
+
 
 public class SoundsSearchFragment extends BaseFragment {
     FragmentActivity mActivity;
     RecyclerView recyclerView;
     ArrayList<MusicCategory> dataList;
+    private int currentPage = PAGE_START;
+    private int totalPages = 1;
+    private boolean isLoading = false;
 
     public SoundsSearchFragment() {
         // Required empty public constructor
@@ -103,6 +110,7 @@ public class SoundsSearchFragment extends BaseFragment {
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
                     dataList = response.getData();
+                    totalPages= response.getTotal_pages();
                     populateMusicSearchData();
                 }
             } else {
@@ -129,8 +137,8 @@ public class SoundsSearchFragment extends BaseFragment {
 
     private void populateMusicSearchData() {
 
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
-        recyclerView.setLayoutManager(gridLayoutManager);
+        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
+        recyclerView.setLayoutManager(linearLayoutManager);
         SoundCategoryAdapter adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
             Utils.showLoger("key " + key);
             Utils.showLoger("value " + value);
@@ -142,6 +150,31 @@ public class SoundsSearchFragment extends BaseFragment {
             Constants.SONG_NAME = key;
             mActivity.setResult(1, intent);
             mActivity.finish();
+        });
+
+        recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
+            @Override
+            protected void loadMoreItems() {
+                //    isLoading = true;
+                currentPage++;
+
+            }
+
+            @Override
+            public boolean isLastPage() {
+
+                if (currentPage == totalPages){
+                    return true;
+                }else {
+                    return false;
+                }
+
+            }
+
+            @Override
+            public boolean isLoading() {
+                return isLoading;
+            }
         });
         recyclerView.setAdapter(adapter);
 

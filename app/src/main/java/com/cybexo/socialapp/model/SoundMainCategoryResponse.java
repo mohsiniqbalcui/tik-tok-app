@@ -7,6 +7,7 @@ public class SoundMainCategoryResponse {
     private String status;
     private String message;
     private Integer response_code;
+    private Integer total_pages;
     private ArrayList<MusicCategory> data = null;
 
     public String getStatus() {
@@ -39,5 +40,13 @@ public class SoundMainCategoryResponse {
 
     public void setData(ArrayList<MusicCategory> data) {
         this.data = data;
+    }
+
+    public Integer getTotal_pages() {
+        return total_pages;
+    }
+
+    public void setTotal_pages(Integer total_pages) {
+        this.total_pages = total_pages;
     }
 }

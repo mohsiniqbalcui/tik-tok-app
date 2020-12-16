@@ -66,6 +66,8 @@ public class AppURL {
     public static final String SHARE_VIDEO = BASEURL + "user/share-video";
     public static final String CHECK_CHAT_ID = BASEURL + "user/check_chat_id";
     public static final String UNREAD_MESSAGE_COUNT = BASEURL + "user/unread_chat_count";
-
+    public static final String LIST_OF_LIKED_BY_USER_ID = BASEURL + "user/listing-of-liked-videos";
+    public static final String LIST_OF_SAVED_VIDEO = BASEURL + "user/list-saved-videos";
+    public static final String SUBMIT_FEEDBACK_COMPLAINTS = BASEURL + "user/app_feedback_complaints";
 
 }

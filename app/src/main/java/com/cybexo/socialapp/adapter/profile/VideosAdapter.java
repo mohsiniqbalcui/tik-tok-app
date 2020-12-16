@@ -27,7 +27,7 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     Random rand = new Random();
 
     public VideosAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
-//        todo add isMyvideo key to make common adapter for videos
+//        todo add isMyVideo key to make commen adapter for videos
         this.dataList = dataList;
         this.mActivity = mActivity;
     }

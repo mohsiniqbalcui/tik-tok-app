@@ -11,7 +11,7 @@ public class TagsListResponse implements Serializable {
     private String status;
     private String message;
     private Integer currentPage;
-    private Integer totalPages;
+    private Integer total_pages;
     private Integer responseCode;
     private ArrayList<Tags> data = null;
 
@@ -40,12 +40,12 @@ public class TagsListResponse implements Serializable {
         this.currentPage = currentPage;
     }
 
-    public Integer getTotalPages() {
-        return totalPages;
+    public Integer getTotal_pages() {
+        return total_pages;
     }
 
-    public void setTotalPages(Integer totalPages) {
-        this.totalPages = totalPages;
+    public void setTotal_pages(Integer total_pages) {
+        this.total_pages = total_pages;
     }
 
     public Integer getResponseCode() {
