@@ -44,5 +44,9 @@ public class Constants {
     public static final int TYPE_TAG_COMMENT_NOTIFICATION_DATA = 5;
     public static final int TYPE_TIKTOK_NOTIFICATION_DATA = 6;
 
+//    pagination
+    public static final int VIEW_TYPE_LOADING = 0;
+    public static final int VIEW_TYPE_NORMAL = 1;
+
 
 }
