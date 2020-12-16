@@ -21,6 +21,8 @@ import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.VideoApiHandler;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
+import com.daimajia.androidanimations.library.Techniques;
+import com.daimajia.androidanimations.library.YoYo;
 import com.yarolegovich.discretescrollview.DiscreteScrollView;
 
 import org.json.JSONException;
@@ -153,4 +155,6 @@ public class HomeFragment extends BaseFragment {
         }
 
     }
+
+
 }

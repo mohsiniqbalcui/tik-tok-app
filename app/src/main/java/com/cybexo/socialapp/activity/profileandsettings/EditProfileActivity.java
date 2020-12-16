@@ -47,7 +47,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     String imageFilePath = "", videoFilePath = "";
     CircleImageView userProfileImage,userProfileVideoThumb;
     RelativeLayout editProfileLayout;
-    Uri userProfilefileUri;
+    Uri userProfileFileUri;
     boolean isDataChange;
     Button btnUpdate;
     ImageView imgBack;
@@ -309,9 +309,9 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
             }
         } else if (resultCode == Activity.RESULT_OK && requestCode != 100) {
 
-            userProfilefileUri = data.getData();
+            userProfileFileUri = data.getData();
             imageFilePath = ImagePicker.Companion.getFilePath(data);
-            userProfileImage.setImageURI(userProfilefileUri);
+            userProfileImage.setImageURI(userProfileFileUri);
 
             Utils.showLoger("imageFilePath : " + imageFilePath);
         } else if (resultCode == ImagePicker.RESULT_ERROR) {

@@ -148,10 +148,8 @@ public class NotificationFragment extends BaseFragment implements View.OnClickLi
                 if (response.getChatsUnreadCount() == 0) {
                     txtMessageCount.setVisibility(View.VISIBLE);
                     txtMessageCount.setText(response.getChatsUnreadCount() + "");
-
                 } else {
                     txtMessageCount.setVisibility(View.GONE);
-
                 }
             }
         });

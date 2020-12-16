@@ -26,6 +26,8 @@ import com.cybexo.socialapp.dialog.VideoCommentsDialog;
 import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
+import com.daimajia.androidanimations.library.Techniques;
+import com.daimajia.androidanimations.library.YoYo;
 import com.like.LikeButton;
 import com.like.OnLikeListener;
 
@@ -84,7 +86,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                 txtLikesCount, txtCommentCount,txtShareCount;
         MxVideoPlayerWidget videoPlayerWidget;
         CircleImageView userProfileImage;
-        ImageView imgShare, imgComment, imgFollowStatus;
+        ImageView imgShare, imgComment, imgFollowStatus,imgSong;
         LikeButton btnLike;
         View topLayer;
         View mView;
@@ -92,6 +94,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            this.imgSong = mView.findViewById(R.id.imgSong);
             this.txtTags = mView.findViewById(R.id.txtTags);
             this.btnLike = mView.findViewById(R.id.btnLike);
             this.songName = mView.findViewById(R.id.songName);
@@ -203,6 +206,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     private void setVideoData(MyViewHolder holder, int position) {
+        animateMusicLogo(holder.imgSong);
         Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
 
         holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
@@ -341,6 +345,13 @@ if (dataList.get(position).getUser()!=null){
         } catch (JSONException e) {
             e.printStackTrace();
         }
+    }
+
+    private void animateMusicLogo(ImageView imgSong) {
+        YoYo.with(Techniques.Swing)
+                .duration(800)
+                .repeat(1000)
+                .playOn(imgSong);
     }
 }
 

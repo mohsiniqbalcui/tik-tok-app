@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.auth.LoginActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.activity.videos.VideoPlayFromNotificationActivity;
@@ -51,7 +52,7 @@ public class SplashActivity extends AppCompatActivity {
     private void intiUi() {
         logo = findViewById(R.id.logo);
         animateLogo();
-        checkNavigationFlow();
+        checkUserLoginStatus();
     }
 
 
@@ -83,7 +84,7 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void startAuthActivity() {
-        startActivity(new Intent(SplashActivity.this, SocialLoginActivity.class));
+        startActivity(new Intent(SplashActivity.this, LoginActivity.class));
         //startActivity(new Intent(SplashActivity.this, HomeActivity.class));
     }
 

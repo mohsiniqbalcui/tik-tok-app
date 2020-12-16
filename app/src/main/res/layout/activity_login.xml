@@ -233,11 +233,11 @@
             style="@style/smallTextStyle_regular_text_darker"
             android:layout_width="match_parent"
             android:layout_gravity="center_vertical"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_5sdp"
             android:layout_marginEnd="@dimen/_25sdp"
-            android:gravity="center"
-            android:text="Open Home Screen For testing  purpose"
-            android:textColor="@color/red" />
+            android:gravity="end"
+            android:text="Create New Account"
+            android:textColor="@color/app_color_5" />
 
 
     </LinearLayout>

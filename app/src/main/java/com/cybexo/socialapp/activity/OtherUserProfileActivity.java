@@ -127,24 +127,27 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                 startActivity(new Intent(OtherUserProfileActivity.this, ChatActivity.class).putExtra(Constants.ARG_PARAM1,Integer.parseInt(userID)).putExtra(Constants.ARG_PARAM2,user.getUsername()).putExtra(Constants.ARG_PARAM3,user.getProfile_image()));
                 break;
             case R.id.layoutFollower:
+                startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2,true));
+
+                break;
             case R.id.layoutFollowing:
-                startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID));
+                startActivity(new Intent(OtherUserProfileActivity.this, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2,false));
                 break;
             case R.id.layoutFollowStatus:
                 if (user.getIs_follow() == 1) {
                     followAndUnfollowUser(0);
-                    user.setTotal_followers(user.getTotal_followers() - 1);
-                    txtFollowerCount.setText(user.getTotal_followers() + "");
+//                    user.setTotal_followers(user.getTotal_followers() - 1);
+//                    txtFollowerCount.setText(user.getTotal_followers() + "");
                     imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
-                    user.setIs_follow(0);
+//                    user.setIs_follow(0);
                 } else {
                     followAndUnfollowUser(1);
-                    user.setTotal_followers(user.getTotal_followers() + 1);
-                    txtFollowerCount.setText(user.getTotal_followers() + "");
+//                    user.setTotal_followers(user.getTotal_followers() + 1);
+//                    txtFollowerCount.setText(user.getTotal_followers() + "");
                     imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
-                    user.setIs_follow(1);
+//                    user.setIs_follow(1);
                 }
-                loadData();
+
                 break;
             case R.id.txtLikedVideo:
                 setSavedVideoButtonProperty();
@@ -163,6 +166,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                     if (response.getMessage() != null) {
                         user.setIs_follow(status);
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + response.getMessage());
+                        loadData();
                     } else {
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + Constants.Connection_Error);
                     }
