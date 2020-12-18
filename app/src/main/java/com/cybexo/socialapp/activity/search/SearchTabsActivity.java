@@ -19,9 +19,10 @@ import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdap
 import com.cybexo.socialapp.fragments.search.SoundsSearchFragment;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.utils.Utils;
+import com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity;
 import com.google.android.material.tabs.TabLayout;
 
-public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener {
+public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener, CommonTwoValueListener {
 // todo replace public static with interface
     public static  ImageView imgSearch;
     public static EditText edSearchView;
@@ -74,6 +75,7 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
         edSearchView.setText(searchKeyword);
 
 
+
     }
 
     @Override
@@ -87,4 +89,15 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
 
     }
 
+    @Override
+    public void onCommonTwoValueListener(String key, String value) {
+        Utils.showLoger("key Send Data Tab Activity :"+ key + " Value Send Data Tab Activity "+ value);
+
+        Intent i = new Intent(this, AddVideoRecordingCameraActivity.class);
+        i.putExtra("key_name", key);
+        i.putExtra("value_url", value);
+        startActivity(i);
+
+
+    }
 }

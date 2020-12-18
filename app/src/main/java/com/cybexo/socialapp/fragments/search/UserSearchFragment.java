@@ -60,7 +60,6 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     }
 
 
-
     public static UserSearchFragment newInstance() {
         return new UserSearchFragment();
     }
@@ -125,11 +124,11 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
                     dataList.addAll(response.getData());
-                    totalPages= response.getTotal_pages();
-                    if (currentPage==0){
+                    totalPages = response.getTotal_pages();
+                    if (currentPage == 0) {
                         populateUserSearchData();
 
-                    }else {
+                    } else {
                         adapter.notifyDataSetChanged();
                     }
                     isLoading = false;
@@ -158,7 +157,7 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
     }
 
     private void populateUserSearchData() {
-        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity,1);
+        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(linearLayoutManager);
 
         /**
@@ -175,9 +174,9 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
             @Override
             public boolean isLastPage() {
 
-                if (currentPage == totalPages){
+                if (currentPage == totalPages) {
                     return true;
-                }else {
+                } else {
                     return false;
                 }
 
@@ -188,7 +187,6 @@ public class UserSearchFragment extends BaseFragment implements SwipeRefreshLayo
                 return isLoading;
             }
         });
-
 
 
         adapter = new UserListAdapter(dataList, mActivity);

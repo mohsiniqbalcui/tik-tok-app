@@ -26,12 +26,7 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.TagsListHandler;
-import com.cybexo.socialapp.handler.TopListHandler;
-import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
-import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.TagsListResponse;
 import com.cybexo.socialapp.model.common.TemModel;
-import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
 

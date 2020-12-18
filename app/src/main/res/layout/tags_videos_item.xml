@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/_90sdp"
     android:layout_height="@dimen/_135sdp"
+    android:layout_margin="@dimen/_1sdp"
     android:orientation="horizontal">
 
 
@@ -50,7 +51,6 @@
                 android:id="@+id/tinyText"
                 style="@style/tineTextStyle"
                 android:layout_marginStart="@dimen/_3sdp"
-                android:text="5.9k"
                 android:textColor="@color/colorWhite" />
 
         </LinearLayout>

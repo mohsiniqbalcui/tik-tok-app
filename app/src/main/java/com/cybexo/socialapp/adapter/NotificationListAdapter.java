@@ -17,6 +17,7 @@ import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.videos.VideoPlayFromNotificationActivity;
+import com.cybexo.socialapp.adapter.search.UserListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.handler.CommonApiHandler;
@@ -44,7 +45,9 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_TIKTOK_NOTIFICATION_
 public class NotificationListAdapter extends RecyclerView.Adapter<NotificationListAdapter.MyViewHolder> {
     private ArrayList<NotificationModel> dataList;
     public FragmentActivity mActivity;
-    Random rand = new Random();
+    //pagination
+    private boolean isLoaderVisible = false;
+
     private int userId;
     int follower = 1;
 
@@ -53,7 +56,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     // Commented on Videos = 3
     // Like Videos = 4
     // tags you in a comment = 5
-    // tiktok team = 6
+    // vidYou team = 6
 
     public NotificationListAdapter(ArrayList<NotificationModel> dataList, FragmentActivity mActivity, int userId) {
         this.dataList = dataList;
@@ -64,14 +67,26 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.notification_item, parent, false);
-        return new MyViewHolder(view);
+        switch (viewType) {
+            case Constants.VIEW_TYPE_NORMAL:
+                return new MyViewHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.notification_item, parent, false)) {
+                    @Override
+                    protected void clear() {
+
+                    }
+                };
+            case Constants.VIEW_TYPE_LOADING:
+                return new ProgressHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.progressbar_layout, parent, false));
+            default:
+                return null;
+        }
     }
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-
+        holder.onBind(position);
         if (dataList.get(position).getType_id() == TYPE_FOLLOW_NOTIFICATION_DATA) {
             holder.btnFollowBack.setVisibility(View.VISIBLE);
             holder.btnMessage.setVisibility(View.GONE);
@@ -80,7 +95,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             holder.btnFollowBack.setOnClickListener(v -> {
                 holder.btnFollowBack.setVisibility(View.GONE);
                 holder.btnMessage.setVisibility(View.VISIBLE);
-                followAndUnfollowUser(1);
+                followAndUnFollowUser(1);
             });
 
             holder.otherUserProfile.setOnClickListener(v -> {
@@ -112,7 +127,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             Utils.showLoger("Notification type TAG Videos");
 
         } else if (dataList.get(position).getType_id() == TYPE_TIKTOK_NOTIFICATION_DATA) {
-            Utils.showLoger("Notification type TIKTOK Team");
+            Utils.showLoger("Notification type VidyOU Team");
         } else {
             Utils.showLoger("Notification else ");
 
@@ -121,7 +136,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
 
     }
 
-    private void followAndUnfollowUser(int status) {
+    private void followAndUnFollowUser(int status) {
         try {
             CommonApiHandler.setCommonResponse(response -> {
 
@@ -143,6 +158,15 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     }
 
     @Override
+    public int getItemViewType(int position) {
+        if (isLoaderVisible) {
+            return position == dataList.size() - 1 ? Constants.VIEW_TYPE_LOADING : Constants.VIEW_TYPE_NORMAL;
+        } else {
+            return Constants.VIEW_TYPE_NORMAL;
+        }
+    }
+
+    @Override
     public int getItemCount() {
         if (dataList != null) {
             return dataList.size();
@@ -150,12 +174,18 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
         return 0;
     }
 
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public void clear() {
+        dataList.clear();
+        notifyDataSetChanged();
+    }
+
+    public abstract class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
         Button btnFollowBack, btnMessage;
         TextView startFollowing, senderName;
         ImageView imgVideoThumb;
         LinearLayout otherUserProfile, notificationList;
+        private int mCurrentPosition;
 
         MyViewHolder(View view) {
             super(view);
@@ -168,13 +198,24 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
             startFollowing = mView.findViewById(R.id.startFollowing);
             senderName = mView.findViewById(R.id.senderName);
         }
+
+        protected abstract void clear();
+
+        public void onBind(int position) {
+            mCurrentPosition = position;
+            clear();
+        }
     }
 
-    @Override
-    public int getItemViewType(int position) {
-        return position;
+
+    public class ProgressHolder extends MyViewHolder {
+        ProgressHolder(View itemView) {
+            super(itemView);
+        }
+
+        @Override
+        protected void clear() {
+        }
     }
-
-
 }
 

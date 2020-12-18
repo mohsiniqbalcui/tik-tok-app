@@ -53,15 +53,6 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
         return new HashtagsSearchFragment();
     }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
-
-    @Override
-    protected void fragmentBackPressed() {
-        mActivity.finish();
-    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -73,11 +64,13 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
 
     private void intiUi(View view) {
         mActivity = getActivity();
+        dataList = new ArrayList<>();
         recyclerView = view.findViewById(R.id.recyclerView);
         initPagination();
     }
 
     private void initPagination() {
+        recyclerView.setHasFixedSize(true);
         SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 loadHashTagData();
@@ -86,6 +79,18 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
             return false;
         });
 
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+
+    }
+
+    @Override
+    protected void fragmentBackPressed() {
+        mActivity.finish();
     }
 
     @Override
@@ -99,7 +104,6 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
 
     private void loadHashTagData() {
 
-        dataList = new ArrayList<>();
         showProgressDialog(true);
         TagsListHandler.setTagsResponseData(response -> {
             showProgressDialog(false);
@@ -185,6 +189,6 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
         currentPage = PAGE_START;
         isLastPage = false;
         adapter.clear();
-       // loadHashTagData();
+        loadHashTagData();
     }
 }
