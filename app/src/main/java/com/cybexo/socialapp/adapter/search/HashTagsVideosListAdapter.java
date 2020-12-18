@@ -50,7 +50,6 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         if (dataList.get(position)!= null){
-
             if (dataList.get(position).getVideo_thumbnail() != null) {
                 Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
             }
@@ -67,10 +66,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             });
         }
 
-
-
-
-        if (position == dataList.size()-1) {
+        if (position == dataList.size() -1) {
             holder.moreContentView.setVisibility(View.VISIBLE);
             holder.imgVideoThumb.setVisibility(View.GONE);
             holder.star_button.setVisibility(View.GONE);
@@ -80,8 +76,6 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
 
         }
-
-
     }
 
     @Override

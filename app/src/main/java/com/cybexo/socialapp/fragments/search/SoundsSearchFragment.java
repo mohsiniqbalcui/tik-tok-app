@@ -158,14 +158,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
             Utils.showLoger("key " + key);
             Utils.showLoger("value " + value);
             sendData(key, value);
-
-            Intent intent = new Intent();
-            intent.putExtra(Constants.ARG_PARAM1, value);
-            intent.putExtra(Constants.ARG_PARAM2, key);
-            Constants.SONG_PATH = value;
-            Constants.SONG_NAME = key;
-            mActivity.setResult(1, intent);
-            mActivity.finish();
         });
 
         /**

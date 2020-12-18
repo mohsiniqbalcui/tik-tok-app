@@ -35,7 +35,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
-public class SearchFragment extends BaseFragment {
+public class SearchFragment extends BaseFragment implements View.OnClickListener {
 
     private String TAG = " SearchFragment ";
     private FragmentActivity mActivity;
@@ -79,21 +79,8 @@ public class SearchFragment extends BaseFragment {
         Utils.showLoger(TAG);
         getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
         intiView(view);
-        clickListener();
         loadData();
 
-
-    }
-
-    private void clickListener() {
-
-
-        imgSearch.setOnClickListener(v -> {
-            searchData = edSearchView.getText().toString().trim();
-            Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
-            intent.putExtra("searchData", searchData);
-            mActivity.startActivity(intent);
-        });
 
     }
 
@@ -103,14 +90,14 @@ public class SearchFragment extends BaseFragment {
         tagsRecyclerView = view.findViewById(R.id.tagsRecyclerView);
         edSearchView = view.findViewById(R.id.edSearchView);
         searchData = edSearchView.getText().toString().trim();
+        imgSearch.setOnClickListener(this);
 
         edSearchView.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                searchData = edSearchView.getText().toString().trim();
-                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
-                intent.putExtra("searchData", searchData);
-                mActivity.startActivity(intent);
-                return true;
+                    Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+                    intent.putExtra("searchData", edSearchView.getText().toString().trim());
+                    mActivity.startActivity(intent);
+                    return true;
             }
             return false;
         });
@@ -184,4 +171,16 @@ public class SearchFragment extends BaseFragment {
     }
 
 
+    @Override
+    public void onClick(View v) {
+        if (v.getId() == R.id.imgSearch){
+//            if (edSearchView.getText().toString().trim().equals("")){
+//                Utils.showToast(mActivity," Enter Keyword for Search ");
+//            }else {
+                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+                intent.putExtra("searchData", edSearchView.getText().toString().trim());
+                mActivity.startActivity(intent);
+ //           }
+        }
+    }
 }

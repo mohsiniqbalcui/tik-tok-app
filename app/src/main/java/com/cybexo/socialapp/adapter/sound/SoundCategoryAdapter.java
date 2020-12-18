@@ -3,6 +3,7 @@ package com.cybexo.socialapp.adapter.sound;
 import android.content.Context;
 import android.content.Intent;
 import android.media.AudioManager;
+import android.media.MediaMetadataRetriever;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -45,6 +46,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.concurrent.TimeUnit;
 
 
 public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdapter.MyViewHolder> {
@@ -56,6 +59,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     MediaPlayer mPlayer;
     boolean songFound;
     File cacheDir;
+    File fileSound;
     String path;
     Uri myUri1;
     //pagination
@@ -95,6 +99,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+//        soundTimeCount();
         if (!isUserLogin) {
             holder.btn_Fav.setVisibility(View.GONE);
         }
@@ -127,6 +132,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             Utils.showLoger("Path: " + path);
             File directory = new File(path);
             File[] files = directory.listFiles();
+
             for (File file : files) {
                 if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
                     songFound = true;
@@ -253,6 +259,23 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         });
 
+
+        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+        retriever.setDataSource(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url(), new HashMap<String, String>());
+        String time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+        long timeInmillisec = Long.parseLong(time);
+        long duration = timeInmillisec / 1000;
+        long hours = duration / 3600;
+        long minutes = (duration - hours * 3600) / 60;
+        long seconds = duration - (hours * 3600 + minutes * 60);
+        
+
+
+        Utils.showLoger("MediaMetadataRetriever duration " + duration);
+        Utils.showLoger("MediaMetadataRetriever hours " + hours);
+        Utils.showLoger("MediaMetadataRetriever minutes " + minutes);
+        Utils.showLoger("MediaMetadataRetriever seconds " + seconds);
+
         holder.musicData.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
             intent.putExtra(Constants.ARG_PARAM1, Integer.parseInt(dataList.get(position).getId()));
@@ -323,6 +346,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     }
 
     public abstract class MyViewHolder extends RecyclerView.ViewHolder {
+
         TextView txtSoundCategoryType, txtSoundCategoryAll;
         TextView txtSoundAlbumb, txtSoundName, txtSoundTime;
         LinearLayout category_Layout, music_layout, musicData;
@@ -342,7 +366,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             this.txtSoundCategoryType = mView.findViewById(R.id.txtSoundCategoryType);
 
             // view for music
-
             this.loader = view.findViewById(R.id.loader);
             this.btn_Fav = view.findViewById(R.id.btn_Fav);
             this.btn_Done = view.findViewById(R.id.btn_Done);
@@ -352,6 +375,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             this.txtSoundTime = mView.findViewById(R.id.txtSoundTime);
             this.txtSoundName = mView.findViewById(R.id.txtSoundName);
             this.txtSoundAlbumb = mView.findViewById(R.id.txtSoundAlbumb);
+
         }
 
         protected abstract void clear();
@@ -360,11 +384,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             mCurrentPosition = position;
             clear();
         }
+
     }
 
     public class DownloadTask {
 
         private static final String TAG = "Download Task";
+
         private Context context;
         private ProgressBar buttonProgressBar;
         private String downloadUrl = "", downloadFileName = "";
@@ -398,12 +424,11 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     if (!cacheDir.exists())
                         cacheDir.mkdirs();
 
-                    File f = new File(cacheDir, "" + "" + soundName + ".mp3");
-                    path = String.valueOf(f);
-
+                    fileSound = new File(cacheDir, "" + "" + soundName + ".mp3");
+                    path = String.valueOf(fileSound);
                     URL url = new URL(String.valueOf(myUri1));
                     InputStream input = new BufferedInputStream(url.openStream());
-                    OutputStream output = new FileOutputStream(f);
+                    OutputStream output = new FileOutputStream(fileSound);
 
                     byte data[] = new byte[1024];
                     long total = 0;
@@ -431,7 +456,20 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 Utils.showLoger(" Download Completed " + unused);
                 btn_done.setVisibility(View.VISIBLE);
             }
+
         }
+    }
+
+    private void soundTimeCount() {
+
+        MediaMetadataRetriever mmr = new MediaMetadataRetriever();
+        mmr.setDataSource(String.valueOf(fileSound));
+        String duration = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+        mmr.release();
+
+        long seconds = TimeUnit.MILLISECONDS.toSeconds(Long.parseLong(duration));
+        Utils.showLoger("duration of MP3 Songs" + seconds);
+
     }
 
     @Override

@@ -44,6 +44,7 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         Utils.showLoger("onBindViewHolder " + position);
+        holder.moreContentView.setVisibility(View.GONE);
 
         if (dataList.get(position).getVideo_thumbnail() != null) {
             Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
@@ -66,13 +67,14 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
 
         View mView;
         ImageView music_thumb,imgVideoThumb;
-        TextView musicCategoryName;
+        TextView musicCategoryName, moreContentView;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             this.music_thumb = mView.findViewById(R.id.music_thumb);
             this.musicCategoryName = mView.findViewById(R.id.musicCategoryName);
+            this.moreContentView = mView.findViewById(R.id.moreContentView);
             this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
 
         }
