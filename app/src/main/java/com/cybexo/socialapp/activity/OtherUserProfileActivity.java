@@ -159,14 +159,16 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
     }
 
     private void followAndUnfollowUser(int status) {
+        showProgressDialog(true);
         try {
             CommonApiHandler.setCommonResponse(response -> {
-
-                if (!response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                showProgressDialog(false);
+                if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    loadData();
+                    user.setIs_follow(status);
                     if (response.getMessage() != null) {
-                        user.setIs_follow(status);
+
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + response.getMessage());
-                        loadData();
                     } else {
                         Utils.showToast(OtherUserProfileActivity.this, "Error " + Constants.Connection_Error);
                     }
@@ -232,7 +234,11 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         if (userID.equals(myId)){
             btnMessage.setVisibility(View.GONE);
             layoutFollowStatus.setVisibility(View.GONE);
+        }else {
+            btnMessage.setVisibility(View.VISIBLE);
+            layoutFollowStatus.setVisibility(View.VISIBLE);
         }
+
         if (user.getIs_friend() == 1) {
             btnMessage.setVisibility(View.VISIBLE);
         } else {

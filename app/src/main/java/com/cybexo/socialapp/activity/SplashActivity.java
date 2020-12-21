@@ -8,6 +8,7 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
+import android.widget.GridView;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,6 +42,7 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
+//    GridView gif1;
     public static final String TAG = " SplashActivity";
 
     @Override
@@ -51,6 +53,15 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void intiUi() {
+        new Handler().postDelayed (new Runnable() {
+            @Override
+            public void run() {
+                logo = findViewById(R.id.logo);
+//                gif1 = findViewById(R.id.gif1);
+                animateLogo();
+                checkUserLoginStatus();
+            }
+        }, 500);
         logo = findViewById(R.id.logo);
         animateLogo();
 

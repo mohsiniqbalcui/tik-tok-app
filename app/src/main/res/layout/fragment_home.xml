@@ -48,6 +48,7 @@
                 android:text="Following" />
 
             <View
+        android:id="@+id/txtFollowingView"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_1sdp"
                 android:background="@color/app_bg_white" />
@@ -67,12 +68,13 @@
                 android:text="For You" />
 
             <View
+                android:id="@+id/txtForYouView"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_2sdp"
+                android:layout_height="@dimen/_1sdp"
                 android:background="@color/app_bg_white"
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 
-
+<include layout="@layout/progressbar_layout"/>
 </RelativeLayout>

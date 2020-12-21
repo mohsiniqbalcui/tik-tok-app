@@ -154,9 +154,16 @@ dependencies {
     // pusher for chat
     implementation 'com.pusher:pusher-java-client:2.2.1'
 
-
+// gif view
+    implementation 'com.github.Cutta:GifView:1.4'
 
     implementation "android.arch.lifecycle:extensions:1.1.0"
+
+    // bottom sheet
+    implementation 'com.cocosw:bottomsheet:1.+@aar'
+
+    //switch button with animation
+    implementation 'com.github.angads25:toggle:1.1.0'
 
 }
 

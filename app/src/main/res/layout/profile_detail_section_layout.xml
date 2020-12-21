@@ -55,6 +55,7 @@
 
                 <RelativeLayout
                     android:id="@+id/layoutFollowers"
+                    android:visibility="gone"
                     android:layout_width="@dimen/_25sdp"
                     android:layout_height="@dimen/_25sdp">
 
@@ -102,7 +103,7 @@
                 android:textColor="@color/app_color_1" />
 
             <TextView
-                style="@style/smallTextStyle_regular_text_white"
+                style="@style/smallTextStyle_medium"
                 android:text="@string/Following"
                 android:textColor="@color/text_darker" />
 
@@ -124,8 +125,8 @@
                 android:textColor="@color/app_color_1" />
 
             <TextView
-                style="@style/smallTextStyle_regular_text_white"
-                android:text="Follower"
+                style="@style/smallTextStyle_medium"
+                android:text="Followers"
                 android:textColor="@color/text_darker" />
 
         </LinearLayout>
@@ -146,7 +147,7 @@
                 android:textColor="@color/app_color_1" />
 
             <TextView
-                style="@style/smallTextStyle_regular_text_white"
+                style="@style/smallTextStyle_medium"
                 android:layout_height="wrap_content"
                 android:text="@string/Likes"
                 android:textColor="@color/text_darker" />
@@ -162,10 +163,9 @@
 
     <TextView
         android:id="@+id/txtBio"
-        style="@style/smallTextStyle_regular_text_white"
+        style="@style/smallTextStyle_medium"
         android:layout_gravity="center"
         android:layout_marginStart="@dimen/_30sdp"
-        android:layout_marginTop="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_30sdp"
         android:text=""
         android:textColor="@color/colorBlack" />

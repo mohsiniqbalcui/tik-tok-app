@@ -64,7 +64,25 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.MyViewHolder> 
         txtMessage.setText(dataList.get(position).getMessage());
         txtMessageTime.setText(dataList.get(position).getCreated_at());
 
+        String time = dataList.get(position).getCreated_at().replaceAll(".000000Z", "");
 
+
+        SimpleDateFormat input = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
+        SimpleDateFormat output = new SimpleDateFormat("HH:mm d MMM yyyy");
+
+        Date d = null;
+        try
+        {
+            d = input.parse(time);
+        }
+        catch (ParseException e)
+        {
+            e.printStackTrace();
+        }
+        String formatted = output.format(d);
+       Utils.showLoger("DATE ...................................... "+ formatted);
+
+        txtMessageTime.setText(formatted);
     }
 
     @Override

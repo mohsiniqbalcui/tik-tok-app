@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.fragments.search;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -90,6 +91,7 @@ public class TopSearchFragment extends BaseFragment {
             loadTopSearchData();
 
             SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+
                 if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                     loadTopSearchData();
                     return true;
@@ -98,7 +100,10 @@ public class TopSearchFragment extends BaseFragment {
             });
 
             SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+
                 loadTopSearchData();
+
+
             });
         }
     }
@@ -134,7 +139,7 @@ public class TopSearchFragment extends BaseFragment {
         });
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
+            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString().trim());
             TopListHandler.topResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_LIST, jsonObject);
 
         } catch (Exception e) {
@@ -153,7 +158,6 @@ public class TopSearchFragment extends BaseFragment {
         loadTopSearchData();
 
     }
-
 
 
     @Override

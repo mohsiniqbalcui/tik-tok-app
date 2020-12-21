@@ -95,6 +95,7 @@
             app:cvb_recording_color="@color/app_color_1" />
 
         <LinearLayout
+            android:id="@+id/gallaryLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
@@ -112,7 +113,7 @@
             <TextView
           android:layout_gravity="center_horizontal"
                 style="@style/tineTextStyle_regular"
-                android:text="upload"
+                android:text="Gallery"
                 android:textColor="@color/colorWhite" />
         </LinearLayout>
 
@@ -125,7 +126,7 @@
             android:drawablePadding="@dimen/_5sdp"
             android:drawableTint="@color/colorWhite"
             android:fontFamily="@font/montserrat_bold"
-            android:text="Sound"
+            android:text="Music"
             android:textColor="@color/colorWhite" />
 
         <LinearLayout

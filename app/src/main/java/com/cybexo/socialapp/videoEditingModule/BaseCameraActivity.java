@@ -103,7 +103,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private static final String FILEPATH = "filepath";
     protected LensFacing lensFacing = LensFacing.BACK;
     private boolean isVideoTimeSelectionShow = false;
-    LinearLayout videoSpeedTimeLayout, toolsLayout;
+    LinearLayout videoSpeedTimeLayout, toolsLayout,gallaryLayout;
     private boolean isSlowOrFastPLayAdded = true;
     private String VIDEO_SAVING_FILE_NAME = null;
     LinearLayout videoProgressLayout, timeLayout;
@@ -198,6 +198,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         txtTime_0_5x = findViewById(R.id.txtTime_0_5x);
         btn_video_back = findViewById(R.id.btn_video_back);
         imgOpenGallery = findViewById(R.id.imgOpenGallery);
+        gallaryLayout = findViewById(R.id.gallaryLayout);
         filterRecyclerView = findViewById(R.id.filterRecyclerView);
         videoProgressLayout = findViewById(R.id.videoProgressLayout);
         videoSpeedTimeLayout = findViewById(R.id.videoSpeedTimeLayout);
@@ -387,6 +388,8 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         videoPartsPathList.add(videoCount, currrentVideo);
         GPUCameraRecorder.start(videoPartsPathList.get(videoCount).getVideoPath());
         btn_Done.setVisibility(View.VISIBLE);
+        txtSound.setVisibility(View.GONE);
+        gallaryLayout.setVisibility(View.GONE);
         btn_video_back.setVisibility(View.VISIBLE);
         timeLayout.setVisibility(View.GONE);
     }
@@ -443,6 +446,8 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                         if (videoCount == 0) {
                             btn_video_back.setVisibility(View.GONE);
                             btn_Done.setVisibility(View.GONE);
+                            txtSound.setVisibility(View.VISIBLE);
+                            gallaryLayout.setVisibility(View.VISIBLE);
                             timeLayout.setVisibility(View.VISIBLE);
                         }
                     }
@@ -662,6 +667,20 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 //                .setCompressedFileDestinationPath(getAndroidMoviesFolder().getAbsolutePath() + "/" + new SimpleDateFormat("yyyyMM_dd-HHmmss").format(new Date()) + "images_to_video.mp4")    // Compressed image file's destination path, default is "${application.getExternalFilesDir(null).path}/Pictures"
 //                .open();
 
+
+    }
+
+
+    public void downloadMusicUrl(){
+        Utils.showLoger("BaseCameraActivity value " +AddVideoRecordingCameraActivity.value);
+        Utils.showLoger("BaseCameraActivity key " +AddVideoRecordingCameraActivity.key);
+        if (AddVideoRecordingCameraActivity.value!=null && AddVideoRecordingCameraActivity.key!=null){
+            musicURI = Uri.parse(AddVideoRecordingCameraActivity.value);
+            if (musicURI != null && mPlayer != null) {
+                mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                playMusic();
+            }
+        }
 
     }
 

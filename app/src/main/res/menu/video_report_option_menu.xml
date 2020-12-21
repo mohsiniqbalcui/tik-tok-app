@@ -1,0 +1,8 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/one" android:title="Report it on the messaging app you use" android:icon="@drawable/app_circle_blue_bg"/>
+    <item android:id="@+id/two" android:title="Copy the message and forward it to 7726" android:icon="@drawable/app_circle_blue_bg"/>
+    <item android:id="@+id/three" android:title="Report it to the Federal Trade Commission at ftc" android:icon="@drawable/app_circle_blue_bg"/>
+    <item android:id="@+id/four" android:title="Report it on the messaging app you use" android:icon="@drawable/app_circle_blue_bg"/>
+    <item android:id="@+id/five" android:title="Copy the message and forward it to 7726" android:icon="@drawable/app_circle_blue_bg"/>
+
+</menu>

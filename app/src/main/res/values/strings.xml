@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SocialApp</string>
+    <string name="app_name">VidYou</string>
 
     <!-- Error Message -->
     <string name="msg_no_data_found">No Results Found </string>
@@ -547,8 +547,8 @@
     <string name="choose_from_gallery">Choose from Gallery</string>
     <string name="choose_image">Choose Image</string>
     <string name="take_video">Take Video</string>
-    <string name="video_Discription">Discretion your video</string>
-    <string name="video_tags">HashTags for video</string>
+    <string name="video_Discription">Discretion</string>
+    <string name="video_tags">HashTags</string>
     <string name="video_hashtag">#hashtag</string>
     <string name="video_tags_friends">\@friends</string>
     <string name="picker_title">picker title</string>
