@@ -61,22 +61,14 @@ public class FCMService extends FirebaseMessagingService {
                         break;
                     case TYPE_COMMENT_NOTIFICATION: {
                         String commentVideo = name + " Commented on your video.";
-<<<<<<< HEAD
-                        videoLikeCommentNotification(commentVideo,video_id);
                         Utils.showLoger("Comment video");
-=======
                         sendNotification("Commented on video", commentVideo,id);
->>>>>>> feature/OtherUserProfile
                         break;
                     }
                     case TYPE_LIKE_NOTIFICATION: {
-                        String likeVideo = name + " liked your video";
-<<<<<<< HEAD
-                        videoLikeCommentNotification(likeVideo, video_id);
                         Utils.showLoger("Like video");
-=======
+                        String likeVideo = name + " liked your video";
                         sendNotification("Liked video", likeVideo, id);
->>>>>>> feature/OtherUserProfile
                         break;
                     }
                 }
@@ -89,12 +81,18 @@ public class FCMService extends FirebaseMessagingService {
         }
     }
 
-    private void sendNotification(String title, String message, String senderID) {
-        Utils.showLoger("sendNotification" );
-        Intent i = new Intent(this, OtherUserProfileActivity.class);
-        i.putExtra(Constants.ARG_PARAM1, senderID);
+    private void sendNotification(String title, String message, String actionId) {
+        Intent i;
+      if (title.equals("Started Following")){
+          i = new Intent(this, OtherUserProfileActivity.class);
+      }else {
+          i = new Intent(this, VideoPlayFromNotificationActivity.class);
+      }
+
+        i.putExtra(Constants.ARG_PARAM1, actionId);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
+
 
         Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
                 .setSmallIcon(R.drawable.app_logo)
@@ -107,26 +105,6 @@ public class FCMService extends FirebaseMessagingService {
         NotificationManager manager = getSystemService(NotificationManager.class);
         manager.notify(1, notification);
     }
-
-    private void videoLikeCommentNotification(String title,  String video_id){
-        Intent i = new Intent(this, VideoPlayFromNotificationActivity.class);
-        i.putExtra(Constants.ARG_PARAM1, video_id);
-        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
-
-        Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_message_icon)
-                .setContentTitle(title)
-                .setContentText("")
-                .setColor(Color.BLUE)
-                .setAutoCancel(true)
-                .setContentIntent(pendingIntent)
-                .build();
-
-        NotificationManager manager = getSystemService(NotificationManager.class);
-        manager.notify(1, notification);
-    }
-
 
     @Override
     public void onDeletedMessages() {

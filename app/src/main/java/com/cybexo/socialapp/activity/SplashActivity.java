@@ -8,7 +8,6 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
-import android.widget.GridView;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.auth.LoginActivity;
-import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.activity.videos.VideoPlayFromNotificationActivity;
 import com.cybexo.socialapp.constants.AppURL;
@@ -42,6 +40,7 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
+
     public static final String TAG = " SplashActivity";
 
 
@@ -53,6 +52,7 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void intiUi() {
+
         logo = findViewById(R.id.logo);
         animateLogo();
 
@@ -69,7 +69,8 @@ public class SplashActivity extends AppCompatActivity {
         }, 1000);
 
         checkUserLoginStatus();
-        new Handler().postDelayed (new Runnable() {
+
+        new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
                 logo = findViewById(R.id.logo);
@@ -78,6 +79,7 @@ public class SplashActivity extends AppCompatActivity {
                 checkUserLoginStatus();
             }
         }, 500);
+
 
     }
 
@@ -88,7 +90,7 @@ public class SplashActivity extends AppCompatActivity {
             UserHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
-                    Utils.showLoger("userResponse.getStatus() "+userResponse.getStatus());
+                    Utils.showLoger("userResponse.getStatus() " + userResponse.getStatus());
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                         if (userResponse.getData() != null) {
                             startActivity(new Intent(SplashActivity.this, HomeActivity.class));
