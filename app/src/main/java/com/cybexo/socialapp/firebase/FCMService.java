@@ -84,6 +84,7 @@ public class FCMService extends FirebaseMessagingService {
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
 
+
         Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
                 .setSmallIcon(R.drawable.app_logo)
                 .setContentTitle(title)
