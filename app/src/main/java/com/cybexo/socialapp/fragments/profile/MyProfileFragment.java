@@ -54,18 +54,18 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private FragmentActivity mActivity;
     ArrayList<VideoModel> videosDataList;
     RelativeLayout layoutFollowers;
-    CircleImageView imgUserProfile;
-    ImageView findUser, imgMore;
-    RecyclerView recyclerView;
-    Button btnEditProfile;
-    private String userID;
-    User user;
     RelativeLayout myProfileParentLayout;
     TextView txtUserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount,
             txtBio, txtDisplayName, txtLikedVideo,
             txtSavedVideo, txtMyVideo;
     LinearLayout layoutFollower, layoutFollowing;
+    CircleImageView imgUserProfile;
+    ImageView findUser, imgMore;
+    RecyclerView recyclerView;
+    Button btnEditProfile;
+    private String userID;
+    User user;
 
     public MyProfileFragment() {
     }
@@ -276,12 +276,15 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         if (user.getTotal_likes() != null)
             txtLikesCount.setText(user.getTotal_likes() + "");
 
-        Glide
-                .with(mActivity)
-                .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
-                .centerCrop()
-                .placeholder(R.drawable.ic_user_profile_orange)
-                .into(imgUserProfile);
+        if (user.getProfile_image()!=null){
+            Glide
+                    .with(mActivity)
+                    .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
+                    .centerCrop()
+                    .placeholder(R.drawable.ic_user_profile_orange)
+                    .into(imgUserProfile);
+        }
+
 
         if (user.getName() != null)
             txtDisplayName.setText(user.getName());
@@ -293,6 +296,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     @Override
     public void onResume() {
         super.onResume();
+        setMyVideoButtonProperty();
         loadData();
     }
 
@@ -324,8 +328,12 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     private void LoadLikeAndSavedVideo(boolean isLikedVideo) {
         videosDataList = new ArrayList<>();
+        showProgressDialog(true);
+
         VideoApiHandler.setVideoListData(response -> {
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                showProgressDialog(false);
+
                 if (response.getData() != null) {
                     videosDataList = response.getData();
                     if (videosDataList != null) {

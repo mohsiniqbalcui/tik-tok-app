@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/colorWhite">
 
     <include
@@ -82,7 +83,7 @@
                         android:layout_width="@dimen/_100sdp"
                         android:layout_height="@dimen/_150sdp"
                         android:scaleType="fitXY"
-                        android:src="@drawable/placeholder" />
+                        android:src="@drawable/video_placolder" />
 
                     <TextView
                         android:id="@+id/imgChangeThumb"
@@ -136,11 +137,13 @@
             </RelativeLayout>
 
             <TextView
+                android:visibility="gone"
                 style="@style/smallTextStyle_regular_text_darker"
                 android:layout_marginBottom="@dimen/_5sdp"
                 android:text="Tags your friends" />
 
             <EditText
+                android:visibility="gone"
                 android:id="@+id/txtFriends"
                 style="@style/smallTextStyle_semibold"
                 android:layout_width="match_parent"
@@ -203,7 +206,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/smallTextStyle_regular_text_white"
+                    style="@style/mediumTextStyle_medium"
                     android:layout_weight="1"
                     android:text="Comment on this video?"
                     android:textColor="@color/colorBlack" />
@@ -212,12 +215,21 @@
                     android:id="@+id/switch_allow_comment"
                     style="@style/SCBSwitch"
                     android:layout_width="wrap_content"
-
+android:visibility="gone"
                     android:layout_height="wrap_content"
 
                     android:colorControlActivated="@color/green"
                     android:colorForeground="@color/colorGray"
                     android:thumbTint="@color/app_color_1" />
+
+                <com.github.angads25.toggle.widget.LabeledSwitch
+                    android:id="@+id/switchComent"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_margin="16dp"
+                    android:textSize="14sp"
+                    app:on="true"
+                    app:colorBorder="@color/app_color_1"/>
             </LinearLayout>
 
 
@@ -230,7 +242,7 @@
         android:layout_height="wrap_content"
         android:layout_above="@+id/btnPublish"
         android:layout_margin="@dimen/_16sdp"
-
+        android:layout_alignParentBottom="true"
         android:orientation="horizontal">
 
         <Button
@@ -249,12 +261,12 @@
             android:layout_marginEnd="@dimen/_5sdp"
             android:layout_weight="1"
             android:background="@drawable/app_button_round_red"
-            android:text="Save" />
+            android:text="PUBLISH" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btnPublish"
-
+android:visibility="gone"
         style="@style/app_button"
         android:layout_height="@dimen/_40sdp"
         android:layout_alignParentBottom="true"

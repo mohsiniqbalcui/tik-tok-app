@@ -46,7 +46,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Posted Video"
+                    android:text="Posts"
                     android:textColor="@color/colorBlack" />
 
                 <View
@@ -62,7 +62,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Liked Video"
+                    android:text="Likes"
                     android:textColor="@color/colorWhite" />
 
                 <View
@@ -78,7 +78,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Saved Video"
+                    android:text="Saved"
                     android:textColor="@color/colorWhite" />
             </LinearLayout>
             <androidx.recyclerview.widget.RecyclerView
@@ -86,8 +86,8 @@
                 style="@style/commonRecyclerViewStyle"
                 android:layout_marginTop="@dimen/_10sdp" />
 
-            <include layout="@layout/progressbar_layout" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
+    <include layout="@layout/progressbar_layout" />
 </RelativeLayout>

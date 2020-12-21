@@ -8,6 +8,7 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
+import android.widget.GridView;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,6 +44,7 @@ public class SplashActivity extends AppCompatActivity {
     ImageView logo;
     public static final String TAG = " SplashActivity";
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,6 +69,15 @@ public class SplashActivity extends AppCompatActivity {
         }, 1000);
 
         checkUserLoginStatus();
+        new Handler().postDelayed (new Runnable() {
+            @Override
+            public void run() {
+                logo = findViewById(R.id.logo);
+//                gif1 = findViewById(R.id.gif1);
+                animateLogo();
+                checkUserLoginStatus();
+            }
+        }, 500);
 
     }
 

@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.media.ThumbnailUtils;
@@ -32,10 +33,12 @@ import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
+import com.github.dhaval2404.imagepicker.ImagePicker;
 
 import org.buffer.android.thumby.ThumbyActivity;
 import org.buffer.android.thumby.util.ThumbyUtils;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -55,6 +58,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private String SAVE_IN_PHONE_PATH = "Exo_Social_Save_Video";
     private String SAVE_IN_DRAFT_PATH = ".Exo_Social_Draft_Video";
     public static String filePath = "";
+    public static String imagefilePath = "";
     LinearLayout layout_video_privicy, layout_public,
             layout_friends, layout_only_me;
     ImageView imgThumb, imgBack, imgAddTags;
@@ -68,6 +72,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     VideoModel videoObj;
     String temTagsString = "";
     String temDescription = "";
+    private boolean isSavedToPhone;
 
     // 0 for public
     //1 for friends
@@ -153,9 +158,9 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if(data!=null){
+        if (data != null) {
             if (requestCode == 101) {
-                if(data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI")!=null){
+                if (data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI") != null) {
                     Uri uri = data.getParcelableExtra("org.buffer.android.thumby.EXTRA_URI");
                     long position = data.getLongExtra("org.buffer.android.thumby.EXTRA_THUMBNAIL_POSITION", 0);
                     Utils.showLoger("uri " + uri);
@@ -163,14 +168,18 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     Bitmap bitmap = ThumbyUtils.INSTANCE.getBitmapAtFrame(this, uri, position,
                             200, 200);
                     imgThumb.setImageBitmap(bitmap);
+                    imagefilePath = String.valueOf(getImageUri(this,bitmap));
+
+                    Utils.showLoger("imagefilePath imagefilePath "+imagefilePath);
+
                 }
 
             } else if (requestCode == 505) {
-                if (data.getSerializableExtra(Constants.ARG_PARAM1)!=null){
+                if (data.getSerializableExtra(Constants.ARG_PARAM1) != null) {
                     selectTagsDataList = (ArrayList<Tags>) data.getSerializableExtra(Constants.ARG_PARAM1);
                     String tags = "";
                     for (int i = 0; i < selectTagsDataList.size(); i++) {
-                        tags = tags + "#" + selectTagsDataList.get(i).getName()+"   ";
+                        tags = tags + "#" + selectTagsDataList.get(i).getName() + "   ";
                     }
                     txtTags.setText(tags);
                 }
@@ -179,15 +188,30 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
 
     }
 
+    public Uri getImageUri(Context inContext, Bitmap inImage) {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);
+        return Uri.parse(path);
+    }
+
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.btnSaveInDraft:
                 showProgressDialog(true);
-                copyFileOrDirectory(filePath, Environment.getExternalStorageDirectory() + "/" + SAVE_IN_DRAFT_PATH);
+                if (!isSavedToPhone)
+                    copyFileOrDirectory(filePath, Environment.getExternalStorageDirectory() + "/" + SAVE_IN_DRAFT_PATH);
+
+
                 break;
             case R.id.btnSaveInPhone:
-                copyFileOrDirectory(filePath, Environment.getExternalStorageDirectory() + "/" + SAVE_IN_PHONE_PATH);
+                if (Utils.isUserLogin(this)) {
+                    checkVideoPostData();
+                } else {
+                    Utils.showAuthDialog(this, true);
+                }
+//                copyFileOrDirectory(filePath, Environment.getExternalStorageDirectory() + "/" + SAVE_IN_PHONE_PATH);
                 break;
             case R.id.imgChangeThumb:
                 startActivityForResult(ThumbyActivity.Companion.getStartIntent(PostVideoActivity.this, Uri.fromFile(new File(filePath)), 0), 101);
@@ -298,7 +322,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     public void copyFileOrDirectory(String srcDir, String dstDir) {
         Utils.showLoger("copyFileOrDirectory srcDir " + srcDir);
         Utils.showLoger("copyFileOrDirectory dstDir " + dstDir);
-
+        isSavedToPhone = true;
         try {
             File src = new File(srcDir);
             File dst = new File(dstDir, src.getName());
@@ -313,7 +337,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     copyFileOrDirectory(src1, dst1);
                 }
                 showProgressDialog(false);
-                Utils.showToast(this, "Video Saved");
+                Utils.showToast(this, "Video Saved at ");
             } else {
                 copyFile(src, dst);
             }
@@ -373,10 +397,15 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         protected String doInBackground(String... params) {
             try {
                 Utils.showLoger("doInBackground   videoFilePath  " + filePath);
+                Utils.showLoger("doInBackground   imageFilePath  " + imagefilePath);
                 File userIageFile = null;
                 File postVideoFile = null;
                 if (!filePath.isEmpty()) {
                     postVideoFile = new File(filePath);
+                }
+
+                if (!imagefilePath.isEmpty()) {
+                    userIageFile = new File(imagefilePath);
                 }
                 OkHttpClient client = new OkHttpClient().newBuilder().build();
                 MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
@@ -386,22 +415,24 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     builder.addFormDataPart("tags[]", selectTagsDataList.get(i).getName());
                 }
                 builder.addFormDataPart("privacy", "0");
-                if (switch_allow_comment.isChecked()){
+                if (switch_allow_comment.isChecked()) {
                     builder.addFormDataPart("allow_comments", "1");
-                }else {
+                } else {
                     builder.addFormDataPart("allow_comments", "0");
                 }
                 builder.addFormDataPart("allow_duet_and_read", "1");
                 builder.addFormDataPart("device_id", Utils.getDiviceId(PostVideoActivity.this));
                 builder.addFormDataPart("device_type", "1");
                 if (userIageFile != null) {
-                    builder.addFormDataPart("profile_image", "product.png", RequestBody.create(MediaType.parse("application/octet-stream"), userIageFile));
+                    builder.addFormDataPart("video_thumbnail", "product.png", RequestBody.create(MediaType.parse("application/octet-stream"), userIageFile));
+                }else {
+                    Utils.showLoger("video_thumbnail not send in data ");
                 }
                 if (postVideoFile != null) {
                     builder.addFormDataPart("video", "video.mp4", RequestBody.create(MediaType.parse("application/octet-stream"), postVideoFile));
                 }
                 RequestBody body = builder.build();
-                Utils.showLoger("RequestBody " + body.toString());
+                Utils.showLoger("RequestBody ............... " + body.toString());
 
                 Request request = new Request.Builder().url(AppURL.UPLOAD_VIDEO).method("POST", body).addHeader("Authorization", "Bearer " + Utils.retrieveValuesFromSharedPreferences(PostVideoActivity.this, Constants.USERTOKEN)).build();
                 okhttp3.Response response = client.newCall(request).execute();

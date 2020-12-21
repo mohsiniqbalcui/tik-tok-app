@@ -335,7 +335,7 @@ public class Utils {
                 .with(mActivity)
                 .load(url)
                 .centerCrop()
-                .placeholder(R.drawable.video_placeholder_one)
+                .placeholder(R.drawable.video_placolder)
                 .into(imageView);
     }
 

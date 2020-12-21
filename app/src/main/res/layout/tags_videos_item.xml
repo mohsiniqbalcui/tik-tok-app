@@ -17,7 +17,7 @@
             android:id="@+id/imgVideoThumb"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_135sdp"
-            android:background="@drawable/video_placeholder_one"
+            android:background="@drawable/video_placolder"
             android:visibility="visible" />
 
         <TextView
@@ -27,6 +27,7 @@
             android:layout_height="match_parent"
             android:background="@drawable/spinner_round_bg"
             android:gravity="center"
+            android:visibility="gone"
             android:text="Tab to view more content "
             android:textColor="@color/text_lighter" />
 

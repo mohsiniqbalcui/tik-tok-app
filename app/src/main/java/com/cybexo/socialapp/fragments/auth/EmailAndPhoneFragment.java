@@ -272,7 +272,8 @@ public class EmailAndPhoneFragment extends BaseFragment implements View.OnClickL
                 showProgressDialog(false);
                 btnDone.setEnabled(true);
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-
+edEmail.setEnabled(false);
+edPhone.setEnabled(false);
                     screenStatus = 1;
                     btnDone.setBackgroundResource(R.drawable.app_button_round_disable);
                     btnDone.setText("verify");

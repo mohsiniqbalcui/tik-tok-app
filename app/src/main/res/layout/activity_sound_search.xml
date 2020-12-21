@@ -40,7 +40,7 @@
             <TextView
                 android:id="@+id/txtMySound"
                 style="@style/mediumTextStyle_regular"
-                android:text="My Sound"
+                android:text="My Music"
                 android:textColor="@color/gray" />
         </LinearLayout>
 
