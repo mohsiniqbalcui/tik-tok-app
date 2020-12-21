@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/_90sdp"
     android:layout_height="@dimen/_135sdp"
     android:layout_margin="@dimen/_1sdp"
@@ -27,9 +26,9 @@
             android:layout_height="match_parent"
             android:background="@drawable/spinner_round_bg"
             android:gravity="center"
-            android:visibility="gone"
             android:text="Tab to view more content "
-            android:textColor="@color/text_lighter" />
+            android:textColor="@color/text_lighter"
+            android:visibility="gone" />
 
 
         <LinearLayout

@@ -63,14 +63,14 @@
                     android:id="@+id/notification_badge"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
+                    android:layout_gravity="right|end|top"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:layout_marginRight="@dimen/_8sdp"
-                    android:layout_gravity="right|end|top"
                     android:background="@drawable/notification_badge_background"
                     android:gravity="center"
-                    android:textColor="@color/blue"
                     android:text="0"
-                    android:textSize="10sp"/>
+                    android:textColor="@color/blue"
+                    android:textSize="10sp" />
             </FrameLayout>
 
 
