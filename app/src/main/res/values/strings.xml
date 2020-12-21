@@ -33,7 +33,8 @@
     <string name="tem_userName">Michel John</string>
     <string name="tem_email">john@cybexo.com</string>
     <string name="All_Activities">All Activity</string>
-    <string name="followers_count_following_count">13.3k Followers . 680 Vidoes</string>
+    <string name="followers_count_following_count">13.3  .</string>
+    <string name="videos_count">680</string>
     <string name="Following">Following</string>
     <string name="Follow">Follow</string>
     <string name="Follower">Follower</string>

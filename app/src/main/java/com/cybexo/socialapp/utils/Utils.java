@@ -322,7 +322,6 @@ public class Utils {
     }
 
     public static void loadUserProfile(final Context mActivity, String url, ImageView imageView) {
-        showLoger("loadUserProfile   url " + url);
         Glide
                 .with(mActivity)
                 .load(url)

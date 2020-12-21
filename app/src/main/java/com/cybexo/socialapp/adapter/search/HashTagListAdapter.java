@@ -16,6 +16,7 @@ import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoAgainstSoundResponse;
 import com.cybexo.socialapp.model.tags.Tags;
+import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
@@ -25,7 +26,8 @@ import java.util.Random;
 public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.MyViewHolder> {
     private ArrayList<Tags> dataList;
     public FragmentActivity mActivity;
-    Random rand = new Random();
+//  pagination
+    private boolean isLoaderVisible = false;
 
     public HashTagListAdapter(ArrayList<Tags> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
@@ -35,23 +37,36 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.hashtag_list_iteam, parent, false);
-        return new MyViewHolder(view);
+
+        switch (viewType) {
+            case Constants.VIEW_TYPE_NORMAL:
+                return new MyViewHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.hashtag_list_iteam, parent, false)) {
+                    @Override
+                    protected void clear() {
+
+                    }
+                };
+            case Constants.VIEW_TYPE_LOADING:
+                return new ProgressHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.progressbar_layout, parent, false));
+            default:
+                return null;
+        }
     }
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-
-        holder.tagsName.setText("#" +dataList.get(position).getName());
+        holder.onBind(position);
+        holder.tagsName.setText("#" + dataList.get(position).getName());
         holder.txtTagsCount.setText(dataList.get(position).getTags_videos_count() + " views");
         holder.mView.setOnClickListener(v -> {
 
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
             intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
-            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getTags_videos_count()+" Videos");
-            Utils.showLoger("ARG_PARAM3 "+dataList.get(position).getTags_videos_count() );
+            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getTags_videos_count() + " Videos");
+            Utils.showLoger("ARG_PARAM3 " + dataList.get(position).getTags_videos_count());
 
             intent.putExtra(Constants.ARG_PARAM4, false);
 
@@ -60,8 +75,17 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
         });
 
 
-
     }
+
+    @Override
+    public int getItemViewType(int position) {
+        if (isLoaderVisible) {
+            return position == dataList.size() - 1 ? Constants.VIEW_TYPE_LOADING : Constants.VIEW_TYPE_NORMAL;
+        } else {
+            return Constants.VIEW_TYPE_NORMAL;
+        }
+    }
+
 
     @Override
     public int getItemCount() {
@@ -71,9 +95,15 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
         return 0;
     }
 
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public void clear() {
+        dataList.clear();
+        notifyDataSetChanged();
+    }
+
+    public abstract class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
         TextView tagsName, txtTagsCount;
+        private int mCurrentPosition;
 
         MyViewHolder(View view) {
             super(view);
@@ -81,13 +111,26 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
             tagsName = view.findViewById(R.id.tagsName);
             txtTagsCount = view.findViewById(R.id.txtTagsCount);
         }
-    }
 
-    @Override
-    public int getItemViewType(int position) {
-        return position;
-    }
+        protected void clear() {
 
+        }
+
+        public void onBind(int position) {
+            mCurrentPosition = position;
+            clear();
+        }
+
+    }
+    public class ProgressHolder extends HashTagListAdapter.MyViewHolder {
+        ProgressHolder(View itemView) {
+            super(itemView);
+        }
+
+        @Override
+        protected void clear() {
+        }
+    }
 
 }
 

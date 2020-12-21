@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.adapter.search;
 
+import android.content.Intent;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -16,6 +17,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
+import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
@@ -31,7 +34,6 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     CommonTwoValueListener commonTwoValueListener;
     private ArrayList<Tags> dataList;
     public FragmentActivity mActivity;
-
 
     public HashTagsVideosResponseAdapter(ArrayList<Tags> dataList, FragmentActivity mActivity) {
         this.dataList = dataList;
@@ -52,13 +54,19 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
         populateData(position,holder.recyclerView);
         holder.txtHashTag.setText(dataList.get(position).getName());
 
+        holder.txtHashTag.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
+            intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
+            intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
+            intent.putExtra(Constants.ARG_PARAM3, "");
+            intent.putExtra(Constants.ARG_PARAM4, false);
+            mActivity.startActivity(intent);
+            mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+        });
+
     }
 
     private void populateData(int position, RecyclerView recyclerView) {
-        Utils.showLoger("dataList size before "+dataList.size());
-        VideoModel temVideo = new VideoModel();
-        dataList.get(position).getVideos().add(temVideo);
-        Utils.showLoger("dataList size after "+dataList.size());
         HashTagsVideosListAdapter adapter = new HashTagsVideosListAdapter(dataList.get(position).getVideos(), mActivity,dataList.get(position).getName(),dataList.get(position).getId());
         LinearLayoutManager horizontalLayoutManagaer
                 = new LinearLayoutManager(mActivity, LinearLayoutManager.HORIZONTAL, false);

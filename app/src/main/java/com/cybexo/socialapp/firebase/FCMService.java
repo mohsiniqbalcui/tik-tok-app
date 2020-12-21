@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat;
 
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
+import com.cybexo.socialapp.activity.videos.VideoPlayFromNotificationActivity;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.messaging.FirebaseMessagingService;
@@ -50,6 +51,8 @@ public class FCMService extends FirebaseMessagingService {
                 String id = objSender.getString("id");
               //  String title = objSender.getString("name");
                 String name = objSender.getString("name");
+                String video_id = object.getString("video_id");
+                Utils.showLoger("video_id "+ video_id);
 
                 switch (typeID) {
                     case TYPE_FOLLOW_NOTIFICATION:
@@ -59,11 +62,15 @@ public class FCMService extends FirebaseMessagingService {
                     case TYPE_COMMENT_NOTIFICATION: {
                         String commentVideo = name + " Commented on your video.";
                         sendNotification("Commented on video", commentVideo,id);
+//                        videoLikeCommentNotification(commentVideo,video_id);
+                        Utils.showLoger("Comment video");
                         break;
                     }
                     case TYPE_LIKE_NOTIFICATION: {
                         String likeVideo = name + " liked your video";
                         sendNotification("Liked video", likeVideo, id);
+//                        videoLikeCommentNotification(likeVideo, video_id);
+                        Utils.showLoger("Like video");
                         break;
                     }
                 }
@@ -76,11 +83,15 @@ public class FCMService extends FirebaseMessagingService {
         }
     }
 
-    private void sendNotification(String title, String message, String senderID) {
-        Utils.showLoger("sendNotification" );
+    private void sendNotification(String title, String message, String actionId) {
+        Intent i;
+      if (title.equals("Started Following")){
+          i = new Intent(this, OtherUserProfileActivity.class);
+      }else {
+          i = new Intent(this, VideoPlayFromNotificationActivity.class);
+      }
 
-        Intent i = new Intent(this, OtherUserProfileActivity.class);
-        i.putExtra(Constants.ARG_PARAM1, senderID);
+        i.putExtra(Constants.ARG_PARAM1, actionId);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
 

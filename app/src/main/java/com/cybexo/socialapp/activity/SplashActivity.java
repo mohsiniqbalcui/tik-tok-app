@@ -43,6 +43,7 @@ public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
 //    GridView gif1;
+    public static final String TAG = " SplashActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,6 +62,22 @@ public class SplashActivity extends AppCompatActivity {
                 checkUserLoginStatus();
             }
         }, 500);
+        logo = findViewById(R.id.logo);
+        animateLogo();
+
+        checkNavigationFlow();
+        new Handler().postDelayed(() -> {
+            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
+                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
+                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
+                fetchUserdata(myId);
+            } else {
+                startAuthActivity();
+                finish();
+            }
+        }, 1000);
+
+        checkUserLoginStatus();
 
     }
 
@@ -71,6 +88,7 @@ public class SplashActivity extends AppCompatActivity {
             UserHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
+                    Utils.showLoger("userResponse.getStatus() "+userResponse.getStatus());
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                         if (userResponse.getData() != null) {
                             startActivity(new Intent(SplashActivity.this, HomeActivity.class));
@@ -79,6 +97,7 @@ public class SplashActivity extends AppCompatActivity {
                             startAuthActivity();
                         }
                     } else {
+                        Utils.showLoger(" else  ");
                         startAuthActivity();
                     }
                 }
@@ -93,16 +112,24 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void startAuthActivity() {
+
+        Utils.clearAppCache(this);
         startActivity(new Intent(SplashActivity.this, LoginActivity.class));
+
         //startActivity(new Intent(SplashActivity.this, HomeActivity.class));
     }
 
     private void checkNavigationFlow() {
         if (getIntent().getExtras() != null) {
             getDataFromBundle();
-        } else {
-            checkUserLoginStatus();
+            for (String key : getIntent().getExtras().keySet()) {
+                Object value = getIntent().getExtras().get(key);
+                Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
+            }
         }
+//        else {
+//            checkUserLoginStatus();
+//        }
     }
 
     private void checkUserLoginStatus() {

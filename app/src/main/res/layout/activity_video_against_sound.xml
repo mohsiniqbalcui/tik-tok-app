@@ -75,8 +75,10 @@
                         android:text="Gajendra Verma" />
 
                     <TextView
+                        android:id="@+id/videosCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:visibility="gone"
                         android:text="738.3K video" />
 
                     <LinearLayout
@@ -84,6 +86,7 @@
                         android:layout_width="@dimen/_115sdp"
                         android:layout_height="@dimen/_25sdp"
                         android:layout_marginTop="@dimen/_15sdp"
+                        android:visibility="gone"
                         android:background="@drawable/app_edit_gray_border_round_transparent"
                         android:layout_marginEnd="@dimen/_5sdp">
 

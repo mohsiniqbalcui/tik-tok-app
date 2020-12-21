@@ -10,9 +10,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
+import com.cybexo.socialapp.utils.Utils;
 
 public class AddVideoRecordingCameraActivity extends BaseCameraActivity {
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 88888;
+    public static  String key="",value="";
 
     public static void startActivity(Activity activity) {
         Intent intent = new Intent(activity, AddVideoRecordingCameraActivity.class);
@@ -30,6 +33,25 @@ public class AddVideoRecordingCameraActivity extends BaseCameraActivity {
     private void intiUi() {
         checkPermission();
         findViewById(R.id.btn_back).setOnClickListener(view -> finish());
+        getDataFromIntant();
+
+
+    }
+
+    private void getDataFromIntant() {
+        if (getIntent().getStringExtra("key_name")!=null){
+            key = getIntent().getStringExtra("key_name");
+            if (getIntent().getStringExtra("value_url")!=null){
+                value = getIntent().getStringExtra("value_url");
+                downloadMusicUrl();
+            }
+            Utils.showLoger("key AddVideoRecordingCameraActivity "+ key );
+            Utils.showLoger("Value AddVideoRecordingCameraActivity "+ value );
+        }
+
+
+
+
     }
 
     private void checkPermission() {

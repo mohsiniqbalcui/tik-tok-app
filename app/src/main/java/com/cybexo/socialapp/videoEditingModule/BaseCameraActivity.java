@@ -670,6 +670,20 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
     }
 
+
+    public void downloadMusicUrl(){
+        Utils.showLoger("BaseCameraActivity value " +AddVideoRecordingCameraActivity.value);
+        Utils.showLoger("BaseCameraActivity key " +AddVideoRecordingCameraActivity.key);
+        if (AddVideoRecordingCameraActivity.value!=null && AddVideoRecordingCameraActivity.key!=null){
+            musicURI = Uri.parse(AddVideoRecordingCameraActivity.value);
+            if (musicURI != null && mPlayer != null) {
+                mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                playMusic();
+            }
+        }
+
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

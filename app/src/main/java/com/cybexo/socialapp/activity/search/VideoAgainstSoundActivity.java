@@ -30,8 +30,6 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
-import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
-
 public class VideoAgainstSoundActivity extends BaseActivity implements View.OnClickListener {
     private String TAG = " VideoAgainstSoundActivity ";
     ArrayList<VideoModel> dataList;
@@ -39,7 +37,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
     SoundCategoryAdapter soundCategoryAdapter;
     private String songName, songAlbumName;
     int song_id;
-    TextView txtPageTitle, txtSongName, txtAlbumName;
+    TextView txtPageTitle, txtSongName, txtAlbumName, videosCount;
     private LinearLayout addFavorite;
     ToggleButton btnFav;
     RecyclerView recyclerView;
@@ -73,6 +71,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
         txtSongName = findViewById(R.id.songName);
         txtAlbumName = findViewById(R.id.albumName);
         imgBack = findViewById(R.id.imgBack);
+        videosCount = findViewById(R.id.videosCount);
         musicImageID = findViewById(R.id.musicImageID);
         addFavorite = findViewById(R.id.addFavorite);
         hashTagID = findViewById(R.id.hashTagID);
