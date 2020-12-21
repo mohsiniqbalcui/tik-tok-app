@@ -176,6 +176,7 @@ Utils.showLoger("MessageUnreadCount.................... "+messageUnreadCount);
                                 if (dataList.get(i).getId()==chat_id){
                                     dataList.get(i).setMessageUnreadCount(messageUnreadCount);
                                     dataList.get(i).setIs_read(0);
+                                    if (message!=null)
                                     dataList.get(i).getLast_message().setMessage(message);
                                 }
                             }

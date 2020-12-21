@@ -152,7 +152,7 @@
                     android:layout_width="@dimen/_20sdp"
                     android:layout_height="@dimen/_20sdp"
 
-                    android:src="@drawable/ic_share" />
+                    android:src="@drawable/ic_more_video_menu" />
 
                 <TextView
                     android:id="@+id/txtShareCount"
@@ -161,8 +161,6 @@
                     android:text="1.2k"
                     android:textColor="@color/colorWhite" />
             </LinearLayout>
-
-
             <ImageView
                 android:id="@+id/imgSong"
                 android:layout_width="@dimen/_20sdp"

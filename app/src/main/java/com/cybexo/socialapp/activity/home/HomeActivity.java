@@ -163,23 +163,23 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         if (currentTAb == 1) {
             imgBottomHome.setImageResource(R.drawable.ic_home_active);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.app_logo);
-            imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_center);
+            imgBottomNotification.setImageResource(R.drawable.ic_notofication);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 2) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_active);
-            imgBottomVideo.setImageResource(R.drawable.app_logo);
-            imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_center);
+            imgBottomNotification.setImageResource(R.drawable.ic_notofication);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             replaceFragment(SearchFragment.newInstance());
 
         } else if (currentTAb == 3) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.app_logo);
-            imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_center);
+            imgBottomNotification.setImageResource(R.drawable.ic_notofication);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             FragmentManager fm = getSupportFragmentManager();
             for (int i = 0; i < fm.getBackStackEntryCount(); ++i) {
@@ -192,16 +192,16 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         } else if (currentTAb == 4) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.app_logo);
-            imgBottomNotification.setImageResource(R.drawable.ic_notification_active);
+            imgBottomVideo.setImageResource(R.drawable.ic_center);
+            imgBottomNotification.setImageResource(R.drawable.ic_notofication_active);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_inactive);
             replaceFragment(NotificationFragment.newInstance());
 //            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 5) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
             imgBottomSearch.setImageResource(R.drawable.ic_search_inactive);
-            imgBottomVideo.setImageResource(R.drawable.app_logo);
-            imgBottomNotification.setImageResource(R.drawable.ic_notification_inactive);
+            imgBottomVideo.setImageResource(R.drawable.ic_center);
+            imgBottomNotification.setImageResource(R.drawable.ic_notofication);
             imgBottomProfile.setImageResource(R.drawable.ic_profile_active);
             replaceFragment(MyProfileFragment.newInstance());
         }

@@ -8,11 +8,11 @@
         android:layout_height="match_parent">
 
         <FrameLayout
-            android:background="@color/colorBlack"
             android:id="@+id/container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_above="@+id/bottom_bar" />
+            android:layout_above="@+id/bottom_bar"
+            android:background="@color/colorBlack" />
 
         <LinearLayout
             android:id="@+id/bottom_bar"
@@ -31,6 +31,7 @@
             </FrameLayout>
 
             <FrameLayout style="@style/bottom_bar_frame_style">
+
                 <ImageView
                     android:id="@+id/imgBottomSearch"
                     style="@style/bottom_bar_image_style"
@@ -38,27 +39,25 @@
             </FrameLayout>
 
             <RelativeLayout style="@style/bottom_bar_frame_style">
+
                 <ImageView
                     android:id="@+id/imgBottomVideo"
-                    android:layout_height="@dimen/_120sdp"
-                    android:layout_width="@dimen/_120sdp"
                     style="@style/bottom_bar_image_style"
-
-                    android:src="@drawable/app_logo" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
                     android:layout_centerInParent="true"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_18sdp"
-                    android:text="+"/>
+                    android:src="@drawable/ic_center" />
             </RelativeLayout>
 
             <FrameLayout style="@style/bottom_bar_frame_style">
+
                 <ImageView
                     android:id="@+id/imgBottomNotification"
                     style="@style/bottom_bar_image_style"
-                    android:src="@drawable/ic_notification_inactive" />
+                    android:layout_width="@dimen/_35sdp"
+                    android:layout_height="@dimen/_35sdp"
+
+                    android:src="@drawable/ic_notofication" />
             </FrameLayout>
 
 

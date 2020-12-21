@@ -81,14 +81,14 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
     private void intiUI(View view) {
         mActivity = getActivity();
         Utils.showLoger(TAG + "isEmail : " + isEmail);
-        btnDone = view.findViewById(R.id.btnDone);
         imgBack = view.findViewById(R.id.imgBack);
+        btnDone = view.findViewById(R.id.btnDone);
         edPassword = view.findViewById(R.id.edPassword);
-        edConfirmPassword = view.findViewById(R.id.edConfirmPassword);
-        txtPasswordStrength = view.findViewById(R.id.txtPasswordStrength);
+        screenTitle= view.findViewById(R.id.screenTitle);
         passwordHider= view.findViewById(R.id.password_hider);
         passwordHider1= view.findViewById(R.id.password_hider1);
-        screenTitle= view.findViewById(R.id.screenTitle);
+        edConfirmPassword = view.findViewById(R.id.edConfirmPassword);
+        txtPasswordStrength = view.findViewById(R.id.txtPasswordStrength);
         screenTitle.setText("Enter Your Password");
         initClickListener();
 
@@ -215,7 +215,7 @@ public class PasswordFragment extends BaseFragment implements View.OnClickListen
                             Utils.showLoger("user id : " + userResponse.getData().getId());
                             Utils.showLoger("user token : " + userResponse.getData().getId());
                             Utils.storeValuesInSharedPreferences(mActivity, Constants.USERID,
-                                    userResponse.getData().getId().toString());
+                                    userResponse.getData().getId()+"");
                             Utils.storeValuesInSharedPreferences(mActivity, Constants.USERTOKEN,
                                     userResponse.getToken());
                             startActivity(new Intent(mActivity, HomeActivity.class));

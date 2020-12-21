@@ -68,5 +68,8 @@ public class AppURL {
     public static final String LIST_OF_LIKED_BY_USER_ID = BASEURL + "user/listing-of-liked-videos";
     public static final String LIST_OF_SAVED_VIDEO = BASEURL + "user/list-saved-videos";
     public static final String SUBMIT_FEEDBACK_COMPLAINTS = BASEURL + "user/app_feedback_complaints";
+    public static final String SAVED_UNSAVED_VIDEO = BASEURL + "user/video-save-unsave";
+    public static final String REPORT = BASEURL + "user/report";
+    public static final String FRO_YOU = BASEURL + "user/for_you";
 
 }
