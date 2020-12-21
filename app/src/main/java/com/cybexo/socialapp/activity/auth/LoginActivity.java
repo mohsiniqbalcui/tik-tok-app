@@ -102,8 +102,8 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         txtTemHome.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(LoginActivity.this,HomeActivity.class));
-                finish();
+                startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
+
             }
         });
         btnEmail.setOnClickListener(this);

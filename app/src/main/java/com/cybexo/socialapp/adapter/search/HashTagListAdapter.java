@@ -26,10 +26,7 @@ import java.util.Random;
 public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.MyViewHolder> {
     private ArrayList<Tags> dataList;
     public FragmentActivity mActivity;
-    Random rand = new Random();
-
-    private static final int VIEW_TYPE_LOADING = 0;
-    private static final int VIEW_TYPE_NORMAL = 1;
+//  pagination
     private boolean isLoaderVisible = false;
 
     public HashTagListAdapter(ArrayList<Tags> dataList, FragmentActivity mActivity) {
@@ -40,16 +37,18 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-//        View view = LayoutInflater.from(parent.getContext())
-//                .inflate(R.layout.hashtag_list_iteam, parent, false);
-//        return new MyViewHolder(view);
 
         switch (viewType) {
-            case VIEW_TYPE_NORMAL:
-                return new HashTagListAdapter.MyViewHolder(
-                        LayoutInflater.from(parent.getContext()).inflate(R.layout.hashtag_list_iteam, parent, false));
-            case VIEW_TYPE_LOADING:
-                return new HashTagListAdapter.ProgressHolder(
+            case Constants.VIEW_TYPE_NORMAL:
+                return new MyViewHolder(
+                        LayoutInflater.from(parent.getContext()).inflate(R.layout.hashtag_list_iteam, parent, false)) {
+                    @Override
+                    protected void clear() {
+
+                    }
+                };
+            case Constants.VIEW_TYPE_LOADING:
+                return new ProgressHolder(
                         LayoutInflater.from(parent.getContext()).inflate(R.layout.progressbar_layout, parent, false));
             default:
                 return null;
@@ -58,16 +57,16 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-
-        holder.tagsName.setText("#" +dataList.get(position).getName());
+        holder.onBind(position);
+        holder.tagsName.setText("#" + dataList.get(position).getName());
         holder.txtTagsCount.setText(dataList.get(position).getTags_videos_count() + " views");
         holder.mView.setOnClickListener(v -> {
 
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
             intent.putExtra(Constants.ARG_PARAM1, dataList.get(position).getId());
             intent.putExtra(Constants.ARG_PARAM2, dataList.get(position).getName());
-            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getTags_videos_count()+" Videos");
-            Utils.showLoger("ARG_PARAM3 "+dataList.get(position).getTags_videos_count() );
+            intent.putExtra(Constants.ARG_PARAM3, dataList.get(position).getTags_videos_count() + " Videos");
+            Utils.showLoger("ARG_PARAM3 " + dataList.get(position).getTags_videos_count());
 
             intent.putExtra(Constants.ARG_PARAM4, false);
 
@@ -76,48 +75,24 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
         });
 
 
-
     }
 
     @Override
     public int getItemViewType(int position) {
-        // return position;
         if (isLoaderVisible) {
-            return position == dataList.size() - 1 ? VIEW_TYPE_LOADING : VIEW_TYPE_NORMAL;
+            return position == dataList.size() - 1 ? Constants.VIEW_TYPE_LOADING : Constants.VIEW_TYPE_NORMAL;
         } else {
-            return VIEW_TYPE_NORMAL;
+            return Constants.VIEW_TYPE_NORMAL;
         }
     }
 
 
     @Override
     public int getItemCount() {
-//        if (dataList != null) {
-//            return dataList.size();
-//        }
-//        return 0;
-        return dataList == null ? 0 : dataList.size();
-    }
-
-    public void addItems(ArrayList<Tags> dataList) {
-        dataList.addAll(dataList);
-        notifyDataSetChanged();
-    }
-
-    public void addLoading() {
-        isLoaderVisible = true;
-        dataList.add(new Tags());
-        notifyItemInserted(dataList.size() - 1);
-    }
-
-    public void removeLoading() {
-        isLoaderVisible = false;
-        int position = dataList.size() - 1;
-        Tags item = getItem(position);
-        if (item != null) {
-            dataList.remove(position);
-            notifyItemRemoved(position);
+        if (dataList != null) {
+            return dataList.size();
         }
+        return 0;
     }
 
     public void clear() {
@@ -125,11 +100,7 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
         notifyDataSetChanged();
     }
 
-    Tags getItem(int position) {
-        return dataList.get(position);
-    }
-
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public abstract class MyViewHolder extends RecyclerView.ViewHolder {
         View mView;
         TextView tagsName, txtTagsCount;
         private int mCurrentPosition;
@@ -150,21 +121,10 @@ public class HashTagListAdapter extends RecyclerView.Adapter<HashTagListAdapter.
             clear();
         }
 
-        public int getCurrentPosition() {
-            return mCurrentPosition;
-        }
     }
-
-//    @Override
-//    public int getItemViewType(int position) {
-//        return position;
-//    }
-
-
     public class ProgressHolder extends HashTagListAdapter.MyViewHolder {
         ProgressHolder(View itemView) {
             super(itemView);
-//            ButterKnife.bind(this, itemView);
         }
 
         @Override

@@ -38,6 +38,7 @@
                 style="@style/smallTextStyle"
                 android:gravity="center_vertical"
                 android:text="#album name"
+                android:maxLength="255"
                 android:textColor="@color/text_lighter" />
 
             <TextView

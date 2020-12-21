@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".activity.profileandsettings.ComplaintActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include layout="@layout/top_bar_with_title" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="@dimen/_16sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/report_heading_text_view_style_bold"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:text="tell_us_your_feedback"
+                    android:layout_marginLeft="@dimen/_5sdp"
+                    />
+
+                <EditText
+                    android:id="@+id/edComplaint"
+                    style="@style/EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_150sdp"
+                    android:padding="@dimen/_5sdp"
+                    android:gravity="start"
+                    android:fontFamily="@font/montserrat_light"
+                    android:textColorHint="@color/gray"
+                    android:textColor="@color/colorBlack"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+                    android:hint="for_complain_don_t_include_any_personal_information"
+                    />
+                <Button
+                    android:id="@+id/btnComplaint"
+                    android:layout_marginTop="@dimen/_25sdp"
+                    style="@style/app_button_auth_dialog"
+                    android:background="@drawable/app_button_round_app_color"
+                    android:text="submit" />
+
+            </LinearLayout>
+
+        </ScrollView>
+    </LinearLayout>
+
+</RelativeLayout>

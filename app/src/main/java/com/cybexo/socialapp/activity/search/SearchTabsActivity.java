@@ -5,6 +5,8 @@ import android.app.FragmentTransaction;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
@@ -19,9 +21,10 @@ import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdap
 import com.cybexo.socialapp.fragments.search.SoundsSearchFragment;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.utils.Utils;
+import com.cybexo.socialapp.videoEditingModule.AddVideoRecordingCameraActivity;
 import com.google.android.material.tabs.TabLayout;
 
-public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener {
+public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener, CommonTwoValueListener {
 // todo replace public static with interface
     public static  ImageView imgSearch;
     public static EditText edSearchView;
@@ -73,7 +76,6 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
         imgSearch.setOnClickListener(this);
         edSearchView.setText(searchKeyword);
 
-
     }
 
     @Override
@@ -84,7 +86,44 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
 
     @Override
     public void onClick(View v) {
-
+//        edSearchView.setOnFocusChangeListener((view, b) -> {
+//
+//            imageSlider.setVisibility(View.GONE);
+//            favAndDiscoveryLayout.setVisibility(View.GONE);
+//            recyclerView.setVisibility(View.GONE);
+//            loadDataSearchSaved();
+//
+//
+//        });
+//        edSearchView.addTextChangedListener(new TextWatcher() {
+//            @Override
+//            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+//
+//            }
+//
+//            @Override
+//            public void onTextChanged(CharSequence s, int start, int before, int count) {
+//
+//            }
+//
+//            @Override
+//            public void afterTextChanged(Editable s) {
+//
+//                recyclerViewSearch.setVisibility(View.VISIBLE);
+//                recyclerView.setVisibility(View.GONE);
+//
+//            }
+//        });
     }
 
+    @Override
+    public void onCommonTwoValueListener(String key, String value) {
+        Utils.showLoger("key Send Data Tab Activity :"+ key + " Value Send Data Tab Activity "+ value);
+        Intent i = new Intent(this, AddVideoRecordingCameraActivity.class);
+        i.putExtra("key_name", key);
+        i.putExtra("value_url", value);
+        startActivity(i);
+
+
+    }
 }

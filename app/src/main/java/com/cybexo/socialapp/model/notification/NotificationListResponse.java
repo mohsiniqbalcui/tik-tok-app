@@ -8,6 +8,7 @@ public class NotificationListResponse {
     private String status;
     private String message;
     private Integer response_code;
+    private Integer total_pages;
     private ArrayList<NotificationModel> data = null;
 
 
@@ -37,6 +38,14 @@ public class NotificationListResponse {
 
     public ArrayList<NotificationModel> getData() {
         return data;
+    }
+
+    public Integer getTotal_pages() {
+        return total_pages;
+    }
+
+    public void setTotal_pages(Integer total_pages) {
+        this.total_pages = total_pages;
     }
 
     public void setData(ArrayList<NotificationModel> data) {

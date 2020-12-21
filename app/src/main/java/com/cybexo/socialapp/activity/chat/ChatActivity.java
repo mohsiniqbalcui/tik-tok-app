@@ -299,6 +299,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
     }
 
     private void readMessage() {
+        Utils.showLoger("readMessage");
         try {
             CommonApiHandler.setCommonResponse(response -> {
 

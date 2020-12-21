@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
@@ -18,6 +19,7 @@ import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.VideoApiHandler;
+import com.cybexo.socialapp.interfaces.PaginationListener;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
 
@@ -25,15 +27,25 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+import static com.cybexo.socialapp.interfaces.PaginationListener.PAGE_START;
 
-public class VideosSearchFragment extends BaseFragment {
 
+public class VideosSearchFragment extends BaseFragment implements SwipeRefreshLayout.OnRefreshListener {
+
+    private VideosAdapter adapter;
     ArrayList<VideoModel> dataList;
     FragmentActivity mActivity;
     RecyclerView recyclerView;
 
+    // pagination
+    SwipeRefreshLayout swipeRefresh;
+    private int currentPage = PAGE_START;
+    private boolean isLastPage = false;
+    private boolean isLoading = false;
+    private int totalPages = 1;
 
-
+    public VideosSearchFragment() {
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -44,7 +56,7 @@ public class VideosSearchFragment extends BaseFragment {
     }
 
     private void intitUi(View view) {
-        //mActivity = getActivity();
+        mActivity = getActivity();
         mActivity = (FragmentActivity) view.getContext();
         recyclerView = view.findViewById(R.id.recyclerView);
 
@@ -73,13 +85,13 @@ public class VideosSearchFragment extends BaseFragment {
     }
 
     private void intiClickListener() {
-        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                loadVideoSearchData();
-                return true;
-            }
-            return false;
-        });
+//        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+//            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+//                loadVideoSearchData();
+//                return true;
+//            }
+//            return false;
+//        });
 
         SearchTabsActivity.imgSearch.setOnClickListener(v -> {
             loadVideoSearchData();
@@ -94,8 +106,15 @@ public class VideosSearchFragment extends BaseFragment {
             showProgressDialog(false);
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getData() != null) {
-                    dataList = response.getData();
-                    populateVideoSearchData();
+                    dataList.addAll(response.getData());
+               //     totalPages= response.getTotal_pages();
+                    if (currentPage==0){
+                        populateVideoSearchData();
+
+                    }else {
+                        adapter.notifyDataSetChanged();
+                    }
+                    isLoading = false;
                 }
             } else {
                 if (response.getMessage() != null) {
@@ -119,8 +138,35 @@ public class VideosSearchFragment extends BaseFragment {
 
     private void populateVideoSearchData() {
         Utils.showLoger("populateVideoSearchData  ");
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-        recyclerView.setLayoutManager(gridLayoutManager);
+        GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 3);
+        recyclerView.setLayoutManager(linearLayoutManager);
+        /**
+         * add scroll listener while user reach in bottom load more will call
+         */
+        recyclerView.addOnScrollListener(new PaginationListener(linearLayoutManager) {
+            @Override
+            protected void loadMoreItems() {
+                isLoading = true;
+                currentPage++;
+                loadVideoSearchData();
+            }
+
+            @Override
+            public boolean isLastPage() {
+
+                if (currentPage == totalPages){
+                    return true;
+                }else {
+                    return false;
+                }
+
+            }
+
+            @Override
+            public boolean isLoading() {
+                return isLoading;
+            }
+        });
         VideosAdapter adapter = new VideosAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);
     }
@@ -137,14 +183,15 @@ public class VideosSearchFragment extends BaseFragment {
     @Override
     protected void populateData() {
 
-//        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 3);
-//        recyclerView.setLayoutManager(gridLayoutManager);
-//        VideosAdapter adapter = new VideosAdapter(dataList, mActivity);
-//        recyclerView.setAdapter(adapter);
-
-
 
     }
 
+    @Override
+    public void onRefresh() {
+        currentPage = PAGE_START;
+        isLastPage = false;
+        adapter.clear();
+        loadVideoSearchData();
+    }
 
 }
