@@ -18,6 +18,7 @@ import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
+import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
@@ -40,8 +41,8 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     RecyclerView recyclerView;
     ArrayList<MusicCategory> dataList;
     private SoundCategoryAdapter adapter;
-    String searchKeyWord;
     private CommonTwoValueListener mCallback;
+    SearchActivityViewPagerAdapter searchActivityViewPagerAdapter;
 
     // pagination
     SwipeRefreshLayout swipeRefresh;
@@ -49,9 +50,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     private boolean isLastPage = false;
     private boolean isLoading = false;
     private int totalPages = 1;
-
-    public SoundsSearchFragment() {
-    }
 
     public static SoundsSearchFragment newInstance() {
         return new SoundsSearchFragment();
@@ -79,6 +77,7 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     private void initUI(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
+        searchActivityViewPagerAdapter = new SearchActivityViewPagerAdapter(getActivity(), getParentFragmentManager());
         initPagination();
     }
 

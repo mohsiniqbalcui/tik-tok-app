@@ -51,7 +51,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         if (dataList.get(position)!= null){
             if (dataList.get(position).getVideo_thumbnail() != null) {
-                Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+          //      Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
             }
             holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
 
