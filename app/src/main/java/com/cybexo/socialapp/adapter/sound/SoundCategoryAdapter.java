@@ -260,21 +260,21 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         });
 
 
-        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
-        retriever.setDataSource(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url(), new HashMap<String, String>());
-        String time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
-        long timeInmillisec = Long.parseLong(time);
-        long duration = timeInmillisec / 1000;
-        long hours = duration / 3600;
-        long minutes = (duration - hours * 3600) / 60;
-        long seconds = duration - (hours * 3600 + minutes * 60);
+//        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+//        retriever.setDataSource(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url(), new HashMap<String, String>());
+//        String time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+//        long timeInmillisec = Long.parseLong(time);
+//        long duration = timeInmillisec / 1000;
+//        long hours = duration / 3600;
+//        long minutes = (duration - hours * 3600) / 60;
+//        long seconds = duration - (hours * 3600 + minutes * 60);
 
 
 
-        Utils.showLoger("MediaMetadataRetriever duration " + duration);
-        Utils.showLoger("MediaMetadataRetriever hours " + hours);
-        Utils.showLoger("MediaMetadataRetriever minutes " + minutes);
-        Utils.showLoger("MediaMetadataRetriever seconds " + seconds);
+//        Utils.showLoger("MediaMetadataRetriever duration " + duration);
+//        Utils.showLoger("MediaMetadataRetriever hours " + hours);
+//        Utils.showLoger("MediaMetadataRetriever minutes " + minutes);
+//        Utils.showLoger("MediaMetadataRetriever seconds " + seconds);
 
         holder.musicData.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);

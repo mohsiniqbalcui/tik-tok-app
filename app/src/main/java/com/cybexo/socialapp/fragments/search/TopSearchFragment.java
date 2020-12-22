@@ -17,6 +17,7 @@ import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.adapter.search.SoundListAdapter;
 import com.cybexo.socialapp.adapter.search.UserListAdapter;
+import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;

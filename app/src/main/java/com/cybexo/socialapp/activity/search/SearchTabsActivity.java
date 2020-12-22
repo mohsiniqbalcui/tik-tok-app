@@ -11,9 +11,11 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.cybexo.socialapp.R;
@@ -26,7 +28,7 @@ import com.google.android.material.tabs.TabLayout;
 
 public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener, CommonTwoValueListener {
 // todo replace public static with interface
-    public static  ImageView imgSearch;
+    public static RelativeLayout imgSearch;
     public static EditText edSearchView;
     String searchKeyword;
 
@@ -42,22 +44,25 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
         initView();
         SearchActivityViewPagerAdapter sectionsPagerAdapter = new SearchActivityViewPagerAdapter(this, getSupportFragmentManager());
         ViewPager viewPager = findViewById(R.id.view_pager);
-        viewPager.setAdapter(sectionsPagerAdapter);
-        viewPager.setBackgroundColor(Color.WHITE);
-        TabLayout tabs = findViewById(R.id.tabs);
-        tabs.setupWithViewPager(viewPager);
+        if (viewPager !=null){
+            viewPager.setAdapter(sectionsPagerAdapter);
+            viewPager.setOffscreenPageLimit(5);
+            viewPager.setBackgroundColor(Color.WHITE);
+            TabLayout tabs = findViewById(R.id.tabs);
+            tabs.setupWithViewPager(viewPager);
+        }
 
-        viewPager.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
 
-            }
-
+        // Attach the page change listener inside the activity
+        viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            // This method will be invoked when a new page becomes selected.
             @Override
             public void onPageSelected(int position) {
-
+                Utils.showLoger("Selected page position: " + position);
             }
-
+            @Override
+            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+            }
             @Override
             public void onPageScrollStateChanged(int state) {
 

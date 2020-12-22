@@ -9,6 +9,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -43,7 +44,7 @@ public class SearchFragment extends BaseFragment implements View.OnClickListener
     ArrayList<Tags> tagListData;
     RecyclerView liveStreamRecyclerView, tagsRecyclerView;
     EditText edSearchView;
-    ImageView imgSearch;
+    RelativeLayout imgSearch;
     String searchData;
     HashTagsVideosResponseAdapter adapter;
 
@@ -94,10 +95,10 @@ public class SearchFragment extends BaseFragment implements View.OnClickListener
 
         edSearchView.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                    Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
-                    intent.putExtra("searchData", edSearchView.getText().toString().trim());
-                    mActivity.startActivity(intent);
-                    return true;
+                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+                intent.putExtra("searchData", edSearchView.getText().toString().trim());
+                mActivity.startActivity(intent);
+                return true;
             }
             return false;
         });
@@ -140,7 +141,7 @@ public class SearchFragment extends BaseFragment implements View.OnClickListener
     }
 
 
-    private void populateDataVideos(){
+    private void populateDataVideos() {
         populateTagsListData();
     }
 
@@ -151,7 +152,6 @@ public class SearchFragment extends BaseFragment implements View.OnClickListener
                 = new LinearLayoutManager(mActivity, LinearLayoutManager.VERTICAL, false);
         tagsRecyclerView.setLayoutManager(horizontalLayoutManagaer);
         tagsRecyclerView.setAdapter(adapter);
-
 
 
     }
@@ -173,14 +173,12 @@ public class SearchFragment extends BaseFragment implements View.OnClickListener
 
     @Override
     public void onClick(View v) {
-        if (v.getId() == R.id.imgSearch){
-//            if (edSearchView.getText().toString().trim().equals("")){
-//                Utils.showToast(mActivity," Enter Keyword for Search ");
-//            }else {
-                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
-                intent.putExtra("searchData", edSearchView.getText().toString().trim());
-                mActivity.startActivity(intent);
- //           }
+        if (v.getId() == R.id.imgSearch) {
+
+            Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+            intent.putExtra("searchData", edSearchView.getText().toString().trim());
+            mActivity.startActivity(intent);
+
         }
     }
 }
