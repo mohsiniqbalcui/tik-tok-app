@@ -77,10 +77,30 @@ public class VideosSearchFragment extends BaseFragment implements SwipeRefreshLa
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
 
+//        if (visible) {
+//            loadVideoSearchData();
+//            intiClickListener();
+//
+//        }
+
         if (visible) {
             loadVideoSearchData();
-            intiClickListener();
 
+            SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    loadVideoSearchData();
+                    return true;
+                }
+                return false;
+            });
+
+            SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+
+                loadVideoSearchData();
+
+
+            });
         }
     }
 

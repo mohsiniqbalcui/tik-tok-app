@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,7 +28,7 @@ import com.google.android.material.tabs.TabLayout;
 
 public class SearchTabsActivity extends AppCompatActivity implements View.OnClickListener, CommonTwoValueListener {
 // todo replace public static with interface
-    public static  ImageView imgSearch;
+    public static RelativeLayout imgSearch;
     public static EditText edSearchView;
     String searchKeyword;
 

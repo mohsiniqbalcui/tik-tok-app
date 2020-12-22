@@ -42,7 +42,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     ArrayList<MusicCategory> dataList;
     private SoundCategoryAdapter adapter;
     private CommonTwoValueListener mCallback;
-    SearchActivityViewPagerAdapter searchActivityViewPagerAdapter;
 
     // pagination
     SwipeRefreshLayout swipeRefresh;
@@ -77,7 +76,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     private void initUI(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
-        searchActivityViewPagerAdapter = new SearchActivityViewPagerAdapter(getActivity(), getParentFragmentManager());
         initPagination();
     }
 
@@ -85,27 +83,47 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     @Override
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
+//        if (visible) {
+//            loadMusicSearchData();
+//        }
+
         if (visible) {
             loadMusicSearchData();
+
+            SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    loadMusicSearchData();
+                    return true;
+                }
+                return false;
+            });
+
+            SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+
+                loadMusicSearchData();
+
+
+            });
         }
 
     }
 
     private void initPagination() {
-        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                Utils.showLoger("SearchTabsActivity intiClickListener ");
-                loadMusicSearchData();
+//        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+//            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+//                Utils.showLoger("SearchTabsActivity intiClickListener ");
+//                loadMusicSearchData();
+//
+//                return true;
+//            }
+//            return false;
+//        });
 
-                return true;
-            }
-            return false;
-        });
-
-        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
-            Utils.showLoger("SearchTabsActivity loadMusicSearchData ");
-            loadMusicSearchData();
-        });
+//        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+//            Utils.showLoger("SearchTabsActivity loadMusicSearchData ");
+//            loadMusicSearchData();
+//        });
     }
 
 
