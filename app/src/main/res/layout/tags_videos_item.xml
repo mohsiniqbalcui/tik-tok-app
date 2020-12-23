@@ -9,7 +9,7 @@
 
     <RelativeLayout
         android:id="@+id/videosContent"
-        android:layout_width="@dimen/_90sdp"
+        android:layout_width="match_parent"
         android:layout_height="@dimen/_135sdp">
 
         <ImageView

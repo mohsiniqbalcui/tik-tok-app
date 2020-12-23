@@ -75,14 +75,6 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
     }
 
     private void initPagination() {
-//        recyclerView.setHasFixedSize(true);
-//        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-//            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-//                loadHashTagData();
-//                return true;
-//            }
-//            return false;
-//        });
 
     }
 
@@ -90,9 +82,6 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
     @Override
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
-//        if (visible) {
-//            loadHashTagData();
-//        }
 
         if (visible) {
             loadHashTagData();

@@ -76,7 +76,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     private void initUI(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
-        initPagination();
     }
 
 
@@ -107,23 +106,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
             });
         }
 
-    }
-
-    private void initPagination() {
-//        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-//            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-//                Utils.showLoger("SearchTabsActivity intiClickListener ");
-//                loadMusicSearchData();
-//
-//                return true;
-//            }
-//            return false;
-//        });
-
-//        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
-//            Utils.showLoger("SearchTabsActivity loadMusicSearchData ");
-//            loadMusicSearchData();
-//        });
     }
 
 
@@ -174,7 +156,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
         SoundCategoryAdapter adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
             Utils.showLoger("key " + key);
             Utils.showLoger("value " + value);
-            sendData(key, value);
         });
 
         /**
@@ -231,12 +212,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
 
     @Override
     protected void populateData() {
-
-    }
-
-    private void sendData(String key, String value) {
-        mCallback.onCommonTwoValueListener(key, value);
-        Utils.showLoger("key sendData :"+ key + "Value sendData "+ value);
 
     }
 
