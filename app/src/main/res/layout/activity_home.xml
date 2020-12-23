@@ -59,8 +59,9 @@
                     android:id="@+id/imgBottomNotification"
                     style="@style/bottom_bar_image_style"
 
-                    android:src="@drawable/ic_notification_inactive" />
-
+                    android:layout_width="@dimen/_35sdp"
+                    android:layout_height="@dimen/_35sdp"
+                    android:src="@drawable/ic_notofication" />
                 <TextView
                     android:id="@+id/notification_badge"
                     android:layout_width="20dp"

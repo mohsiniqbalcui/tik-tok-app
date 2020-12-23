@@ -36,7 +36,6 @@
                     android:layout_marginStart="@dimen/_5sdp"
                     android:fontFamily="@font/montserrat_bold"
                     android:gravity="center_vertical"
-                    android:text="@string/tem_hashTag"
                     android:textColor="@color/colorBlack"
                     android:textSize="@dimen/_10sdp" />
 
@@ -48,7 +47,6 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_regular"
                 android:gravity="center_vertical"
-                android:text="512.6M views"
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/_8sdp" />
 

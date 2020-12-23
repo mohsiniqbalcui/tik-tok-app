@@ -1,6 +1,8 @@
 package com.cybexo.socialapp.activity.profileandsettings;
 
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.Gravity;
@@ -21,7 +23,7 @@ import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class PrivacySettingActivity extends AppCompatActivity implements View.OnClickListener {
-    TextView titleText;
+    TextView titleText,txtVersionName;
     ImageView imgBack;
     String titleString = "Setting and Privacy";
     int click =0;
@@ -47,6 +49,17 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         Utils.showLoger(TAG);
         initView();
         initClicklisteners();
+        getApplicationVersionName();
+    }
+
+    private void getApplicationVersionName() {
+        try {
+            PackageInfo pInfo = this.getPackageManager().getPackageInfo(this.getPackageName(), 0);
+            String version = pInfo.versionName;
+            txtVersionName.setText("Version "+version);
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
     private void initView() {
@@ -57,6 +70,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         view_MyAccount = findViewById(R.id.layout_MyAccount);
         view_balance = findViewById(R.id.layout_balance);
         view_shareProfile = findViewById(R.id.layout_share_profile);
+        txtVersionName = findViewById(R.id.txtVersionName);
         view_Language = findViewById(R.id.layout_change_language);
         view_reportProbolem = findViewById(R.id.layout_report_problem);
         view_termsCondiations = findViewById(R.id.layout_terms_conditions);

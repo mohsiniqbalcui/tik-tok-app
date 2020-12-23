@@ -62,6 +62,7 @@ public class FCMService extends FirebaseMessagingService {
                     case TYPE_COMMENT_NOTIFICATION: {
                         String commentVideo = name + " Commented on your video.";
                         sendNotification("Commented on video", commentVideo,id);
+
                         break;
                     }
                     case TYPE_LIKE_NOTIFICATION: {
@@ -79,12 +80,18 @@ public class FCMService extends FirebaseMessagingService {
         }
     }
 
-    private void sendNotification(String title, String message, String senderID) {
-        Utils.showLoger("sendNotification" );
-        Intent i = new Intent(this, OtherUserProfileActivity.class);
-        i.putExtra(Constants.ARG_PARAM1, senderID);
+    private void sendNotification(String title, String message, String actionId) {
+        Intent i;
+      if (title.equals("Started Following")){
+          i = new Intent(this, OtherUserProfileActivity.class);
+      }else {
+          i = new Intent(this, VideoPlayFromNotificationActivity.class);
+      }
+
+        i.putExtra(Constants.ARG_PARAM1, actionId);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 1, i, PendingIntent.FLAG_ONE_SHOT);
+
 
         Notification notification = new NotificationCompat.Builder(this, FCM_CHANNEL_ID)
                 .setSmallIcon(R.drawable.app_logo)

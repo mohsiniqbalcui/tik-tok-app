@@ -37,7 +37,7 @@
                     android:layout_marginStart="@dimen/_5sdp"
                     android:fontFamily="@font/montserrat_bold"
                     android:gravity="center_vertical"
-                    android:text="Waleed ALi"
+                    android:text=""
                     android:textColor="@color/colorBlack"
                     android:textSize="@dimen/_10sdp" />
 
@@ -65,7 +65,7 @@
                         android:layout_marginStart="@dimen/_5sdp"
                         android:fontFamily="@font/montserrat_regular"
                         android:gravity="center_vertical"
-                        android:text="@string/followers_count_following_count"
+                        android:text=""
                         android:textColor="@color/text_lighter"
                         android:textSize="@dimen/_9sdp" />
 
@@ -75,7 +75,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/montserrat_regular"
                         android:gravity="center_vertical"
-                        android:text="@string/videos_count"
+                        android:text=""
                         android:layout_marginStart="@dimen/_5sdp"
                         android:textColor="@color/text_lighter"
                         android:textSize="@dimen/_9sdp" />
