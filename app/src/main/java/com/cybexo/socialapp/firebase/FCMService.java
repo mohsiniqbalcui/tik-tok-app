@@ -62,15 +62,12 @@ public class FCMService extends FirebaseMessagingService {
                     case TYPE_COMMENT_NOTIFICATION: {
                         String commentVideo = name + " Commented on your video.";
                         sendNotification("Commented on video", commentVideo,id);
-//                        videoLikeCommentNotification(commentVideo,video_id);
-                        Utils.showLoger("Comment video");
+
                         break;
                     }
                     case TYPE_LIKE_NOTIFICATION: {
                         String likeVideo = name + " liked your video";
                         sendNotification("Liked video", likeVideo, id);
-//                        videoLikeCommentNotification(likeVideo, video_id);
-                        Utils.showLoger("Like video");
                         break;
                     }
                 }
