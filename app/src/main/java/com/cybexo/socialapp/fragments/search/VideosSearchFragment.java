@@ -104,21 +104,6 @@ public class VideosSearchFragment extends BaseFragment implements SwipeRefreshLa
         }
     }
 
-    private void intiClickListener() {
-//        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-//            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-//                loadVideoSearchData();
-//                return true;
-//            }
-//            return false;
-//        });
-
-        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
-            loadVideoSearchData();
-        });
-
-    }
-
     private void loadVideoSearchData() {
         dataList = new ArrayList<>();
         showProgressDialog(true);

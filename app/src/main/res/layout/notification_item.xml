@@ -108,7 +108,7 @@
             android:layout_width="@dimen/_35sdp"
             android:layout_height="@dimen/_40sdp"
             android:background="@drawable/video_placeholder_one"
-            android:visibility="gone" />
+            android:visibility="visible" />
     </LinearLayout>
 
 </RelativeLayout>
