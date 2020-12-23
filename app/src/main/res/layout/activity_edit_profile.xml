@@ -153,6 +153,7 @@ android:id="@+id/editProfileLayout"
 
                 <TextView
                     android:id="@+id/txtBio"
+                    android:maxLength="80"
                     style="@style/editProfileTextViewStyle"
                     android:text="" />
             </LinearLayout>

@@ -26,6 +26,7 @@ import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.FollowersAndFollowingListActivity;
 import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.profileandsettings.EditProfileActivity;
+import com.cybexo.socialapp.activity.profileandsettings.PrivacySettingActivity;
 import com.cybexo.socialapp.activity.search.FindFriendsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.constants.AppURL;
@@ -61,7 +62,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             txtSavedVideo, txtMyVideo;
     LinearLayout layoutFollower, layoutFollowing;
     CircleImageView imgUserProfile;
-    ImageView findUser, imgMore;
+    ImageView  imgMore,editProfile;
     RecyclerView recyclerView;
     Button btnEditProfile;
     private String userID;
@@ -120,7 +121,8 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     private void intiView(View view) {
         imgMore = view.findViewById(R.id.imgMore);
         txtBio = view.findViewById(R.id.txtBio);
-        findUser = view.findViewById(R.id.findUser);
+
+        editProfile = view.findViewById(R.id.editProfile);
         txtMyVideo = view.findViewById(R.id.txtMyVideo);
         txtUserName = view.findViewById(R.id.txtUserName);
         recyclerView = view.findViewById(R.id.recyclerView);
@@ -142,7 +144,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
     private void clickListener() {
         imgMore.setOnClickListener(this);
-        findUser.setOnClickListener(this);
+        editProfile.setOnClickListener(this);
         txtMyVideo.setOnClickListener(this);
         txtLikedVideo.setOnClickListener(this);
         txtSavedVideo.setOnClickListener(this);
@@ -210,9 +212,9 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
 
                 break;
-            case R.id.findUser:
-                mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
-                break;
+//            case R.id.findUser:
+//                mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
+//                break;
             case R.id.txtLikedVideo:
                 setLikedVideoButtonProperty();
                 break;
@@ -222,7 +224,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             case R.id.txtMyVideo:
                 setMyVideoButtonProperty();
                 break;
-            case R.id.btnEditProfile:
+            case R.id.editProfile:
                 btnEditProfile.setEnabled(false);
                 layoutFollowers.setEnabled(false);
 
@@ -232,7 +234,9 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
                 break;
             case R.id.imgMore:
                 // TODO temporary logout
-                logoutUser();
+                startActivity(new Intent(mActivity, PrivacySettingActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
+
+//                logoutUser();
 
                 break;
             case R.id.layoutFollower:
@@ -287,7 +291,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
 
         if (user.getName() != null)
-            txtDisplayName.setText(user.getName());
+//            txtDisplayName.setText(user.getName());
 
 
         populateData();

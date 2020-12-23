@@ -2,6 +2,7 @@ package com.cybexo.socialapp.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.media.ThumbnailUtils;
 import android.net.Uri;
@@ -73,6 +74,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     String temTagsString = "";
     String temDescription = "";
     private boolean isSavedToPhone;
+    File finalFile =null;
 
     // 0 for public
     //1 for friends
@@ -153,6 +155,22 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         txtPageTitle.setText("Post Video");
         Bitmap bitmap2 = ThumbnailUtils.createVideoThumbnail(filePath, MediaStore.Images.Thumbnails.MINI_KIND);
         imgThumb.setImageBitmap(bitmap2);
+        imagefilePath = String.valueOf(getImageUri(this,bitmap2));
+
+        // CALL THIS METHOD TO GET THE URI FROM THE BITMAP
+        Uri tempUri = getImageUri(getApplicationContext(), bitmap2);
+
+        // CALL THIS METHOD TO GET THE ACTUAL PATH
+         finalFile = new File(getRealPathFromURI(tempUri));
+        Utils.showLoger("finalFile "+finalFile);
+    }
+
+
+    public String getRealPathFromURI(Uri uri) {
+        Cursor cursor = getContentResolver().query(uri, null, null, null, null);
+        cursor.moveToFirst();
+        int idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA);
+        return cursor.getString(idx);
     }
 
     @Override
@@ -424,7 +442,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                 builder.addFormDataPart("device_id", Utils.getDiviceId(PostVideoActivity.this));
                 builder.addFormDataPart("device_type", "1");
                 if (userIageFile != null) {
-                    builder.addFormDataPart("video_thumbnail", "product.png", RequestBody.create(MediaType.parse("application/octet-stream"), userIageFile));
+                    builder.addFormDataPart("video_thumbnail", "product.png", RequestBody.create(MediaType.parse("application/octet-stream"), finalFile));
                 }else {
                     Utils.showLoger("video_thumbnail not send in data ");
                 }

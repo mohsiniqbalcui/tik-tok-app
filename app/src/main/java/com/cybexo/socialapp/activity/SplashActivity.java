@@ -42,9 +42,7 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
-//    GridView gif1;
     public static final String TAG = " SplashActivity";
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,15 +51,7 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void intiUi() {
-        new Handler().postDelayed (new Runnable() {
-            @Override
-            public void run() {
-                logo = findViewById(R.id.logo);
-//                gif1 = findViewById(R.id.gif1);
-                animateLogo();
-                checkUserLoginStatus();
-            }
-        }, 500);
+
         logo = findViewById(R.id.logo);
         animateLogo();
 
@@ -78,6 +68,16 @@ public class SplashActivity extends AppCompatActivity {
         }, 1000);
 
         checkUserLoginStatus();
+
+        new Handler().postDelayed (new Runnable() {
+            @Override
+            public void run() {
+                logo = findViewById(R.id.logo);
+//                gif1 = findViewById(R.id.gif1);
+                animateLogo();
+                checkUserLoginStatus();
+            }
+        }, 500);
 
     }
 

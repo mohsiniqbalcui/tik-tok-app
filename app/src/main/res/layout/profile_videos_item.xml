@@ -1,52 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_130sdp"
-    android:layout_margin="0.5dp"
-    android:background="@color/app_bg_white"
-    android:padding="0.5dp">
+    android:layout_height="@dimen/_135sdp"
+    android:layout_margin="@dimen/_1sdp"
+    android:orientation="horizontal">
+
 
     <RelativeLayout
+        android:id="@+id/videosContent"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/colorBlack">
+        android:layout_height="@dimen/_135sdp">
 
         <ImageView
-            android:id="@+id/video_thumb"
+            android:id="@+id/imgVideoThumb"
             android:layout_width="match_parent"
+            android:layout_height="@dimen/_135sdp"
+            android:background="@drawable/video_placolder"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/moreContentView"
+            style="@style/smallTextStyle_regular_text_white"
+            android:layout_width="@dimen/_90sdp"
             android:layout_height="match_parent"
-            android:scaleType="fitXY"
-            android:src="@drawable/video_placolder" />
-
-
-
+            android:background="@drawable/spinner_round_bg"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="Tab to view more content "
+            android:textColor="@color/text_lighter" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:layout_margin="@dimen/_8sdp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-            <ImageView
-                android:id="@+id/star_button"
-                android:layout_width="@dimen/_12sdp"
-                android:layout_height="@dimen/_12sdp"
-             android:src="@drawable/heart_off"/>
-
+            android:layout_margin="@dimen/_5sdp"
+            android:orientation="vertical">
             <TextView
-                android:id="@+id/txtLikedVideo"
+                android:id="@+id/userNme"
                 style="@style/tineTextStyle"
                 android:layout_marginStart="@dimen/_3sdp"
-                android:text="5.9k"
+                android:text=""
                 android:textColor="@color/colorWhite" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
 
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
+                <ImageView
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                 android:src="@drawable/like_unlike_toggel_bg" />
 
+                <TextView
+                    android:id="@+id/txtLikedVideo"
+                    style="@style/tineTextStyle"
+                    android:layout_marginStart="@dimen/_3sdp"
+                    android:text=""
+                    android:textColor="@color/colorWhite" />
 
+            </LinearLayout>
         </LinearLayout>
 
     </RelativeLayout>
+
+
 </RelativeLayout>

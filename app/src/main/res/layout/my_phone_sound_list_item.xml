@@ -9,7 +9,6 @@
         android:layout_height="@dimen/_50sdp"
         android:layout_marginStart="@dimen/_5sdp"
         android:layout_marginTop="@dimen/_5sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
         android:gravity="center_vertical">
 
         <RelativeLayout
@@ -53,20 +52,20 @@
             <TextView
                 android:id="@+id/txtSoundName"
                 style="@style/smallTextStyle_semibold"
-                android:text="@string/tem_soundName"
+                android:text=""
                 android:textColor="@color/colorBlack" />
 
             <TextView
                 android:id="@+id/txtSoundAlbumb"
                 style="@style/tineTextStyle_regular"
-                android:text="#album name"
+                android:text=""
                 android:textColor="@color/text_lighter" />
 
             <TextView
                 android:id="@+id/txtSoundTime"
                 style="@style/tineTextStyle"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:text="00.29"
+                android:text=""
                 android:textColor="@color/text_lighter" />
         </LinearLayout>
 
@@ -103,6 +102,12 @@
             android:textOn=""
             android:textSize="@dimen/_8sdp"
             android:visibility="visible" />
+        <ImageView
+            android:id="@+id/dotMenu"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:src="@drawable/ic_dot_menu"/>
     </LinearLayout>
 
 </RelativeLayout>
