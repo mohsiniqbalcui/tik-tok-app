@@ -76,6 +76,9 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
 
         }
+        if (dataList.get(position).getUser()!=null){
+            holder.userNme.setText(dataList.get(position).getUser().getUsername());
+        }
     }
 
     @Override
@@ -88,7 +91,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
 //        GIFView mGifView;
-        TextView moreContentView, tinyText;
+        TextView moreContentView, tinyText,userNme;
         ImageView imgVideoThumb;
         View mView;
         LikeButton star_button;
@@ -96,6 +99,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            this.userNme = mView.findViewById(R.id.userNme);
             this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
 //            this.mGifView = mView.findViewById(R.id.main_activity_gif_vie);
             this.moreContentView = mView.findViewById(R.id.moreContentView);

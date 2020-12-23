@@ -202,6 +202,30 @@ showProgressDialog(true);
 //        recyclerView.setLayoutManager(gridLayoutManager);
          adapter = new HomeVideoListAdapter(dataList, mActivity);
         view_pager_stories.setAdapter(adapter);
+        view_pager_stories.setOrientation(ViewPager2.ORIENTATION_VERTICAL);
+        view_pager_stories.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                super.onPageScrolled(position, positionOffset, positionOffsetPixels);
+                Utils.showLoger("onPageScrolled");
+//                adapter.stopmusic();
+            }
+
+            @Override
+            public void onPageSelected(int position) {
+                super.onPageSelected(position);
+                Utils.showLoger("onPageSelected");
+//                adapter.stopmusic();
+            }
+
+            @Override
+            public void onPageScrollStateChanged(int state) {
+                super.onPageScrollStateChanged(state);
+                Utils.showLoger("onPageScrollStateChanged");
+//                adapter.stopmusic();
+            }
+        });
+
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.cybexo.socialapp.adapter.sound;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.media.AudioManager;
 import android.media.MediaMetadataRetriever;
@@ -13,6 +14,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -23,6 +25,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
+import com.cocosw.bottomsheet.BottomSheet;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
@@ -222,6 +225,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
 
+        holder.dotMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showDotMenuBottomSheet(position);
+            }
+        });
+
         holder.btn_Done.setOnClickListener(view -> {
             if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
@@ -263,18 +273,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 //        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
 //        retriever.setDataSource(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url(), new HashMap<String, String>());
 //        String time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+
+
 //        long timeInmillisec = Long.parseLong(time);
 //        long duration = timeInmillisec / 1000;
 //        long hours = duration / 3600;
 //        long minutes = (duration - hours * 3600) / 60;
 //        long seconds = duration - (hours * 3600 + minutes * 60);
-
-
-
-//        Utils.showLoger("MediaMetadataRetriever duration " + duration);
-//        Utils.showLoger("MediaMetadataRetriever hours " + hours);
-//        Utils.showLoger("MediaMetadataRetriever minutes " + minutes);
-//        Utils.showLoger("MediaMetadataRetriever seconds " + seconds);
 
         holder.musicData.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
@@ -286,6 +291,33 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });
 
+    }
+
+    private void showDotMenuBottomSheet(int position) {
+        new BottomSheet.Builder(mActivity).title("title").sheet(R.menu.music_option_menu).listener(new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                switch (which) {
+                    case R.id.share:
+                        shareMusicUrl(position);
+                        break;
+                    case R.id.report:
+                        break;
+                    case R.id.cancel:
+                        break;
+                }
+            }
+        }).show();
+    }
+
+    private void shareMusicUrl(int position) {
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "VidYou App ");
+        String shareMessage = "\n" + dataList.get(position).getName()+ "\n";
+        shareMessage = shareMessage + AppURL.STORAGE_BASEURL +  dataList.get(position).getSong_url();
+        shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
+        mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
     }
 
     public static String getFileName(Uri uri) {
@@ -354,6 +386,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         ToggleButton btn_Fav;
         ProgressBar loader;
         Button btn_Done;
+        ImageView dotMenu;
         View mView;
         private int mCurrentPosition;
 
@@ -368,6 +401,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             // view for music
             this.loader = view.findViewById(R.id.loader);
             this.btn_Fav = view.findViewById(R.id.btn_Fav);
+            this.dotMenu = view.findViewById(R.id.dotMenu);
             this.btn_Done = view.findViewById(R.id.btn_Done);
             this.music_layout = view.findViewById(R.id.music_layout);
             this.musicData = view.findViewById(R.id.musicData);

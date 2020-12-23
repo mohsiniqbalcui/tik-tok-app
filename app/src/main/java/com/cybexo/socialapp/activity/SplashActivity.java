@@ -41,7 +41,9 @@ public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
 
+
     public static final String TAG = " SplashActivity";
+
 
 
     @Override
@@ -54,31 +56,19 @@ public class SplashActivity extends AppCompatActivity {
     private void intiUi() {
 
         logo = findViewById(R.id.logo);
-        animateLogo();
 
-        checkNavigationFlow();
-        new Handler().postDelayed(() -> {
-            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                fetchUserdata(myId);
-            } else {
-                startAuthActivity();
-                finish();
-            }
-        }, 1000);
+        new Handler().postDelayed (new Runnable() {
 
-        checkUserLoginStatus();
-
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                logo = findViewById(R.id.logo);
+                @Override
+                public void run() {
+                    logo = findViewById(R.id.logo);
 //                gif1 = findViewById(R.id.gif1);
-                animateLogo();
-                checkUserLoginStatus();
-            }
-        }, 500);
+                    animateLogo();
+                    checkUserLoginStatus();
+                }
+            }, 500);
+
+
 
 
     }
