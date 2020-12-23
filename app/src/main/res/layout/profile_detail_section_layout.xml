@@ -25,7 +25,7 @@
                 android:layout_width="@dimen/_75sdp"
                 android:layout_height="@dimen/_75sdp"
                 android:src="@drawable/ic_user_profile_orange"
-                app:civ_border_color="@color/app_color_1"
+                app:civ_border_color="@color/transparent"
                 app:civ_border_width="2dp" />
 
 
@@ -41,17 +41,6 @@
                 android:layout_marginTop="@dimen/_8sdp"
                 android:gravity="center">
 
-                <Button
-                    android:id="@+id/btnEditProfile"
-                    android:layout_width="@dimen/_90sdp"
-                    android:layout_height="@dimen/_25sdp"
-                    android:layout_marginEnd="@dimen/_5sdp"
-                    android:background="@drawable/app_button_round_blue"
-                    android:gravity="center"
-                    android:text="@string/Edit_profile"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/_12sdp" />
 
                 <RelativeLayout
                     android:id="@+id/layoutFollowers"
@@ -66,6 +55,7 @@
                         android:src="@drawable/ic_bookmark" />
                 </RelativeLayout>
 
+
             </LinearLayout>
 
         </LinearLayout>
@@ -76,7 +66,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/_40sdp"
-        android:layout_marginTop="@dimen/_5sdp"
+        
         android:layout_weight="5"
         android:gravity="center"
         android:orientation="horizontal"
@@ -103,7 +93,7 @@
                 android:textColor="@color/app_color_1" />
 
             <TextView
-                style="@style/smallTextStyle_medium"
+                style="@style/smallTextStyle_regular"
                 android:text="@string/Following"
                 android:textColor="@color/text_darker" />
 
@@ -125,7 +115,7 @@
                 android:textColor="@color/app_color_1" />
 
             <TextView
-                style="@style/smallTextStyle_medium"
+                style="@style/smallTextStyle_regular"
                 android:text="Followers"
                 android:textColor="@color/text_darker" />
 
@@ -147,7 +137,7 @@
                 android:textColor="@color/app_color_1" />
 
             <TextView
-                style="@style/smallTextStyle_medium"
+                style="@style/smallTextStyle_regular"
                 android:layout_height="wrap_content"
                 android:text="@string/Likes"
                 android:textColor="@color/text_darker" />
@@ -160,14 +150,28 @@
             android:layout_weight="1" />
 
     </LinearLayout>
-
+    <Button
+        android:visibility="gone"
+        android:id="@+id/btnEditProfile"
+        android:layout_width="@dimen/_90sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:background="@drawable/app_button_round_blue"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:text="@string/Edit_profile"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12sdp" />
     <TextView
         android:id="@+id/txtBio"
-        style="@style/smallTextStyle_medium"
+        style="@style/smallTextStyle_regular"
         android:layout_gravity="center"
         android:layout_marginStart="@dimen/_30sdp"
         android:layout_marginEnd="@dimen/_30sdp"
         android:text=""
+        android:gravity="center"
+        android:maxLength="80"
         android:textColor="@color/colorBlack" />
 
 </LinearLayout>

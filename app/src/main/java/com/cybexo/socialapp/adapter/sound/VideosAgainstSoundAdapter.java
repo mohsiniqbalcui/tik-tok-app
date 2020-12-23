@@ -12,13 +12,9 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.search.SpecificCategoryMusicListActivity;
 import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
 import com.cybexo.socialapp.constants.Constants;
-import com.cybexo.socialapp.model.MusicCategory;
-import com.cybexo.socialapp.model.VideoAgainstSoundModel;
 import com.cybexo.socialapp.model.common.VideoModel;
-import com.cybexo.socialapp.model.response.VideoListResponse;
 import com.cybexo.socialapp.utils.Utils;
 
 import java.util.ArrayList;
@@ -50,6 +46,10 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
             Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
         }
 
+        if (dataList.get(position).getUser() != null) {
+            holder.userNme.setText(dataList.get(position).getUser().getUsername());
+        }
+
         holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
 
 
@@ -66,12 +66,13 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
         View mView;
-        ImageView music_thumb,imgVideoThumb;
-        TextView musicCategoryName, moreContentView;
+        ImageView music_thumb, imgVideoThumb;
+        TextView musicCategoryName, moreContentView, userNme;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            this.userNme = mView.findViewById(R.id.userNme);
             this.music_thumb = mView.findViewById(R.id.music_thumb);
             this.musicCategoryName = mView.findViewById(R.id.musicCategoryName);
             this.moreContentView = mView.findViewById(R.id.moreContentView);

@@ -62,6 +62,8 @@ public class AddVideoRecordingCameraActivity extends BaseCameraActivity {
         ) {
 
             requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, CAMERA_PERMISSION_REQUEST_CODE);
+
+            onCreateActivity();
         } else {
             onCreateActivity();
         }

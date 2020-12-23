@@ -1,12 +1,16 @@
 package com.cybexo.socialapp.activity.home;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -36,6 +40,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class HomeActivity extends AppCompatActivity implements View.OnClickListener {
+    private static final int CAMERA_PERMISSION_REQUEST_CODE = 88888;
     ImageView imgBottomHome, imgBottomSearch, imgBottomVideo,
             imgBottomNotification, imgBottomProfile;
     private String TAG = " HomeActivity ";
@@ -236,9 +241,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             for (int i = 0; i < fm.getBackStackEntryCount(); ++i) {
                 fm.popBackStack();
             }
-            Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);
-            startActivity(intent);
-            overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+       checkPermission();
 //            replaceFragment(HomeFragment.newInstance());
         } else if (currentTAb == 4) {
             imgBottomHome.setImageResource(R.drawable.ic_home_inactive);
@@ -291,5 +294,42 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
         Utils.showLoger("onDestroy home");
         Utils.showLoger("app is in forground  " + Utils.isAppIsInBackground(this));
         Utils.changeUserOnlineStatus(getApplicationContext(), 0);
+    }
+
+
+    private void checkPermission() {
+        // request camera permission if it has not been grunted.
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+        ) {
+
+            requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, CAMERA_PERMISSION_REQUEST_CODE);
+
+            onCreateActivity();
+        } else {
+            onCreateActivity();
+        }
+
+    }
+
+    private void onCreateActivity() {
+        Intent intent = new Intent(HomeActivity.this, AddVideoRecordingCameraActivity.class);
+        startActivity(intent);
+        overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(HomeActivity.this, "permission has been grunted.", Toast.LENGTH_SHORT).show();
+                onCreateActivity();
+            } else {
+                Toast.makeText(HomeActivity.this, "[WARN] permission is not grunted.", Toast.LENGTH_SHORT).show();
+                changeICons(1);
+            }
+        }
     }
 }
