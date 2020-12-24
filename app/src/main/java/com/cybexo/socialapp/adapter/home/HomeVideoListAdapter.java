@@ -336,7 +336,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                 holder.imgFollowStatus.setVisibility(View.GONE);
             } else {
                 holder.imgFollowStatus.setVisibility(View.VISIBLE);
-                if (dataList.get(position).getUser().getIs_follow() == 0) {
+
+                if (dataList.get(position).getUser().getIs_follow()!=null && dataList.get(position).getUser().getIs_follow() == 0) {
                     holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
                 } else {
                     holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
