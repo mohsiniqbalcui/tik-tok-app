@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
+    android:background="@color/black"
     android:orientation="vertical">
 
     <VideoView
@@ -18,7 +19,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="@dimen/_50sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="@dimen/_70sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:gravity="center"
         android:orientation="vertical"
@@ -33,7 +35,7 @@
         <Button
             android:id="@+id/btn_Video_BackgroundMusic"
             style="@style/video_recording_screen_icon_style"
-            android:background="@drawable/ic_video_background_sounds" />
+            android:background="@drawable/ic_musical_note" />
 
         <Button
             android:id="@+id/btn_txt_on_video"
@@ -44,17 +46,21 @@
         <Button
             android:id="@+id/btn_sticker_on_video"
             style="@style/video_recording_screen_icon_style"
-            android:background="@drawable/ic_stickers_on_video" />
+            android:background="@drawable/ic_stickers_video_record" />
 
         <Button
             android:id="@+id/btn_Video_Trimer"
             style="@style/video_recording_screen_icon_style"
-            android:background="@drawable/ic_timer_icon" />
+            android:background="@drawable/ic_clock_video_record" />
+  <Button
+            android:id="@+id/imgDone"
+            style="@style/video_recording_screen_icon_style"
+            android:background="@drawable/ic_tick_circle" />
 
     </LinearLayout>
 
     <Button
-        android:id="@+id/imgDone"
+  android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_40sdp"
         android:layout_alignParentBottom="true"

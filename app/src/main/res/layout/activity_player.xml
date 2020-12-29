@@ -63,7 +63,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@color/black"
+            android:background="@color/transparent"
             android:elevation="2dp"
             android:paddingTop="@dimen/_25sdp"
             android:paddingBottom="@dimen/_25sdp"

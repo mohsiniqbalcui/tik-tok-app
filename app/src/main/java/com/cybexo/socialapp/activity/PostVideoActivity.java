@@ -272,9 +272,13 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
 
     private void checkVideoPostData() {
         Utils.showLoger("checkVideoPostData");
+        btnSaveInPhone.setEnabled(false);
+        btnSaveInDraft.setEnabled(false);
         videoObj = new VideoModel();
 
         if (txtDescription.getText().toString().isEmpty()) {
+            btnSaveInPhone.setEnabled(true);
+            btnSaveInDraft.setEnabled(true);
             Utils.showToast(PostVideoActivity.this, "Video Description Required");
             return;
         }

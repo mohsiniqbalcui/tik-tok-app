@@ -148,7 +148,7 @@ dependencies {
 
 
     implementation "androidx.viewpager2:viewpager2:1.1.0-alpha01"
-    implementation 'com.google.android.exoplayer:exoplayer:2.10.4'
+    implementation 'com.google.android.exoplayer:exoplayer:2.11.4'
 
 
     // pusher for chat
@@ -165,6 +165,8 @@ dependencies {
     //switch button with animation
     implementation 'com.github.angads25:toggle:1.1.0'
 
+// SimpleExoPlayer
+    implementation 'com.google.android.exoplayer:exoplayer:2.10.4'
 }
 
 apply plugin: 'com.google.gms.google-services'
