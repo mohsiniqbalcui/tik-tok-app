@@ -31,7 +31,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activity.profileandsettings.PrivacySettingActivity"></activity>
+        <activity android:name=".adapter.TemVideoPlayActivity"></activity>
+        <activity android:name=".activity.profileandsettings.PrivacySettingActivity" />
 
         <uses-library
             android:name="com.google.android.wearable"
@@ -76,7 +77,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".activity.profileandsettings.ComplaintActivity"
             android:screenOrientation="portrait"

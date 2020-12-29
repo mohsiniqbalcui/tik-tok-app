@@ -8,8 +8,10 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
+import android.view.View;
 import android.widget.GridView;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -42,6 +44,7 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
+    TextView logotext;
     public static final String TAG = " SplashActivity";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,31 +56,23 @@ public class SplashActivity extends AppCompatActivity {
     private void intiUi() {
 
         logo = findViewById(R.id.logo);
-        animateLogo();
-
-        checkNavigationFlow();
-        new Handler().postDelayed(() -> {
-            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                fetchUserdata(myId);
-            } else {
-                startAuthActivity();
-                finish();
-            }
-        }, 1000);
-
-        checkUserLoginStatus();
-
+        logotext = findViewById(R.id.logotext);
+        logo.setVisibility(View.GONE);
+        logotext.setVisibility(View.GONE);
+        String html = "<span style='color:#B31E1A;'>VID</span>YOU";
+        Utils.showHtmlInTextVIew(logotext, html);
         new Handler().postDelayed (new Runnable() {
             @Override
             public void run() {
-                logo = findViewById(R.id.logo);
+                logo.setVisibility(View.VISIBLE);
+                logotext.setVisibility(View.VISIBLE);
 //                gif1 = findViewById(R.id.gif1);
                 animateLogo();
+
                 checkUserLoginStatus();
             }
         }, 500);
+
 
     }
 
@@ -233,11 +228,18 @@ public class SplashActivity extends AppCompatActivity {
 
 
     private void animateLogo() {
-        YoYo.with(Techniques.ZoomIn)
-                .duration(500)
+        YoYo.with(Techniques.ZoomInUp)
+                .duration(2000)
                 .repeat(0)
                 .playOn(logo);
+
+        YoYo.with(Techniques.ZoomInDown)
+                .duration(2000)
+                .repeat(0)
+                .playOn(logotext);
     }
+
+
 }
 
 

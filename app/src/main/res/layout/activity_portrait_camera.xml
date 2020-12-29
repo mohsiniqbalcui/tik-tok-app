@@ -132,21 +132,20 @@
             style="@style/vertical_linear_layout"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginEnd="@dimen/_16sdp">
+            android:layout_marginEnd="@dimen/_18sdp">
 
             <Button
                 android:id="@+id/btn_video_back"
                 style="@style/video_recording_screen_icon_style"
-                android:layout_height="@dimen/_16sdp"
-                android:background="@drawable/ic_video_part_cancel"
-                android:visibility="gone" />
+                android:background="@drawable/ic_cancel_icon"
+                android:visibility="visible" />
 
             <Button
                 android:id="@+id/btn_Done"
                 style="@style/video_recording_screen_icon_style"
-                android:background="@drawable/ic_tick"
-                android:drawableTint="@color/colorWhite"
-                android:visibility="gone" />
+                android:background="@drawable/ic_tick_circle"
+
+                android:visibility="visible" />
         </LinearLayout>
 
 
@@ -177,7 +176,7 @@
             style="@style/horizental_linear_layout_width_match_parent"
             android:layout_height="@dimen/_3sdp"
             android:layout_alignParentTop="true"
-            android:layout_marginStart="@dimen/_35sdp"
+            android:layout_marginStart="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_35sdp"
             android:layout_marginTop="@dimen/_22sdp"/>
 
@@ -187,7 +186,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@color/black"
+            android:background="@color/transparent"
             android:elevation="2dp"
             android:paddingTop="@dimen/_25sdp"
             android:paddingBottom="@dimen/_25sdp"

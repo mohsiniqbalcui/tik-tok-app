@@ -15,6 +15,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
+import com.cybexo.socialapp.adapter.home.TEMVideoListAdapter;
 import com.cybexo.socialapp.adapter.search.HashTagListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -88,6 +89,7 @@ public class HomeFragment extends BaseFragment {
         txtFollowing= view.findViewById(R.id.txtFollowing);
         view_pager_stories= view.findViewById(R.id.view_pager_stories);
 //        recyclerView= view.findViewById(R.id.recyclerView);
+
 
         txtFollowing.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -200,31 +202,12 @@ showProgressDialog(true);
 
 //        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
 //        recyclerView.setLayoutManager(gridLayoutManager);
+//        view_pager_stories.setOffscreenPageLimit(dataList.size());
          adapter = new HomeVideoListAdapter(dataList, mActivity);
         view_pager_stories.setAdapter(adapter);
         view_pager_stories.setOrientation(ViewPager2.ORIENTATION_VERTICAL);
-        view_pager_stories.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                super.onPageScrolled(position, positionOffset, positionOffsetPixels);
-                Utils.showLoger("onPageScrolled");
-//                adapter.stopmusic();
-            }
 
-            @Override
-            public void onPageSelected(int position) {
-                super.onPageSelected(position);
-                Utils.showLoger("onPageSelected");
-//                adapter.stopmusic();
-            }
 
-            @Override
-            public void onPageScrollStateChanged(int state) {
-                super.onPageScrollStateChanged(state);
-                Utils.showLoger("onPageScrollStateChanged");
-//                adapter.stopmusic();
-            }
-        });
 
     }
 
@@ -245,6 +228,7 @@ showProgressDialog(true);
         Utils.showLoger("onPause.......................");
 
         //            adapter.notifyItemChanged(HomeVideoListAdapter.dataPosition);
+
         if (adapter!=null) adapter.stopmusic();
 
     }

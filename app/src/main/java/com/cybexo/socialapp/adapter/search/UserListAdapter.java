@@ -17,6 +17,8 @@ import com.cybexo.socialapp.model.user.User;
 
 import java.util.ArrayList;
 
+import de.hdodenhof.circleimageview.CircleImageView;
+
 
 public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyViewHolder> {
     private ArrayList<User> dataList;
@@ -101,13 +103,15 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
         TextView userName;
         private int mCurrentPosition;
 
+
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
             name = view.findViewById(R.id.name);
             userName = view.findViewById(R.id.userName);
-            followersCount = view.findViewById(R.id.followersCount);
             videosCount = view.findViewById(R.id.videosCount);
+            followersCount = view.findViewById(R.id.followersCount);
+
         }
 
         protected abstract void clear();
