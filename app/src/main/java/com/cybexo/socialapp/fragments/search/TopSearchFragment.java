@@ -17,11 +17,13 @@ import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.adapter.search.SoundListAdapter;
 import com.cybexo.socialapp.adapter.search.UserListAdapter;
+import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
 import com.cybexo.socialapp.handler.TopListHandler;
+import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
@@ -39,6 +41,7 @@ public class TopSearchFragment extends BaseFragment {
     ArrayList<VideoModel> videoDataList;
     ArrayList<User> userDataList;
     String searchKeyWord;
+    private CommonTwoValueListener mCallback;
 
 
     public TopSearchFragment() {
@@ -185,7 +188,12 @@ public class TopSearchFragment extends BaseFragment {
     private void populateSoundData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerViewSound.setLayoutManager(gridLayoutManager);
-        SoundListAdapter adapter = new SoundListAdapter(musicDataList, mActivity);
+        SoundCategoryAdapter adapter = new SoundCategoryAdapter(false,musicDataList, mActivity, (key, value) -> {
+            Utils.showLoger("key " + key);
+            Utils.showLoger("value " + value);
+
+
+        });
         recyclerViewSound.setAdapter(adapter);
 
     }

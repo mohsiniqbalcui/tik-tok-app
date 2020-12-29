@@ -12,6 +12,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -51,7 +52,8 @@ public class SoundSearchActivity extends BaseActivity implements View.OnClickLis
     TextView btnDiscover, btnFavorite;
     ArrayList<MusicCategory> dataList;
     private ImageSlider imageSlider;
-    ImageView imgBack, imgSearch;
+    ImageView imgBack;
+    RelativeLayout imgSearch;
     private boolean isFavApiCall;
     SoundCategoryAdapter adapter;
     private boolean isDiscover;

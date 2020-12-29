@@ -41,6 +41,7 @@ public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
 
+
     public static final String TAG = " SplashActivity";
 
 
@@ -54,31 +55,7 @@ public class SplashActivity extends AppCompatActivity {
     private void intiUi() {
 
         logo = findViewById(R.id.logo);
-        animateLogo();
-
         checkNavigationFlow();
-        new Handler().postDelayed(() -> {
-            if (!Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERTOKEN).isEmpty()
-                    && !Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID).isEmpty()) {
-                myId = Utils.retrieveValuesFromSharedPreferences(SplashActivity.this, Constants.USERID);
-                fetchUserdata(myId);
-            } else {
-                startAuthActivity();
-                finish();
-            }
-        }, 1000);
-
-        checkUserLoginStatus();
-
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                logo = findViewById(R.id.logo);
-//                gif1 = findViewById(R.id.gif1);
-                animateLogo();
-                checkUserLoginStatus();
-            }
-        }, 500);
 
 
     }
@@ -124,14 +101,15 @@ public class SplashActivity extends AppCompatActivity {
     private void checkNavigationFlow() {
         if (getIntent().getExtras() != null) {
             getDataFromBundle();
-            for (String key : getIntent().getExtras().keySet()) {
-                Object value = getIntent().getExtras().get(key);
-                Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
-            }
+
+        } else {
+            new Handler().postDelayed(() -> {
+                logo = findViewById(R.id.logo);
+                animateLogo();
+                checkUserLoginStatus();
+            }, 500);
+
         }
-//        else {
-//            checkUserLoginStatus();
-//        }
     }
 
     private void checkUserLoginStatus() {
@@ -148,11 +126,6 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void getDataFromBundle() {
-
-//        for (String key : getIntent().getExtras().keySet()) {
-//            Object value = getIntent().getExtras().get(key);
-//            Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
-//        }
 
 
         try {
@@ -240,6 +213,8 @@ public class SplashActivity extends AppCompatActivity {
                 .repeat(0)
                 .playOn(logo);
     }
+
+
 }
 
 

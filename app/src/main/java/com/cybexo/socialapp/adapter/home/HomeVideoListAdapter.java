@@ -19,10 +19,10 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
+import com.bumptech.glide.Glide;
 import com.cocosw.bottomsheet.BottomSheet;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.OtherUserProfileActivity;
-import com.cybexo.socialapp.activity.SplashActivity;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.dialog.VideoCommentsDialog;
@@ -69,9 +69,10 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        setVideoData(holder, position);
-        dataPosition = position;
         myViewHolder = holder;
+        dataPosition = position;
+        stopmusic();
+        setVideoData(holder, position);
         clickListener(holder, position);
     }
 
@@ -115,20 +116,17 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
         }
     }
-
-    @Override
-    public int getItemViewType(int position) {
-        return position;
-    }
+//
+//    @Override
+//    public int getItemViewType(int position) {
+//        return position;
+//    }
 
 
     private void clickListener(MyViewHolder holder, int position) {
         holder.imgShare.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-
-
                 new BottomSheet.Builder(mActivity).title("title").sheet(R.menu.video_bottom_sheet_menu).listener(new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
@@ -142,6 +140,9 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                                 break;
                             case R.id.save:
                                 saveVideo(dataList.get(position));
+                                break;
+                            case R.id.cancel:
+                                dialog.dismiss();
                                 break;
                         }
                     }
@@ -166,23 +167,32 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             public void liked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 1);
                 dataList.get(position).setIs_like(1);
-                dataList.get(position).setTotal_likes(dataList.get(position).getTotal_likes() + 1 );
-                holder.txtLikesCount.setText(dataList.get(position).getTotal_likes()+"");
+                dataList.get(position).setTotal_likes(dataList.get(position).getTotal_likes() + 1);
+                holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
             }
 
             @Override
             public void unLiked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 0);
                 dataList.get(position).setIs_like(0);
-                if (dataList.get(position).getTotal_likes()!=0)
-                dataList.get(position).setTotal_likes(dataList.get(position).getTotal_likes() - 1 );
-                holder.txtLikesCount.setText(dataList.get(position).getTotal_likes()+"");
+                if (dataList.get(position).getTotal_likes() != 0)
+                    dataList.get(position).setTotal_likes(dataList.get(position).getTotal_likes() - 1);
+                holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
             }
         });
-        if (dataList.get(position).getIs_like()==0){
+        if (dataList.get(position).getIs_like() == 0) {
 
-        }else {
+        } else {
 
+        }
+
+        if (dataList.get(position).getUser() != null) {
+            Glide
+                    .with(mActivity)
+                    .load(AppURL.STORAGE_BASEURL + dataList.get(position).getUser().getProfile_image())
+                    .centerCrop()
+                    .placeholder(R.drawable.ic_user_profile_white)
+                    .into(holder.userProfileImage);
         }
 
         holder.topLayer.setOnTouchListener(new View.OnTouchListener() {
@@ -247,7 +257,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             public void onClick(DialogInterface dialog, int which) {
                 switch (which) {
                     case R.id.one:
-                        reportVideo(videoModel,"Report it on the messaging app you use");
+                        reportVideo(videoModel, "Report it on the messaging app you use");
                         break;
                     case R.id.two:
                         reportVideo(videoModel, "Copy the message and forward it to 7726");
@@ -270,7 +280,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         try {
             CommonApiHandler.setCommonResponse(response -> {
                 if (response.getMessage() != null) {
-                    Utils.showToast(mActivity,  response.getMessage());
+                    Utils.showToast(mActivity, response.getMessage());
                 }
             });
             JSONObject object = new JSONObject();
@@ -289,7 +299,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             CommonApiHandler.setCommonResponse(response -> {
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                     if (response.getMessage() != null) {
-                        Utils.showToast(mActivity,  response.getMessage());
+                        Utils.showToast(mActivity, response.getMessage());
                     }
                 }
             });
@@ -306,11 +316,13 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     private void setVideoData(MyViewHolder holder, int position) {
         animateMusicLogo(holder.imgSong);
-        Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
+        Utils.showLoger(AppURL.STORAGE_BASEURL_S3_NEW + dataList.get(position).getVideo_url());
 
-        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+
+        holder.videoPlayerWidget.mLooping = true;
+        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
+        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL_S3_NEW + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
-
         if (dataList.get(position).getUser() != null) {
             if (dataList.get(position).getUser().getUsername() != null) {
                 holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
@@ -323,7 +335,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                 holder.imgFollowStatus.setVisibility(View.GONE);
             } else {
                 holder.imgFollowStatus.setVisibility(View.VISIBLE);
-                if (dataList.get(position).getUser().getIs_follow() == 0) {
+
+                if (dataList.get(position).getUser().getIs_follow() != null && dataList.get(position).getUser().getIs_follow() == 0) {
                     holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
                 } else {
                     holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
@@ -406,7 +419,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "VidYou App ");
             String shareMessage = "\n" + videoModel.getDescription() + "\n";
-            shareMessage = shareMessage + AppURL.STORAGE_BASEURL + videoModel.getVideo_url();
+            shareMessage = shareMessage + AppURL.STORAGE_BASEURL_S3_NEW + videoModel.getVideo_url();
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
             mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
         } catch (Exception e) {

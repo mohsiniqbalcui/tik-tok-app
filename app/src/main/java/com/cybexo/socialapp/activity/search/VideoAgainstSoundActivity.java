@@ -16,6 +16,7 @@ import android.widget.ToggleButton;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.adapter.profile.VideosAdapter;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
 import com.cybexo.socialapp.adapter.sound.VideosAgainstSoundAdapter;
 import com.cybexo.socialapp.constants.AppURL;
@@ -34,17 +35,14 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
     private String TAG = " VideoAgainstSoundActivity ";
     ArrayList<VideoModel> dataList;
 
-    SoundCategoryAdapter soundCategoryAdapter;
     private String songName, songAlbumName;
     int song_id;
-    TextView txtPageTitle, txtSongName, txtAlbumName, videosCount;
+    TextView txtPageTitle, txtSongName, txtAlbumName, videosCount, tagsName;
     private LinearLayout addFavorite;
     ToggleButton btnFav;
     RecyclerView recyclerView;
     private ImageView imgBack, musicImageID, hashTagID;
     private boolean isHashTag;
-
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -153,7 +151,7 @@ public class VideoAgainstSoundActivity extends BaseActivity implements View.OnCl
     private void populateData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 3);
         recyclerView.setLayoutManager(gridLayoutManager);
-        VideosAgainstSoundAdapter adapter = new VideosAgainstSoundAdapter(dataList, this);
+        VideosAdapter adapter = new VideosAdapter(dataList, this);
         recyclerView.setAdapter(adapter);
     }
 

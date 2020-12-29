@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
 import com.cybexo.socialapp.adapter.search.UserListAdapter;
+import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.utils.Utils;
@@ -48,11 +49,13 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         if (dataList.get(position).getVideo_thumbnail() != null) {
-            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.video_thumb);
+            Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL +dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
         }
         holder.txtLikedVideo.setText("" + dataList.get(position).getTotal_likes());
         holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
-
+        if (dataList.get(position).getUser()!=null){
+            holder.userNme.setText(dataList.get(position).getUser().getUsername());
+        }
     }
 
     @Override
@@ -69,14 +72,15 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
     public abstract class MyViewHolder extends RecyclerView.ViewHolder {
         //        GIFView mGifView;
         View mView;
-        ImageView video_thumb;
-        TextView txtLikedVideo;
+        ImageView imgVideoThumb;
+        TextView txtLikedVideo,userNme;
         private int mCurrentPosition;
 
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
-            this.video_thumb = mView.findViewById(R.id.video_thumb);
+            this.userNme = mView.findViewById(R.id.userNme);
+            this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);
             this.txtLikedVideo = mView.findViewById(R.id.txtLikedVideo);
 
         }

@@ -9,7 +9,7 @@
 
     <RelativeLayout
         android:id="@+id/videosContent"
-        android:layout_width="@dimen/_90sdp"
+        android:layout_width="match_parent"
         android:layout_height="@dimen/_135sdp">
 
         <ImageView
@@ -30,31 +30,47 @@
             android:textColor="@color/text_lighter"
             android:visibility="gone" />
 
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true"
+    android:layout_margin="@dimen/_5sdp"
+    android:orientation="vertical">
+    <TextView
+        android:id="@+id/userNme"
+        style="@style/tineTextStyle"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:text=""
+        android:textColor="@color/colorWhite" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_margin="@dimen/_8sdp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-            <com.like.LikeButton
-                android:id="@+id/star_button"
-                android:layout_width="@dimen/_12sdp"
-                android:layout_height="@dimen/_12sdp"
-                app:circle_end_color="@color/colorWhite"
-                app:icon_size="@dimen/_8sdp"
-                app:icon_type="heart" />
+        <com.like.LikeButton
+            android:id="@+id/star_button"
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            app:circle_end_color="@color/colorWhite"
+            app:icon_size="@dimen/_8sdp"
+            app:icon_type="heart" />
 
-            <TextView
-                android:id="@+id/tinyText"
-                style="@style/tineTextStyle"
-                android:layout_marginStart="@dimen/_3sdp"
-                android:text=""
-                android:textColor="@color/colorWhite" />
+        <TextView
+            android:id="@+id/tinyText"
+            style="@style/tineTextStyle"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:text=""
+            android:textColor="@color/colorWhite" />
 
-        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
+
+
+
+
+
     </RelativeLayout>
 
 

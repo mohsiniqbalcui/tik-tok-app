@@ -13,7 +13,7 @@
             android:layout_height="@dimen/_35sdp"
             android:layout_marginStart="@dimen/_16sdp"
             android:layout_marginEnd="@dimen/_16sdp"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_50sdp"
             android:gravity="center_vertical">
 
             <ImageView
@@ -36,7 +36,6 @@
                     android:layout_marginStart="@dimen/_5sdp"
                     android:fontFamily="@font/montserrat_bold"
                     android:gravity="center_vertical"
-                    android:text="@string/tem_hashTag"
                     android:textColor="@color/colorBlack"
                     android:textSize="@dimen/_10sdp" />
 
@@ -48,7 +47,6 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/montserrat_regular"
                 android:gravity="center_vertical"
-                android:text="512.6M views"
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/_8sdp" />
 

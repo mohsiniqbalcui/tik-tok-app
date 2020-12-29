@@ -90,6 +90,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
         if (dataList.get(position).getType_id() == TYPE_FOLLOW_NOTIFICATION_DATA) {
             holder.btnFollowBack.setVisibility(View.VISIBLE);
             holder.btnMessage.setVisibility(View.GONE);
+            holder.imgVideoThumb.setVisibility(View.GONE);
             holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
             holder.senderName.setText(dataList.get(position).getSender().getName());
             holder.btnFollowBack.setOnClickListener(v -> {
