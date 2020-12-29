@@ -8,11 +8,9 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
-<<<<<<< HEAD
-=======
+
 import android.view.View;
 import android.widget.GridView;
->>>>>>> feature/OtherUserProfile
 import android.widget.ImageView;
 import android.widget.TextView;
 
