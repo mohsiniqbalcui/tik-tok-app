@@ -298,7 +298,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     }
 
     private void txtForgetPasswordProperty() {
-        String html = "Forget Password? <span style='color:#0088FF;'>Get Help Sign in </span>";
+        String html = "Forget Password? <span style='color:#ffffff;'>Get Help Sign in </span>";
         Utils.showHtmlInTextVIew(forgetPassword, html);
     }
 

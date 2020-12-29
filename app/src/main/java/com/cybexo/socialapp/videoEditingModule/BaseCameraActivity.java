@@ -289,8 +289,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             appendTwoVideos();
             GPUCameraRecorder.stop();
             GPUCameraRecorder.notifyOnDone();
-            btn_Done.setVisibility(View.GONE);
-            btn_video_back.setVisibility(View.GONE);
+          checkBackAndDoneButtonStatus(false,false);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
         });
@@ -299,8 +298,10 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             filterRecyclerView.setVisibility(View.VISIBLE);
             if (isEffetShow) {
                 hideEffectLayout();
+
             } else {
                 showEffectLayout();
+
             }
         });
         findViewById(R.id.btn_Timer).setOnClickListener(v -> {
@@ -348,6 +349,25 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         imgOpenGallery.setOnClickListener(this);
     }
 
+    private void checkBackAndDoneButtonStatus(boolean isBtnDoneShow, boolean isBackButtonShow) {
+        if (isBtnDoneShow){
+            if (videoCount != 0) {
+
+                btn_Done.setVisibility(View.VISIBLE);
+            }
+        }else {
+            btn_Done.setVisibility(View.GONE);
+        }
+        if (isBackButtonShow){
+            if (videoCount != 0) {
+                btn_video_back.setVisibility(View.VISIBLE);
+            }
+        }else {
+            btn_video_back.setVisibility(View.GONE);
+        }
+
+    }
+
     private void switchCameraFacing() {
         releaseCamera();
         if (lensFacing == LensFacing.BACK) {
@@ -373,10 +393,11 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         if (remainingTime < 5) {
             btn_animated_video_record.setVisibility(View.GONE);
         }
-
         Utils.showLoger("remainingTime  in second " + TimeUnit.MILLISECONDS.toSeconds(remainingTime));
         videoCount++;
         addViewInLayoutForVideo();
+        checkBackAndDoneButtonStatus(true,true);
+
     }
 
     private void startVideoRecording() {
@@ -387,10 +408,9 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         currrentVideo.setVideoTime(0);
         videoPartsPathList.add(videoCount, currrentVideo);
         GPUCameraRecorder.start(videoPartsPathList.get(videoCount).getVideoPath());
-        btn_Done.setVisibility(View.VISIBLE);
+        checkBackAndDoneButtonStatus(true,true);
         txtSound.setVisibility(View.GONE);
         gallaryLayout.setVisibility(View.GONE);
-        btn_video_back.setVisibility(View.VISIBLE);
         timeLayout.setVisibility(View.GONE);
     }
 
@@ -415,12 +435,24 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         isEffetShow = true;
         Utils.viewAnimate(findViewById(R.id.filterRecyclerView), Techniques.SlideInUp);
         Utils.viewAnimate(findViewById(R.id.toolsLayout), Techniques.SlideOutDown);
+        btn_animated_video_record.setVisibility(View.GONE);
+        checkBackAndDoneButtonStatus(false,false);
+        gallaryLayout.setVisibility(View.GONE);
+        timeLayout.setVisibility(View.GONE);
+
+
     }
 
     private void hideEffectLayout() {
         isEffetShow = false;
         Utils.viewAnimate(findViewById(R.id.filterRecyclerView), Techniques.SlideOutDown);
         Utils.viewAnimate(findViewById(R.id.toolsLayout), Techniques.SlideInUp);
+        btn_animated_video_record.setVisibility(View.VISIBLE);
+        checkBackAndDoneButtonStatus(true,true);
+        if (videoCount == 0) {
+            gallaryLayout.setVisibility(View.VISIBLE);
+            timeLayout.setVisibility(View.VISIBLE);
+        }
     }
 
     private void showDiscardClipDialog() {
@@ -444,8 +476,8 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                         }
 
                         if (videoCount == 0) {
-                            btn_video_back.setVisibility(View.GONE);
-                            btn_Done.setVisibility(View.GONE);
+
+                            checkBackAndDoneButtonStatus(false,false);
                             txtSound.setVisibility(View.VISIBLE);
                             gallaryLayout.setVisibility(View.VISIBLE);
                             timeLayout.setVisibility(View.VISIBLE);
@@ -733,8 +765,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 GPUCameraRecorder.notifyOnDone();
             }
 
-            btn_Done.setVisibility(View.GONE);
-            btn_video_back.setVisibility(View.GONE);
+            checkBackAndDoneButtonStatus(false,false);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
 
@@ -755,8 +786,8 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 GPUCameraRecorder.notifyOnDone();
             }
 
-            btn_Done.setVisibility(View.GONE);
-            btn_video_back.setVisibility(View.GONE);
+
+            checkBackAndDoneButtonStatus(false,false);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
             muxer.setOnMuxingCompletedListener(new MuxingCompletionListener() {
@@ -1009,8 +1040,9 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     }
 
     private void openVideoPreviewsActivity(String filePath, boolean isSlowOrFastPLayAdded) {
-        btn_video_back.setVisibility(View.VISIBLE);
-        btn_Done.setVisibility(View.VISIBLE);
+//        btn_video_back.setVisibility(View.VISIBLE);
+//        btn_Done.setVisibility(View.VISIBLE);
+        checkBackAndDoneButtonStatus(true,true);
         btn_animated_video_record.setVisibility(View.VISIBLE);
         progressBar.setVisibility(View.GONE);
         Intent intent = new Intent(getApplicationContext(), PreviewAndEditVideoActivity.class);

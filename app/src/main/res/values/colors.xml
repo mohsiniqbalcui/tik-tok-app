@@ -34,6 +34,7 @@
     <color name="app_bg_white2">#F9F3EC</color>
     <color name="picker_bg">#EFEFF4F0</color>
     <color name="transparent">#00F6F6F6</color>
+    <color name="transparent_alpha">#80000000</color>
 
     <!--App divider color-->
     <color name="divider_line_gray">#59707070</color>

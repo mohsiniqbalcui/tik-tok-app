@@ -59,10 +59,10 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     TextView txtUserName, txtFollowingCount,
             txtFollowerCount, txtLikesCount,
             txtBio, txtDisplayName, txtLikedVideo,
-            txtSavedVideo, txtMyVideo;
+            txtSavedVideo, txtMyVideo,editProfile;
     LinearLayout layoutFollower, layoutFollowing;
     CircleImageView imgUserProfile;
-    ImageView  imgMore,editProfile;
+    ImageView  imgMore;
     RecyclerView recyclerView;
     Button btnEditProfile;
     private String userID;

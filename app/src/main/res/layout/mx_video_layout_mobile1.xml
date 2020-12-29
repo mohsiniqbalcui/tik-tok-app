@@ -144,6 +144,7 @@
         android:id="@+id/mx_start"
         android:layout_width="@dimen/mx_start_btn_width"
         android:layout_height="@dimen/mx_start_btn_height"
+        android:elevation="@dimen/_100sdp"
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"
         android:src="@drawable/mx_click_play_selector"

@@ -8,7 +8,11 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
+
+import android.view.View;
+import android.widget.GridView;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -41,6 +45,7 @@ public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
 
+    TextView logotext;
 
     public static final String TAG = " SplashActivity";
 
@@ -56,6 +61,23 @@ public class SplashActivity extends AppCompatActivity {
 
         logo = findViewById(R.id.logo);
         checkNavigationFlow();
+        logotext = findViewById(R.id.logotext);
+        logo.setVisibility(View.GONE);
+        logotext.setVisibility(View.GONE);
+        String html = "<span style='color:#B31E1A;'>VID</span>YOU";
+        Utils.showHtmlInTextVIew(logotext, html);
+        new Handler().postDelayed (new Runnable() {
+            @Override
+            public void run() {
+                logo.setVisibility(View.VISIBLE);
+                logotext.setVisibility(View.VISIBLE);
+//                gif1 = findViewById(R.id.gif1);
+                animateLogo();
+
+                checkUserLoginStatus();
+            }
+        }, 500);
+
 
 
     }
@@ -208,10 +230,15 @@ public class SplashActivity extends AppCompatActivity {
 
 
     private void animateLogo() {
-        YoYo.with(Techniques.ZoomIn)
-                .duration(500)
+        YoYo.with(Techniques.ZoomInUp)
+                .duration(2000)
                 .repeat(0)
                 .playOn(logo);
+
+        YoYo.with(Techniques.ZoomInDown)
+                .duration(2000)
+                .repeat(0)
+                .playOn(logotext);
     }
 
 

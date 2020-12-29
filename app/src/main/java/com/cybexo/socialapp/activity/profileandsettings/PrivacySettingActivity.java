@@ -5,10 +5,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.Gravity;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -17,16 +14,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentActivity;
 
 import com.cybexo.socialapp.R;
-import com.cybexo.socialapp.activity.auth.AuthActivity;
-
+import com.cybexo.socialapp.activity.auth.LoginActivity;
 import com.cybexo.socialapp.utils.Utils;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class PrivacySettingActivity extends AppCompatActivity implements View.OnClickListener {
-    TextView titleText,txtVersionName;
+    TextView titleText, txtVersionName;
     ImageView imgBack;
     String titleString = "Setting and Privacy";
-    int click =0;
+    int click = 0;
 //    ProfileShareDialog shareDialog;
 
     LinearLayout view_MyAccount, view_balance, view_shareProfile, view_Language, view_reportProbolem,
@@ -56,7 +52,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         try {
             PackageInfo pInfo = this.getPackageManager().getPackageInfo(this.getPackageName(), 0);
             String version = pInfo.versionName;
-            txtVersionName.setText("Version "+version);
+            txtVersionName.setText("Version " + version);
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }
@@ -65,7 +61,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
     private void initView() {
         Utils.showLoger(TAG);
         titleText = findViewById(R.id.txtPageTitle);
-        imgBack =findViewById(R.id.imgBack);
+        imgBack = findViewById(R.id.imgBack);
         titleText.setText(titleString);
         view_MyAccount = findViewById(R.id.layout_MyAccount);
         view_balance = findViewById(R.id.layout_balance);
@@ -96,6 +92,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         view_freeupSpace.setOnClickListener(this);
         view_logout.setOnClickListener(this);
     }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -111,7 +108,8 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         view_freeupSpace.setClickable(true);
         view_logout.setClickable(true);
     }
-        @Override
+
+    @Override
     public void onClick(View v) {
         switch (v.getId()) {
             case R.id.layout_MyAccount:
@@ -126,8 +124,8 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 
             case R.id.layout_share_profile:
                 view_shareProfile.setClickable(false);
-                    calldialog();
-                    /*wait 3 sec to renable the dialogue*/
+                calldialog();
+                /*wait 3 sec to renable the dialogue*/
                 Handler handler = new Handler();
                 handler.postDelayed(new Runnable() {
                     public void run() {
@@ -155,7 +153,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_privacy_policy:
-                intent = new Intent(this,CommonWebViewActivity.class);
+                intent = new Intent(this, CommonWebViewActivity.class);
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
                 intent.putExtra(getString(R.string.title), "Privacy Policy");
                 startActivity(intent);
@@ -163,7 +161,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_safty_center:
-                intent = new Intent(this,CommonWebViewActivity.class);
+                intent = new Intent(this, CommonWebViewActivity.class);
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/");
                 intent.putExtra(getString(R.string.title), "Safety Center");
                 startActivity(intent);
@@ -171,7 +169,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 break;
 
             case R.id.layout_copyright_policy:
-                intent = new Intent(this,CommonWebViewActivity.class);
+                intent = new Intent(this, CommonWebViewActivity.class);
                 intent.putExtra(getString(R.string.link), "https://cybexo.com/privacy-policy/");
                 intent.putExtra(getString(R.string.title), "Copy Right");
                 startActivity(intent);
@@ -180,7 +178,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 
             case R.id.layout_FreeSpace:
                 Utils.clearAppCache(PrivacySettingActivity.this);
-                Utils.showToast(this,"Cache cleared");
+                Utils.showToast(this, "Cache cleared");
                 view_freeupSpace.setClickable(false);
                 break;
 
@@ -198,7 +196,7 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
         Utils.clearAppCache(PrivacySettingActivity.this);
         Utils.showToast(PrivacySettingActivity.this, "LOGOUT");
         FirebaseAuth.getInstance().signOut();
-        startActivity(new Intent(PrivacySettingActivity.this, AuthActivity.class));
+        startActivity(new Intent(PrivacySettingActivity.this, LoginActivity.class));
         finish();
     }
 
