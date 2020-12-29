@@ -191,16 +191,10 @@ public class TopSearchFragment extends BaseFragment {
         SoundCategoryAdapter adapter = new SoundCategoryAdapter(false,musicDataList, mActivity, (key, value) -> {
             Utils.showLoger("key " + key);
             Utils.showLoger("value " + value);
-            sendData(key, value);
+
 
         });
         recyclerViewSound.setAdapter(adapter);
-
-    }
-
-    private void sendData(String key, String value) {
-        mCallback.onCommonTwoValueListener(key, value);
-        Utils.showLoger("key sendData :"+ key + "Value sendData "+ value);
 
     }
 

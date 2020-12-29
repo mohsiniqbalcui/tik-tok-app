@@ -41,16 +41,15 @@ public class VideoPlayFromNotificationActivity extends BaseActivity {
 
     private void intUI() {
         Utils.showLoger(TAG);
-        view_pager_stories= findViewById(R.id.view_pager_stories);
+        view_pager_stories = findViewById(R.id.view_pager_stories);
         findViewById(R.id.imgBack).setOnClickListener(v -> {
             finish();
-            if (adapter!=null){
+            if (adapter != null) {
                 adapter.stopmusic();
             }
         });
         loadData();
     }
-
 
 
     protected void loadData() {
@@ -91,8 +90,8 @@ public class VideoPlayFromNotificationActivity extends BaseActivity {
     public void onBackPressed() {
         super.onBackPressed();
         Intent intent = new Intent(VideoPlayFromNotificationActivity.this, HomeActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|
-                Intent.FLAG_ACTIVITY_CLEAR_TASK|
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK |
                 Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
     }

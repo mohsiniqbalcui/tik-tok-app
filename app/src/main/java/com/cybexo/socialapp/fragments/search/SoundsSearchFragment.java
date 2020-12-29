@@ -154,8 +154,9 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
         GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(linearLayoutManager);
         SoundCategoryAdapter adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
-            Utils.showLoger("key " + key);
-            Utils.showLoger("value " + value);
+            Utils.showLoger("key : " + key);
+            Utils.showLoger("value : " + value);
+            sendData(key, value);
         });
 
         /**
@@ -221,5 +222,11 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
         isLastPage = false;
         adapter.clear();
         loadMusicSearchData();
+    }
+
+    private void sendData(String key, String value) {
+        mCallback.onCommonTwoValueListener(key, value);
+        Utils.showLoger("key sendData :"+ key + "Value sendData "+ value);
+
     }
 }

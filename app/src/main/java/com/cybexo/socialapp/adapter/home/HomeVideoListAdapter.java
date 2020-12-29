@@ -85,7 +85,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
 
-
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView songName, txtUserName, txtVideoDescription, txtTags,
                 txtLikesCount, txtCommentCount, txtShareCount;
@@ -187,7 +186,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
         }
 
-        if (dataList.get(position).getUser()!=null){
+        if (dataList.get(position).getUser() != null) {
             Glide
                     .with(mActivity)
                     .load(AppURL.STORAGE_BASEURL + dataList.get(position).getUser().getProfile_image())
@@ -317,12 +316,12 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     private void setVideoData(MyViewHolder holder, int position) {
         animateMusicLogo(holder.imgSong);
-        Utils.showLoger(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url());
+        Utils.showLoger(AppURL.STORAGE_BASEURL_S3_NEW + dataList.get(position).getVideo_url());
 
 
-        holder.videoPlayerWidget.mLooping= true;
-        Utils.loadVideoThumb(mActivity,AppURL.STORAGE_BASEURL+dataList.get(position).getVideo_thumbnail(),  holder.videoPlayerWidget.mThumbImageView);
-        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+        holder.videoPlayerWidget.mLooping = true;
+        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
+        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL_S3_NEW + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
         holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
         if (dataList.get(position).getUser() != null) {
             if (dataList.get(position).getUser().getUsername() != null) {
@@ -337,7 +336,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             } else {
                 holder.imgFollowStatus.setVisibility(View.VISIBLE);
 
-                if (dataList.get(position).getUser().getIs_follow()!=null && dataList.get(position).getUser().getIs_follow() == 0) {
+                if (dataList.get(position).getUser().getIs_follow() != null && dataList.get(position).getUser().getIs_follow() == 0) {
                     holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
                 } else {
                     holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
@@ -420,7 +419,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "VidYou App ");
             String shareMessage = "\n" + videoModel.getDescription() + "\n";
-            shareMessage = shareMessage + AppURL.STORAGE_BASEURL + videoModel.getVideo_url();
+            shareMessage = shareMessage + AppURL.STORAGE_BASEURL_S3_NEW + videoModel.getVideo_url();
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
             mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
         } catch (Exception e) {
