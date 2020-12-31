@@ -33,6 +33,7 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     Cursor cursor;
     RecyclerView recyclerView;
     MediaPlayer mPlayer;
+    MyPhoneSoundListAdapter adapter;
 
 
     @Override
@@ -113,7 +114,7 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     private void populateData(ArrayList<AudioModel> songList) {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(MyMusicActivity.this, 1);
         recyclerView.setLayoutManager(gridLayoutManager);
-        MyPhoneSoundListAdapter adapter = new MyPhoneSoundListAdapter(false, songList, MyMusicActivity.this, new CommonTwoValueListener() {
+         adapter = new MyPhoneSoundListAdapter(false, songList, MyMusicActivity.this, new CommonTwoValueListener() {
             @Override
             public void onCommonTwoValueListener(String key, String value) {
 
@@ -131,8 +132,9 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if(mPlayer!=null){
+        if(mPlayer!=null && adapter!=null){
             mPlayer.stop();
+            adapter.stopmusic();
         }
     }
 

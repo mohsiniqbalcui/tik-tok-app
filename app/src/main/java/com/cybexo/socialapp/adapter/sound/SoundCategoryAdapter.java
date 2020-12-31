@@ -37,6 +37,8 @@ import com.cybexo.socialapp.handler.CommonApiHandler;
 import com.cybexo.socialapp.interfaces.CommonTwoValueListener;
 import com.cybexo.socialapp.model.MusicCategory;
 import com.cybexo.socialapp.utils.Utils;
+import com.daimajia.androidanimations.library.Techniques;
+import com.daimajia.androidanimations.library.YoYo;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -109,7 +111,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         if (dataList.get(position).isCategory()) {
             holder.category_Layout.setVisibility(View.VISIBLE);
             holder.music_layout.setVisibility(View.GONE);
-
             holder.txtSoundCategoryType.setText(dataList.get(position).getName());
 
         } else {
@@ -140,6 +141,10 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
                     songFound = true;
                     holder.btn_Done.setVisibility(View.VISIBLE);
+                    YoYo.with(Techniques.BounceInRight)
+                            .duration(500)
+                            .repeat(0)
+                            .playOn(holder.btn_Done);
                     break;
                 } else {
                     songFound = false;
@@ -164,7 +169,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     }
                     if (prePosition != -1 && prePosition != position) {
                         dataList.get(prePosition).setPlaySound(false);
-                        holder.btn_Done.setVisibility(View.GONE);
+               //         holder.btn_Done.setVisibility(View.GONE);
                     }
                 } else {
                     holder.btn_Done.setVisibility(View.GONE);
@@ -214,23 +219,18 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 }
             }
 
-
-            if (prePosition == position) {
-                notifyDataSetChanged();
-            } else {
-                notifyItemChanged(prePosition);
+            if (prePosition != -1) {
+                if (prePosition == position) {
+                    notifyDataSetChanged();
+                } else {
+                    notifyItemChanged(prePosition);
+                }
             }
             prePosition = position;
         });
 
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
-
-        holder.dotMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showDotMenuBottomSheet(position);
-            }
-        });
+        holder.dotMenu.setOnClickListener(v -> showDotMenuBottomSheet(position));
 
         holder.btn_Done.setOnClickListener(view -> {
             if (mPlayer != null && mPlayer.isPlaying()) {
@@ -272,19 +272,14 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
 //        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
 //        retriever.setDataSource(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url(), new HashMap<String, String>());
-////        String time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+//        String time = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+
+
 //        long timeInmillisec = Long.parseLong(time);
 //        long duration = timeInmillisec / 1000;
 //        long hours = duration / 3600;
 //        long minutes = (duration - hours * 3600) / 60;
 //        long seconds = duration - (hours * 3600 + minutes * 60);
-//
-//
-//
-//        Utils.showLoger("MediaMetadataRetriever duration " + duration);
-//        Utils.showLoger("MediaMetadataRetriever hours " + hours);
-//        Utils.showLoger("MediaMetadataRetriever minutes " + minutes);
-//        Utils.showLoger("MediaMetadataRetriever seconds " + seconds);
 
         holder.musicData.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
@@ -319,8 +314,8 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
         shareIntent.setType("text/plain");
         shareIntent.putExtra(Intent.EXTRA_SUBJECT, "VidYou App ");
-        String shareMessage = "\n" + dataList.get(position).getName()+ "\n";
-        shareMessage = shareMessage + AppURL.STORAGE_BASEURL +  dataList.get(position).getSong_url();
+        String shareMessage = "\n" + dataList.get(position).getName() + "\n";
+        shareMessage = shareMessage + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url();
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
         mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
     }

@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 
@@ -24,7 +25,7 @@ public class SearchActivityViewPagerAdapter extends FragmentPagerAdapter {
     private static final int[] TAB_TITLES = new int[]{R.string.tab_text_top, R.string.tab_text_Users, R.string.tab_text_Sounds, R.string.tab_text_Videos, R.string.tab_text_Hashtags};
     private final Context mContext;
 
-    public SearchActivityViewPagerAdapter(Context context, FragmentManager fm) {
+    public SearchActivityViewPagerAdapter(FragmentActivity context, FragmentManager fm) {
         super(fm);
         mContext = context;
     }

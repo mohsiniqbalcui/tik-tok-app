@@ -321,57 +321,63 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     private void setVideoData(MyViewHolder holder, int position) {
-        animateMusicLogo(holder.imgSong);
-        Utils.showLoger(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url());
+        if (dataList.get(position).getId()!=null){
+            animateMusicLogo(holder.imgSong);
+
+            Utils.showLoger(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url());
 
 
-        holder.videoPlayerWidget.setTag(holder);
-        holder.videoPlayerWidget.mLooping = true;
-        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
-        holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+            holder.videoPlayerWidget.setTag(holder);
+            Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
+            holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+
+            holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+//        holder.videoPlayerWidget.isDrawingCacheEnabled();
+            holder.videoPlayerWidget.setDrawingCacheEnabled(true);
+            holder.videoPlayerWidget.mLooping = true;
 
 
-        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
-        holder.videoPlayerWidget.isDrawingCacheEnabled();
 
-
-        if (dataList.get(position).getUser() != null) {
-            if (dataList.get(position).getUser().getUsername() != null) {
-                holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
-            }
-            if (dataList.get(position).getTotal_shares() != null) {
-                holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
-            }
-            String userId = String.valueOf(dataList.get(position).getUser().getId());
-            if (userId.equals(myId)) {
-                holder.imgFollowStatus.setVisibility(View.GONE);
-            } else {
-                holder.imgFollowStatus.setVisibility(View.VISIBLE);
-                if (dataList.get(position).getUser().getIs_follow() == 0) {
-                    holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+            if (dataList.get(position).getUser() != null) {
+                if (dataList.get(position).getUser().getUsername() != null) {
+                    holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
+                }
+                if (dataList.get(position).getTotal_shares() != null) {
+                    holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
+                }
+                String userId = String.valueOf(dataList.get(position).getUser().getId());
+                if (userId.equals(myId)) {
+                    holder.imgFollowStatus.setVisibility(View.GONE);
                 } else {
-                    holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+                    holder.imgFollowStatus.setVisibility(View.VISIBLE);
+
+                    if (dataList.get(position).getUser().getIs_follow() != null && dataList.get(position).getUser().getIs_follow() == 0) {
+                        holder.imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+                    } else {
+                        holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+                    }
                 }
             }
-        }
 
 
-        holder.txtVideoDescription.setText(dataList.get(position).getDescription());
-        String temTags = "";
-        if (dataList.get(position).getTagsOnVideo() != null && dataList.get(position).getTagsOnVideo().size() > 0) {
+            holder.txtVideoDescription.setText(dataList.get(position).getDescription());
+            String temTags = "";
+            if (dataList.get(position).getTagsOnVideo() != null && dataList.get(position).getTagsOnVideo().size() > 0) {
 
-            for (int i = 0; i < dataList.get(position).getTagsOnVideo().size(); i++) {
-                temTags = temTags + "#" + dataList.get(position).getTagsOnVideo().get(i).getName() + "  ";
+                for (int i = 0; i < dataList.get(position).getTagsOnVideo().size(); i++) {
+                    temTags = temTags + "#" + dataList.get(position).getTagsOnVideo().get(i).getName() + "  ";
+                }
             }
+            holder.txtTags.setText(temTags);
+            holder.songName.setSelected(true);
+            holder.songName.setSingleLine(true);
+            holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
+            holder.txtCommentCount.setText(dataList.get(position).getTotal_comments() + "");
+
+
+            holder.btnLike.setLiked(dataList.get(position).getIs_like() == 1);
         }
-        holder.txtTags.setText(temTags);
-        holder.songName.setSelected(true);
-        holder.songName.setSingleLine(true);
-        holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
-        holder.txtCommentCount.setText(dataList.get(position).getTotal_comments() + "");
 
-
-        holder.btnLike.setLiked(dataList.get(position).getIs_like() == 1);
     }
 
     private void likeAndUnlikeVideo(Integer videoID, int isLike) {
@@ -431,7 +437,9 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "VidYou App ");
             String shareMessage = "\n" + videoModel.getDescription() + "\n";
+
             shareMessage = shareMessage + AppURL.STORAGE_BASEURL_S3 + videoModel.getVideo_url();
+
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
             mActivity.startActivity(Intent.createChooser(shareIntent, "Choose One"));
         } catch (Exception e) {

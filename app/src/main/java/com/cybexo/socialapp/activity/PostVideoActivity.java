@@ -34,6 +34,7 @@ import com.cybexo.socialapp.dialog.VideoPrivacyDialog;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.tags.Tags;
 import com.cybexo.socialapp.utils.Utils;
+import com.github.angads25.toggle.widget.LabeledSwitch;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 
 import org.buffer.android.thumby.ThumbyActivity;
@@ -75,7 +76,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     String temDescription = "";
     private boolean isSavedToPhone;
     File finalFile =null;
-
+    LabeledSwitch switchComent;
     // 0 for public
     //1 for friends
     //2 for only me
@@ -103,6 +104,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         imgBack = findViewById(R.id.imgBack);
         imgThumb = findViewById(R.id.imgThumb);
         imgAddTags = findViewById(R.id.imgAddTags);
+        switchComent = findViewById(R.id.switchComent);
         btnPublish = findViewById(R.id.btnPublish);
         progressBar1 = findViewById(R.id.progressBar1);
         radio_friends = findViewById(R.id.radio_friends);
@@ -437,7 +439,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
                     builder.addFormDataPart("tags[]", selectTagsDataList.get(i).getName());
                 }
                 builder.addFormDataPart("privacy", "0");
-                if (switch_allow_comment.isChecked()) {
+                builder.addFormDataPart("allow_comments", "1");
+                if (switchComent.isActivated()) {
                     builder.addFormDataPart("allow_comments", "1");
                 } else {
                     builder.addFormDataPart("allow_comments", "0");

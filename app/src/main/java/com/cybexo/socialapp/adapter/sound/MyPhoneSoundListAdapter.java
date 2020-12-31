@@ -111,6 +111,13 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
 
     }
 
+    public void stopmusic() {
+        Utils.showLoger("stopmusic call ");
+        if (mPlayer != null)
+            mPlayer.stop();
+
+    }
+
     @Override
     public int getItemCount() {
         if (dataList != null) {

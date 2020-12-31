@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -31,8 +32,9 @@ public class SelectTagsForVideoActivity extends BaseActivity implements View.OnC
     private String TAG = "SelectTagsForVideoActivity";
     public static  ArrayList<Tags> selectDataList;
     TextView txtPageTitle,txtDone;
-    ImageView imgBack, imgSearch;
+    ImageView imgBack;
     RecyclerView recyclerView;
+    RelativeLayout imgSearch;
     ArrayList<Tags> dataList;
     EditText edSearchView;
 

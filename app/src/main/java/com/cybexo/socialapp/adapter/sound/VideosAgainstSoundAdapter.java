@@ -43,7 +43,7 @@ public class VideosAgainstSoundAdapter extends RecyclerView.Adapter<VideosAgains
         holder.moreContentView.setVisibility(View.GONE);
 
         if (dataList.get(position).getVideo_thumbnail() != null) {
-            Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+           // Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
         }
 
         if (dataList.get(position).getUser() != null) {

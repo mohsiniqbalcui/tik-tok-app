@@ -44,13 +44,19 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
     private boolean isLoading = false;
     private int totalPages = 1;
 
+    public static HashtagsSearchFragment newInstance() {
+        return new HashtagsSearchFragment();
+    }
 
-    public HashtagsSearchFragment() {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
     }
 
-    public static HashtagsSearchFragment newInstance() {
-        return new HashtagsSearchFragment();
+    @Override
+    protected void fragmentBackPressed() {
+        mActivity.finish();
     }
 
 
@@ -64,46 +70,43 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
 
     private void intiUi(View view) {
         mActivity = getActivity();
-        dataList = new ArrayList<>();
         recyclerView = view.findViewById(R.id.recyclerView);
         initPagination();
     }
 
     private void initPagination() {
-        recyclerView.setHasFixedSize(true);
-        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                loadHashTagData();
-                return true;
-            }
-            return false;
-        });
 
     }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-
-    }
-
-    @Override
-    protected void fragmentBackPressed() {
-        mActivity.finish();
-    }
 
     @Override
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
+
         if (visible) {
-            searchKeyWord = SearchTabsActivity.edSearchView.getText().toString();
             loadHashTagData();
+
+            SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    loadHashTagData();
+                    return true;
+                }
+                return false;
+            });
+
+            SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+
+                loadHashTagData();
+
+
+            });
         }
+
     }
 
     private void loadHashTagData() {
-
+        dataList = new ArrayList<>();
         showProgressDialog(true);
         TagsListHandler.setTagsResponseData(response -> {
             showProgressDialog(false);
@@ -130,7 +133,7 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
 
         try {
             JSONObject jsonObject = new JSONObject();
-            jsonObject.put("keyword", searchKeyWord);
+            jsonObject.put("keyword", SearchTabsActivity.edSearchView.getText().toString());
             jsonObject.put(Constants.API_PAGE_NUMBER_KEY, currentPage);
             TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_TAG_LIST, jsonObject);
         } catch (Exception e) {
@@ -141,6 +144,8 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
     private void populateHashTagData() {
         GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(linearLayoutManager);
+        adapter = new HashTagListAdapter(dataList, mActivity);
+
 
         /**
          * add scroll listener while user reach in bottom load more will call
@@ -170,10 +175,7 @@ public class HashtagsSearchFragment extends BaseFragment implements SwipeRefresh
             }
         });
 
-
-        adapter = new HashTagListAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);
-        swipeRefresh.setRefreshing(false);
     }
 
     @Override

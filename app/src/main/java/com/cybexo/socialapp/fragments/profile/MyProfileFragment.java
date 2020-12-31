@@ -37,6 +37,9 @@ import com.cybexo.socialapp.handler.VideoApiHandler;
 import com.cybexo.socialapp.model.common.VideoModel;
 import com.cybexo.socialapp.model.user.User;
 import com.cybexo.socialapp.utils.Utils;
+import com.github.angads25.toggle.interfaces.OnToggledListener;
+import com.github.angads25.toggle.model.ToggleableView;
+import com.github.angads25.toggle.widget.LabeledSwitch;
 import com.google.firebase.auth.FirebaseAuth;
 
 import org.json.JSONException;
@@ -67,6 +70,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     Button btnEditProfile;
     private String userID;
     User user;
+    LabeledSwitch switchComent;
 
     public MyProfileFragment() {
     }
@@ -122,6 +126,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         imgMore = view.findViewById(R.id.imgMore);
         txtBio = view.findViewById(R.id.txtBio);
 
+        switchComent = view.findViewById(R.id.switchComent);
         editProfile = view.findViewById(R.id.editProfile);
         txtMyVideo = view.findViewById(R.id.txtMyVideo);
         txtUserName = view.findViewById(R.id.txtUserName);
@@ -140,6 +145,12 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
         videoPlayerWidget = view.findViewById(R.id.mpw_video_player);
         txtFollowingCount = view.findViewById(R.id.txtFollowingCount);
         myProfileParentLayout = view.findViewById(R.id.myProfileParentLayout);
+        switchComent.setOnToggledListener(new OnToggledListener() {
+            @Override
+            public void onSwitched(ToggleableView toggleableView, boolean isOn) {
+                Utils.showLoger("isOn "+isOn);
+            }
+        });
     }
 
     private void clickListener() {

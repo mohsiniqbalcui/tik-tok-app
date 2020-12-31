@@ -67,6 +67,12 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     }
 
     private void populateData(int position, RecyclerView recyclerView) {
+        if (!dataList.get(position).isModelAdd()){
+            dataList.get(position).setModelAdd(true);
+            VideoModel videoModel = new VideoModel();
+            dataList.get(position).getVideos().add(videoModel);
+        }
+
         HashTagsVideosListAdapter adapter = new HashTagsVideosListAdapter(dataList.get(position).getVideos(), mActivity,dataList.get(position).getName(),dataList.get(position).getId());
         LinearLayoutManager horizontalLayoutManagaer
                 = new LinearLayoutManager(mActivity, LinearLayoutManager.HORIZONTAL, false);

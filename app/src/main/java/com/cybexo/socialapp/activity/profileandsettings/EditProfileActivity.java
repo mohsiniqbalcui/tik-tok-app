@@ -73,7 +73,6 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     }
 
     private void intiUI() {
-        Utils.showLoger(TAG + " user name : " + user.getUsername());
         intiView();
         clickListener();
         setUserData(user);

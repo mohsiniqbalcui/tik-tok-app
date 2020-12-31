@@ -18,6 +18,7 @@ import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.search.SearchTabsActivity;
 import com.cybexo.socialapp.adapter.sound.SoundCategoryAdapter;
+import com.cybexo.socialapp.adapter.viewPagerAdapter.SearchActivityViewPagerAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.fragments.BaseFragment;
@@ -40,7 +41,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     RecyclerView recyclerView;
     ArrayList<MusicCategory> dataList;
     private SoundCategoryAdapter adapter;
-    String searchKeyWord;
     private CommonTwoValueListener mCallback;
 
     // pagination
@@ -49,9 +49,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     private boolean isLastPage = false;
     private boolean isLoading = false;
     private int totalPages = 1;
-
-    public SoundsSearchFragment() {
-    }
 
     public static SoundsSearchFragment newInstance() {
         return new SoundsSearchFragment();
@@ -79,34 +76,36 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     private void initUI(View view) {
         mActivity = getActivity();
         recyclerView = view.findViewById(R.id.recyclerView);
-        initPagination();
     }
 
 
     @Override
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
+//        if (visible) {
+//            loadMusicSearchData();
+//        }
+
         if (visible) {
             loadMusicSearchData();
-        }
 
-    }
+            SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
 
-    private void initPagination() {
-        SearchTabsActivity.edSearchView.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                Utils.showLoger("SearchTabsActivity intiClickListener ");
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    loadMusicSearchData();
+                    return true;
+                }
+                return false;
+            });
+
+            SearchTabsActivity.imgSearch.setOnClickListener(v -> {
+
                 loadMusicSearchData();
 
-                return true;
-            }
-            return false;
-        });
 
-        SearchTabsActivity.imgSearch.setOnClickListener(v -> {
-            Utils.showLoger("SearchTabsActivity loadMusicSearchData ");
-            loadMusicSearchData();
-        });
+            });
+        }
+
     }
 
 
@@ -155,8 +154,8 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
         GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(linearLayoutManager);
         SoundCategoryAdapter adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
-            Utils.showLoger("key " + key);
-            Utils.showLoger("value " + value);
+            Utils.showLoger("key : " + key);
+            Utils.showLoger("value : " + value);
             sendData(key, value);
         });
 
@@ -217,17 +216,17 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
 
     }
 
-    private void sendData(String key, String value) {
-        mCallback.onCommonTwoValueListener(key, value);
-        Utils.showLoger("key sendData :"+ key + "Value sendData "+ value);
-
-    }
-
     @Override
     public void onRefresh() {
         currentPage = PAGE_START;
         isLastPage = false;
         adapter.clear();
         loadMusicSearchData();
+    }
+
+    private void sendData(String key, String value) {
+        mCallback.onCommonTwoValueListener(key, value);
+        Utils.showLoger("key sendData :"+ key + "Value sendData "+ value);
+
     }
 }

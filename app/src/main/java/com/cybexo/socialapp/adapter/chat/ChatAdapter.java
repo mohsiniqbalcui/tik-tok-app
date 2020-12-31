@@ -19,7 +19,9 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -61,28 +63,38 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.MyViewHolder> 
     }
 
     private void setMessageData(int position, TextView txtMessage, TextView txtMessageTime) {
-        txtMessage.setText(dataList.get(position).getMessage());
-        txtMessageTime.setText(dataList.get(position).getCreated_at());
+        if (dataList.get(position)!=null){
+            txtMessage.setText(dataList.get(position).getMessage());
+            txtMessageTime.setText(dataList.get(position).getCreated_at());
 
-        String time = dataList.get(position).getCreated_at().replaceAll(".000000Z", "");
+//
+//
+            if (dataList.get(position).getCreated_at()!=null){
+                            String time = dataList.get(position).getCreated_at().replaceAll(".000000Z", "");
+                SimpleDateFormat input = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
+                SimpleDateFormat output = new SimpleDateFormat("HH:mm d MMM yyyy", Locale.getDefault());
 
+                Date d = null;
+                try
+                {
+                    d = input.parse(time);
+                }
+                catch (ParseException e)
+                {
+                    e.printStackTrace();
+                }
+                String formatted = output.format(d);
+                Utils.showLoger("DATE ...................................... "+ formatted);
 
-        SimpleDateFormat input = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
-        SimpleDateFormat output = new SimpleDateFormat("HH:mm d MMM yyyy");
+                txtMessageTime.setText(formatted);
+            }else {
+                SimpleDateFormat sdf = new SimpleDateFormat("HH:mm d MMM yyyy", Locale.getDefault());
+                String currentDateandTime = sdf.format(new Date());
+                txtMessageTime.setText(currentDateandTime+"");
+            }
 
-        Date d = null;
-        try
-        {
-            d = input.parse(time);
         }
-        catch (ParseException e)
-        {
-            e.printStackTrace();
-        }
-        String formatted = output.format(d);
-       Utils.showLoger("DATE ...................................... "+ formatted);
 
-        txtMessageTime.setText(formatted);
     }
 
     @Override

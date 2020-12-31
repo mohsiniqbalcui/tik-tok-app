@@ -26,7 +26,7 @@ public class Constants {
 
 
     public static final long VIDEO_TIME_ONE = 15000;
-    public static final long VIDEO_TIME_TWO = 60000;
+    public static final long VIDEO_TIME_TWO = 30000;
     public static final long VIEW_ANIMATION_TIME = 300;
 
     public static final String TYPE_FOLLOW_NOTIFICATION = "1";

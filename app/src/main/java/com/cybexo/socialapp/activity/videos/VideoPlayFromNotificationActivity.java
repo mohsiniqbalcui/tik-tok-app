@@ -1,5 +1,6 @@
 package com.cybexo.socialapp.activity.videos;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -8,6 +9,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.BaseActivity;
+import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.adapter.home.HomeVideoListAdapter;
 import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
@@ -39,16 +41,15 @@ public class VideoPlayFromNotificationActivity extends BaseActivity {
 
     private void intUI() {
         Utils.showLoger(TAG);
-        view_pager_stories= findViewById(R.id.view_pager_stories);
+        view_pager_stories = findViewById(R.id.view_pager_stories);
         findViewById(R.id.imgBack).setOnClickListener(v -> {
             finish();
-            if (adapter!=null){
+            if (adapter != null) {
                 adapter.stopmusic();
             }
         });
         loadData();
     }
-
 
 
     protected void loadData() {
@@ -85,4 +86,13 @@ public class VideoPlayFromNotificationActivity extends BaseActivity {
     }
 
 
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        Intent intent = new Intent(VideoPlayFromNotificationActivity.this, HomeActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                Intent.FLAG_ACTIVITY_CLEAR_TASK |
+                Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+    }
 }

@@ -8,6 +8,7 @@ import android.content.pm.Signature;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
+
 import android.view.View;
 import android.widget.GridView;
 import android.widget.ImageView;
@@ -18,7 +19,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.auth.LoginActivity;
-import com.cybexo.socialapp.activity.auth.SocialLoginActivity;
 import com.cybexo.socialapp.activity.home.HomeActivity;
 import com.cybexo.socialapp.activity.videos.VideoPlayFromNotificationActivity;
 import com.cybexo.socialapp.constants.AppURL;
@@ -44,8 +44,12 @@ import static com.cybexo.socialapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 public class SplashActivity extends AppCompatActivity {
     String android_id = "", myId = "";
     ImageView logo;
+
     TextView logotext;
+
     public static final String TAG = " SplashActivity";
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,6 +60,7 @@ public class SplashActivity extends AppCompatActivity {
     private void intiUi() {
 
         logo = findViewById(R.id.logo);
+        checkNavigationFlow();
         logotext = findViewById(R.id.logotext);
         logo.setVisibility(View.GONE);
         logotext.setVisibility(View.GONE);
@@ -74,6 +79,7 @@ public class SplashActivity extends AppCompatActivity {
         }, 500);
 
 
+
     }
 
 
@@ -83,7 +89,7 @@ public class SplashActivity extends AppCompatActivity {
             UserHandler.setUserProfile(new UserResponseListener() {
                 @Override
                 public void onUserResponseListener(User.UserResponse userResponse) {
-                    Utils.showLoger("userResponse.getStatus() "+userResponse.getStatus());
+                    Utils.showLoger("userResponse.getStatus() " + userResponse.getStatus());
                     if (userResponse.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                         if (userResponse.getData() != null) {
                             startActivity(new Intent(SplashActivity.this, HomeActivity.class));
@@ -117,14 +123,15 @@ public class SplashActivity extends AppCompatActivity {
     private void checkNavigationFlow() {
         if (getIntent().getExtras() != null) {
             getDataFromBundle();
-            for (String key : getIntent().getExtras().keySet()) {
-                Object value = getIntent().getExtras().get(key);
-                Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
-            }
+
+        } else {
+            new Handler().postDelayed(() -> {
+                logo = findViewById(R.id.logo);
+                animateLogo();
+                checkUserLoginStatus();
+            }, 500);
+
         }
-//        else {
-//            checkUserLoginStatus();
-//        }
     }
 
     private void checkUserLoginStatus() {
@@ -141,11 +148,6 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void getDataFromBundle() {
-
-//        for (String key : getIntent().getExtras().keySet()) {
-//            Object value = getIntent().getExtras().get(key);
-//            Utils.showLoger(TAG + "SplashActivity onCreate : " + key + " Value: " + value);
-//        }
 
 
         try {
