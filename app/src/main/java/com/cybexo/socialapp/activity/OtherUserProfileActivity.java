@@ -237,13 +237,14 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         }else {
             btnMessage.setVisibility(View.VISIBLE);
             layoutFollowStatus.setVisibility(View.VISIBLE);
+            if (user.getIs_friend() == 1) {
+                btnMessage.setVisibility(View.VISIBLE);
+            } else {
+                btnMessage.setVisibility(View.GONE);
+            }
         }
 
-        if (user.getIs_friend() == 1) {
-            btnMessage.setVisibility(View.VISIBLE);
-        } else {
-            btnMessage.setVisibility(View.GONE);
-        }
+
 
         if (user.getUsername() != null)
             txtPageTitle.setText(user.getUsername());

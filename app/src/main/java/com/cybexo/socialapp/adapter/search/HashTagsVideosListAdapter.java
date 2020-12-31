@@ -5,15 +5,19 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
+import com.cybexo.socialapp.activity.OtherUserProfileActivity;
 import com.cybexo.socialapp.activity.search.VideoAgainstSoundActivity;
 import com.cybexo.socialapp.activity.videos.VideoPlayActivity;
+import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.common.TemModel;
 import com.cybexo.socialapp.model.common.VideoModel;
@@ -23,6 +27,8 @@ import com.like.LikeButton;
 
 import java.util.ArrayList;
 import java.util.Random;
+
+import de.hdodenhof.circleimageview.CircleImageView;
 
 // inner adapter
 public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVideosListAdapter.MyViewHolder> {
@@ -51,7 +57,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         if (dataList.get(position)!= null){
             if (dataList.get(position).getVideo_thumbnail() != null) {
-                Utils.loadVideoThumb(mActivity, dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
+                Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL +dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
             }
             holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
 
@@ -79,6 +85,24 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
         if (dataList.get(position).getUser()!=null){
             holder.userNme.setText(dataList.get(position).getUser().getUsername());
         }
+        if (dataList.get(position).getUser()!=null){
+            holder.userNme.setText(dataList.get(position).getUser().getUsername());
+            Glide
+                    .with(mActivity)
+                    .load(AppURL.STORAGE_BASEURL + dataList.get(position).getUser().getProfile_image())
+                    .centerCrop()
+                    .placeholder(R.drawable.ic_user_profile_white)
+                    .into(holder.userProfileImage);
+            holder.profileLayout.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(mActivity, OtherUserProfileActivity.class);
+                    intent.putExtra(Constants.ARG_PARAM1, String.valueOf(dataList.get(position).getUser().getId()));
+                    mActivity.startActivity(intent);
+                    mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
+                }
+            });
+        }
     }
 
     @Override
@@ -95,7 +119,8 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
         ImageView imgVideoThumb;
         View mView;
         LikeButton star_button;
-
+        CircleImageView userProfileImage;
+        LinearLayout profileLayout;
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
@@ -105,6 +130,8 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             this.moreContentView = mView.findViewById(R.id.moreContentView);
             this.star_button = mView.findViewById(R.id.star_button);
             this.tinyText = mView.findViewById(R.id.tinyText);
+            userProfileImage = view.findViewById(R.id.userProfileImage);
+            profileLayout = view.findViewById(R.id.profileLayout);
         }
     }
 

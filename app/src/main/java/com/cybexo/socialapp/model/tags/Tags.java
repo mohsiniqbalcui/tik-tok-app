@@ -15,6 +15,8 @@ public class Tags implements Serializable {
     private Integer status;
     private Integer tags_videos_count;
     private ArrayList<VideoModel> videos = null;
+    // for more view
+    private boolean isModelAdd;
 
 
     public boolean isCategory() {
@@ -66,4 +68,11 @@ public class Tags implements Serializable {
         this.videos = videos;
     }
 
+    public boolean isModelAdd() {
+        return isModelAdd;
+    }
+
+    public void setModelAdd(boolean modelAdd) {
+        isModelAdd = modelAdd;
+    }
 }

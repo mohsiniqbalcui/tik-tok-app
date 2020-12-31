@@ -12,8 +12,10 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.cybexo.socialapp.R;
 import com.cybexo.socialapp.activity.chat.ChatActivity;
+import com.cybexo.socialapp.constants.AppURL;
 import com.cybexo.socialapp.constants.Constants;
 import com.cybexo.socialapp.model.response.ChatListResponseData;
 import com.cybexo.socialapp.utils.Utils;
@@ -84,6 +86,16 @@ public class ChatUserListAdapter extends RecyclerView.Adapter<ChatUserListAdapte
                         .putExtra(Constants.ARG_PARAM3, "")
                         .putExtra(Constants.ARG_PARAM4, dataList.get(position).getId())
                         .putExtra(Constants.ARG_PARAM5, friendOnlineStatus)));
+
+
+//        if (dataList.get(position).get() != null) {
+//            Glide
+//                    .with(mActivity)
+//                    .load(AppURL.STORAGE_BASEURL + dataList.get(position).getUser().getProfile_image())
+//                    .centerCrop()
+//                    .placeholder(R.drawable.ic_user_profile_white)
+//                    .into(holder.userProfileImage);
+//        }
 
     }
 

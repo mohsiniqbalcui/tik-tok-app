@@ -119,7 +119,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
     }
 
     private void loadData() {
-
+Utils.showLoger("loadData chatId "+chatId);
         showProgressDialog(true);
         ChatListHandler.setMessageListResponseData(response -> {
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
@@ -344,7 +344,7 @@ Utils.showLoger("getNewChatId    ,,,,,,,");
                 object.put("userTwo", myId);
             }
 
-            ChatListHandler.chatResponseData(ChatActivity.this,Request.Method.POST, AppURL.CHECK_CHAT_ID, object);
+            ChatListHandler.chatIdResponseData(ChatActivity.this,Request.Method.POST, AppURL.CHECK_CHAT_ID, object);
 
         } catch (JSONException e) {
             e.printStackTrace();

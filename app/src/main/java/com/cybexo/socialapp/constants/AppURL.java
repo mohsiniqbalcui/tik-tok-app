@@ -4,7 +4,7 @@ public class AppURL {
 
     private static final String BASEURL = "https://cybexo.net/ticktok/social_media_app_tiktok/api/";//  live
     public static final String STORAGE_BASEURL = "http://cybexo.net/ticktok/social_media_app_tiktok/storage/app/";//  live
-    public static final String STORAGE_BASEURL_S3 = "https://exovideosbucket.s3.eu-west-2.amazonaws.com/";//  live
+    public static final String STORAGE_BASEURL_S3 = "http://exovideosbucket.s3.eu-west-2.amazonaws.com/";//  live
 
     public static final String MEDIA_BASEURL = "https://cybexo.net/tiktok/storage/app/";//  live
     public static final String USER_REGISTER = BASEURL + "user/register";
