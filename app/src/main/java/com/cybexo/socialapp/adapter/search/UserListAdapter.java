@@ -70,6 +70,9 @@ public class UserListAdapter extends RecyclerView.Adapter<UserListAdapter.MyView
             mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
         });
 
+
+        
+
     }
 
     @Override
