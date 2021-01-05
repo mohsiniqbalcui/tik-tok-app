@@ -10,10 +10,10 @@
         layout="@layout/top_bar_with_title" />
 
     <ScrollView
-        android:layout_above="@+id/btnLayout"
-        android:layout_below="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_above="@+id/btnLayout"
+        android:layout_below="@+id/topBar">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -35,14 +35,17 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
+                    <TextView
+                        style="@style/smallTextStyle_regular_text_darker"
+                        android:layout_marginBottom="@dimen/_5sdp"
+                        android:text="@string/video_Discription" />
+
                     <EditText
                         android:id="@+id/txtDescription"
-                        style="@style/smallTextStyle_regular"
-                        android:lineSpacingExtra="2dp"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:layout_marginBottom="@dimen/_10sdp"
                         android:background="@drawable/app_edit_gray_border_round_transparent"
-                        android:hint="@string/video_Discription"
                         android:minHeight="@dimen/_80sdp"
                         android:padding="@dimen/_5sdp"
                         android:textColor="@color/colorBlack"
@@ -64,17 +67,9 @@
                             android:background="@drawable/app_edit_gray_border_round_transparent"
                             android:text="@string/video_hashtag"
                             android:textColor="@color/colorBlack"
-                            android:textSize="@dimen/_8sdp" />
+                            android:textSize="@dimen/_8sdp"
+                            android:visibility="gone" />
 
-                        <Button
-                            style="@style/app_button"
-                            android:layout_height="@dimen/_20sdp"
-                            android:layout_marginStart="@dimen/_5sdp"
-                            android:layout_weight="1"
-                            android:background="@drawable/app_edit_gray_border_round_transparent"
-                            android:text="@string/video_tags_friends"
-                            android:textColor="@color/colorBlack"
-                            android:textSize="@dimen/_8sdp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -84,47 +79,129 @@
 
 
                     <ImageView
+                        android:layout_marginTop="@dimen/_5sdp"
                         android:id="@+id/imgThumb"
                         android:layout_width="@dimen/_100sdp"
                         android:layout_height="@dimen/_150sdp"
                         android:scaleType="fitXY"
-                        android:src="@drawable/placeholder" />
+                        android:src="@drawable/video_placolder" />
 
                     <TextView
                         android:id="@+id/imgChangeThumb"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/_15sdp"
+                        android:layout_height="@dimen/_25sdp"
                         android:layout_alignParentBottom="true"
                         android:background="@color/app_color_6"
-                        android:text="Change Cover"
                         android:gravity="center"
-                        android:textSize="@dimen/_10sdp"
-                        android:textColor="@color/colorWhite" />
+                        android:text="Change Cover"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="@dimen/_10sdp" />
                 </RelativeLayout>
 
+
             </LinearLayout>
+
+            <TextView
+                style="@style/smallTextStyle_regular_text_darker"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:text="@string/video_tags" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_10sdp">
+
+                <EditText
+                    android:id="@+id/txtTags"
+                    style="@style/smallTextStyle_semibold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+
+                    android:enabled="false"
+                    android:text=""
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingEnd="@dimen/_35sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:textColor="@color/colorBlack"
+                    android:textColorHint="@color/gray" />
+
+                <ImageView
+                    android:id="@+id/imgAddTags"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_alignParentEnd="true"
+          android:layout_centerVertical="true"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:src="@drawable/ic_add_circle" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:visibility="gone"
+                style="@style/smallTextStyle_regular_text_darker"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:text="Tags your friends" />
+
+            <EditText
+                android:visibility="gone"
+                android:id="@+id/txtFriends"
+                style="@style/smallTextStyle_semibold"
+                android:layout_width="match_parent"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:background="@drawable/app_edit_gray_border_round_transparent"
+                android:padding="@dimen/_5sdp"
+                android:textColor="@color/colorBlack"
+                android:textColorHint="@color/gray" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_30sdp"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <TextView
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_weight="1"
+
                     android:text="Duet and React on this video?"
                     android:textColor="@color/colorBlack" />
 
                 <Switch
-                    style="@style/SCBSwitch"
                     android:id="@+id/switch_duet_react"
+                    style="@style/SCBSwitch"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
 
+
             <LinearLayout
+                android:id="@+id/layout_video_privicy"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_35sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:layout_weight="1"
+                    android:text="@string/video_privicy_title"
+                    android:textColor="@color/gray" />
+
+                <TextView
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:text="@string/Public"
+                    android:textColor="@color/black" />
+            </LinearLayout>
+
+            <include layout="@layout/dialog_video_privicy" />
+
+            <LinearLayout
+                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_30sdp"
                 android:layout_marginTop="@dimen/_5sdp"
@@ -132,48 +209,32 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/smallTextStyle_regular"
+                    style="@style/mediumTextStyle_medium"
                     android:layout_weight="1"
                     android:text="Comment on this video?"
                     android:textColor="@color/colorBlack" />
 
                 <Switch
+                    android:id="@+id/switch_allow_comment"
                     style="@style/SCBSwitch"
-                    android:thumbTint="@color/app_color_1"
-                    android:colorForeground="@color/colorGray"
+                    android:layout_width="wrap_content"
+android:visibility="gone"
+                    android:layout_height="wrap_content"
 
                     android:colorControlActivated="@color/green"
+                    android:colorForeground="@color/colorGray"
+                    android:thumbTint="@color/app_color_1" />
 
-                    android:id="@+id/switch_allow_comment"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                <com.github.angads25.toggle.widget.LabeledSwitch
+                    android:id="@+id/switchComent"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:layout_margin="@dimen/_10sdp"
+                    android:textSize="14sp"
+                    app:on="true"
+                    app:colorBorder="@color/app_color_3"/>
             </LinearLayout>
 
-
-
-
-            <LinearLayout
-                android:visibility="gone"
-                android:id="@+id/layout_video_privicy"
-                android:layout_width="match_parent"
-                android:gravity="center_vertical"
-                android:layout_height="@dimen/_35sdp"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/smallTextStyle_regular"
-                    android:layout_weight="1"
-                    android:text="@string/video_privicy_title"
-                    android:textColor="@color/gray" />
-
-                <TextView
-                    style="@style/smallTextStyle_regular"
-                    android:text="@string/Public"
-                    android:textColor="@color/black" />
-            </LinearLayout>
-
-            <include layout="@layout/dialog_video_privicy" />
 
         </LinearLayout>
     </ScrollView>
@@ -184,7 +245,7 @@
         android:layout_height="wrap_content"
         android:layout_above="@+id/btnPublish"
         android:layout_margin="@dimen/_16sdp"
-
+        android:layout_alignParentBottom="true"
         android:orientation="horizontal">
 
         <Button
@@ -203,23 +264,23 @@
             android:layout_marginEnd="@dimen/_5sdp"
             android:layout_weight="1"
             android:background="@drawable/app_button_round_red"
-            android:text="Save" />
+            android:text="PUBLISH" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btnPublish"
-
+android:visibility="gone"
         style="@style/app_button"
         android:layout_height="@dimen/_40sdp"
         android:layout_alignParentBottom="true"
         android:background="@drawable/app_button_round_green"
         android:text="PUBLISH" />
+
     <ProgressBar
+        android:id="@+id/progressBar1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:visibility="gone"
-        android:id="@+id/progressBar1"
-        />
+        android:visibility="gone" />
 
 </RelativeLayout>

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
 android:id="@+id/editProfileLayout"
-    android:background="@color/app_bg_white"
+    android:background="@color/white"
     tools:context=".activity.profileandsettings.EditProfileActivity">
 
     <include
@@ -23,8 +23,8 @@ android:id="@+id/editProfileLayout"
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_12sdp"
-            android:layout_marginEnd="@dimen/_12sdp"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_20sdp"
             android:orientation="vertical">
 
 
@@ -47,7 +47,7 @@ android:id="@+id/editProfileLayout"
                         android:layout_height="@dimen/_90sdp"
                         android:src="@drawable/ic_user_profile"
                         app:civ_border_color="@color/app_color_1"
-                        app:civ_border_overlay="true"
+
                         app:civ_border_width="@dimen/_2sdp" />
 
                     <TextView
@@ -55,13 +55,14 @@ android:id="@+id/editProfileLayout"
                         style="@style/mediumTextStyle_bold"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:text="@string/change_photo"
-                        android:textColor="@color/text_blue" />
+                        android:textColor="@color/text_darker" />
 
 
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
+                    android:visibility="gone"
                     android:layout_height="match_parent"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:layout_weight="1"
@@ -74,7 +75,14 @@ android:id="@+id/editProfileLayout"
 <!--                        android:layout_height="@dimen/_90sdp"-->
 
 <!--                        gif_view:gif_src="url:https://66.media.tumblr.com/d648f3b2e0839fede7ddb33ca881acf1/34e0086cd97d9ce5-c3/s250x400/c1af4801df9e3ab36a9768ab1acf630a0fdb6758.gifv" />-->
-
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/userProfileVideoThumb"
+                        android:layout_width="@dimen/_90sdp"
+                        android:layout_height="@dimen/_90sdp"
+                        android:src="@drawable/ic_user_profile"
+                        app:civ_border_color="@color/app_color_1"
+                        app:civ_border_overlay="true"
+                        app:civ_border_width="@dimen/_2sdp" />
                     <TextView
                         android:id="@+id/txtChangeProfileVideo"
                         style="@style/mediumTextStyle_bold"
@@ -87,106 +95,213 @@ android:id="@+id/editProfileLayout"
             </LinearLayout>
 
             <LinearLayout
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_5sdp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/txtLabelName"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
                     style="@style/editProfileLabelTextViewStyle"
                     android:text="@string/Name" />
 
                 <TextView
                     android:id="@+id/displayName"
                     style="@style/editProfileTextViewStyle"
-                    android:text="@string/tem_userName" />
+                    android:paddingStart="@dimen/_10sdp"
+                    android:hint="Display Name"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+                    tools:ignore="RtlSymmetry" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_width="match_parent"
+                android:orientation="vertical"
+                android:layout_height="wrap_content"
+              >
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    style="@style/editProfileLabelTextViewStyle"
+
+                    android:text="@string/Username" />
+
+                <TextView
+                    android:id="@+id/txtUserName"
+                    style="@style/editProfileTextViewStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="@dimen/_3sdp"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+
+                    />
             </LinearLayout>
 
             <LinearLayout
+                android:layout_marginTop="@dimen/_5sdp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/txtLabelEmail"
                     style="@style/editProfileLabelTextViewStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
                     android:text="Email" />
 
                 <TextView
                     android:id="@+id/txtEmail"
                     style="@style/editProfileTextViewStyle"
-                    android:hint="" />
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+
+                    />
             </LinearLayout>
 
             <LinearLayout
+                android:layout_marginTop="@dimen/_5sdp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/txtLabelBio"
                     style="@style/editProfileLabelTextViewStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
+
                     android:text="@string/Bio" />
 
                 <TextView
                     android:id="@+id/txtBio"
+                    android:maxLength="80"
                     style="@style/editProfileTextViewStyle"
-                    android:text="" />
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+                    />
             </LinearLayout>
 
             <LinearLayout
+                android:layout_marginTop="@dimen/_5sdp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/txtLabelWeb"
                     style="@style/editProfileLabelTextViewStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
                     android:text="@string/Website" />
 
                 <TextView
                     android:id="@+id/txtWebsite"
                     style="@style/editProfileTextViewStyle"
-                    android:text="" />
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+                    />
             </LinearLayout>
 
 
             <LinearLayout
+                android:layout_marginTop="@dimen/_5sdp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/txtLabelFacebook"
                     style="@style/editProfileLabelTextViewStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
                     android:text="@string/Facebook" />
 
                 <TextView
                     android:id="@+id/txtFacebookLink"
                     style="@style/editProfileTextViewStyle"
-                    android:text="https://www.facebook.com" />
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+
+                    />
             </LinearLayout>
 
             <LinearLayout
+                android:layout_marginTop="@dimen/_5sdp"
                 android:layout_width="match_parent"
+                android:orientation="vertical"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+              >
 
                 <TextView
                     android:id="@+id/txtLabelInstagram"
                     style="@style/editProfileLabelTextViewStyle"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
                     android:text="@string/Instagram" />
 
                 <TextView
                     android:id="@+id/txtInstagramLink"
                     style="@style/editProfileTextViewStyle"
-                    android:text="https://www.instagram.com" />
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="@dimen/_10sdp"
+                    android:minHeight="@dimen/_30sdp"
+                    android:textColor="@color/text_darker"
+                    android:fontFamily="@font/montserrat_medium"
+                    android:background="@drawable/app_edit_gray_border_round_transparent"
+
+                    />
             </LinearLayout>
             <LinearLayout
+                android:visibility="gone"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:layout_height="wrap_content">
 
                 <TextView
                     android:id="@+id/txtChangePassword"
@@ -196,9 +311,9 @@ android:id="@+id/editProfileLayout"
             </LinearLayout>
 
             <LinearLayout
+                android:visibility="gone"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_16sdp">
+                android:layout_height="wrap_content">
 
                 <TextView
                     style="@style/editProfileLabelTextViewStyle"
@@ -208,7 +323,7 @@ android:id="@+id/editProfileLayout"
 
         </LinearLayout>
     </ScrollView>
-
+    <include layout="@layout/progressbar_layout"/>
     <Button
         android:id="@+id/btnUpdate"
         android:layout_width="match_parent"
@@ -220,6 +335,6 @@ android:id="@+id/editProfileLayout"
         android:text="Update"
         android:textColor="@color/colorWhite"
         android:textSize="@dimen/_12sdp" />
-    <include layout="@layout/progressbar_layout"/>
+
    
 </RelativeLayout>

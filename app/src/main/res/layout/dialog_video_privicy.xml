@@ -2,8 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/_15sdp"
-
+    android:layout_marginTop="@dimen/_10sdp"
+android:visibility="gone"
 
     android:orientation="vertical">
 
@@ -40,13 +40,13 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/smallTextStyle_semibold"
+                        style="@style/smallTextStyle_regular_text_darker"
                         android:layout_width="match_parent"
                         android:text="@string/Public"
                         android:textColor="@color/colorBlack" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/Anyone_on_Exo_social"
                         android:textColor="@color/colorGray" />
@@ -62,13 +62,12 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/smallTextStyle_semibold"
+                        style="@style/smallTextStyle_regular_text_darker"
                         android:layout_width="match_parent"
-                        android:text="@string/Friends"
-                        android:textColor="@color/colorBlack" />
+                        android:text="@string/Friends" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/Followers_on_Exo_social"
                         android:textColor="@color/colorGray" />
@@ -84,13 +83,12 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/smallTextStyle_semibold"
+                        style="@style/smallTextStyle_regular_text_darker"
                         android:layout_width="match_parent"
-                        android:text="@string/Private"
-                        android:textColor="@color/colorBlack" />
+                        android:text="@string/Private" />
 
                     <TextView
-                        style="@style/smallTextStyle_regular"
+                        style="@style/smallTextStyle_regular_text_white"
                         android:layout_width="match_parent"
                         android:text="@string/visible_to_me_only"
                         android:textColor="@color/colorGray" />

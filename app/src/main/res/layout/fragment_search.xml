@@ -17,12 +17,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/searchBar"
-        android:layout_marginStart="@dimen/_12sdp"
-        android:layout_marginEnd="@dimen/_12sdp"
+
         android:orientation="vertical">
 
 
         <TextView
+            android:visibility="gone"
             style="@style/smallTextStyle_bold"
             android:layout_marginStart="@dimen/_8sdp"
             android:layout_marginTop="@dimen/_5sdp"
@@ -31,6 +31,7 @@
             android:textColor="@color/text_blue" />
 
         <androidx.recyclerview.widget.RecyclerView
+            android:visibility="gone"
             android:id="@+id/liveStreamRecyclerView"
             style="@style/commonRecyclerViewStyle" />
 
@@ -41,5 +42,6 @@
             android:layout_marginTop="@dimen/_10sdp" />
     </LinearLayout>
 
+    <include layout="@layout/progressbar_layout"/>
 
 </RelativeLayout>

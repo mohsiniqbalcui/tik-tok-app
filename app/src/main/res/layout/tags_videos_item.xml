@@ -1,41 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-
-
     android:layout_width="@dimen/_90sdp"
     android:layout_height="@dimen/_135sdp"
-    android:layout_margin="1dp">
+    android:layout_margin="@dimen/_1sdp"
+    android:orientation="horizontal">
 
 
-    <ImageView
-        android:id="@+id/imgVideoThumb"
+    <RelativeLayout
+        android:id="@+id/videosContent"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_135sdp"
-        android:background="@drawable/ic_video"
-        android:visibility="gone" />
+        android:layout_height="@dimen/_135sdp">
 
-    <TextView
-        android:id="@+id/moreContentView"
-        android:background="@drawable/spinner_round_bg"
-        style="@style/smallTextStyle_regular"
-        android:layout_width="@dimen/_90sdp"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="Tab to view   more content "
-        android:textColor="@color/text_lighter"/>
+        <ImageView
+            android:id="@+id/imgVideoThumb"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_135sdp"
+            android:background="@drawable/video_placolder"
+            android:visibility="visible" />
 
-    <com.whygraphics.gifview.gif.GIFView
-        android:id="@+id/main_activity_gif_vie"
+        <TextView
+            android:id="@+id/moreContentView"
+            style="@style/smallTextStyle_regular_text_white"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:textSize="@dimen/_8sdp"
+            android:background="@color/dim_gray"
+            android:gravity="center"
+            android:text="Tab to view more content "
+            android:textColor="@color/black"
+            android:visibility="visible" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true"
+    android:layout_margin="@dimen/_5sdp"
+    android:orientation="vertical">
+    <LinearLayout
+        android:id="@+id/profileLayout"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_135sdp"
-        android:scaleType="fitXY" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/userProfileImage"
+            android:layout_width="@dimen/_15sdp"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            android:src="@drawable/ic_user_profile_white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+        <TextView
+            android:id="@+id/userNme"
+            style="@style/tineTextStyle"
+            android:text=""
+            android:textColor="@color/colorWhite" />
 
+    </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="@dimen/_8sdp"
+
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -48,11 +77,20 @@
             app:icon_type="heart" />
 
         <TextView
+            android:id="@+id/tinyText"
             style="@style/tineTextStyle"
             android:layout_marginStart="@dimen/_3sdp"
-            android:text="5.9k"
+            android:text=""
             android:textColor="@color/colorWhite" />
 
     </LinearLayout>
+</LinearLayout>
+
+
+
+
+
+    </RelativeLayout>
+
 
 </RelativeLayout>

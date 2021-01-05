@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/myProfileParentLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -21,6 +22,7 @@
             android:orientation="vertical">
 
             <hb.xvideoplayer.MxVideoPlayerWidget
+                android:visibility="gone"
                 android:id="@+id/mpw_video_player"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_120sdp" />
@@ -49,12 +51,14 @@
                         <de.hdodenhof.circleimageview.CircleImageView
                             android:id="@+id/imgUserProfile"
                             android:layout_width="@dimen/_75sdp"
+                            app:civ_border_color="@color/app_color_1"
+                            app:civ_border_width="1dp"
                             android:layout_height="@dimen/_75sdp"
                             android:src="@drawable/ic_user_profile_orange" />
 
                         <TextView
                             android:id="@+id/txtUserName"
-                            android:text="@string/tem_userName"
+
                             android:singleLine="true"
                             android:maxLines="1"
                             style="@style/smallTextStyle_semibold"
@@ -74,6 +78,7 @@
                     android:paddingTop="@dimen/_10sdp">
 
                     <LinearLayout
+                        android:id="@+id/layoutFollowing"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -83,17 +88,17 @@
                         <TextView
                             android:id="@+id/txtFollowingCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="25.6k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:text="@string/Following"
                             android:textColor="@color/colorBlack" />
 
                     </LinearLayout>
 
                     <LinearLayout
+                   android:id="@+id/layoutFollower"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -103,12 +108,11 @@
                         <TextView
                             android:id="@+id/txtFollowerCount"
                             style="@style/mediumTextStyle_semibold"
-                            android:text="13.5k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
-                            android:text="@string/Follow"
+                            style="@style/smallTextStyle_regular_text_white"
+                            android:text="@string/Follower"
                             android:textColor="@color/colorBlack" />
 
                     </LinearLayout>
@@ -125,11 +129,10 @@
                             style="@style/mediumTextStyle_semibold"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="256k"
                             android:textColor="@color/app_color_1" />
 
                         <TextView
-                            style="@style/smallTextStyle_regular"
+                            style="@style/smallTextStyle_regular_text_white"
                             android:layout_height="wrap_content"
                             android:text="@string/Likes"
                             android:textColor="@color/colorBlack" />
@@ -146,6 +149,7 @@
                     android:gravity="center">
 
                     <Button
+                        android:visibility="gone"
                         android:id="@+id/btnMessage"
                         android:layout_width="@dimen/_90sdp"
                         android:layout_height="@dimen/_25sdp"
@@ -168,23 +172,55 @@
                             android:layout_width="@dimen/_13sdp"
                             android:layout_height="@dimen/_13sdp"
                             android:layout_centerInParent="true"
-                            android:src="@drawable/ic_following_user" />
+                            android:src="@drawable/ic_add_circle" />
                     </RelativeLayout>
 
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/txtBio"
-                    style="@style/smallTextStyle_regular"
+                    style="@style/smallTextStyle_regular_text_white"
                     android:layout_marginStart="@dimen/_30sdp"
                     android:layout_marginTop="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_30sdp"
                     android:gravity="center"
-                    android:text="@string/tem_text_short"
                     android:textColor="@color/colorBlack" />
 
             </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal"
+                android:visibility="visible">
 
+                <TextView
+                    android:id="@+id/txtMyVideo"
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:background="@drawable/left_round_white_bg"
+                    android:paddingStart="@dimen/_15sdp"
+                    android:paddingTop="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_15sdp"
+                    android:paddingBottom="@dimen/_5sdp"
+                    android:text="Posts"
+                    android:textColor="@color/colorBlack" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/app_color_2" />
+
+                <TextView
+                    android:id="@+id/txtLikedVideo"
+                    style="@style/smallTextStyle_regular_text_white"
+                    android:background="@drawable/right_round_darker_bg"
+                    android:paddingStart="@dimen/_15sdp"
+                    android:paddingTop="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_15sdp"
+                    android:paddingBottom="@dimen/_5sdp"
+                    android:text="Likes"
+                    android:textColor="@color/colorWhite" />
+            </LinearLayout>
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 style="@style/commonRecyclerViewStyle"

@@ -63,14 +63,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@color/bottom_bar_color"
+            android:background="@color/transparent"
             android:elevation="2dp"
             android:paddingTop="@dimen/_25sdp"
             android:paddingBottom="@dimen/_25sdp"
             android:visibility="visible" />
     </RelativeLayout>
 
-    <com.cybexo.socialapp.videoEditingModule.widget.MovieWrapperView
+    <com.cybexo.vidyouapp.videoEditingModule.widget.MovieWrapperView
         android:id="@+id/layout_movie_wrapper"
         android:layout_width="fill_parent"
         android:layout_height="fill_parent"

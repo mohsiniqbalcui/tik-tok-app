@@ -6,7 +6,7 @@
     android:background="@color/black">
 
 
-    <com.cybexo.socialapp.videoEditingModule.widget.PortraitFrameLayout
+    <com.cybexo.vidyouapp.videoEditingModule.widget.PortraitFrameLayout
         android:id="@+id/wrap_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -15,7 +15,7 @@
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-    </com.cybexo.socialapp.videoEditingModule.widget.PortraitFrameLayout>
+    </com.cybexo.vidyouapp.videoEditingModule.widget.PortraitFrameLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -26,6 +26,7 @@
             android:id="@+id/toolsLayout"
             style="@style/vertical_linear_layout"
             android:layout_alignParentEnd="true"
+            android:gravity="center_horizontal"
             android:layout_marginTop="@dimen/_100sdp"
             android:layout_marginEnd="@dimen/_16sdp"
             android:visibility="visible">
@@ -39,18 +40,21 @@
 
             <Button
                 android:id="@+id/btn_flash"
+
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_camra_flash_off" />
 
             <Button
+                android:visibility="visible"
                 android:id="@+id/btn_Effect"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_video_filter" />
 
             <Button
+                android:visibility="visible"
                 android:id="@+id/btn_Timer"
                 style="@style/video_recording_screen_icon_style"
-                android:background="@drawable/ic_video_speed" />
+                android:background="@drawable/ic_clock_video_record" />
 
             <Button
                 android:id="@+id/btn_live"
@@ -76,9 +80,9 @@
         <ImageView
             android:id="@+id/btn_back"
             style="@style/back_image_style"
-            android:layout_width="@dimen/_15sdp"
-            android:layout_height="@dimen/_15sdp"
-            android:src="@drawable/ic_close_white" />
+            android:layout_marginTop="@dimen/_16sdp"
+
+            android:src="@drawable/ic_cross_circle" />
 
 
         <com.iammert.library.cameravideobuttonlib.CameraVideoButton
@@ -88,10 +92,11 @@
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/_35sdp"
-            android:outlineAmbientShadowColor="@color/colorAccent"
-            app:cvb_recording_color="@color/colorAccent" />
+            android:outlineAmbientShadowColor="@color/app_color_1"
+            app:cvb_recording_color="@color/app_color_1" />
 
         <LinearLayout
+            android:id="@+id/gallaryLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
@@ -105,11 +110,11 @@
                 android:layout_height="@dimen/_35sdp"
                 android:elevation="@dimen/_5sdp"
                 android:scaleType="fitXY"
-                android:src="@drawable/placeholder" />
+                android:src="@drawable/ic_gallery_video" />
             <TextView
           android:layout_gravity="center_horizontal"
                 style="@style/tineTextStyle_regular"
-                android:text="upload"
+                android:text="Gallery"
                 android:textColor="@color/colorWhite" />
         </LinearLayout>
 
@@ -117,33 +122,34 @@
             android:id="@+id/txtSound"
             style="@style/mediumTextStyle_bold"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="@dimen/_45sdp"
-            android:drawableStart="@drawable/ic_music_"
+            android:layout_marginTop="@dimen/_30sdp"
+            android:drawableStart="@drawable/ic_musical_note_small"
             android:drawablePadding="@dimen/_5sdp"
             android:drawableTint="@color/colorWhite"
             android:fontFamily="@font/montserrat_bold"
-            android:text="Sound"
+            android:text="Music"
+            android:singleLine="true"
+            android:maxLines="1"
+            android:maxLength="40"
             android:textColor="@color/colorWhite" />
 
         <LinearLayout
             style="@style/vertical_linear_layout"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginEnd="@dimen/_16sdp">
+            android:layout_marginEnd="@dimen/_18sdp">
 
             <Button
                 android:id="@+id/btn_video_back"
                 style="@style/video_recording_screen_icon_style"
-                android:layout_height="@dimen/_16sdp"
-                android:background="@drawable/ic_video_part_cancel"
+                android:background="@drawable/ic_cancel_icon"
                 android:visibility="gone" />
 
             <Button
                 android:id="@+id/btn_Done"
                 style="@style/video_recording_screen_icon_style"
-                android:background="@drawable/ic_tick"
+                android:background="@drawable/ic_tick_circle"
 
-                android:drawableTint="@color/colorWhite"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -166,7 +172,7 @@
                 android:id="@+id/txt60"
                 style="@style/mediumTextStyle_bold"
                 android:layout_margin="@dimen/_10sdp"
-                android:text="60s"
+                android:text="30s"
                 android:textColor="@color/gray" />
         </LinearLayout>
 
@@ -175,7 +181,9 @@
             style="@style/horizental_linear_layout_width_match_parent"
             android:layout_height="@dimen/_3sdp"
             android:layout_alignParentTop="true"
-            android:layout_margin="@dimen/_35sdp" />
+            android:layout_marginStart="@dimen/_40sdp"
+            android:layout_marginEnd="@dimen/_35sdp"
+            android:layout_marginTop="@dimen/_22sdp"/>
 
 
         <androidx.recyclerview.widget.RecyclerView
@@ -183,7 +191,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@color/bottom_bar_color"
+            android:background="@color/transparent"
             android:elevation="2dp"
             android:paddingTop="@dimen/_25sdp"
             android:paddingBottom="@dimen/_25sdp"
@@ -239,7 +247,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:visibility="gone"
-            app:SpinKit_Color="@color/colorAccent" />
+            app:SpinKit_Color="@color/app_color_1" />
 
     </RelativeLayout>
 

@@ -8,8 +8,34 @@
 
     <ImageView
         android:id="@+id/logo"
-        android:layout_width="@dimen/_250sdp"
-        android:layout_height="@dimen/_250sdp"
+        android:layout_width="@dimen/_100sdp"
+        android:layout_height="@dimen/_100sdp"
         android:layout_centerInParent="true"
-        android:src="@drawable/sp_bg" />
+        android:src="@drawable/ic_app_logo_splash"
+        android:visibility="visible" />
+
+    <TextView
+        android:id="@+id/logotext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="center"
+        android:paddingTop="@dimen/_90sdp"
+        android:text="VIDYOU"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_24sdp"
+        android:visibility="visible" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:fontFamily="@font/montserrat_bold"
+        android:paddingTop="@dimen/_5sdp"
+        android:text="Exo Social"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_16sdp"
+        android:visibility="gone" />
 </RelativeLayout>

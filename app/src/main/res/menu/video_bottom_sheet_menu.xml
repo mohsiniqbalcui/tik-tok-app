@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/share" android:title="SHARE" android:icon="@drawable/app_logo"/>
+    <item android:id="@+id/report" android:title="REPORT" android:icon="@drawable/app_logo"/>
+    <item android:id="@+id/save" android:title="SAVE" android:icon="@drawable/app_logo"/>
+    <item android:id="@+id/cancel" android:title="CANCEL" android:icon="@drawable/app_logo"/>
+
+</menu>
