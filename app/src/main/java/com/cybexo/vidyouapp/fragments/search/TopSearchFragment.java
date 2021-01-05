@@ -39,6 +39,7 @@ public class TopSearchFragment extends BaseFragment {
     ArrayList<User> userDataList;
     String searchKeyWord;
     private CommonTwoValueListener mCallback;
+    private SoundCategoryAdapter soundAdapter;
 
 
     public TopSearchFragment() {
@@ -52,11 +53,6 @@ public class TopSearchFragment extends BaseFragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-    }
-
-    @Override
-    protected void fragmentBackPressed() {
-        mActivity.finish();
     }
 
     @Override
@@ -185,13 +181,24 @@ public class TopSearchFragment extends BaseFragment {
     private void populateSoundData() {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerViewSound.setLayoutManager(gridLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(false,musicDataList, mActivity, (key, value) -> {
+        soundAdapter = new SoundCategoryAdapter(false,musicDataList, mActivity, (key, value) -> {
             Utils.showLoger("key " + key);
             Utils.showLoger("value " + value);
 
 
         });
-        recyclerViewSound.setAdapter(adapter);
+        recyclerViewSound.setAdapter(soundAdapter);
+
+    }
+
+    @Override
+    protected void fragmentBackPressed() {
+        if (soundAdapter != null) {
+            soundAdapter.stopMusic();
+            Utils.showLoger("fragmentBackPressed .................");
+        }
+        mActivity.finish();
+
 
     }
 

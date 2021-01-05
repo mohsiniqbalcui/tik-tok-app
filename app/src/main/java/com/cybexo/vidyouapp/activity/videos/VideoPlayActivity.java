@@ -41,7 +41,7 @@ public class VideoPlayActivity extends BaseActivity {
     }
 
     private void setData() {
-        adapter = new HomeVideoListAdapter(dataList, this);
+        adapter = new HomeVideoListAdapter(dataList, position, this);
         view_pager_stories.setAdapter(adapter);
         view_pager_stories.setOrientation(ViewPager2.ORIENTATION_VERTICAL);
     }

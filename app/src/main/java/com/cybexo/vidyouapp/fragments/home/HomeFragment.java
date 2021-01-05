@@ -196,7 +196,7 @@ showProgressDialog(true);
 //        GridLayoutManager gridLayoutManager = new GridLayoutManager(mActivity, 1);
 //        recyclerView.setLayoutManager(gridLayoutManager);
 //        view_pager_stories.setOffscreenPageLimit(dataList.size());
-         adapter = new HomeVideoListAdapter(dataList, mActivity);
+         adapter = new HomeVideoListAdapter(dataList, 0, mActivity);
         view_pager_stories.setAdapter(adapter);
         view_pager_stories.setOrientation(ViewPager2.ORIENTATION_VERTICAL);
 

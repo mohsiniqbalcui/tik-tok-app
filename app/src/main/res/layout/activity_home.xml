@@ -70,6 +70,7 @@ android:layout_centerInParent="true"
                     android:background="@drawable/notification_badge_background"
                     android:gravity="center"
                     android:text="0"
+                    android:visibility="gone"
                     android:textColor="@color/white"
                     android:textSize="10sp" />
 

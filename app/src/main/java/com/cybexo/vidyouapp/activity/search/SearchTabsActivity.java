@@ -119,7 +119,5 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
         i.putExtra("key_name", key);
         i.putExtra("value_url", value);
         startActivity(i);
-
-
     }
 }

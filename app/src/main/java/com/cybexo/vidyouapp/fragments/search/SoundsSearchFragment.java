@@ -1,6 +1,7 @@
 package com.cybexo.vidyouapp.fragments.search;
 
 import android.content.Context;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -57,11 +58,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     }
 
     @Override
-    protected void fragmentBackPressed() {
-        mActivity.finish();
-    }
-
-    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.common_recyclerview_layout, container, false);
@@ -103,7 +99,6 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
         }
 
     }
-
 
     private void loadMusicSearchData() {
 
@@ -149,7 +144,7 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
 
         GridLayoutManager linearLayoutManager = new GridLayoutManager(mActivity, 1);
         recyclerView.setLayoutManager(linearLayoutManager);
-        SoundCategoryAdapter adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
+        adapter = new SoundCategoryAdapter(false, dataList, mActivity, (key, value) -> {
             Utils.showLoger("key : " + key);
             Utils.showLoger("value : " + value);
             sendData(key, value);
@@ -188,6 +183,17 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
     }
 
     @Override
+    protected void fragmentBackPressed() {
+        if (adapter != null) {
+            adapter.stopMusic();
+            Utils.showLoger("fragmentBackPressed .................");
+        }
+        mActivity.finish();
+
+
+    }
+
+    @Override
     public void onAttach(Context context) {
         super.onAttach(context);
         try {
@@ -222,7 +228,7 @@ public class SoundsSearchFragment extends BaseFragment implements SwipeRefreshLa
 
     private void sendData(String key, String value) {
         mCallback.onCommonTwoValueListener(key, value);
-        Utils.showLoger("key sendData :"+ key + "Value sendData "+ value);
+        Utils.showLoger("key sendData :" + key + "Value sendData " + value);
 
     }
 }
