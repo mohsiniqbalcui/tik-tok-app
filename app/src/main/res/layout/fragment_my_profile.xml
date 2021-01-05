@@ -83,21 +83,17 @@
                     android:textColor="@color/colorWhite" />
             </LinearLayout>
 
-            <com.github.angads25.toggle.widget.LabeledSwitch
-                android:id="@+id/switchComent"
-                android:layout_width="@dimen/_40sdp"
-                android:layout_height="@dimen/_15sdp"
-                android:layout_margin="@dimen/_10sdp"
-                android:textSize="14sp"
-                app:on="true"
-                app:colorBorder="@color/app_color_3"/>
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
+                android:layout_marginEnd="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
                 style="@style/commonRecyclerViewStyle"
-                android:layout_marginTop="@dimen/_10sdp" />
+                android:layout_marginTop="@dimen/_5sdp" />
 
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
     <include layout="@layout/progressbar_layout" />
+    <include layout="@layout/no_data_found_message" />
 </RelativeLayout>

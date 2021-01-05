@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/myProfileParentLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -50,6 +51,8 @@
                         <de.hdodenhof.circleimageview.CircleImageView
                             android:id="@+id/imgUserProfile"
                             android:layout_width="@dimen/_75sdp"
+                            app:civ_border_color="@color/app_color_1"
+                            app:civ_border_width="1dp"
                             android:layout_height="@dimen/_75sdp"
                             android:src="@drawable/ic_user_profile_orange" />
 
@@ -188,7 +191,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="horizontal"
                 android:visibility="visible">
 
@@ -200,7 +202,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Posted Video"
+                    android:text="Posts"
                     android:textColor="@color/colorBlack" />
 
                 <View
@@ -216,7 +218,7 @@
                     android:paddingTop="@dimen/_5sdp"
                     android:paddingEnd="@dimen/_15sdp"
                     android:paddingBottom="@dimen/_5sdp"
-                    android:text="Liked Video"
+                    android:text="Likes"
                     android:textColor="@color/colorWhite" />
             </LinearLayout>
             <androidx.recyclerview.widget.RecyclerView

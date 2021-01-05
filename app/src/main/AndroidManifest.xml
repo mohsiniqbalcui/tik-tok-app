@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.cybexo.socialapp">
+    package="com.cybexo.vidyouapp">
 
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
@@ -21,7 +21,7 @@
         android:protectionLevel="normal" />
 
     <application
-        android:name=".services.App"
+        android:name="com.cybexo.vidyouapp.services.App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@drawable/app_logo"
@@ -31,8 +31,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".adapter.TemVideoPlayActivity"></activity>
-        <activity android:name=".activity.profileandsettings.PrivacySettingActivity" />
+        <activity android:name="com.cybexo.vidyouapp.adapter.TemVideoPlayActivity"></activity>
+        <activity android:name="com.cybexo.vidyouapp.activity.profileandsettings.PrivacySettingActivity" />
 
         <uses-library
             android:name="com.google.android.wearable"
@@ -45,79 +45,79 @@
             android:name="com.google.android.wearable.standalone"
             android:value="false" />
 
-        <activity android:name=".activity.chat.ChatActivity" />
-        <activity android:name=".activity.chat.ChatListActivity" />
-        <activity android:name=".activity.search.VideoAgainstSoundActivity" />
-        <activity android:name=".activity.videos.SelectTagsForVideoActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.chat.ChatActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.chat.ChatListActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.search.VideoAgainstSoundActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.videos.SelectTagsForVideoActivity" />
         <activity
-            android:name=".activity.profileandsettings.FavActivity"
+            android:name="com.cybexo.vidyouapp.activity.profileandsettings.FavActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity android:name=".activity.auth.SocialLoginActivity" />
-        <activity android:name=".activity.VideoCommentsActivity" />
-        <activity android:name=".activity.OtherUserProfileActivity" />
-        <activity android:name=".downloadMusic.MainActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.auth.SocialLoginActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.VideoCommentsActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.OtherUserProfileActivity" />
+        <activity android:name="com.cybexo.vidyouapp.downloadMusic.MainActivity" />
         <activity
-            android:name=".activity.search.SpecificCategoryMusicListActivity"
+            android:name="com.cybexo.vidyouapp.activity.search.SpecificCategoryMusicListActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.search.MusicCategoryActivity"
+            android:name="com.cybexo.vidyouapp.activity.search.MusicCategoryActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.search.MyMusicActivity"
+            android:name="com.cybexo.vidyouapp.activity.search.MyMusicActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.profileandsettings.CommonWebViewActivity"
+            android:name="com.cybexo.vidyouapp.activity.profileandsettings.CommonWebViewActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.profileandsettings.ComplaintActivity"
+            android:name="com.cybexo.vidyouapp.activity.profileandsettings.ComplaintActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.PostVideoActivity"
+            android:name="com.cybexo.vidyouapp.activity.PostVideoActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.videos.VideoPlayFromNotificationActivity"
+            android:name="com.cybexo.vidyouapp.activity.videos.VideoPlayFromNotificationActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.PlayerActivity" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.PreviewAndEditVideoActivity" />
+        <activity android:name="com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.PreviewVideoActivity" />
+        <activity android:name="com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.PlayerActivity" />
+        <activity android:name="com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.PreviewAndEditVideoActivity" />
         <activity
-            android:name=".videoEditingModule.VideoSettingActivity"
+            android:name="com.cybexo.vidyouapp.videoEditingModule.VideoSettingActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".videoEditingModule.AddVideoRecordingCameraActivity" />
+        <activity android:name="com.cybexo.vidyouapp.videoEditingModule.AddVideoRecordingCameraActivity" />
         <activity
-            android:name=".activity.search.SoundSearchActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity.videos.VideoServer"
+            android:name="com.cybexo.vidyouapp.activity.search.SoundSearchActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.auth.ForgetPasswordActivity"
+            android:name="com.cybexo.vidyouapp.activity.videos.VideoServer"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.SplashActivity"
+            android:name="com.cybexo.vidyouapp.activity.auth.ForgetPasswordActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.cybexo.vidyouapp.activity.SplashActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize">
@@ -128,64 +128,64 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activity.chat.DirectMessageActivity"
+            android:name="com.cybexo.vidyouapp.activity.chat.DirectMessageActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.search.SearchTabsActivity"
+            android:name="com.cybexo.vidyouapp.activity.search.SearchTabsActivity"
             android:label="@string/title_activity_main2"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activity.videos.RecordVideoActivity"
+            android:name="com.cybexo.vidyouapp.activity.videos.RecordVideoActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.videos.VideoPlayActivity"
+            android:name="com.cybexo.vidyouapp.activity.videos.VideoPlayActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.profileandsettings.EditProfileActivity"
+            android:name="com.cybexo.vidyouapp.activity.profileandsettings.EditProfileActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.FollowersAndFollowingListActivity"
+            android:name="com.cybexo.vidyouapp.activity.FollowersAndFollowingListActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.search.FindFriendsActivity"
+            android:name="com.cybexo.vidyouapp.activity.search.FindFriendsActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.home.HomeActivity"
+            android:name="com.cybexo.vidyouapp.activity.home.HomeActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="stateUnchanged" />
         <activity
-            android:name=".activity.auth.LoginActivity"
+            android:name="com.cybexo.vidyouapp.activity.auth.LoginActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.auth.AuthActivity"
+            android:name="com.cybexo.vidyouapp.activity.auth.AuthActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.auth.SignUpActivity"
+            android:name="com.cybexo.vidyouapp.activity.auth.SignUpActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
+        <activity android:name="com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
 
         <service
-            android:name=".firebase.FCMService"
+            android:name="com.cybexo.vidyouapp.firebase.FCMService"
             android:directBootAware="true"
             android:exported="false">
             <intent-filter>

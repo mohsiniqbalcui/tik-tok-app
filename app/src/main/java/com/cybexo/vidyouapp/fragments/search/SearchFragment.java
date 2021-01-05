@@ -1,0 +1,180 @@
+package com.cybexo.vidyouapp.fragments.search;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.RelativeLayout;
+
+import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.volley.Request;
+import com.cybexo.vidyouapp.R;
+import com.cybexo.vidyouapp.activity.search.SearchTabsActivity;
+import com.cybexo.vidyouapp.adapter.search.HashTagsVideosResponseAdapter;
+import com.cybexo.vidyouapp.adapter.search.SearchLiveStreamerAdapter;
+import com.cybexo.vidyouapp.constants.AppURL;
+import com.cybexo.vidyouapp.constants.Constants;
+import com.cybexo.vidyouapp.fragments.BaseFragment;
+import com.cybexo.vidyouapp.handler.TagsListHandler;
+import com.cybexo.vidyouapp.model.common.TemModel;
+import com.cybexo.vidyouapp.model.tags.Tags;
+import com.cybexo.vidyouapp.utils.Utils;
+
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+
+
+public class SearchFragment extends BaseFragment implements View.OnClickListener {
+
+    private String TAG = " SearchFragment ";
+    private FragmentActivity mActivity;
+    ArrayList<TemModel> liveStreamerDataList;
+    ArrayList<Tags> tagListData;
+    RecyclerView liveStreamRecyclerView, tagsRecyclerView;
+    EditText edSearchView;
+    RelativeLayout imgSearch;
+    String searchData;
+    HashTagsVideosResponseAdapter adapter;
+
+    public SearchFragment() {
+
+    }
+
+
+    public static SearchFragment newInstance() {
+        SearchFragment fragment = new SearchFragment();
+        Bundle args = new Bundle();
+
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_search, container, false);
+        intiUI(view);
+        return view;
+    }
+
+    private void intiUI(View view) {
+        mActivity = getActivity();
+        Utils.showLoger(TAG);
+        getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+        intiView(view);
+        loadData();
+
+
+    }
+
+    private void intiView(View view) {
+        imgSearch = view.findViewById(R.id.imgSearch);
+        liveStreamRecyclerView = view.findViewById(R.id.liveStreamRecyclerView);
+        tagsRecyclerView = view.findViewById(R.id.tagsRecyclerView);
+        edSearchView = view.findViewById(R.id.edSearchView);
+        searchData = edSearchView.getText().toString().trim();
+        imgSearch.setOnClickListener(this);
+
+        edSearchView.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+                intent.putExtra("searchData", edSearchView.getText().toString().trim());
+                mActivity.startActivity(intent);
+                return true;
+            }
+            return false;
+        });
+
+    }
+
+    @Override
+    protected void loadData() {
+        liveStreamerDataList = new ArrayList<>();
+        tagListData = new ArrayList<>();
+        showProgressDialog(true);
+        TagsListHandler.setTagsResponseData(response -> {
+            showProgressDialog(false);
+            if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                if (response.getData() != null) {
+                    tagListData = response.getData();
+                    Utils.showLoger("tagListData " + tagListData);
+
+                    populateDataVideos();
+                }
+            } else {
+                if (response.getMessage() != null) {
+                    Utils.showToast(mActivity, "Error " + response.getMessage());
+                } else {
+                    Utils.showToast(mActivity, "Error " + Constants.Connection_Error);
+                }
+            }
+        });
+        try {
+            TagsListHandler.tagsResponseData(mActivity, Request.Method.POST, AppURL.SEARCH_TOP_TEN, new JSONObject());
+
+        } catch (Exception e) {
+            Utils.showLoger(e.getMessage());
+        }
+
+    }
+
+    @Override
+    protected void populateData() {
+    }
+
+
+    private void populateDataVideos() {
+        populateTagsListData();
+    }
+
+    private void populateTagsListData() {
+
+        HashTagsVideosResponseAdapter adapter = new HashTagsVideosResponseAdapter(tagListData, mActivity);
+        LinearLayoutManager horizontalLayoutManagaer
+                = new LinearLayoutManager(mActivity, LinearLayoutManager.VERTICAL, false);
+        tagsRecyclerView.setLayoutManager(horizontalLayoutManagaer);
+        tagsRecyclerView.setAdapter(adapter);
+
+
+    }
+
+    private void populateLiveStremerData() {
+        SearchLiveStreamerAdapter adapter = new SearchLiveStreamerAdapter(liveStreamerDataList, mActivity);
+        LinearLayoutManager horizontalLayoutManagaer
+                = new LinearLayoutManager(mActivity, LinearLayoutManager.HORIZONTAL, false);
+        liveStreamRecyclerView.setLayoutManager(horizontalLayoutManagaer);
+        liveStreamRecyclerView.setAdapter(adapter);
+    }
+
+
+    @Override
+    protected void fragmentBackPressed() {
+        mActivity.onBackPressed();
+    }
+
+
+    @Override
+    public void onClick(View v) {
+        if (v.getId() == R.id.imgSearch) {
+
+            Intent intent = new Intent(getActivity(), SearchTabsActivity.class);
+            intent.putExtra("searchData", edSearchView.getText().toString().trim());
+            mActivity.startActivity(intent);
+
+        }
+    }
+}
