@@ -3,6 +3,7 @@ package com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule;
 import android.content.Intent;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.view.MenuItem;
@@ -56,6 +57,12 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
         btn_Video_Trimer = findViewById(R.id.btn_Video_Trimer);
         btn_Video_BackgroundMusic = findViewById(R.id.btn_Video_BackgroundMusic);
         btn_txt_on_video = findViewById(R.id.btn_txt_on_video);
+        int version = Build.VERSION.SDK_INT;
+        if (version==29){
+            // todo for temporary purpose error=13, Permission denied
+            btn_Video_BackgroundMusic.setVisibility(View.GONE);
+        }
+
     }
 
     private void intiClickListener() {
@@ -196,12 +203,15 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        Utils.showLoger("requestCode "+requestCode);
-        Utils.showLoger("resultCode "+resultCode);
-        Utils.showLoger("data "+data.getData());
-        Utils.showLoger("uri "+   data.getParcelableExtra(Constants.ARG_PARAM1)  );
-        Utils.showLoger("uri "+   data.getStringExtra(Constants.ARG_PARAM1)  );
-        changeBackgroundMusic(data.getStringExtra(Constants.ARG_PARAM1));
+        if (data!=null && data.getData()!=null){
+            Utils.showLoger("requestCode "+requestCode);
+            Utils.showLoger("resultCode "+resultCode);
+            Utils.showLoger("data "+data.getData());
+            Utils.showLoger("uri "+   data.getParcelableExtra(Constants.ARG_PARAM1)  );
+            Utils.showLoger("uri "+   data.getStringExtra(Constants.ARG_PARAM1)  );
+            changeBackgroundMusic(data.getStringExtra(Constants.ARG_PARAM1));
+        }
+
     }
 
     // add sticker //
