@@ -100,6 +100,12 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
     }
 
     @Override
+    public void onAttachedToRecyclerView(RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        mRecyclerView = recyclerView;
+    }
+
+    @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
 //        soundTimeCount();
         if (!isUserLogin) {
@@ -503,6 +509,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 buttonProgressBar.setVisibility(View.GONE);
                 Utils.showLoger(" Download Completed " + unused);
                 btn_done.setVisibility(View.VISIBLE);
+                mPlayer.isPlaying();
             }
 
         }
@@ -543,11 +550,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         }
     }
 
-    @Override
-    public void onAttachedToRecyclerView(RecyclerView recyclerView) {
-        super.onAttachedToRecyclerView(recyclerView);
-        mRecyclerView = recyclerView;
-    }
 
 }
 

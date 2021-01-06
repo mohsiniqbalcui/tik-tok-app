@@ -79,7 +79,7 @@ public class VideoPlayFromNotificationActivity extends BaseActivity {
     }
 
     private void populateData() {
-        adapter = new HomeVideoListAdapter(dataList, this);
+        adapter = new HomeVideoListAdapter(dataList, 0,this);
         view_pager_stories.setAdapter(adapter);
     }
 

@@ -31,6 +31,7 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
     private ArrayList<AudioModel> dataList;
     public FragmentActivity mActivity;
     CommonTwoValueListener commonTwoValueListener;
+    private RecyclerView mRecyclerView;
     int prePosition = -1;
     boolean isLocalMusic;
     MediaPlayer mPlayer;
@@ -49,6 +50,12 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.my_phone_sound_list_item, parent, false);
         return new MyViewHolder(view);
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        mRecyclerView = recyclerView;
     }
 
     @Override
@@ -89,11 +96,25 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
                     dataList.get(prePosition).setPlaySound(false);
                 }
             }
+//            if (prePosition != -1) {
+//                if (prePosition==position){
+//                    notifyDataSetChanged();
+//                }else {
+//                    notifyItemChanged(prePosition);
+//                }
+//            }
+
             if (prePosition != -1) {
-                if (prePosition==position){
-                    notifyDataSetChanged();
-                }else {
-                    notifyItemChanged(prePosition);
+                if (prePosition == position) {
+                    if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
+                        notifyDataSetChanged();
+                    }
+
+                } else {
+
+                    if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
+                        notifyItemChanged(prePosition);
+                    }
                 }
             }
             prePosition = position;

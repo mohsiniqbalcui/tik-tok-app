@@ -49,13 +49,16 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     public FragmentActivity mActivity;
     public static int dataPosition = 0;
     MyViewHolder myViewHolder;
+    boolean isPostionSet = false;
     public String myId = "";
 
-    public HomeVideoListAdapter(ArrayList<VideoModel> dataList, FragmentActivity mActivity) {
+    public HomeVideoListAdapter(ArrayList<VideoModel> dataList, int i, FragmentActivity mActivity) {
         this.dataList = dataList;
         this.mActivity = mActivity;
+        dataPosition = i;
         if (Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID) != null) {
             myId = Utils.retrieveValuesFromSharedPreferences(mActivity, Constants.USERID);
+
         }
     }
 
@@ -68,9 +71,13 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         myViewHolder = holder;
-        dataPosition = position;
+        if (!isPostionSet) {
+            position = dataPosition;
+            isPostionSet = true;
+        }
+
 //        stopmusic();
         setVideoData(holder, position);
         clickListener(holder, position);
@@ -155,7 +162,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         });
 //        holder.imgShare.setOnClickListener(v -> shareVideo(dataList.get(position)));
         holder.imgFollowStatus.setOnClickListener(v -> {
-            if (dataList.get(position).getUser().getIs_follow()!=null &&dataList.get(position).getUser().getIs_follow() == 0) {
+            if (dataList.get(position).getUser().getIs_follow() != null && dataList.get(position).getUser().getIs_follow() == 0) {
                 followAndUnfollowUser(1, dataList.get(position).getUser().getId(), position);
                 holder.imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
             } else {
@@ -328,15 +335,29 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     private void setVideoData(MyViewHolder holder, int position) {
-        stopmusic();
+
         if (dataList.get(position).getId()!=null){
             animateMusicLogo(holder.imgSong);
 
             Utils.showLoger(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url());
             Utils.showLoger("http://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_5mb.mp4");
 
-            setVideoPlayerData(holder,position);
+          setVideoPlayerData(holder,position);
 
+//            holder.videoPlayerWidget.setMinimumWidth(mActivity.getWindowManager().getDefaultDisplay().getWidth());
+//            holder.videoPlayerWidget.setMinimumHeight(mActivity.getWindowManager().getDefaultDisplay().getHeight());
+//            holder.videoPlayerWidget.setTag(holder);
+//            Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
+//
+//            String url = AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url();
+//            String newurl = url.replace(".bin", ".mp4");
+//            holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+//
+//            holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+////        holder.videoPlayerWidget.isDrawingCacheEnabled();
+//            holder.videoPlayerWidget.setDrawingCacheEnabled(true);
+//            holder.videoPlayerWidget.mLooping = true;
+//>>>>>>> feature/Searching
 
 
             if (dataList.get(position).getUser() != null) {

@@ -77,12 +77,6 @@ public class VideosSearchFragment extends BaseFragment implements SwipeRefreshLa
     public void setMenuVisibility(final boolean visible) {
         super.setMenuVisibility(visible);
 
-//        if (visible) {
-//            loadVideoSearchData();
-//            intiClickListener();
-//
-//        }
-
         if (visible) {
             loadVideoSearchData();
 
