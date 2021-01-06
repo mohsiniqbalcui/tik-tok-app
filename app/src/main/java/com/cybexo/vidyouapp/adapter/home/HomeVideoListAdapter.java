@@ -21,19 +21,23 @@ import com.bumptech.glide.Glide;
 import com.cocosw.bottomsheet.BottomSheet;
 import com.cybexo.vidyouapp.R;
 import com.cybexo.vidyouapp.activity.OtherUserProfileActivity;
+import com.cybexo.vidyouapp.activity.home.HomeActivity;
 import com.cybexo.vidyouapp.constants.AppURL;
 import com.cybexo.vidyouapp.constants.Constants;
 import com.cybexo.vidyouapp.dialog.VideoCommentsDialog;
+import com.cybexo.vidyouapp.fragments.home.VideoStoryFragment;
 import com.cybexo.vidyouapp.handler.CommonApiHandler;
 import com.cybexo.vidyouapp.model.common.VideoModel;
 import com.cybexo.vidyouapp.utils.Utils;
 import com.like.LikeButton;
 import com.like.OnLikeListener;
+import com.potyvideo.library.AndExoPlayerView;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 import hb.xvideoplayer.MxVideoPlayer;
@@ -90,6 +94,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         LikeButton btnLike;
         View topLayer;
         View mView;
+        AndExoPlayerView andExoPlayerView;
 
 
         MyViewHolder(View view) {
@@ -111,6 +116,8 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.userProfileImage = mView.findViewById(R.id.userProfileImage);
             this.videoPlayerWidget = mView.findViewById(R.id.videoPlayerWidget);
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
+
+            this.andExoPlayerView = mView.findViewById(R.id.andExoPlayerView);
         }
     }
 //
@@ -163,7 +170,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             @Override
             public void liked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 1);
-                dataList.get(position).setIs_like(1);
+                dataList.get(position).setIs_like_by_user(1);
                 dataList.get(position).setTotal_likes(dataList.get(position).getTotal_likes() + 1);
                 holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
             }
@@ -171,13 +178,13 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             @Override
             public void unLiked(LikeButton likeButton) {
                 likeAndUnlikeVideo(dataList.get(position).getId(), 0);
-                dataList.get(position).setIs_like(0);
+                dataList.get(position).setIs_like_by_user(0);
                 if (dataList.get(position).getTotal_likes() != 0)
                     dataList.get(position).setTotal_likes(dataList.get(position).getTotal_likes() - 1);
                 holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
             }
         });
-        if (dataList.get(position).getIs_like() == 0) {
+        if (dataList.get(position).getIs_like_by_user() == 0) {
 
         } else {
 
@@ -258,24 +265,24 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     private void showReportMenu(VideoModel videoModel) {
-        new BottomSheet.Builder(mActivity).title("Select the reason of report").sheet(R.menu.video_report_option_menu).listener(new DialogInterface.OnClickListener() {
+        new BottomSheet.Builder(mActivity).title("The content contains:").sheet(R.menu.video_report_option_menu).listener(new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 switch (which) {
                     case R.id.one:
-                        reportVideo(videoModel, "Report it on the messaging app you use");
+                        reportVideo(videoModel, "Nudity");
                         break;
                     case R.id.two:
-                        reportVideo(videoModel, "Copy the message and forward it to 7726");
+                        reportVideo(videoModel, "Violence");
                         break;
                     case R.id.three:
-                        reportVideo(videoModel, "Report it to the Federal Trade Commission at ftc");
+                        reportVideo(videoModel, "Terrorism");
                         break;
                     case R.id.four:
-                        reportVideo(videoModel, "Scammers send fake text messages to trick");
+                        reportVideo(videoModel, "Copyrights");
                         break;
                     case R.id.five:
-                        reportVideo(videoModel, "If you get a text message that you weren");
+                        reportVideo(videoModel, "Something else");
                         break;
                 }
             }
@@ -321,24 +328,14 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     private void setVideoData(MyViewHolder holder, int position) {
+        stopmusic();
         if (dataList.get(position).getId()!=null){
             animateMusicLogo(holder.imgSong);
 
             Utils.showLoger(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url());
+            Utils.showLoger("http://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_5mb.mp4");
 
-            holder.videoPlayerWidget.setMinimumWidth(mActivity.getWindowManager().getDefaultDisplay().getWidth());
-            holder.videoPlayerWidget.setMinimumHeight(mActivity.getWindowManager().getDefaultDisplay().getHeight());
-            holder.videoPlayerWidget.setTag(holder);
-            Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
-
-            String url =AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url();
-            String newurl =url.replace(".bin", ".mp4");
-            holder.videoPlayerWidget.autoStartPlay(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url(), MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
-
-            holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
-//        holder.videoPlayerWidget.isDrawingCacheEnabled();
-            holder.videoPlayerWidget.setDrawingCacheEnabled(true);
-            holder.videoPlayerWidget.mLooping = true;
+            setVideoPlayerData(holder,position);
 
 
 
@@ -379,9 +376,35 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             holder.txtCommentCount.setText(dataList.get(position).getTotal_comments() + "");
 
 
-            holder.btnLike.setLiked(dataList.get(position).getIs_like() == 1);
+            holder.btnLike.setLiked(dataList.get(position).getIs_like_by_user() == 1);
         }
 
+    }
+
+    private void setVideoPlayerData(MyViewHolder holder, int position) {
+
+
+        holder.videoPlayerWidget.setMinimumWidth(mActivity.getWindowManager().getDefaultDisplay().getWidth());
+        holder.videoPlayerWidget.setMinimumHeight(mActivity.getWindowManager().getDefaultDisplay().getHeight());
+        holder.videoPlayerWidget.setTag(holder);
+        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
+
+            String url =AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url();
+//        String url ="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+//        String url ="http://exovideosbucket.s3.eu-west-2.amazonaws.com/videos/0AQ4PX28cglf2NbCDRqOlpuUQWm0DSIGiskm0X3M.mp4";
+        String newurl =url.replace(".bin", ".mp4");
+        holder.videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+
+        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+//        holder.videoPlayerWidget.isDrawingCacheEnabled();
+        holder.videoPlayerWidget.setDrawingCacheEnabled(true);
+        holder.videoPlayerWidget.mLooping = true;
+
+
+
+//        HashMap<String , String> extraHeaders = new HashMap<>();
+//        extraHeaders.put("foo","bar");
+//        holder.andExoPlayerView.setSource(url, extraHeaders);
     }
 
     private void likeAndUnlikeVideo(Integer videoID, int isLike) {
@@ -421,8 +444,11 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     public void stopmusic() {
         Utils.showLoger("stopmusic call ");
-        if (myViewHolder != null && myViewHolder.videoPlayerWidget != null)
+        if (myViewHolder != null && myViewHolder.videoPlayerWidget != null){
+
             myViewHolder.videoPlayerWidget.releaseAllVideos();
+
+        }
 
     }
 

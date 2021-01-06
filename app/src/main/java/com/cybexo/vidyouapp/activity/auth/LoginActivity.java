@@ -71,7 +71,6 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         logo.setOnClickListener(view -> {
 
         });
-        Utils.showLoger("fejo2ijgo4jhigwhio");
     }
 
     private void initView() {

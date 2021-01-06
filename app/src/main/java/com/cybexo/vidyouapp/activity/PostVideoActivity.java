@@ -25,6 +25,9 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import com.abedelazizshe.lightcompressorlibrary.CompressionListener;
+import com.abedelazizshe.lightcompressorlibrary.VideoCompressor;
+import com.abedelazizshe.lightcompressorlibrary.VideoQuality;
 import com.cybexo.vidyouapp.R;
 import com.cybexo.vidyouapp.activity.home.HomeActivity;
 import com.cybexo.vidyouapp.activity.videos.SelectTagsForVideoActivity;
@@ -60,6 +63,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     private String TAG = " PostVideoActivity ";
     private String SAVE_IN_PHONE_PATH = "Exo_Social_Save_Video";
     private String SAVE_IN_DRAFT_PATH = ".Exo_Social_Draft_Video";
+    private String SAVE_IN_DRAFT_PATH_compress = ".compress";
     public static String filePath = "";
     public static String imagefilePath = "";
     LinearLayout layout_video_privicy, layout_public,
@@ -177,6 +181,55 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         Utils.showLoger("finalFile "+finalFile);
     }
 
+    private void compressVIdeo() {
+      final   String VIDEO_SAVING_FILE_NAME =  "exo_video_titu" + System.currentTimeMillis() + ".mp4";
+        File moviesDir = Environment.getExternalStoragePublicDirectory(
+                "cybexo_app"
+        );
+
+        File dest = new File(moviesDir, VIDEO_SAVING_FILE_NAME);
+        VideoCompressor.start(filePath, moviesDir+VIDEO_SAVING_FILE_NAME, new CompressionListener() {
+            @Override
+            public void onStart() {
+                showProgressDialog(true);
+                // Compression start
+                Utils.showLoger("onStart ");
+            }
+
+            @Override
+            public void onSuccess() {
+                // On Compression success
+                Utils.showLoger("onSuccess ");
+                filePath=moviesDir+VIDEO_SAVING_FILE_NAME;
+                checkVideoPostData();
+            }
+
+            @Override
+            public void onFailure(String failureMessage) {
+                // On Failure
+                Utils.showLoger("onFailure "+failureMessage);
+                showProgressDialog(false);
+            }
+
+            @Override
+            public void onProgress(float v) {
+                // Update UI with progress value
+                runOnUiThread(new Runnable() {
+                    public void run() {
+
+//                        progress.setText(progressPercent + "%");
+//                        progressBar.setProgress((int) progressPercent);
+                    }
+                });
+            }
+
+            @Override
+            public void onCancelled() {
+                // On Cancelled
+            }
+        }, VideoQuality.MEDIUM, false, false);
+    }
+
 
     public String getRealPathFromURI(Uri uri) {
         Cursor cursor = getContentResolver().query(uri, null, null, null, null);
@@ -238,6 +291,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             case R.id.btnSaveInPhone:
                 if (Utils.isUserLogin(this)) {
                     checkVideoPostData();
+//                    compressVIdeo();
+
                 } else {
                     Utils.showAuthDialog(this, true);
                 }

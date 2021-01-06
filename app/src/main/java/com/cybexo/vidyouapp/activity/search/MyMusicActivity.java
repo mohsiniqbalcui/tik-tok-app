@@ -117,6 +117,8 @@ public class MyMusicActivity extends BaseActivity implements View.OnClickListene
                 Intent intent = new Intent();
                 intent.putExtra(Constants.ARG_PARAM1, value);
                 intent.putExtra(Constants.ARG_PARAM2, key);
+                Utils.showLoger("ARG_PARAM1 value "+value);
+                Utils.showLoger("ARG_PARAM1 key "+key);
                 setResult(202, intent);
                 finish();
 

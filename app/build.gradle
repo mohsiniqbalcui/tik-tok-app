@@ -53,6 +53,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.1.0'
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
     implementation 'androidx.wear:wear:1.0.0'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
 
     testImplementation 'junit:junit:4.13'
@@ -167,6 +168,12 @@ dependencies {
 
 // SimpleExoPlayer
     implementation 'com.google.android.exoplayer:exoplayer:2.10.4'
+
+
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.4.0"
+    implementation 'com.github.AbedElazizShe:LightCompressor:0.7.7'
+    implementation 'com.github.HamidrezaAmz:MagicalExoPlayer:1.0.16'
 }
 
 apply plugin: 'com.google.gms.google-services'

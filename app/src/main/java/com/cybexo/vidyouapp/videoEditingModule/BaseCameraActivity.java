@@ -103,7 +103,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private static final String FILEPATH = "filepath";
     protected LensFacing lensFacing = LensFacing.BACK;
     private boolean isVideoTimeSelectionShow = false;
-    LinearLayout videoSpeedTimeLayout, toolsLayout,gallaryLayout;
+    LinearLayout videoSpeedTimeLayout, toolsLayout, gallaryLayout;
     private boolean isSlowOrFastPLayAdded = true;
     private String VIDEO_SAVING_FILE_NAME = null;
     LinearLayout videoProgressLayout, timeLayout;
@@ -156,11 +156,11 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     }
 
     private void setVideoAndCameraDiamentions() {
-        cameraWidth=getWindowManager().getDefaultDisplay().getWidth();
-        cameraHeight=getWindowManager().getDefaultDisplay().getHeight();
+        cameraWidth = getWindowManager().getDefaultDisplay().getWidth();
+        cameraHeight = getWindowManager().getDefaultDisplay().getHeight();
 
-        videoWidth=getWindowManager().getDefaultDisplay().getWidth();
-        videoHeight=getWindowManager().getDefaultDisplay().getHeight();
+        videoWidth = getWindowManager().getDefaultDisplay().getWidth();
+        videoHeight = getWindowManager().getDefaultDisplay().getHeight();
     }
 
     private void populateVideoFilterList() {
@@ -204,7 +204,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         videoSpeedTimeLayout = findViewById(R.id.videoSpeedTimeLayout);
         btn_animated_video_record = findViewById(R.id.btn_animated_video_record);
         updateVideoTimeUi(txtTime_1x, txtTime_0_5x, txtTime_0_3x, txtTime_2x, txtTime_3x);
-        btn_Done.setVisibility(View.INVISIBLE);
+//        btn_Done.setVisibility(View.INVISIBLE);
         loadFFMpegBinary();
 
     }
@@ -289,7 +289,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             appendTwoVideos();
             GPUCameraRecorder.stop();
             GPUCameraRecorder.notifyOnDone();
-          checkBackAndDoneButtonStatus(false,false);
+            checkBackAndDoneButtonStatus(false, false);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
         });
@@ -350,19 +350,19 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     }
 
     private void checkBackAndDoneButtonStatus(boolean isBtnDoneShow, boolean isBackButtonShow) {
-        if (isBtnDoneShow){
+        if (isBtnDoneShow) {
             if (videoCount != 0) {
 
                 btn_Done.setVisibility(View.VISIBLE);
             }
-        }else {
+        } else {
             btn_Done.setVisibility(View.GONE);
         }
-        if (isBackButtonShow){
+        if (isBackButtonShow) {
             if (videoCount != 0) {
                 btn_video_back.setVisibility(View.VISIBLE);
             }
-        }else {
+        } else {
             btn_video_back.setVisibility(View.GONE);
         }
 
@@ -396,7 +396,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         Utils.showLoger("remainingTime  in second " + TimeUnit.MILLISECONDS.toSeconds(remainingTime));
         videoCount++;
         addViewInLayoutForVideo();
-        checkBackAndDoneButtonStatus(true,true);
+        checkBackAndDoneButtonStatus(true, true);
 
     }
 
@@ -408,7 +408,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         currrentVideo.setVideoTime(0);
         videoPartsPathList.add(videoCount, currrentVideo);
         GPUCameraRecorder.start(videoPartsPathList.get(videoCount).getVideoPath());
-        checkBackAndDoneButtonStatus(true,true);
+        checkBackAndDoneButtonStatus(true, true);
         txtSound.setVisibility(View.GONE);
         gallaryLayout.setVisibility(View.GONE);
         timeLayout.setVisibility(View.GONE);
@@ -436,7 +436,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         Utils.viewAnimate(findViewById(R.id.filterRecyclerView), Techniques.SlideInUp);
         Utils.viewAnimate(findViewById(R.id.toolsLayout), Techniques.SlideOutDown);
         btn_animated_video_record.setVisibility(View.GONE);
-        checkBackAndDoneButtonStatus(false,false);
+        checkBackAndDoneButtonStatus(false, false);
         gallaryLayout.setVisibility(View.GONE);
         timeLayout.setVisibility(View.GONE);
 
@@ -448,7 +448,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         Utils.viewAnimate(findViewById(R.id.filterRecyclerView), Techniques.SlideOutDown);
         Utils.viewAnimate(findViewById(R.id.toolsLayout), Techniques.SlideInUp);
         btn_animated_video_record.setVisibility(View.VISIBLE);
-        checkBackAndDoneButtonStatus(true,true);
+        checkBackAndDoneButtonStatus(true, true);
         if (videoCount == 0) {
             gallaryLayout.setVisibility(View.VISIBLE);
             timeLayout.setVisibility(View.VISIBLE);
@@ -477,7 +477,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
                         if (videoCount == 0) {
 
-                            checkBackAndDoneButtonStatus(false,false);
+                            checkBackAndDoneButtonStatus(false, false);
                             txtSound.setVisibility(View.VISIBLE);
                             gallaryLayout.setVisibility(View.VISIBLE);
                             timeLayout.setVisibility(View.VISIBLE);
@@ -522,10 +522,17 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         super.onResume();
         setUpCamera();
         if (btn_video_back != null) {
-
-            btn_Done.setVisibility(View.VISIBLE);
+            if (videoCount == 0) {
+                btn_Done.setVisibility(View.GONE);
+                progressBar.setVisibility(View.GONE);
+                btn_video_back.setVisibility(View.GONE);
+            } else {
+                btn_Done.setVisibility(View.VISIBLE);
+                progressBar.setVisibility(View.VISIBLE);
+                btn_video_back.setVisibility(View.VISIBLE);
+            }
             btn_animated_video_record.setVisibility(View.VISIBLE);
-            progressBar.setVisibility(View.GONE);
+
             if (GPUCameraRecorder != null) {
 
                 if (selectedGlFilter != null) {
@@ -703,10 +710,10 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     }
 
 
-    public void downloadMusicUrl(){
-        Utils.showLoger("BaseCameraActivity value " +AddVideoRecordingCameraActivity.value);
-        Utils.showLoger("BaseCameraActivity key " +AddVideoRecordingCameraActivity.key);
-        if (AddVideoRecordingCameraActivity.value!=null && AddVideoRecordingCameraActivity.key!=null){
+    public void downloadMusicUrl() {
+        Utils.showLoger("BaseCameraActivity value " + AddVideoRecordingCameraActivity.value);
+        Utils.showLoger("BaseCameraActivity key " + AddVideoRecordingCameraActivity.key);
+        if (AddVideoRecordingCameraActivity.value != null && AddVideoRecordingCameraActivity.key != null) {
             musicURI = Uri.parse(AddVideoRecordingCameraActivity.value);
             if (musicURI != null && mPlayer != null) {
                 mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
@@ -735,7 +742,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
 
             } else {
                 musicURI = Uri.parse(Constants.SONG_PATH);
-                txtSound.setText(""+Constants.SONG_NAME);
+                txtSound.setText("" + Constants.SONG_NAME);
                 if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();
@@ -765,7 +772,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 GPUCameraRecorder.notifyOnDone();
             }
 
-            checkBackAndDoneButtonStatus(false,false);
+            checkBackAndDoneButtonStatus(false, false);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
 
@@ -787,18 +794,18 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             }
 
 
-            checkBackAndDoneButtonStatus(false,false);
+            checkBackAndDoneButtonStatus(false, false);
             videoSpeedTimeLayout.setVisibility(View.GONE);
             btn_animated_video_record.setVisibility(View.GONE);
             muxer.setOnMuxingCompletedListener(new MuxingCompletionListener() {
                 @Override
                 public void onVideoSuccessful(@NotNull File file) {
-                    Utils.showLoger(  "Video muxed - file path: ${file.absolutePath}");
+                    Utils.showLoger("Video muxed - file path: ${file.absolutePath}");
                 }
 
                 @Override
                 public void onVideoError(@NotNull Throwable throwable) {
-              Utils.showLoger( "There was an error muxing the video");
+                    Utils.showLoger("There was an error muxing the video");
                 }
             });
 
@@ -1042,7 +1049,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void openVideoPreviewsActivity(String filePath, boolean isSlowOrFastPLayAdded) {
 //        btn_video_back.setVisibility(View.VISIBLE);
 //        btn_Done.setVisibility(View.VISIBLE);
-        checkBackAndDoneButtonStatus(true,true);
+        checkBackAndDoneButtonStatus(true, true);
         btn_animated_video_record.setVisibility(View.VISIBLE);
         progressBar.setVisibility(View.GONE);
         Intent intent = new Intent(getApplicationContext(), PreviewAndEditVideoActivity.class);
@@ -1234,13 +1241,13 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 @Override
                 public void onStart() {
 
-                    Utils.showLoger( "Started command : ffmpeg " + command);
+                    Utils.showLoger("Started command : ffmpeg " + command);
 
                 }
 
                 @Override
                 public void onFinish() {
-                    Utils.showLoger( "Finished command : ffmpeg " + command);
+                    Utils.showLoger("Finished command : ffmpeg " + command);
 
                 }
             });
@@ -1252,7 +1259,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
     private void loadFFMpegBinary() {
         try {
             if (ffmpeg == null) {
-                Utils.showLoger(  "ffmpeg : era nulo");
+                Utils.showLoger("ffmpeg : era nulo");
                 ffmpeg = FFmpeg.getInstance(this);
             }
             ffmpeg.loadBinary(new LoadBinaryResponseHandler() {
@@ -1262,7 +1269,8 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 }
 
                 @Override
-                public void onSuccess() { Utils.showLoger( "ffmpeg : correct Loaded");
+                public void onSuccess() {
+                    Utils.showLoger("ffmpeg : correct Loaded");
                 }
             });
         } catch (FFmpegNotSupportedException e) {

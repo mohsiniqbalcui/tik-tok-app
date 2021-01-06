@@ -133,19 +133,22 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             Utils.showLoger("Path: " + path);
             File directory = new File(path);
             File[] files = directory.listFiles();
-
-            for (File file : files) {
-                if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
-                    songFound = true;
-                    holder.btn_Done.setVisibility(View.VISIBLE);
-                    YoYo.with(Techniques.BounceInRight)
-                            .duration(500)
-                            .repeat(0)
-                            .playOn(holder.btn_Done);
-                    break;
-                } else {
-                    songFound = false;
+            if (files != null) {
+                for (File file : files) {
+                    if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
+                        songFound = true;
+                        holder.btn_Done.setVisibility(View.VISIBLE);
+                        YoYo.with(Techniques.BounceInRight)
+                                .duration(500)
+                                .repeat(0)
+                                .playOn(holder.btn_Done);
+                        break;
+                    } else {
+                        songFound = false;
+                    }
                 }
+            } else {
+                Utils.showLoger("Files not found");
             }
 
 
@@ -166,7 +169,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     }
                     if (prePosition != -1 && prePosition != position) {
                         dataList.get(prePosition).setPlaySound(false);
-               //         holder.btn_Done.setVisibility(View.GONE);
+                        //         holder.btn_Done.setVisibility(View.GONE);
                     }
                 } else {
                     holder.btn_Done.setVisibility(View.GONE);
@@ -538,6 +541,12 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         @Override
         protected void clear() {
         }
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        mRecyclerView = recyclerView;
     }
 
 }
