@@ -35,7 +35,7 @@
         android:layout_marginBottom="25dp"
         android:layout_marginRight="40dp"/>
 
-    <com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.CircleProgressBar
+    <com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.CircleProgressBar
         android:id="@+id/custom_progressBar"
         android:layout_height="100dp"
         android:layout_width="100dp"
@@ -73,7 +73,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView
+            <com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView
                 android:id="@+id/sticker_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -88,9 +88,9 @@
                 android:layout_height="match_parent"
                 android:visibility="gone"
                 android:background="@color/black"/>
-            </com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView>
+            </com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView>
 
-            <com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView
+            <com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView
                 android:id="@+id/sticker_view1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -105,7 +105,7 @@
                 android:layout_height="fill_parent"
                 android:visibility="visible"
                 android:layout_gravity="center"/>
-            </com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView>
+            </com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.textAndStickerOnVideo.StickerView>
         </RelativeLayout>
 
         <RelativeLayout

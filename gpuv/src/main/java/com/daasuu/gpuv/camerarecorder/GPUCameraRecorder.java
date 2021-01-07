@@ -98,7 +98,8 @@ public class GPUCameraRecorder {
                 @Override
                 public void onStart(Size previewSize, boolean flash) {
 
-                    Log.d(TAG, "previewSize : width " + previewSize.getWidth() + " height = " + previewSize.getHeight());
+                    Log.d("DEBUG_KEY", "previewSize : width " + previewSize.getWidth() + " height = " + previewSize.getHeight());
+
                     if (glPreviewRenderer != null) {
                         glPreviewRenderer.setCameraResolution(new Size(previewSize.getWidth(), previewSize.getHeight()));
                     }

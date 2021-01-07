@@ -4,19 +4,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/app_bg_white2"
-
     tools:context=".activity.chat.ChatActivity">
 
     <LinearLayout
-        android:layout_above="@+id/meesageLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/meesageLayout"
         android:orientation="vertical">
 
         <LinearLayout
-            android:background="@color/white"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_35sdp"
+            android:layout_height="@dimen/_45sdp"
+            android:background="@color/white"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="@dimen/_12sdp"
@@ -27,6 +26,7 @@
                 style="@style/top_bar_ioc_style"
                 android:src="@drawable/ic_back_white"
                 android:tint="@color/app_color_2" />
+
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/imgUserProfile"
                 android:layout_width="@dimen/_25sdp"
@@ -39,40 +39,42 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
 
+                android:layout_marginStart="@dimen/_10sdp"
                 android:fontFamily="@font/montserrat_bold"
                 android:gravity="start"
-                android:layout_marginStart="@dimen/_10sdp"
                 android:text="Waleed Ali"
                 android:textColor="@color/text_blue"
                 android:textSize="@dimen/_12sdp" />
+
             <TextView
                 android:id="@+id/txtOnlineStatus"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
                 android:layout_weight="1"
                 android:fontFamily="@font/montserrat_regular"
                 android:gravity="start"
-                android:layout_marginStart="@dimen/_10sdp"
                 android:text="Online"
                 android:textColor="@color/gray"
-                android:textSize="@dimen/_12sdp" />
+                android:textSize="@dimen/_12sdp"
+                android:visibility="gone" />
 
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
-
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
 
     </LinearLayout>
+
     <LinearLayout
         android:id="@+id/meesageLayout"
-        android:layout_alignParentBottom="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-android:layout_margin="@dimen/_10sdp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="@dimen/_10sdp"
         android:background="@drawable/app_edit_gray_border_round_transparent"
         android:orientation="horizontal">
 

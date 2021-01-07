@@ -18,6 +18,8 @@
             android:layout_width="@dimen/_30sdp"
             android:layout_height="@dimen/_30sdp"
             android:layout_gravity="top"
+            app:civ_border_width="1dp"
+            app:civ_border_color="@color/text_lighter"
             android:src="@drawable/ic_profile_active" />
 
         <LinearLayout
@@ -30,7 +32,7 @@
 
             <TextView
                 android:id="@+id/txtSenderName"
-                style="@style/mediumTextStyle_medium"
+                style="@style/smallTextStyle_regular"
                 android:text="@string/Username"
                 android:textColor="@color/white" />
 
@@ -40,14 +42,15 @@
                 android:gravity="center_vertical"
                 android:text="#album name"
                 android:maxLength="255"
-                android:textColor="@color/white" />
+                android:textColor="@color/text_lighter" />
 
             <TextView
                 android:id="@+id/commentTime"
                 style="@style/tineTextStyle"
                 android:text="00.29"
+                android:layout_gravity="end"
                 android:textColor="@color/text_lighter"
-                android:visibility="gone" />
+                android:visibility="visible" />
         </LinearLayout>
 
         <com.like.LikeButton

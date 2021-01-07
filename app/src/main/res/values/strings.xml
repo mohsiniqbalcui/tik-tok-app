@@ -547,7 +547,7 @@
     <string name="choose_from_gallery">Choose from Gallery</string>
     <string name="choose_image">Choose Image</string>
     <string name="take_video">Take Video</string>
-    <string name="video_Discription">Discretion</string>
+    <string name="video_Discription">Description</string>
     <string name="video_tags">HashTags</string>
     <string name="video_hashtag">#hashtag</string>
     <string name="video_tags_friends">\@friends</string>

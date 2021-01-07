@@ -77,14 +77,14 @@
         android:layout_alignParentBottom="true"
      >
 
-        <com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.customVideoViews.TileView
+        <com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.customVideoViews.TileView
             android:id="@+id/timeLineView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:orientation="horizontal" />
 
-        <com.cybexo.socialapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.customVideoViews.CustomRangeSeekBar
+        <com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.customVideoViews.CustomRangeSeekBar
             android:id="@+id/timeLineBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

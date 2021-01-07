@@ -8,11 +8,11 @@ android {
     buildToolsVersion "29.0.3"
 
     defaultConfig {
-        applicationId "com.cybexo.socialapp"
+        applicationId "com.cybexo.vidyouapp"
         minSdkVersion 23
         targetSdkVersion 29
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk {
@@ -53,6 +53,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.1.0'
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
     implementation 'androidx.wear:wear:1.0.0'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
 
     testImplementation 'junit:junit:4.13'
@@ -78,6 +79,7 @@ dependencies {
     implementation 'com.henryblue.mxvideoplayer:xvideoplayer:1.2.1'
     // for gif play
 //    implementation 'com.github.Gavras:GIFView:v1.2'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
 // Circle Image View
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     // Image Picker
@@ -167,6 +169,17 @@ dependencies {
 
 // SimpleExoPlayer
     implementation 'com.google.android.exoplayer:exoplayer:2.10.4'
+
+
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.4.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.4.0"
+    implementation 'com.github.AbedElazizShe:LightCompressor:0.7.7'
+    implementation 'com.github.HamidrezaAmz:MagicalExoPlayer:1.0.16'
+// new video compress
+    implementation 'com.iceteck.silicompressorr:silicompressor:2.2.4'
+
+/// new video player
+    implementation 'fm.jiecao:jiecaovideoplayer:5.7'
 }
 
 apply plugin: 'com.google.gms.google-services'

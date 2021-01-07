@@ -42,6 +42,43 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:733510407770:android:38faf42bb3a962fd7fea63",
+        "android_client_info": {
+          "package_name": "com.cybexo.vidyouapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "733510407770-3f0j7en8bgs747q712t6sbg11kia9s3i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cybexo.vidyouapp",
+            "certificate_hash": "7a7264acfa9df4fb3d8da320e4342eae8c08a2b0"
+          }
+        },
+        {
+          "client_id": "733510407770-a573cdr0a6vdk9ei1obn15mn75bqu0h2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqShqli-dh4qeNAgB5Jv1RsB-JUz4XbN4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "733510407770-a573cdr0a6vdk9ei1obn15mn75bqu0h2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

@@ -19,7 +19,7 @@
             android:layout_height="@dimen/_150sdp"
             android:layout_marginTop="@dimen/_25sdp"
             android:layout_marginBottom="@dimen/_40sdp"
-            android:src="@drawable/ic_user_name_auth" />
+            android:src="@drawable/ic_username_auth" />
 
         <LinearLayout
             android:id="@+id/layoutshowotp"

@@ -4,9 +4,8 @@
     android:id="@+id/topLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginTop="@dimen/_150sdp"
+    android:layout_marginTop="@dimen/_70sdp"
     android:background="@drawable/app_dialog_bg_dark"
-    android:paddingBottom="@dimen/_20sdp"
     android:windowSoftInputMode="adjustPan|adjustResize"
     tools:context=".activity.VideoCommentsActivity">
 
@@ -37,11 +36,14 @@
                 android:layout_marginEnd="@dimen/_11sdp"
                 android:padding="@dimen/_4sdp"
                 android:src="@drawable/ic_close"
-                android:tint="@color/app_color_1" />
+                android:tint="@color/white" />
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
+            android:scrollbars="vertical"
+            android:scrollbarSize="@dimen/_3sdp"
+
             style="@style/commonRecyclerViewStyle"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_500sdp"
@@ -50,13 +52,12 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_16sdp"
+            android:layout_margin="@dimen/_14sdp"
+            android:layout_alignParentBottom="true"
             android:background="@drawable/app_edit_gray_border_round_transparent"
             android:orientation="horizontal">
 
             <EditText
-
                 android:id="@+id/edComment"
                 style="@style/mediumTextStyle_regular"
                 android:layout_width="wrap_content"

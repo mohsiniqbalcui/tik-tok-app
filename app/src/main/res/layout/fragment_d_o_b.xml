@@ -15,10 +15,11 @@
 
     <ImageView
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_150sdp"
-        android:layout_marginTop="@dimen/_40sdp"
+        android:layout_height="wrap_content"
+
+
         android:layout_marginBottom="@dimen/_5sdp"
-        android:src="@drawable/auth_vector_tem" />
+        android:src="@drawable/ic_birthday_auth" />
     <TextView
         android:layout_marginTop="@dimen/_10sdp"
         style="@style/smallTextStyle_regular_text_darker"

@@ -14,22 +14,19 @@
         <LinearLayout
             style="@style/vertical_linear_layout"
             android:layout_width="match_parent">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewUser"
+                style="@style/commonRecyclerViewStyle" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewSound"
-                style="@style/commonRecyclerViewStyle"
-                android:layout_marginBottom="@dimen/_10sdp" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewUser"
-                style="@style/commonRecyclerViewStyle"
-                android:layout_marginBottom="@dimen/_10sdp" />
+                android:layout_marginBottom="@dimen/_5sdp"
+                style="@style/commonRecyclerViewStyle" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewVideo"
-                style="@style/commonRecyclerViewStyle"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:layout_marginBottom="@dimen/_10sdp" />
+                android:layout_margin="@dimen/_5sdp"
+                style="@style/commonRecyclerViewStyle" />
         </LinearLayout>
 
 

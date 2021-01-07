@@ -29,9 +29,9 @@
     <color name="text_blue">#186AA5</color>
 
     <!--background colors -->
-    <color name="app_bg_white_1">#F9F3EC</color>
-    <color name="app_bg_white">#F9F3EC</color>
-    <color name="app_bg_white2">#F9F3EC</color>
+    <color name="app_bg_white_1">#FAF3EB</color>
+    <color name="app_bg_white">#FAF3EB</color>
+    <color name="app_bg_white2">#FAF3EB</color>
     <color name="picker_bg">#EFEFF4F0</color>
     <color name="transparent">#00F6F6F6</color>
     <color name="transparent_alpha">#80000000</color>

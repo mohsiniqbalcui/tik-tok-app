@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_marginStart="@dimen/_16sdp">
 
     <LinearLayout
@@ -12,12 +13,13 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_50sdp"
-            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_5sdp"
             android:layout_marginEnd="@dimen/_16sdp"
             android:gravity="center_vertical">
 
-            <ImageView
-
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileImage"
+                app:civ_border_color="@color/app_color_1"
                 android:layout_width="@dimen/_35sdp"
                 android:layout_height="@dimen/_35sdp"
                 android:src="@drawable/ic_user_profile" />
@@ -73,10 +75,10 @@
                         android:id="@+id/videosCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_5sdp"
                         android:fontFamily="@font/montserrat_regular"
                         android:gravity="center_vertical"
                         android:text=""
-                        android:layout_marginStart="@dimen/_5sdp"
                         android:textColor="@color/text_lighter"
                         android:textSize="@dimen/_9sdp" />
 

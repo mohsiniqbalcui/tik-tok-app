@@ -43,15 +43,9 @@
                 <ImageView
                     android:id="@+id/imgBottomVideo"
                     style="@style/bottom_bar_image_style"
-
-                    android:src="@drawable/app_logo" />
-
-                <TextView
-
-                    android:layout_width="@dimen/_40sdp"
-                    android:layout_height="@dimen/_40sdp"
-                    android:layout_centerInParent="true"
+android:layout_centerInParent="true"
                     android:src="@drawable/ic_center" />
+
 
 
             </RelativeLayout>
@@ -76,6 +70,7 @@
                     android:background="@drawable/notification_badge_background"
                     android:gravity="center"
                     android:text="0"
+                    android:visibility="gone"
                     android:textColor="@color/white"
                     android:textSize="10sp" />
 
