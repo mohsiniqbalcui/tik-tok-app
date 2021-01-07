@@ -140,6 +140,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             File directory = new File(path);
             File[] files = directory.listFiles();
 
+            if (files != null)
             for (File file : files) {
                 if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
                     songFound = true;

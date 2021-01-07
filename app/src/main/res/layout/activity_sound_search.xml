@@ -49,6 +49,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewSearch"
             style="@style/commonRecyclerViewStyle"
+            android:layout_marginTop="@dimen/_7sdp"
             android:visibility="visible"/>
 
 

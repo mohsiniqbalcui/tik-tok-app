@@ -69,13 +69,22 @@
                 android:textColor="@color/colorWhite" />
         </LinearLayout>
 
-        <ImageView
+<!--        <ImageView-->
+<!--            android:id="@+id/logo"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="@dimen/_15sdp"-->
+<!--            android:layout_marginBottom="@dimen/_5sdp"-->
+<!--            android:src="@drawable/ic_login_auth_" />-->
+
+        <pl.droidsonroids.gif.GifImageView
             android:id="@+id/logo"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_15sdp"
-            android:layout_marginBottom="@dimen/_5sdp"
-            android:src="@drawable/ic_login_auth_" />
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_height="@dimen/_200sdp"
+            android:background="@color/app_bg_white_1"
+            android:src="@drawable/user_email_file"
+            />
 
         <TextView
             style="@style/mediumTextStyle_with_margin"
