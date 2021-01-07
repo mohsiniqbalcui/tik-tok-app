@@ -33,9 +33,9 @@ public class User implements Serializable {
     private String youtube;
     private String twitter;
     private String instagram;
-    private Integer total_following;
-    private Integer total_followers;
-    private Integer total_likes;
+    private Integer total_following=0;
+    private Integer total_followers=0;
+    private Integer total_likes=0;
 
     private Integer follower_count;
     private Integer video_count;

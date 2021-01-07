@@ -33,7 +33,7 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
     ArrayList<FollowerUserList> dataList;
     boolean isFollowing;
     private String userID;
-    int follower = 1;
+    int follower = 0;
     boolean isFollowerButton;
 
     // 1 for follower

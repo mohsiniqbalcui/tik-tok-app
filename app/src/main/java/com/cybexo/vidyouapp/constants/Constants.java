@@ -12,6 +12,7 @@ public class Constants {
     public static boolean IS_FROM_POST = false;
 
 
+    public static final String KEY_STORY_DATA = "KEY_STORY_DATA";
     public static final String SERVER_RESPONSE_CODE_SUCCESS = "Success";
     public static final String SERVER_RESPONSE_CODE_ERROR = "Failure";
     public static final String SERVER_RESPONSE_CODE_TIME_OUT = "100";

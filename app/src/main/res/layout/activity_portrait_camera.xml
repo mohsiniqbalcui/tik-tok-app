@@ -27,7 +27,7 @@
             style="@style/vertical_linear_layout"
             android:layout_alignParentEnd="true"
             android:gravity="center_horizontal"
-            android:layout_marginTop="@dimen/_100sdp"
+            android:layout_marginTop="@dimen/_150sdp"
             android:layout_marginEnd="@dimen/_16sdp"
             android:visibility="visible">
 
@@ -51,7 +51,7 @@
                 android:background="@drawable/ic_video_filter" />
 
             <Button
-                android:visibility="visible"
+                android:visibility="gone"
                 android:id="@+id/btn_Timer"
                 style="@style/video_recording_screen_icon_style"
                 android:background="@drawable/ic_clock_video_record" />

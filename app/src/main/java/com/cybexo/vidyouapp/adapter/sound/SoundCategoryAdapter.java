@@ -152,7 +152,10 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     break;
                 } else {
                     songFound = false;
+
                 }
+            } else {
+                Utils.showLoger("Files not found");
             }
 
 
@@ -173,7 +176,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     }
                     if (prePosition != -1 && prePosition != position) {
                         dataList.get(prePosition).setPlaySound(false);
-               //         holder.btn_Done.setVisibility(View.GONE);
+                        //         holder.btn_Done.setVisibility(View.GONE);
                     }
                 } else {
                     holder.btn_Done.setVisibility(View.GONE);
@@ -547,6 +550,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         protected void clear() {
         }
     }
+
 
 }
 

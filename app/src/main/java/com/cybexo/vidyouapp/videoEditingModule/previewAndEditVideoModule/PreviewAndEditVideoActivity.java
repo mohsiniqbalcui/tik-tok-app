@@ -203,14 +203,12 @@ public class PreviewAndEditVideoActivity extends BaseActivity implements View.On
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (data!=null && data.getData()!=null){
-            Utils.showLoger("requestCode "+requestCode);
-            Utils.showLoger("resultCode "+resultCode);
-            Utils.showLoger("data "+data.getData());
-            Utils.showLoger("uri "+   data.getParcelableExtra(Constants.ARG_PARAM1)  );
-            Utils.showLoger("uri "+   data.getStringExtra(Constants.ARG_PARAM1)  );
-            changeBackgroundMusic(data.getStringExtra(Constants.ARG_PARAM1));
-        }
+        Utils.showLoger("requestCode "+requestCode);
+        Utils.showLoger("resultCode "+resultCode);
+        Utils.showLoger("data "+data.getData());
+        Utils.showLoger("uri "+   data.getParcelableExtra(Constants.ARG_PARAM1)  );
+        Utils.showLoger("uri "+   data.getStringExtra(Constants.ARG_PARAM1)  );
+        changeBackgroundMusic(data.getStringExtra(Constants.ARG_PARAM1));
 
     }
 

@@ -111,7 +111,6 @@ public class MyPhoneSoundListAdapter extends RecyclerView.Adapter<MyPhoneSoundLi
                     }
 
                 } else {
-
                     if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
                         notifyItemChanged(prePosition);
                     }
