@@ -31,6 +31,8 @@ import com.rilixtech.widget.countrycodepicker.CountryCodePicker;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import pl.droidsonroids.gif.GifImageView;
+
 public class LoginActivity extends BaseActivity implements View.OnClickListener, View.OnFocusChangeListener {
     TextView forgetPassword, btnPhone, btnEmail, screenTitle, btnUserName;
     LinearLayout layoutEmail, layoutPhoneNumber, layoutUserName;
@@ -43,7 +45,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     EditText edPassword;
     String phoneNum = "";
     int login_type = 1;
-    ImageView logo;
+    GifImageView logo;
     Button btnLogin;
     TextView txtTemHome;
 

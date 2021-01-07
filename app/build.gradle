@@ -79,6 +79,7 @@ dependencies {
     implementation 'com.henryblue.mxvideoplayer:xvideoplayer:1.2.1'
     // for gif play
 //    implementation 'com.github.Gavras:GIFView:v1.2'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
 // Circle Image View
     implementation 'de.hdodenhof:circleimageview:3.1.0'
     // Image Picker

@@ -139,19 +139,20 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             Utils.showLoger("Path: " + path);
             File directory = new File(path);
             File[] files = directory.listFiles();
-            if (files != null) {
-                for (File file : files) {
-                    if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
-                        songFound = true;
-                        holder.btn_Done.setVisibility(View.VISIBLE);
-                        YoYo.with(Techniques.BounceInRight)
-                                .duration(500)
-                                .repeat(0)
-                                .playOn(holder.btn_Done);
-                        break;
-                    } else {
-                        songFound = false;
-                    }
+
+            if (files != null)
+            for (File file : files) {
+                if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
+                    songFound = true;
+                    holder.btn_Done.setVisibility(View.VISIBLE);
+                    YoYo.with(Techniques.BounceInRight)
+                            .duration(500)
+                            .repeat(0)
+                            .playOn(holder.btn_Done);
+                    break;
+                } else {
+                    songFound = false;
+
                 }
             } else {
                 Utils.showLoger("Files not found");
