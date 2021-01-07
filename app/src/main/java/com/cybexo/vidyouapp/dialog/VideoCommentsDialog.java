@@ -102,6 +102,7 @@ public class VideoCommentsDialog extends Dialog implements View.OnClickListener 
         recyclerView.setLayoutManager(gridLayoutManager);
         VideoCommentsAdapter adapter = new VideoCommentsAdapter(dataList, mActivity);
         recyclerView.setAdapter(adapter);
+        recyclerView.smoothScrollToPosition(dataList.size() - 1);
     }
 
     private void initClickListeners() {

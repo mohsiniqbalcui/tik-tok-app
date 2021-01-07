@@ -9,6 +9,8 @@ public class FollowerUserList {
     private Integer user_id;
     private User user;
     private Integer is_follow;
+    private Integer videosCount;
+    private Integer followersCount;
 
     public Integer getId() {
         return id;
@@ -56,5 +58,21 @@ public class FollowerUserList {
 
     public void setFollower_id(String follower_id) {
         this.follower_id = follower_id;
+    }
+
+    public Integer getVideosCount() {
+        return videosCount;
+    }
+
+    public void setVideosCount(Integer videosCount) {
+        this.videosCount = videosCount;
+    }
+
+    public Integer getFollowersCount() {
+        return followersCount;
+    }
+
+    public void setFollowersCount(Integer followersCount) {
+        this.followersCount = followersCount;
     }
 }

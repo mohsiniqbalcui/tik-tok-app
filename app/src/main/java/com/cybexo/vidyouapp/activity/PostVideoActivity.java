@@ -40,6 +40,7 @@ import com.cybexo.vidyouapp.utils.Utils;
 import com.github.angads25.toggle.interfaces.OnToggledListener;
 import com.github.angads25.toggle.model.ToggleableView;
 import com.github.angads25.toggle.widget.LabeledSwitch;
+import com.iceteck.silicompressorr.SiliCompressor;
 
 import org.buffer.android.thumby.ThumbyActivity;
 import org.buffer.android.thumby.util.ThumbyUtils;
@@ -49,6 +50,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.channels.FileChannel;
 import java.util.ArrayList;
 
@@ -182,6 +184,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
     }
 
     private void compressVIdeo() {
+        showProgressDialog(true);
       final   String VIDEO_SAVING_FILE_NAME =  "exo_video_titu" + System.currentTimeMillis() + ".mp4";
         File moviesDir = Environment.getExternalStoragePublicDirectory(
                 "cybexo_app"
@@ -191,7 +194,7 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
         VideoCompressor.start(filePath, moviesDir+VIDEO_SAVING_FILE_NAME, new CompressionListener() {
             @Override
             public void onStart() {
-                showProgressDialog(true);
+
                 // Compression start
                 Utils.showLoger("onStart ");
             }
@@ -227,7 +230,8 @@ public class PostVideoActivity extends BaseActivity implements View.OnClickListe
             public void onCancelled() {
                 // On Cancelled
             }
-        }, VideoQuality.MEDIUM, false, false);
+        }, VideoQuality.MEDIUM, true, true);
+
     }
 
 

@@ -25,6 +25,7 @@ import com.cybexo.vidyouapp.activity.home.HomeActivity;
 import com.cybexo.vidyouapp.constants.AppURL;
 import com.cybexo.vidyouapp.constants.Constants;
 import com.cybexo.vidyouapp.dialog.VideoCommentsDialog;
+import com.cybexo.vidyouapp.fragments.home.HomeFragment;
 import com.cybexo.vidyouapp.fragments.home.VideoStoryFragment;
 import com.cybexo.vidyouapp.handler.CommonApiHandler;
 import com.cybexo.vidyouapp.model.common.VideoModel;
@@ -40,6 +41,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import de.hdodenhof.circleimageview.CircleImageView;
+import fm.jiecao.jcvideoplayer_lib.JCVideoPlayer;
+import fm.jiecao.jcvideoplayer_lib.JCVideoPlayerStandard;
 import hb.xvideoplayer.MxVideoPlayer;
 import hb.xvideoplayer.MxVideoPlayerWidget;
 
@@ -51,6 +54,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     MyViewHolder myViewHolder;
     boolean isPostionSet = false;
     public String myId = "";
+    int prePosition =-1;
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, int i, FragmentActivity mActivity) {
         this.dataList = dataList;
@@ -103,7 +107,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         View mView;
         AndExoPlayerView andExoPlayerView;
 
-
+        JCVideoPlayerStandard videoplayer;
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
@@ -125,6 +129,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             this.txtVideoDescription = mView.findViewById(R.id.txtVideoDescription);
 
             this.andExoPlayerView = mView.findViewById(R.id.andExoPlayerView);
+            this.videoplayer = mView.findViewById(R.id.videoplayer);
         }
     }
 //
@@ -403,23 +408,36 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     }
 
     private void setVideoPlayerData(MyViewHolder holder, int position) {
+        Utils.showLoger("setVideoPlayerData");
+
+        holder.videoplayer.release();
+
+//        JCVideoPlayerStandard jcVideoPlayerStandard = (JCVideoPlayerStandard) holder.findViewById(R.id.videoplayer);
+        holder.videoplayer.setUp(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url()
+                , JCVideoPlayerStandard.SCREEN_LAYOUT_NORMAL, "");
+        holder.videoplayer.loop = true;
+        Utils.loadVideoThumb(mActivity,AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoplayer.thumbImageView);
+//        holder.videoplayer.thumbImageView.setImage("http://p.qpic.cn/videoyun/0/2449_43b6f696980311e59ed467f22794e792_1/640");
+//        holder.videoplayer.setUp(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url()
+//                , JCVideoPlayerStandard.SCREEN_LAYOUT_NORMAL, "");
+//
 
 
-        holder.videoPlayerWidget.setMinimumWidth(mActivity.getWindowManager().getDefaultDisplay().getWidth());
-        holder.videoPlayerWidget.setMinimumHeight(mActivity.getWindowManager().getDefaultDisplay().getHeight());
-        holder.videoPlayerWidget.setTag(holder);
-        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
-
-            String url =AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url();
-//        String url ="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
-//        String url ="http://exovideosbucket.s3.eu-west-2.amazonaws.com/videos/0AQ4PX28cglf2NbCDRqOlpuUQWm0DSIGiskm0X3M.mp4";
-        String newurl =url.replace(".bin", ".mp4");
-        holder.videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
-
-        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
-//        holder.videoPlayerWidget.isDrawingCacheEnabled();
-        holder.videoPlayerWidget.setDrawingCacheEnabled(true);
-        holder.videoPlayerWidget.mLooping = true;
+//        holder.videoPlayerWidget.setMinimumWidth(mActivity.getWindowManager().getDefaultDisplay().getWidth());
+//        holder.videoPlayerWidget.setMinimumHeight(mActivity.getWindowManager().getDefaultDisplay().getHeight());
+//        holder.videoPlayerWidget.setTag(holder);
+//        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoPlayerWidget.mThumbImageView);
+//
+//            String url =AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url();
+////        String url ="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+////        String url ="http://exovideosbucket.s3.eu-west-2.amazonaws.com/videos/0AQ4PX28cglf2NbCDRqOlpuUQWm0DSIGiskm0X3M.mp4";
+//        String newurl =url.replace(".bin", ".mp4");
+//        holder.videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+//
+//        holder.videoPlayerWidget.mBackButton.setVisibility(View.GONE);
+////        holder.videoPlayerWidget.isDrawingCacheEnabled();
+//        holder.videoPlayerWidget.setDrawingCacheEnabled(true);
+//        holder.videoPlayerWidget.mLooping = true;
 
 
 
@@ -457,17 +475,20 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         wlp.flags &= ~WindowManager.LayoutParams.FLAG_DIM_BEHIND;
         wlp.width = displayMetrics.widthPixels;
         window.setAttributes(wlp);
+        videoCommentsDialog.getWindow().clearFlags( WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE |WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        videoCommentsDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         videoCommentsDialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
         videoCommentsDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         videoCommentsDialog.show();
 
     }
 
+
     public void stopmusic() {
         Utils.showLoger("stopmusic call ");
-        if (myViewHolder != null && myViewHolder.videoPlayerWidget != null){
+        if (myViewHolder != null && myViewHolder.videoplayer != null){
 
-            myViewHolder.videoPlayerWidget.releaseAllVideos();
+            myViewHolder.videoplayer.releaseAllVideos();
 
         }
 
@@ -498,10 +519,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         }
     }
 
-    @Override
-    public long getItemId(int position) {
-        return super.getItemId(position);
-    }
+
 
     private void followAndUnfollowUser(int status, int usID, int position) {
 

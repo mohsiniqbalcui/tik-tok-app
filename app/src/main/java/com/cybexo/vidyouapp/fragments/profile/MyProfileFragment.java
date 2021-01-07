@@ -240,11 +240,11 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
                 break;
             case R.id.layoutFollower:
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, false));
 
                 break;
             case R.id.layoutFollowing:
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, false));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
                 break;
         }
     }
@@ -272,10 +272,10 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             txtBio.setText(user.getDescription());
 
         if (user.getTotal_followers() != null)
-            txtFollowerCount.setText(user.getTotal_followers() + "");
+            txtFollowerCount.setText(user.getTotal_following() + "");
 
         if (user.getTotal_following() != null)
-            txtFollowingCount.setText(user.getTotal_following() + "");
+            txtFollowingCount.setText(user.getTotal_followers() + "");
 
         if (user.getTotal_likes() != null)
             txtLikesCount.setText(user.getTotal_likes() + "");

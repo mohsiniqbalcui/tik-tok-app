@@ -25,6 +25,8 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 
+import fm.jiecao.jcvideoplayer_lib.JCVideoPlayerStandard;
+
 
 public class HomeFragment extends BaseFragment {
     private String TAG = " HomeFragment ";
@@ -81,7 +83,6 @@ public class HomeFragment extends BaseFragment {
         txtFollowingView= view.findViewById(R.id.txtFollowingView);
         txtFollowing= view.findViewById(R.id.txtFollowing);
         view_pager_stories= view.findViewById(R.id.view_pager_stories);
-//        recyclerView= view.findViewById(R.id.recyclerView);
 
 
         txtFollowing.setOnClickListener(new View.OnClickListener() {

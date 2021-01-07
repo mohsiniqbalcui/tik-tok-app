@@ -72,7 +72,7 @@ public class Utils {
 
 
     public static void showLoger(String msg) {
-//        Log.d(Constants.DEBUG_KEY, msg);
+        Log.d(Constants.DEBUG_KEY, msg);
     }
 
     public static String getDiviceId(Context context) {

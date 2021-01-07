@@ -84,7 +84,7 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
         int[] stickerList = new int[]{R.drawable.sticker_1, R.drawable.sticker_2,R.drawable.sticker_3,R.drawable.sticker_4,
                 R.drawable.sticker_5,R.drawable.sticker_6,R.drawable.sticker_7,R.drawable.sticker_8,R.drawable.sticker_9,
                 R.drawable.sticker_10,R.drawable.sticker_11,R.drawable.sticker_12,R.drawable.sticker_13,R.drawable.sticker_14,
-                R.drawable.sticker_15,R.drawable.sticker_16,R.drawable.sticker_17,R.drawable.stk_glasses_blue,R.drawable.stk_much_brown,
+                R.drawable.sticker_15,R.drawable.sticker_16,R.drawable.sticker_17,R.drawable.sticker_7,R.drawable.stk_much_brown,
                 R.drawable.sticker_1, R.drawable.sticker_1};
 
         @Override

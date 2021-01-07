@@ -13,9 +13,14 @@ import com.bumptech.glide.Glide;
 import com.cybexo.vidyouapp.R;
 import com.cybexo.vidyouapp.constants.AppURL;
 import com.cybexo.vidyouapp.model.common.VideoComment;
+import com.cybexo.vidyouapp.utils.Utils;
 import com.like.LikeButton;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 import java.util.Random;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -44,7 +49,6 @@ public class VideoCommentsAdapter extends RecyclerView.Adapter<VideoCommentsAdap
 //        todo change image view into audio player
         holder.txtSenderName.setText(dataList.get(position).getComment_by().getUsername());
         holder.txtComment.setText(dataList.get(position).getMessage());
-        holder.txtComment.setText(dataList.get(position).getMessage());
         holder.commentTime.setText(dataList.get(position).getCreated_at());
         if (dataList.get(position).getComment_by() != null&& dataList.get(position).getComment_by().getProfile_image()!=null) {
             Glide
@@ -53,6 +57,31 @@ public class VideoCommentsAdapter extends RecyclerView.Adapter<VideoCommentsAdap
                     .centerCrop()
                     .placeholder(R.drawable.ic_user_profile_orange)
                     .into(holder.senderProfile);
+        }
+
+        if (dataList.get(position).getCreated_at()!=null){
+            String time = dataList.get(position).getCreated_at().replaceAll(".000000Z", "");
+            SimpleDateFormat input = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
+            SimpleDateFormat output = new SimpleDateFormat("HH:mm d MMM yyyy", Locale.getDefault());
+
+            Date d = null;
+            try
+            {
+                d = input.parse(time);
+            }
+            catch (ParseException e)
+            {
+                e.printStackTrace();
+            }
+            String formatted = output.format(d);
+            Utils.showLoger("DATE ...................................... "+ formatted);
+
+            holder.commentTime.setText(formatted);
+        }else {
+            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm d MMM yyyy", Locale.getDefault());
+            String currentDateandTime = sdf.format(new Date());
+            holder.commentTime.setText(currentDateandTime+"");
+
         }
     }
 
