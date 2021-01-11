@@ -81,9 +81,7 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             holder.profileLayout.setVisibility(View.VISIBLE);
 
         }
-        if (dataList.get(position).getUser()!=null){
-            holder.userNme.setText(dataList.get(position).getUser().getUsername());
-        }
+
         if (dataList.get(position).getUser()!=null){
             holder.userNme.setText(dataList.get(position).getUser().getUsername());
             Glide

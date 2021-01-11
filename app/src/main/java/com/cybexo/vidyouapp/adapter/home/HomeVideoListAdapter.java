@@ -367,7 +367,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
             if (dataList.get(position).getUser() != null) {
                 if (dataList.get(position).getUser().getUsername() != null) {
-                    holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
+                    holder.txtUserName.setText("@"+dataList.get(position).getUser().getUsername());
                 }
                 if (dataList.get(position).getTotal_shares() != null) {
                     holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");

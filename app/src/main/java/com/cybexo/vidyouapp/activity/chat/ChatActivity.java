@@ -105,7 +105,7 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
         }
         Glide
                 .with(this)
-                .load(AppURL.STORAGE_BASEURL + profileURL)
+                .load( profileURL)
                 .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
@@ -119,14 +119,23 @@ public class ChatActivity extends BaseActivity implements View.OnClickListener {
     }
 
     private void loadData() {
+        dataList=new ArrayList<>();
 Utils.showLoger("loadData chatId "+chatId);
         showProgressDialog(true);
         ChatListHandler.setMessageListResponseData(response -> {
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
-                if (response.getData() != null) {
-                    dataList = response.getData();
-                    populateData();
+                if (dataList.size()>0){
+                    if (response.getData() != null) {
+                        dataList = response.getData();
+                        populateData();
+                    }
+                }else {
+                    if (response.getData() != null) {
+                        dataList = response.getData();
+                        populateData();
+                    }
                 }
+
             } else {
                 if (response.getMessage() != null) {
                     Utils.showToast(ChatActivity.this, "Error " + response.getMessage());

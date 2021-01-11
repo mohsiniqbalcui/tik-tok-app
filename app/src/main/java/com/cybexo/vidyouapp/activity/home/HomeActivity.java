@@ -128,7 +128,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getNotificationUnreadCount() != null) {
                     mNotificationCount = response.getNotificationUnreadCount();
-                    Utils.showLoger("Notification Count " + mNotificationCount);
+                    Utils.showLoger("Notification Count ..............................." + mNotificationCount);
                     setupBadgeNotification();
                 }
             } else {
@@ -154,7 +154,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
                 }
             } else {
                 textNotificationCount.setText(String.valueOf(Math.min(mNotificationCount, 99)));
-                textNotificationCount.setText(String.valueOf((mNotificationCount+1)));
+//                textNotificationCount.setText(String.valueOf((mNotificationCount+1)));
                 if (textNotificationCount.getVisibility() != View.VISIBLE) {
                     textNotificationCount.setVisibility(View.VISIBLE);
                 }

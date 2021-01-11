@@ -258,9 +258,9 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                 mPlayer.stop();
             }
             if (songFound) {
-                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), String.valueOf(Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url())));
+                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getName(), String.valueOf(Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url())));
             } else {
-                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getAlbum_name(), Uri.parse(path).toString());
+                commonTwoValueListener.onCommonTwoValueListener(dataList.get(position).getName(), Uri.parse(path).toString());
                 Utils.showToast(view.getContext(), "Path" + path);
             }
 

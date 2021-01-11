@@ -53,7 +53,6 @@ public class FollowersAndFollowingListActivity extends BaseActivity implements V
         Utils.showLoger(TAG);
         initView();
         clickListeners();
-        addUser.setVisibility(View.VISIBLE);
         if (isFollowerButton){
             setFollowersButtonProperty();
         }else {

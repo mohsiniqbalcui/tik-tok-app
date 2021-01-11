@@ -58,7 +58,6 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
         holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
         if (dataList.get(position).getUser()!=null){
             holder.userNme.setText(dataList.get(position).getUser().getUsername());
-            holder.userNme.setText(dataList.get(position).getUser().getName());
             Glide
                     .with(mActivity)
                     .load(AppURL.STORAGE_BASEURL + dataList.get(position).getUser().getProfile_image())
