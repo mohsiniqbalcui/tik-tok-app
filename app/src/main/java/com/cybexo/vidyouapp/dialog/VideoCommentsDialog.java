@@ -66,10 +66,24 @@ public class VideoCommentsDialog extends Dialog implements View.OnClickListener 
     }
 
     private void loadData() {
+        dataList = new ArrayList<>();
         VideoApiHandler.setVideoCommentsData(new VideoCommentsResponseListener() {
             @Override
             public void onVideoCommentsResponseListener(VideoCommentResponse response) {
                 if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
+                    if (dataList.size()>0){
+                        if (response.getData() != null) {
+                            dataList = response.getData();
+                            populateData();
+                        }
+                    }else {
+                        if (response.getData() != null) {
+                            dataList = response.getData();
+                            populateData();
+                        }
+                    }
+
+
                     if (response.getData() != null) {
                         dataList = response.getData();
                         if (dataList != null) {
