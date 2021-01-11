@@ -13,6 +13,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -107,6 +108,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+        Utils.showLoger("onBindViewHolder");
 //        soundTimeCount();
         if (!isUserLogin) {
             holder.btn_Fav.setVisibility(View.GONE);
@@ -133,28 +135,34 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             mActivity.startActivity(intent);
         });
 
+
+        holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
+
         holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+
             songFound = false;
             String path = Environment.getExternalStorageDirectory().toString() + "/EXOSocialFolder";
             Utils.showLoger("Path: " + path);
+            Utils.showLoger("Position " + position + " prePosition " + prePosition);
             File directory = new File(path);
             File[] files = directory.listFiles();
 
             if (files != null)
-            for (File file : files) {
-                if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
-                    songFound = true;
-                    holder.btn_Done.setVisibility(View.VISIBLE);
-                    YoYo.with(Techniques.BounceInRight)
-                            .duration(500)
-                            .repeat(0)
-                            .playOn(holder.btn_Done);
-                    break;
-                } else {
-                    songFound = false;
+                for (File file : files) {
+                    if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
+                        songFound = true;
+                        holder.btn_Done.setVisibility(View.VISIBLE);
+                        YoYo.with(Techniques.BounceInRight)
+                                .duration(500)
+                                .repeat(0)
+                                .playOn(holder.btn_Done);
+                        break;
+                    } else {
+                        songFound = false;
 
+                    }
                 }
-            } else {
+            else {
                 Utils.showLoger("Files not found");
             }
 
@@ -190,6 +198,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                         dataList.get(prePosition).setPlaySound(false);
                     }
                 }
+
 
             } else {
                 holder.loader.setVisibility(View.VISIBLE);
@@ -238,19 +247,22 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             if (prePosition != -1) {
                 if (prePosition == position) {
                     if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
+                        Utils.showLoger("notifyDataSetChanged");
                         notifyDataSetChanged();
                     }
-
                 } else {
-
                     if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
                         notifyItemChanged(prePosition);
+                        Utils.showLoger("notifyItemChanged");
                     }
                 }
+
+
             }
+
             prePosition = position;
+
         });
-        holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
         holder.dotMenu.setOnClickListener(v -> showDotMenuBottomSheet(position));
 
         holder.btn_Done.setOnClickListener(view -> {
@@ -289,6 +301,13 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
             }
 
         });
+
+        if (dataList.get(position).isPlaySound()) {
+            holder.btn_Done.setVisibility(View.VISIBLE);
+        } else {
+            holder.btn_Done.setVisibility(View.GONE);
+
+        }
 
 
 //        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
