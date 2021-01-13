@@ -10,8 +10,10 @@ import androidx.core.app.NotificationCompat;
 
 import com.cybexo.vidyouapp.R;
 import com.cybexo.vidyouapp.activity.OtherUserProfileActivity;
+import com.cybexo.vidyouapp.activity.home.HomeActivity;
 import com.cybexo.vidyouapp.activity.videos.VideoPlayFromNotificationActivity;
 import com.cybexo.vidyouapp.constants.Constants;
+import com.cybexo.vidyouapp.services.App;
 import com.cybexo.vidyouapp.utils.Utils;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
@@ -27,7 +29,6 @@ import static com.cybexo.vidyouapp.constants.Constants.TYPE_LIKE_NOTIFICATION;
 import static com.cybexo.vidyouapp.services.App.FCM_CHANNEL_ID;
 
 public class FCMService extends FirebaseMessagingService {
-
 
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
@@ -79,6 +80,12 @@ public class FCMService extends FirebaseMessagingService {
             }
 
         }
+
+        int pendingNotificationsCount = App.getPendingNotificationsCount() + 1;
+        App.setPendingNotificationsCount(pendingNotificationsCount);
+        Utils.showLoger("HomeActivity.mNotificationCount "+HomeActivity.mNotificationCount);
+        Utils.showLoger("pendingNotificationsCount "+pendingNotificationsCount);
+        HomeActivity.textNotificationCount.setText(""+pendingNotificationsCount+HomeActivity.mNotificationCount);
     }
 
     private void sendNotification(String title, String message, String actionId) {

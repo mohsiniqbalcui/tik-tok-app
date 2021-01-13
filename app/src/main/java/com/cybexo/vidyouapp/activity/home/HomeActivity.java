@@ -42,7 +42,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
     int currentTAb = 1;
     @SuppressLint("StaticFieldLeak")
     public static TextView textNotificationCount;
-    int mNotificationCount;
+    public static int mNotificationCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
