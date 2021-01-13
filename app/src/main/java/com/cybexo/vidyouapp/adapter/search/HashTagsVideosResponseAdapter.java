@@ -47,6 +47,9 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         populateData(position,holder.recyclerView);
         holder.txtHashTag.setText(dataList.get(position).getName());
+        if (dataList.get(position).getVideos()!=null){
+            holder.txtHashTagView.setText(dataList.get(position).getVideos().size()+" videos");
+        }
 
         holder.txtHashTag.setOnClickListener(v -> {
             Intent intent = new Intent(mActivity, VideoAgainstSoundActivity.class);
@@ -83,7 +86,7 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        TextView txtHashTag;
+        TextView txtHashTag,txtHashTagView;
         RecyclerView recyclerView;
         TextView moreContentView;
         ImageView imgVideoThumb;
@@ -94,6 +97,7 @@ public class HashTagsVideosResponseAdapter extends RecyclerView.Adapter<HashTags
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
+            this.txtHashTagView = mView.findViewById(R.id.txtHashTagView);
             this.txtHashTag = mView.findViewById(R.id.txtHashTag);
             this.recyclerView = mView.findViewById(R.id.recyclerView);
             this.imgVideoThumb = mView.findViewById(R.id.imgVideoThumb);

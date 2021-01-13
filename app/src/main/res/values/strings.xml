@@ -70,11 +70,11 @@
     <string name="tab_text_1">Tab 1</string>
     <string name="tab_text_2">Tab 2</string>
     <string name="tab_text_top">Top</string>
-    <string name="tab_text_Users">Users</string>
-    <string name="tab_text_Sounds">Sounds</string>
+    <string name="tab_text_Users">User</string>
+    <string name="tab_text_Sounds">Music</string>
     <string name="tab_text_Effects">Effects</string>
-    <string name="tab_text_Videos">Videos</string>
-    <string name="tab_text_Hashtags">Tags</string>
+    <string name="tab_text_Videos">Video</string>
+    <string name="tab_text_Hashtags">Tag</string>
     <string name="tem_soundName">Music Name</string>
     <string name="Enter_OTP_Number">Enter OTP Number</string>
     <string name="Set_Password">Set Password</string>

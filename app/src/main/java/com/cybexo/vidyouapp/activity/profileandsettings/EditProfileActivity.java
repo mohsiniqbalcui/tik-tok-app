@@ -112,7 +112,7 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
         imgBack.setOnClickListener(this);
         txtEmail.setOnClickListener(this);
         btnUpdate.setOnClickListener(this);
-//        main_activity_gif_vie.setOnClickListener(this);
+        txtUserName.setOnClickListener(this);
         txtLabelBio.setOnClickListener(this);
         txtWebsite.setOnClickListener(this);
         txtLabelWeb.setOnClickListener(this);
@@ -171,11 +171,9 @@ public class EditProfileActivity extends BaseActivity implements View.OnClickLis
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
-            case R.id.txtChangeProfileVideo:
-//            case R.id.main_activity_gif_vie:
-//                isDataChange = true;
-//                selectVideo();
-//                break;
+            case R.id.txtUserName:
+                Utils.showToast(this,"Username can't be updated");
+                break;
             case R.id.txtChangeProfileImage:
             case R.id.userProfileImage:
                 isDataChange = true;

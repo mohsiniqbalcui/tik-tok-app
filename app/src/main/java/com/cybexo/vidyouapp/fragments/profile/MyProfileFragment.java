@@ -297,6 +297,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     }
 
     private void setMyVideoButtonProperty() {
+        Utils.showLoger("setMyVideoButtonProperty");
         videosDataList = new ArrayList<>();
     if ( user !=null && user.getVideos() != null) {
             videosDataList = user.getVideos();

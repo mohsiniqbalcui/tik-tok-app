@@ -33,7 +33,7 @@
             <TextView
                 android:id="@+id/txtUserName"
                 style="@style/smallTextStyle_semibold"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_8sdp"
                 android:textColor="@color/app_color_1" />
 
             <LinearLayout
