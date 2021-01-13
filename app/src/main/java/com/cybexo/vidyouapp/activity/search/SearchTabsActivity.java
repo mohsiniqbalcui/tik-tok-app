@@ -1,12 +1,16 @@
 package com.cybexo.vidyouapp.activity.search;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
@@ -21,6 +25,7 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
 // todo replace public static with interface
     public static RelativeLayout imgSearch;
     public static EditText edSearchView;
+    private static final int CAMERA_PERMISSION_REQUEST_CODE = 88888;
     String searchKeyword;
 
     @Override
@@ -71,6 +76,7 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
     private void initView() {
         imgSearch.setOnClickListener(this);
         edSearchView.setText(searchKeyword);
+        checkPermission();
 
     }
 
@@ -119,5 +125,33 @@ public class SearchTabsActivity extends AppCompatActivity implements View.OnClic
         i.putExtra("key_name", key);
         i.putExtra("value_url", value);
         startActivity(i);
+    }
+
+
+    private void checkPermission() {
+        // request camera permission if it has not been grunted.
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED||
+                checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+        ) {
+           requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, CAMERA_PERMISSION_REQUEST_CODE);
+        } else {
+            //onCreateActivity();
+        }
+
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(SearchTabsActivity.this, "permission has been grunted.", Toast.LENGTH_SHORT).show();
+                //   onCreateActivity();
+            } else {
+                Toast.makeText(SearchTabsActivity.this, "[WARN] permission is not grunted.", Toast.LENGTH_SHORT).show();
+                //    changeICons(1);
+            }
+        }
     }
 }

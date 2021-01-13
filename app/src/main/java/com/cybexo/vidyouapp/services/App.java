@@ -49,7 +49,7 @@ public class App extends Application implements LifecycleObserver {
     public static int getPendingNotificationsCount() {
         return pendingNotificationsCount;
     }
-
+    
     public static void setPendingNotificationsCount(int pendingNotifications) {
         pendingNotificationsCount = pendingNotifications;
     }

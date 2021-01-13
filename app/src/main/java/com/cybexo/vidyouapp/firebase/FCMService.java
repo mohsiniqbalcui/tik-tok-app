@@ -33,7 +33,6 @@ import static com.cybexo.vidyouapp.services.App.FCM_CHANNEL_ID;
 
 public class FCMService extends FirebaseMessagingService {
 
-
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
@@ -85,7 +84,9 @@ public class FCMService extends FirebaseMessagingService {
 
         }
 
+
         setUserNotificationCount();
+
 
     }
 
