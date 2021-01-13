@@ -285,13 +285,19 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         });
 
         btn_Done.setOnClickListener(view -> {
-            progressBar.setVisibility(View.VISIBLE);
-            appendTwoVideos();
-            GPUCameraRecorder.stop();
-            GPUCameraRecorder.notifyOnDone();
-            checkBackAndDoneButtonStatus(false, false);
-            videoSpeedTimeLayout.setVisibility(View.GONE);
-            btn_animated_video_record.setVisibility(View.GONE);
+
+            if(TimeUnit.MILLISECONDS.toSeconds(remainingTime)<=11){
+                progressBar.setVisibility(View.VISIBLE);
+                appendTwoVideos();
+                GPUCameraRecorder.stop();
+                GPUCameraRecorder.notifyOnDone();
+                checkBackAndDoneButtonStatus(false, false);
+                videoSpeedTimeLayout.setVisibility(View.GONE);
+                btn_animated_video_record.setVisibility(View.GONE);
+            }else {
+                Utils.showToast(this,"Video must be grater then 4 second .");
+            }
+
         });
 
         findViewById(R.id.btn_Effect).setOnClickListener(v -> {

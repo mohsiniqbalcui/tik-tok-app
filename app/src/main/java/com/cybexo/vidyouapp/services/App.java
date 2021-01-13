@@ -14,6 +14,7 @@ import com.cybexo.vidyouapp.utils.Utils;
 public class App extends Application implements LifecycleObserver {
 
     public static final String FCM_CHANNEL_ID = "FCM_CHANNEL_ID";
+    private static int pendingNotificationsCount = 0;
 
 
 
@@ -44,7 +45,12 @@ public class App extends Application implements LifecycleObserver {
     public void onAppForegrounded() {
         Utils.showLoger("onAppForegrounded");
     }
+
+    public static int getPendingNotificationsCount() {
+        return pendingNotificationsCount;
+    }
+
+    public static void setPendingNotificationsCount(int pendingNotifications) {
+        pendingNotificationsCount = pendingNotifications;
+    }
 }
-
-
-

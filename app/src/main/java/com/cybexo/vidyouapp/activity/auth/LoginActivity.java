@@ -48,6 +48,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     GifImageView logo;
     Button btnLogin;
     TextView txtTemHome;
+    ImageView imgBack;
 
 // login_type option
     // 0 userName
@@ -78,6 +79,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     private void initView() {
         logo = findViewById(R.id.logo);
         edEmail = findViewById(R.id.edEmail);
+        imgBack = findViewById(R.id.imgBack);
         edPhone = findViewById(R.id.edPhone);
         btnEmail = findViewById(R.id.btnEmail);
         btnPhone = findViewById(R.id.btnPhone);
@@ -93,6 +95,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         layoutUserName = findViewById(R.id.layoutUserName);
         countCodePicker = findViewById(R.id.countCodePicker);
         layoutPhoneNumber = findViewById(R.id.layoutPhoneNumber);
+        imgBack.setVisibility(View.GONE);
         YoYo.with(Techniques.ZoomIn)
                 .duration(800)
                 .repeat(0)
@@ -299,7 +302,8 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
     }
 
     private void txtForgetPasswordProperty() {
-        String html = "Forget Password? <span style='color:#ffffff;'>Get Help Sign in </span>";
+//        String html = "Forget Password? <span style='color:#ffffff;'>Get Help Sign in </span>";
+        String html = "Forget Password?";
         Utils.showHtmlInTextVIew(forgetPassword, html);
     }
 
@@ -380,7 +384,7 @@ public class LoginActivity extends BaseActivity implements View.OnClickListener,
         layoutUserName.setVisibility(View.VISIBLE);
         layoutPhoneNumber.setVisibility(View.GONE);
         layoutEmail.setVisibility(View.GONE);
-        screenTitle.setText("Enter your email address");
+        screenTitle.setText("Enter your username");
     }
 
 
