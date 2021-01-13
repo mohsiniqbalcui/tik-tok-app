@@ -146,12 +146,12 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     public void setupBadgeNotification() {
-
+        textNotificationCount.setVisibility(View.VISIBLE);
         if (textNotificationCount != null) {
             if (mNotificationCount == 0) {
-                if (textNotificationCount.getVisibility() != View.GONE) {
-                    textNotificationCount.setVisibility(View.GONE);
-                }
+//                if (textNotificationCount.getVisibility() != View.GONE) {
+//                    textNotificationCount.setVisibility(View.GONE);
+//                }
             } else {
                 textNotificationCount.setText(String.valueOf(Math.min(mNotificationCount, 99)));
 //                textNotificationCount.setText(String.valueOf((mNotificationCount+1)));
@@ -183,6 +183,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
                 break;
             case R.id.imgBottomNotification:
                 if (currentTAb != 4) {
+                    mNotificationCount = 0  ;
                     if (Utils.isUserLogin(this)) {
                         changeICons(4);
                     } else {
@@ -190,6 +191,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
                     }
 
                 }
+
                 break;
             case R.id.imgBottomProfile:
                 if (currentTAb != 5) {

@@ -4,6 +4,9 @@ import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
@@ -33,7 +36,7 @@ public class FCMService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
-        Utils.showLoger("onMessageReceived" );
+        Utils.showLoger("onMessageReceived");
 
         Utils.showLoger("onMessageReceived: Message received from getData " + remoteMessage.getData().toString());
         Utils.showLoger("onMessageReceived: Message received from getNotification " + remoteMessage.getNotification().toString());
@@ -53,17 +56,17 @@ public class FCMService extends FirebaseMessagingService {
                 String title = objSender.getString("name");
                 String name = objSender.getString("name");
                 String video_id = object.getString("video_id");
-                Utils.showLoger("video_id "+ video_id);
+                Utils.showLoger("video_id " + video_id);
 
                 switch (typeID) {
                     case TYPE_FOLLOW_NOTIFICATION:
                         String message = name + " started following you";
-                        sendNotification("Started Following",message, id);
+                        sendNotification("Started Following", message, id);
                         break;
                     case TYPE_COMMENT_NOTIFICATION: {
                         String commentVideo = name + " Commented on your video.";
                         Utils.showLoger("Comment video");
-                        sendNotification("Commented on video", commentVideo,video_id);
+                        sendNotification("Commented on video", commentVideo, video_id);
                         break;
                     }
 
@@ -81,20 +84,39 @@ public class FCMService extends FirebaseMessagingService {
 
         }
 
+
+        setUserNotificationCount();
+
+
+    }
+
+    private void setUserNotificationCount() {
         int pendingNotificationsCount = App.getPendingNotificationsCount() + 1;
         App.setPendingNotificationsCount(pendingNotificationsCount);
-        Utils.showLoger("HomeActivity.mNotificationCount "+HomeActivity.mNotificationCount);
-        Utils.showLoger("pendingNotificationsCount "+pendingNotificationsCount);
-        HomeActivity.textNotificationCount.setText(""+pendingNotificationsCount+HomeActivity.mNotificationCount);
+        Utils.showLoger("HomeActivity.mNotificationCount " + HomeActivity.mNotificationCount);
+        Utils.showLoger("pendingNotificationsCount " + pendingNotificationsCount);
+        HomeActivity.mNotificationCount = pendingNotificationsCount + HomeActivity.mNotificationCount;
+        App.setPendingNotificationsCount(0);
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public void run() {
+                if (HomeActivity.textNotificationCount != null) {
+                    HomeActivity.textNotificationCount.setVisibility(View.VISIBLE);
+                    HomeActivity.textNotificationCount.setText("" + HomeActivity.mNotificationCount);
+                }
+
+            }
+        });
     }
+
 
     private void sendNotification(String title, String message, String actionId) {
         Intent i;
-      if (title.equals("Started Following")){
-          i = new Intent(this, OtherUserProfileActivity.class);
-      }else {
-          i = new Intent(this, VideoPlayFromNotificationActivity.class);
-      }
+        if (title.equals("Started Following")) {
+            i = new Intent(this, OtherUserProfileActivity.class);
+        } else {
+            i = new Intent(this, VideoPlayFromNotificationActivity.class);
+        }
 
         i.putExtra(Constants.ARG_PARAM1, actionId);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

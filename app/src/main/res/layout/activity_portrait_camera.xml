@@ -26,9 +26,10 @@
             android:id="@+id/toolsLayout"
             style="@style/vertical_linear_layout"
             android:layout_alignParentEnd="true"
-            android:gravity="center_horizontal"
-            android:layout_marginTop="@dimen/_150sdp"
-            android:layout_marginEnd="@dimen/_16sdp"
+            android:gravity="bottom"
+           android:layout_alignParentBottom="true"
+            android:layout_marginBottom="@dimen/_110sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:visibility="visible">
 
             <Button
@@ -80,7 +81,7 @@
         <ImageView
             android:id="@+id/btn_back"
             style="@style/back_image_style"
-            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_30sdp"
 
             android:src="@drawable/ic_cross_circle" />
 
@@ -137,18 +138,18 @@
             style="@style/vertical_linear_layout"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_marginEnd="@dimen/_18sdp">
+            android:layout_marginEnd="@dimen/_14sdp">
 
             <Button
                 android:id="@+id/btn_video_back"
                 style="@style/video_recording_screen_icon_style"
-                android:background="@drawable/ic_cancel_icon"
+                android:background="@drawable/ic_undo_arrow"
                 android:visibility="gone" />
 
             <Button
                 android:id="@+id/btn_Done"
                 style="@style/video_recording_screen_icon_style"
-                android:background="@drawable/ic_tick_circle"
+                android:background="@drawable/ic_tick_green"
 
                 android:visibility="gone" />
         </LinearLayout>
@@ -181,8 +182,8 @@
             style="@style/horizental_linear_layout_width_match_parent"
             android:layout_height="@dimen/_3sdp"
             android:layout_alignParentTop="true"
-            android:layout_marginStart="@dimen/_40sdp"
-            android:layout_marginEnd="@dimen/_35sdp"
+            android:layout_marginStart="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
             android:layout_marginTop="@dimen/_22sdp"/>
 
 

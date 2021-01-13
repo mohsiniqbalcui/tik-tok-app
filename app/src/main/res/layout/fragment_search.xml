@@ -3,9 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     android:background="@color/app_bg_white"
-    android:paddingTop="@dimen/_12sdp"
     tools:context=".fragments.search.SearchFragment">
 
     <include
@@ -39,7 +37,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/tagsRecyclerView"
           style="@style/commonRecyclerViewStyle"
-            android:layout_marginTop="@dimen/_10sdp" />
+         />
     </LinearLayout>
 
     <include layout="@layout/progressbar_layout"/>

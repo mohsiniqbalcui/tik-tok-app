@@ -12,6 +12,7 @@
 
         <ImageView
             android:id="@+id/imgBack"
+            android:visibility="gone"
             style="@style/back_image_style"
             android:layout_gravity="center_vertical" />
 
