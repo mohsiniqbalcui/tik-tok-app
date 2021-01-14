@@ -84,7 +84,7 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
         holder.onBind(position);
         if (dataList.get(position).getType_id() == TYPE_FOLLOW_NOTIFICATION_DATA) {
-            holder.btnFollowBack.setVisibility(View.VISIBLE);
+            holder.btnFollowBack.setVisibility(View.GONE);
             holder.btnMessage.setVisibility(View.GONE);
             holder.imgVideoThumb.setVisibility(View.GONE);
             holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
@@ -110,7 +110,9 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
                 || dataList.get(position).getType_id() == TYPE_LIKE_NOTIFICATION_DATA) {
             holder.startFollowing.setText(dataList.get(position).getNotification_Type_Data().getMessage());
             holder.senderName.setText(dataList.get(position).getSender().getName());
+
             holder.imgVideoThumb.setVisibility(View.VISIBLE);
+
             holder.btnFollowBack.setVisibility(View.GONE);
             holder.notificationList.setOnClickListener(v -> {
                 Intent intent = new Intent(mActivity, VideoPlayFromNotificationActivity.class);
@@ -118,8 +120,11 @@ public class NotificationListAdapter extends RecyclerView.Adapter<NotificationLi
                 mActivity.startActivity(intent);
                 mActivity.overridePendingTransition(R.anim.dialog_slide_up, R.anim.dialog_slide_bottom);
             });
-// todo add video thumb in notification list api
-            Utils.loadVideoThumb(mActivity, "", holder.imgVideoThumb);
+
+            if (dataList.get(position).getThumbnail() != null) {
+                Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getThumbnail(), holder.imgVideoThumb);
+
+            }
 
         } else if (dataList.get(position).getType_id() == TYPE_TAG_COMMENT_NOTIFICATION_DATA) {
             Utils.showLoger("Notification type TAG Videos");

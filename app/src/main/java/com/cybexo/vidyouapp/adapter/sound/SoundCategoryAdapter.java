@@ -141,104 +141,102 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         holder.toggle_audio.setChecked(dataList.get(position).isPlaySound());
 
 
-        holder.toggle_audio.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (buttonView.isChecked()) {
+        holder.toggle_audio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (buttonView.isChecked()) {
 
-                    songFound = false;
-                    String path = Environment.getExternalStorageDirectory().toString() + "/EXOSocialFolder";
-                    Utils.showLoger("Path: " + path);
-                    Utils.showLoger("Position " + position + " prePosition " + prePosition);
-                    File directory = new File(path);
-                    File[] files = directory.listFiles();
+                songFound = false;
+                String path = Environment.getExternalStorageDirectory().toString() + "/EXOSocialFolder";
+                Utils.showLoger("Path: " + path);
+                Utils.showLoger("Position " + position + " prePosition " + prePosition);
+                File directory = new File(path);
+                File[] files = directory.listFiles();
 
-                    if (files != null)
-                        for (File file : files) {
-                            if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
-                                songFound = true;
-                                holder.btn_Done.setVisibility(View.VISIBLE);
-                                YoYo.with(Techniques.BounceInRight)
-                                        .duration(500)
-                                        .repeat(0)
-                                        .playOn(holder.btn_Done);
-                                break;
-                            } else {
-                                songFound = false;
-
-                            }
-                        }
-                    else {
-                        Utils.showLoger("Files not found");
-                    }
-
-
-                    if (songFound) {
-                        myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
-                        if (isChecked) {
-                            dataList.get(position).setPlaySound(true);
-                            try {
-                                mPlayer.reset();
-                                myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
-                                mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                                mPlayer.setDataSource(mActivity, myUri1);
-                                dataList.get(position).setPlaySound(true);
-                                mPlayer.setOnPreparedListener(mp -> mp.start());
-                                mPlayer.prepareAsync();
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                            if (prePosition != -1 && prePosition != position) {
-                                dataList.get(prePosition).setPlaySound(false);
-                                //         holder.btn_Done.setVisibility(View.GONE);
-                            }
+                if (files != null)
+                    for (File file : files) {
+                        if (file.getName().equals(dataList.get(position).getName() + ".mp3")) {
+                            songFound = true;
+                            holder.btn_Done.setVisibility(View.VISIBLE);
+                            YoYo.with(Techniques.BounceInRight)
+                                    .duration(500)
+                                    .repeat(0)
+                                    .playOn(holder.btn_Done);
+                            break;
                         } else {
-                            holder.btn_Done.setVisibility(View.GONE);
-                            if (prePosition == position) {
-                                if (mPlayer.isPlaying()) {
-                                    mPlayer.stop();
-                                    dataList.get(position).setPlaySound(false);
-                                }
+                            songFound = false;
 
-                            } else {
-                                dataList.get(prePosition).setPlaySound(false);
-                            }
                         }
+                    }
+                else {
+                    Utils.showLoger("Files not found");
+                }
 
+
+                if (songFound) {
+                    myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                    if (isChecked) {
+                        dataList.get(position).setPlaySound(true);
+                        try {
+                            mPlayer.reset();
+                            myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                            mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                            mPlayer.setDataSource(mActivity, myUri1);
+                            dataList.get(position).setPlaySound(true);
+                            mPlayer.setOnPreparedListener(mp -> mp.start());
+                            mPlayer.prepareAsync();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        if (prePosition != -1 && prePosition != position) {
+                            dataList.get(prePosition).setPlaySound(false);
+                            //         holder.btn_Done.setVisibility(View.GONE);
+                        }
                     } else {
-                        holder.loader.setVisibility(View.VISIBLE);
-                        new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getName(), holder.btn_Done);
-                        if (isChecked) {
-                            dataList.get(position).setPlaySound(true);
-                            try {
+                        holder.btn_Done.setVisibility(View.GONE);
+                        if (prePosition == position) {
+                            if (mPlayer.isPlaying()) {
+                                mPlayer.stop();
+                                dataList.get(position).setPlaySound(false);
+                            }
 
-                                mPlayer.reset();
-                                Utils.showLoger("song url " + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
-                                myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
-                                mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
-                                mPlayer.setDataSource(mActivity, myUri1);
-                                dataList.get(position).setPlaySound(true);
-                                mPlayer.setOnPreparedListener(mp -> mp.start());
-                                mPlayer.prepareAsync();
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                            if (prePosition != -1 && prePosition != position) {
-                                dataList.get(prePosition).setPlaySound(false);
-                                holder.btn_Done.setVisibility(View.GONE);
-                            }
                         } else {
-                            holder.btn_Done.setVisibility(View.GONE);
-                            if (prePosition == position) {
-                                if (mPlayer.isPlaying()) {
-                                    mPlayer.stop();
-                                    dataList.get(position).setPlaySound(false);
-                                }
-                            } else {
-                                dataList.get(prePosition).setPlaySound(false);
-                            }
+                            dataList.get(prePosition).setPlaySound(false);
                         }
                     }
+
+                } else {
+                    holder.loader.setVisibility(View.VISIBLE);
+                    new DownloadTask(mActivity, holder.loader, String.valueOf(myUri1), dataList.get(position).getName(), holder.btn_Done);
+                    if (isChecked) {
+                        dataList.get(position).setPlaySound(true);
+                        try {
+
+                            mPlayer.reset();
+                            Utils.showLoger("song url " + AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                            myUri1 = Uri.parse(AppURL.STORAGE_BASEURL + dataList.get(position).getSong_url());
+                            mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+                            mPlayer.setDataSource(mActivity, myUri1);
+                            dataList.get(position).setPlaySound(true);
+                            mPlayer.setOnPreparedListener(mp -> mp.start());
+                            mPlayer.prepareAsync();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        if (prePosition != -1 && prePosition != position) {
+                            dataList.get(prePosition).setPlaySound(false);
+                            holder.btn_Done.setVisibility(View.GONE);
+                        }
+                    } else {
+                        holder.btn_Done.setVisibility(View.GONE);
+                        if (prePosition == position) {
+                            if (mPlayer.isPlaying()) {
+                                mPlayer.stop();
+                                dataList.get(position).setPlaySound(false);
+                            }
+                        } else {
+                            dataList.get(prePosition).setPlaySound(false);
+                        }
+                    }
+                }
 
 //            if (prePosition != -1) {
 //                if (prePosition == position) {
@@ -249,34 +247,32 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 //            }
 
 
-                    if (prePosition != -1) {
-                        if (prePosition == position) {
-                            Utils.showLoger("notifyDataSetChanged");
-                            notifyDataSetChanged();
-                        } else {
-                            if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
-                                notifyItemChanged(prePosition);
-                                Utils.showLoger("notifyItemChanged");
-                            }
+                if (prePosition != -1) {
+                    if (prePosition == position) {
+                        Utils.showLoger("notifyDataSetChanged");
+                        notifyDataSetChanged();
+                    } else {
+                        if (mRecyclerView != null && !mRecyclerView.isComputingLayout()) {
+                            notifyItemChanged(prePosition);
+                            Utils.showLoger("notifyItemChanged");
                         }
-
-
                     }
-
-                    prePosition = position;
 
 
                 }
-                else {
-                    if (mPlayer != null && mPlayer.isPlaying()) {
-                        holder.btn_Done.setVisibility(View.GONE);
-                        mPlayer.stop();
 
-                    }
-                }
+                prePosition = position;
 
 
             }
+            else {
+                if (mPlayer != null && mPlayer.isPlaying()) {
+                    holder.btn_Done.setVisibility(View.GONE);
+                    mPlayer.stop();
+                }
+            }
+
+
         });
         holder.dotMenu.setOnClickListener(v -> showDotMenuBottomSheet(position));
 

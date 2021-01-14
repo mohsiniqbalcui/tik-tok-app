@@ -69,6 +69,8 @@ public class HashTagsVideosListAdapter extends RecyclerView.Adapter<HashTagsVide
             });
         }
 
+        holder.tinyText.setText("" + dataList.get(position).getTotal_likes());
+
         if (position == dataList.size() -1) {
             holder.moreContentView.setVisibility(View.VISIBLE);
             holder.imgVideoThumb.setVisibility(View.GONE);

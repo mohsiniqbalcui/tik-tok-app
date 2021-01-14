@@ -53,24 +53,28 @@ public class FCMService extends FirebaseMessagingService {
                 String typeID = object.getString("type_id");
                 JSONObject objSender = new JSONObject(sender);
                 String id = objSender.getString("id");
-                String title = objSender.getString("name");
                 String name = objSender.getString("name");
-                String video_id = object.getString("video_id");
-                Utils.showLoger("video_id " + video_id);
+                Utils.showLoger("typeID Notification " + typeID);
 
                 switch (typeID) {
-                    case TYPE_FOLLOW_NOTIFICATION:
+                    case TYPE_FOLLOW_NOTIFICATION: {
                         String message = name + " started following you";
+                        Utils.showLoger("Follow Other User");
                         sendNotification("Started Following", message, id);
                         break;
+                    }
+
                     case TYPE_COMMENT_NOTIFICATION: {
+                        String video_id = object.getString("video_id");
+                        Utils.showLoger("video_id " + video_id);
                         String commentVideo = name + " Commented on your video.";
                         Utils.showLoger("Comment video");
                         sendNotification("Commented on video", commentVideo, video_id);
                         break;
                     }
-
                     case TYPE_LIKE_NOTIFICATION: {
+                        String video_id = object.getString("video_id");
+                        Utils.showLoger("video_id " + video_id);
                         String likeVideo = name + " liked your video";
                         sendNotification("Liked video", likeVideo, video_id);
                         break;

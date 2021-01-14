@@ -19,9 +19,9 @@ public class VideoModel implements Serializable {
     private Integer allow_duet_and_read;
     private Integer is_like_by_user ;
     private Integer is_like ;
-    private Integer total_likes=0;
+    private Integer total_likes;
     private Integer total_shares=0;
-    private Integer total_comments=0;
+    private Integer total_comments;
     private User user;
 
     public Integer getTotal_shares() {

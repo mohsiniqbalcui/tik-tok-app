@@ -56,7 +56,8 @@
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity android:name="com.cybexo.vidyouapp.activity.auth.SocialLoginActivity" />
         <activity android:name="com.cybexo.vidyouapp.activity.VideoCommentsActivity" />
-        <activity android:name="com.cybexo.vidyouapp.activity.OtherUserProfileActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.OtherUserProfileActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name="com.cybexo.vidyouapp.downloadMusic.MainActivity" />
         <activity
             android:name="com.cybexo.vidyouapp.activity.search.SpecificCategoryMusicListActivity"
