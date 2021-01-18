@@ -53,16 +53,15 @@
 
                     <RelativeLayout
                         android:id="@+id/layoutFollowStatus"
-                        android:layout_width="@dimen/_50sdp"
-                        android:layout_height="@dimen/_25sdp"
-                        android:background="@drawable/app_button_round_transparent">
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
 
                         <ImageView
                             android:id="@+id/imgFollowStatus"
-                            android:layout_width="@dimen/_13sdp"
-                            android:layout_height="@dimen/_13sdp"
+                            android:layout_width="@dimen/_100sdp"
+                            android:layout_height="@dimen/_30sdp"
                             android:layout_centerInParent="true"
-                            android:src="@drawable/ic_add_circle" />
+                            android:src="@drawable/ic_follow_user" />
                     </RelativeLayout>
 
                 </LinearLayout>

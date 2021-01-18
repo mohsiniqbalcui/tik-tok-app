@@ -1,5 +1,6 @@
 package com.cybexo.vidyouapp.fragments.auth;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,8 @@ import com.cybexo.vidyouapp.fragments.BaseFragment;
 import com.cybexo.vidyouapp.model.user.User;
 import com.cybexo.vidyouapp.utils.Utils;
 
+import java.util.Calendar;
+
 
 public class DOBFragment extends BaseFragment implements View.OnClickListener {
     private String TAG = " DOBFragment ";
@@ -24,7 +27,7 @@ public class DOBFragment extends BaseFragment implements View.OnClickListener {
     ImageView imgBack;
     Button btnNext;
     DatePicker datePicker;
-TextView screenTitle;
+    TextView screenTitle;
     User user;
     boolean isEmail;
 
@@ -92,8 +95,16 @@ TextView screenTitle;
         datePicker.setDescendantFocusability(DatePicker.FOCUS_BLOCK_DESCENDANTS);
         screenTitle.setText("Enter your DOB");
 
-
+//setDateInDatePicker();
     }
+
+    private void setDateInDatePicker() {
+//        Calendar calendar = Calendar.getInstance();
+//        calendar.add(Calendar.YEAR, -14);
+//        DatePickerDialog datePicker = new DatePickerDialog(this, datePickerListener, y, m, d);
+//        datePicker.getDatePicker().setMaxDate(calendar.getTimeInMillis());
+    }
+
     @Override
     protected void fragmentBackPressed() {
         mActivity.onBackPressed();
@@ -106,7 +117,7 @@ TextView screenTitle;
                 mActivity.onBackPressed();
                 break;
             case R.id.btnNext:
-                user.setDate_of_birth(datePicker.getYear() + "-" + (datePicker.getMonth()+1) + "-" + datePicker.getDayOfMonth());
+                user.setDate_of_birth(datePicker.getYear() + "-" + (datePicker.getMonth() + 1) + "-" + datePicker.getDayOfMonth());
                 Utils.switchToFragmentUsingAnimation(mActivity, PasswordFragment.newInstance(user, isEmail), true, "", true);
 
                 break;

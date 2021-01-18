@@ -181,7 +181,7 @@
             android:name="com.cybexo.vidyouapp.activity.auth.SignUpActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity android:name="com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
 

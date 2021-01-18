@@ -63,7 +63,8 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_username, container, false);
-        getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+//        getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+        getActivity().getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN|WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         initUI(view);
         return view;
     }
@@ -138,6 +139,7 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
 
     @Override
     protected void fragmentBackPressed() {
+        mActivity.onBackPressed();
         mActivity.finish();
 
     }
@@ -188,6 +190,7 @@ public class UsernameFragment extends BaseFragment implements View.OnClickListen
                     }
                 } else {
                     if (response.getMessage() != null) {
+                        txtUserNameErrorMessage.setVisibility(View.VISIBLE);
                         txtUserNameErrorMessage.setText(R.string.Username_already_registered);
                         txtUserNameErrorMessage.setTextColor(Utils.getColor(mActivity, R.color.red));
                         Utils.showToast(mActivity, response.getMessage());

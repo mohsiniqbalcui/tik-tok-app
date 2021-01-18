@@ -63,5 +63,8 @@ public class VideoPlayActivity extends BaseActivity {
     public void onBackPressed() {
 
         super.onBackPressed();
+        if (adapter!=null){
+            adapter.stopmusic();
+        }
     }
 }

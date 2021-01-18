@@ -23,6 +23,7 @@
     <string name="opt_lable_info">A 6 digit OTP has been send to 3xx-xxxxxxx</string>
     <string name="password_enter_label">Please Enter the password</string>
     <string name="username_enter_label">Please Enter the username</string>
+    <string name="username_text_info">Create your username that will represent you in VidYou community with a unique name.</string>
 
     <string name="password">Password</string>
     <string name="new_password">New password</string>
@@ -571,7 +572,7 @@
     <string name="downloadFailed">Download Failed…</string>
     <string name="downloadAgain">Download Again</string>
     <string name="see_all">See All</string>
-    <string name="username_too_small">username too small</string>
+    <string name="username_too_small">Use atleast 3 characters to create a username</string>
     <string name="username_required">username required</string>
     <string name="Username_already_registered">Username already registered</string>
     <string name="confirm_password">Confirm password</string>

@@ -82,17 +82,17 @@ public class SignUpActivity extends AppCompatActivity implements View.OnClickLis
 
     }
 
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-//        FragmentManager fragmentManager = SignUpActivity.this.getSupportFragmentManager();
+//    @Override
+//    public void onBackPressed() {
+//        super.onBackPressed();
+////        FragmentManager fragmentManager = SignUpActivity.this.getSupportFragmentManager();
 //        fragmentManager.getBackStackEntryCount();
 //        Utils.showLoger("Count "+ fragmentManager.getBackStackEntryCount());
 //        if (fragmentManager.getBackStackEntryCount()==0) {
 //            finish();
 //        }
 //        finish();
-    }
+//    }
 
     private void firebaseAuthWithGoogle(String idToken) {
         AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);

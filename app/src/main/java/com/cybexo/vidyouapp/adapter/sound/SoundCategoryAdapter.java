@@ -271,6 +271,7 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
                     if (mPlayer != null && mPlayer.isPlaying()) {
                         holder.btn_Done.setVisibility(View.GONE);
                         mPlayer.stop();
+                        prePosition = position;
 
                     }
                 }
@@ -281,6 +282,8 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         holder.dotMenu.setOnClickListener(v -> showDotMenuBottomSheet(position));
 
         holder.btn_Done.setOnClickListener(view -> {
+            holder.btn_Done.setEnabled(false);
+
             if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
             }

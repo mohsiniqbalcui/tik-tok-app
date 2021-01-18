@@ -237,9 +237,10 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
                 Utils.showToast(PrivacySettingActivity.this, "LOGOUT");
                 FirebaseAuth.getInstance().signOut();
                 Utils.clearAppCache(PrivacySettingActivity.this);
-                startActivity(new Intent(PrivacySettingActivity.this, LoginActivity.class));
+                Intent i = new Intent(PrivacySettingActivity.this, LoginActivity.class);
+                i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(i);
 
-                finish();
             });
             CommonApiHandler.commonResponse(this, new JSONObject(), AppURL.LOG_OUT, Request.Method.POST);
     }
