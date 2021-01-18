@@ -89,7 +89,7 @@
                 android:layout_marginEnd="@dimen/_5sdp"
                 android:layout_marginStart="@dimen/_5sdp"
                 style="@style/commonRecyclerViewStyle"
-                android:layout_marginTop="@dimen/_5sdp" />
+                android:layout_marginTop="@dimen/_8sdp" />
 
 
         </LinearLayout>

@@ -21,12 +21,9 @@ import com.bumptech.glide.Glide;
 import com.cocosw.bottomsheet.BottomSheet;
 import com.cybexo.vidyouapp.R;
 import com.cybexo.vidyouapp.activity.OtherUserProfileActivity;
-import com.cybexo.vidyouapp.activity.home.HomeActivity;
 import com.cybexo.vidyouapp.constants.AppURL;
 import com.cybexo.vidyouapp.constants.Constants;
 import com.cybexo.vidyouapp.dialog.VideoCommentsDialog;
-import com.cybexo.vidyouapp.fragments.home.HomeFragment;
-import com.cybexo.vidyouapp.fragments.home.VideoStoryFragment;
 import com.cybexo.vidyouapp.handler.CommonApiHandler;
 import com.cybexo.vidyouapp.model.common.VideoModel;
 import com.cybexo.vidyouapp.utils.Utils;
@@ -38,12 +35,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import de.hdodenhof.circleimageview.CircleImageView;
-import fm.jiecao.jcvideoplayer_lib.JCVideoPlayer;
 import fm.jiecao.jcvideoplayer_lib.JCVideoPlayerStandard;
-import hb.xvideoplayer.MxVideoPlayer;
 import hb.xvideoplayer.MxVideoPlayerWidget;
 
 
@@ -54,7 +48,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
     MyViewHolder myViewHolder;
     boolean isPostionSet = false;
     public String myId = "";
-    int prePosition =-1;
+    int prePosition = -1;
 
     public HomeVideoListAdapter(ArrayList<VideoModel> dataList, int i, FragmentActivity mActivity) {
         this.dataList = dataList;
@@ -108,6 +102,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         AndExoPlayerView andExoPlayerView;
 
         JCVideoPlayerStandard videoplayer;
+
         MyViewHolder(View view) {
             super(view);
             this.mView = view;
@@ -196,11 +191,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
                 holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
             }
         });
-        if (dataList.get(position).getIs_like_by_user() == 0) {
 
-        } else {
-
-        }
 
         if (dataList.get(position).getUser() != null) {
             Glide
@@ -341,13 +332,12 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     private void setVideoData(MyViewHolder holder, int position) {
 
-        if (dataList.get(position).getId()!=null){
+        if (dataList.get(position).getId() != null) {
             animateMusicLogo(holder.imgSong);
 
             Utils.showLoger(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url());
-            Utils.showLoger("http://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_5mb.mp4");
-
-          setVideoPlayerData(holder,position);
+            Utils.showLoger("is like " + dataList.get(position).getIs_like_by_user());
+            setVideoPlayerData(holder, position);
 
 //            holder.videoPlayerWidget.setMinimumWidth(mActivity.getWindowManager().getDefaultDisplay().getWidth());
 //            holder.videoPlayerWidget.setMinimumHeight(mActivity.getWindowManager().getDefaultDisplay().getHeight());
@@ -367,11 +357,11 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
             if (dataList.get(position).getUser() != null) {
                 if (dataList.get(position).getUser().getUsername() != null) {
-                    holder.txtUserName.setText(dataList.get(position).getUser().getUsername());
+                    holder.txtUserName.setText("@" + dataList.get(position).getUser().getUsername());
                 }
-                if (dataList.get(position).getTotal_shares() != null) {
-                    holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
-                }
+//                if (dataList.get(position).getTotal_shares() != null) {
+//                    holder.txtShareCount.setText(dataList.get(position).getTotal_shares() + "");
+//                }
                 String userId = String.valueOf(dataList.get(position).getUser().getId());
                 if (userId.equals(myId)) {
                     holder.imgFollowStatus.setVisibility(View.GONE);
@@ -400,9 +390,13 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             holder.songName.setSingleLine(true);
             holder.txtLikesCount.setText(dataList.get(position).getTotal_likes() + "");
             holder.txtCommentCount.setText(dataList.get(position).getTotal_comments() + "");
+            if (dataList.get(position).getIs_like_by_user() != null) {
+                holder.btnLike.setLiked(dataList.get(position).getIs_like_by_user() == 1);
+            } else {
+                holder.btnLike.setLiked(dataList.get(position).getIs_like() == 1);
+            }
 
 
-            holder.btnLike.setLiked(dataList.get(position).getIs_like_by_user() == 1);
         }
 
     }
@@ -416,7 +410,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         holder.videoplayer.setUp(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url()
                 , JCVideoPlayerStandard.SCREEN_LAYOUT_NORMAL, "");
         holder.videoplayer.loop = true;
-        Utils.loadVideoThumb(mActivity,AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoplayer.thumbImageView);
+        Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL + dataList.get(position).getVideo_thumbnail(), holder.videoplayer.thumbImageView);
 //        holder.videoplayer.thumbImageView.setImage("http://p.qpic.cn/videoyun/0/2449_43b6f696980311e59ed467f22794e792_1/640");
 //        holder.videoplayer.setUp(AppURL.STORAGE_BASEURL_S3 + dataList.get(position).getVideo_url()
 //                , JCVideoPlayerStandard.SCREEN_LAYOUT_NORMAL, "");
@@ -438,7 +432,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 ////        holder.videoPlayerWidget.isDrawingCacheEnabled();
 //        holder.videoPlayerWidget.setDrawingCacheEnabled(true);
 //        holder.videoPlayerWidget.mLooping = true;
-
 
 
 //        HashMap<String , String> extraHeaders = new HashMap<>();
@@ -475,7 +468,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
         wlp.flags &= ~WindowManager.LayoutParams.FLAG_DIM_BEHIND;
         wlp.width = displayMetrics.widthPixels;
         window.setAttributes(wlp);
-        videoCommentsDialog.getWindow().clearFlags( WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE |WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        videoCommentsDialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
         videoCommentsDialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         videoCommentsDialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
         videoCommentsDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
@@ -486,7 +479,7 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
 
     public void stopmusic() {
         Utils.showLoger("stopmusic call ");
-        if (myViewHolder != null && myViewHolder.videoplayer != null){
+        if (myViewHolder != null && myViewHolder.videoplayer != null) {
 
             myViewHolder.videoplayer.releaseAllVideos();
 
@@ -518,7 +511,6 @@ public class HomeVideoListAdapter extends RecyclerView.Adapter<HomeVideoListAdap
             //e.toString();
         }
     }
-
 
 
     private void followAndUnfollowUser(int status, int usID, int position) {

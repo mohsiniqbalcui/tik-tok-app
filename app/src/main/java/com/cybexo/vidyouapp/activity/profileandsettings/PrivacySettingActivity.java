@@ -13,10 +13,18 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentActivity;
 
+import com.android.volley.Request;
 import com.cybexo.vidyouapp.R;
+import com.cybexo.vidyouapp.activity.SplashActivity;
 import com.cybexo.vidyouapp.activity.auth.LoginActivity;
+import com.cybexo.vidyouapp.constants.AppURL;
+import com.cybexo.vidyouapp.constants.Constants;
+import com.cybexo.vidyouapp.handler.CommonApiHandler;
 import com.cybexo.vidyouapp.utils.Utils;
 import com.google.firebase.auth.FirebaseAuth;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class PrivacySettingActivity extends AppCompatActivity implements View.OnClickListener {
     TextView titleText, txtVersionName;
@@ -193,11 +201,8 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
     }
 
     private void logoutUser() {
-        Utils.clearAppCache(PrivacySettingActivity.this);
-        Utils.showToast(PrivacySettingActivity.this, "LOGOUT");
-        FirebaseAuth.getInstance().signOut();
-        startActivity(new Intent(PrivacySettingActivity.this, LoginActivity.class));
-        finish();
+        logout_user_from_server();
+
     }
 
     private void calldialog() {
@@ -224,5 +229,19 @@ public class PrivacySettingActivity extends AppCompatActivity implements View.On
 //        shareDialog.getWindow().getAttributes().windowAnimations = R.style.DialogAnimation;
 //        shareDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
 //        shareDialog.show();
+    }
+
+    private void logout_user_from_server() {
+            CommonApiHandler.setCommonResponse(response -> {
+
+                Utils.showToast(PrivacySettingActivity.this, "LOGOUT");
+                FirebaseAuth.getInstance().signOut();
+                Utils.clearAppCache(PrivacySettingActivity.this);
+                Intent i = new Intent(PrivacySettingActivity.this, LoginActivity.class);
+                i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(i);
+
+            });
+            CommonApiHandler.commonResponse(this, new JSONObject(), AppURL.LOG_OUT, Request.Method.POST);
     }
 }

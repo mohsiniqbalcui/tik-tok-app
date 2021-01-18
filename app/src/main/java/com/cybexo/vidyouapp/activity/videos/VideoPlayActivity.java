@@ -1,6 +1,7 @@
 package com.cybexo.vidyouapp.activity.videos;
 
 import android.os.Bundle;
+import android.os.Handler;
 
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -43,6 +44,13 @@ public class VideoPlayActivity extends BaseActivity {
     private void setData() {
         adapter = new HomeVideoListAdapter(dataList, position, this);
         view_pager_stories.setAdapter(adapter);
+
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                view_pager_stories.setCurrentItem(position);
+            }
+        }, 100);
         view_pager_stories.setOrientation(ViewPager2.ORIENTATION_VERTICAL);
     }
 
@@ -55,5 +63,8 @@ public class VideoPlayActivity extends BaseActivity {
     public void onBackPressed() {
 
         super.onBackPressed();
+        if (adapter!=null){
+            adapter.stopmusic();
+        }
     }
 }

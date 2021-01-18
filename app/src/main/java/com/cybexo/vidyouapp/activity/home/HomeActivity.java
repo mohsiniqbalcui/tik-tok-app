@@ -42,7 +42,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
     int currentTAb = 1;
     @SuppressLint("StaticFieldLeak")
     public static TextView textNotificationCount;
-    int mNotificationCount;
+    public static int mNotificationCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -128,7 +128,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
             if (response.getStatus().equals(Constants.SERVER_RESPONSE_CODE_SUCCESS)) {
                 if (response.getNotificationUnreadCount() != null) {
                     mNotificationCount = response.getNotificationUnreadCount();
-                    Utils.showLoger("Notification Count " + mNotificationCount);
+                    Utils.showLoger("Notification Count ..............................." + mNotificationCount);
                     setupBadgeNotification();
                 }
             } else {
@@ -146,15 +146,15 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
     }
 
     public void setupBadgeNotification() {
-
+        textNotificationCount.setVisibility(View.VISIBLE);
         if (textNotificationCount != null) {
             if (mNotificationCount == 0) {
-                if (textNotificationCount.getVisibility() != View.GONE) {
-                    textNotificationCount.setVisibility(View.GONE);
-                }
+//                if (textNotificationCount.getVisibility() != View.GONE) {
+//                    textNotificationCount.setVisibility(View.GONE);
+//                }
             } else {
                 textNotificationCount.setText(String.valueOf(Math.min(mNotificationCount, 99)));
-                textNotificationCount.setText(String.valueOf((mNotificationCount+1)));
+//                textNotificationCount.setText(String.valueOf((mNotificationCount+1)));
                 if (textNotificationCount.getVisibility() != View.VISIBLE) {
                     textNotificationCount.setVisibility(View.VISIBLE);
                 }
@@ -183,6 +183,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
                 break;
             case R.id.imgBottomNotification:
                 if (currentTAb != 4) {
+                    mNotificationCount = 0  ;
                     if (Utils.isUserLogin(this)) {
                         changeICons(4);
                     } else {
@@ -190,6 +191,7 @@ public class HomeActivity extends AppCompatActivity implements View.OnClickListe
                     }
 
                 }
+
                 break;
             case R.id.imgBottomProfile:
                 if (currentTAb != 5) {

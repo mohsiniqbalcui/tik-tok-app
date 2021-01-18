@@ -138,13 +138,13 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                     followAndUnfollowUser(0);
 //                    user.setTotal_followers(user.getTotal_followers() - 1);
 //                    txtFollowerCount.setText(user.getTotal_followers() + "");
-                    imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+                    imgFollowStatus.setImageResource(R.drawable.ic_follow_user);
 //                    user.setIs_follow(0);
                 } else {
                     followAndUnfollowUser(1);
 //                    user.setTotal_followers(user.getTotal_followers() + 1);
 //                    txtFollowerCount.setText(user.getTotal_followers() + "");
-                    imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+                    imgFollowStatus.setImageResource(R.drawable.ic_unfollow_user);
 //                    user.setIs_follow(1);
                 }
 
@@ -221,12 +221,12 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
             playProfileVideo(AppURL.STORAGE_BASEURL + user.getCover_video());
 
         if (user.getName() != null) {
-            txtUserName.setText("@" + user.getName());
+            txtUserName.setText("@" + user.getUsername());
         }
         if (user.getIs_follow() == 0) {
-            imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+            imgFollowStatus.setImageResource(R.drawable.ic_follow_user);
         } else {
-            imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+            imgFollowStatus.setImageResource(R.drawable.ic_unfollow_user);
 
         }
         Utils.showLoger("userID "+userID);
@@ -247,7 +247,7 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
 
         if (user.getUsername() != null)
-            txtPageTitle.setText(user.getUsername());
+            txtPageTitle.setText(user.getName());
         if (user.getDescription() != null)
             txtBio.setText(user.getDescription());
         txtFollowerCount.setText("" + user.getTotal_followers());
@@ -257,7 +257,6 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
         Glide
                 .with(this)
                 .load(AppURL.STORAGE_BASEURL + user.getProfile_image())
-                .centerCrop()
                 .placeholder(R.drawable.ic_user_profile_orange)
                 .into(imgUserProfile);
 
@@ -271,9 +270,8 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
 
     private void playProfileVideo(String url) {
         Utils.showLoger("url  .. " + url);
-
-        videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
-        videoPlayerWidget.mBackButton.setVisibility(View.INVISIBLE);
+//        videoPlayerWidget.autoStartPlay(url, MxVideoPlayer.SCREEN_WINDOW_FULLSCREEN, "");
+//        videoPlayerWidget.mBackButton.setVisibility(View.INVISIBLE);
 
     }
 

@@ -207,14 +207,6 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     @Override
     public void onClick(View v) {
         switch (v.getId()) {
-            case R.id.layoutFollowers:
-//                mActivity.startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class));
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
-
-                break;
-//            case R.id.findUser:
-//                mActivity.startActivity(new Intent(mActivity, FindFriendsActivity.class));
-//                break;
             case R.id.txtLikedVideo:
                 setLikedVideoButtonProperty();
                 break;
@@ -240,11 +232,11 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
                 break;
             case R.id.layoutFollower:
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, false));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
 
                 break;
             case R.id.layoutFollowing:
-                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, true));
+                startActivity(new Intent(mActivity, FollowersAndFollowingListActivity.class).putExtra(Constants.ARG_PARAM1, userID).putExtra(Constants.ARG_PARAM2, false));
                 break;
         }
     }
@@ -272,10 +264,10 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
             txtBio.setText(user.getDescription());
 
         if (user.getTotal_followers() != null)
-            txtFollowerCount.setText(user.getTotal_following() + "");
+            txtFollowerCount.setText(user.getTotal_followers() + "");
 
         if (user.getTotal_following() != null)
-            txtFollowingCount.setText(user.getTotal_followers() + "");
+            txtFollowingCount.setText(user.getTotal_following() + "");
 
         if (user.getTotal_likes() != null)
             txtLikesCount.setText(user.getTotal_likes() + "");
@@ -291,7 +283,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
 
 
         if (user.getName() != null)
-//            txtDisplayName.setText(user.getName());
+            txtDisplayName.setText(user.getName());
 
 
         populateData();
@@ -305,6 +297,7 @@ public class MyProfileFragment extends BaseFragment implements View.OnClickListe
     }
 
     private void setMyVideoButtonProperty() {
+        Utils.showLoger("setMyVideoButtonProperty");
         videosDataList = new ArrayList<>();
     if ( user !=null && user.getVideos() != null) {
             videosDataList = user.getVideos();

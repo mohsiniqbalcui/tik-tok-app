@@ -3,13 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black">
+    android:background="@color/black"
+    android:padding="0dp">
+
     <fm.jiecao.jcvideoplayer_lib.JCVideoPlayerStandard
         android:id="@+id/videoplayer"
         android:layout_width="match_parent"
-        android:padding="0dp"
+        android:layout_height="match_parent"
         android:layout_margin="0dp"
-        android:layout_height="match_parent"/>
+        android:padding="0dp" />
 
     <hb.xvideoplayer.MxVideoPlayerWidget
 
@@ -18,7 +20,7 @@
         android:layout_height="match_parent"
         android:layout_centerInParent="true"
         android:layout_margin="0dp"
-
+        android:padding="0dp"
         android:visibility="gone">
 
 
@@ -30,51 +32,54 @@
     </hb.xvideoplayer.MxVideoPlayerWidget>
 
     <com.potyvideo.library.AndExoPlayerView
-
         android:id="@+id/andExoPlayerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_margin="0dp"
+        android:padding="0dp"
         android:visibility="gone"
         app:andexo_full_screen="true"
         app:andexo_play_when_ready="true"
         app:andexo_resize_mode="Fit"
-        app:andexo_show_controller="true" />
+        app:andexo_show_controller="false" />
 
     <LinearLayout
-        android:visibility="visible"
-
         android:layout_width="match_parent"
+
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:elevation="@dimen/_7sdp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="visible">
 
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_marginStart="@dimen/_8sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_5sdp"
             android:layout_weight="1"
             android:gravity="start|bottom"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/txtUserName"
-                style="@style/smallTextStyle_semibold"
-                android:layout_marginBottom="@dimen/_3sdp"
+                style="@style/mediumTextStyle_bold"
+                android:layout_marginBottom="@dimen/_5sdp"
                 android:textColor="@color/colorWhite" />
 
             <TextView
                 android:id="@+id/txtVideoDescription"
-                style="@style/smallTextStyle_regular_text_white"
-                android:textColor="@color/colorWhite" />
+                style="@style/mediumTextStyle_medium"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:textColor="@color/colorWhite"
+                android:textSize="@dimen/_10sdp" />
 
             <TextView
                 android:id="@+id/txtTags"
-                style="@style/smallTextStyle_bold"
-                android:layout_marginBottom="@dimen/_10sdp"
+                style="@style/smallTextStyle_semibold"
+                android:layout_marginBottom="@dimen/_5sdp"
                 android:textColor="@color/colorWhite" />
 
             <TextView
@@ -82,7 +87,8 @@
                 style="@style/smallTextStyle_regular_text_white"
                 android:gravity="end"
                 android:text=""
-                android:textColor="@color/colorWhite" />
+                android:textColor="@color/colorWhite"
+                android:visibility="gone" />
 
 
         </LinearLayout>
@@ -101,7 +107,7 @@
                 android:layout_width="@dimen/_50sdp"
                 android:layout_height="@dimen/_50sdp"
 
-                android:layout_marginBottom="@dimen/_13sdp">
+                android:layout_marginBottom="@dimen/_15sdp">
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/userProfileImage"
@@ -127,20 +133,20 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_20sdp"
                 android:orientation="vertical">
 
                 <com.like.LikeButton
                     android:id="@+id/btnLike"
-                    android:layout_width="@dimen/_25sdp"
-                    android:layout_height="@dimen/_25sdp"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
                     app:circle_end_color="@color/colorWhite"
-                    app:icon_size="@dimen/_20sdp"
+                    app:icon_size="@dimen/_25sdp"
                     app:icon_type="heart" />
 
                 <TextView
                     android:id="@+id/txtLikesCount"
-                    style="@style/tineTextStyle_regular"
+                    style="@style/smallTextStyle_semibold"
                     android:layout_gravity="center_horizontal"
                     android:text=""
                     android:textColor="@color/colorWhite" />
@@ -156,13 +162,13 @@
 
                 <ImageView
                     android:id="@+id/imgComment"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
                     android:src="@drawable/ic_comment_chat" />
 
                 <TextView
                     android:id="@+id/txtCommentCount"
-                    style="@style/tineTextStyle_regular"
+                    style="@style/smallTextStyle_semibold"
                     android:layout_gravity="center_horizontal"
                     android:text=""
                     android:textColor="@color/colorWhite" />
@@ -171,30 +177,41 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_12sdp"
                 android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/imgShare"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-
-                    android:src="@drawable/ic_more_video_menu" />
+                    android:layout_width="@dimen/_25sdp"
+                    android:layout_height="@dimen/_25sdp"
+android:layout_gravity="center_horizontal"
+                    android:src="@drawable/ic_menu_video_option" />
 
                 <TextView
                     android:id="@+id/txtShareCount"
-                    style="@style/tineTextStyle_regular"
+                    style="@style/tineTextStyle"
                     android:layout_gravity="center_horizontal"
-                    android:text=""
+                    android:text="Option"
                     android:textColor="@color/colorWhite" />
             </LinearLayout>
 
+
+            <pl.droidsonroids.gif.GifImageView
+                android:layout_width="@dimen/_41sdp"
+                android:layout_height="@dimen/_41sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                android:src="@mipmap/music" />
+
+
             <ImageView
+
                 android:id="@+id/imgSong"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_marginBottom="@dimen/_25sdp"
-                android:src="@drawable/ic_musical_note" />
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_centerInParent="true"
+                android:src="@drawable/ic_musical_note"
+                android:visibility="gone" />
+
 
         </LinearLayout>
 

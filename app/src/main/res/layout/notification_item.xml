@@ -8,9 +8,9 @@
         android:id="@+id/notificationList"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_50sdp"
-        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_8sdp"
 
-        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
         android:gravity="center_vertical">
 
         <de.hdodenhof.circleimageview.CircleImageView
@@ -68,6 +68,7 @@
             android:background="@drawable/app_button_round_app_color"
             android:fontFamily="@font/montserrat_regular"
             android:text="Follow back"
+            android:visibility="gone"
             android:textAllCaps="false"
             android:textColor="@color/colorWhite"
             android:textSize="@dimen/_8sdp" />

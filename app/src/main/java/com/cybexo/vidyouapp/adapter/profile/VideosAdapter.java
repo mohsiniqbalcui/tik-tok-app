@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -55,10 +56,12 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
             Utils.loadVideoThumb(mActivity, AppURL.STORAGE_BASEURL +dataList.get(position).getVideo_thumbnail(), holder.imgVideoThumb);
         }
         holder.txtLikedVideo.setText("" + dataList.get(position).getTotal_likes());
-        holder.mView.setOnClickListener(v -> mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class).putExtra(Constants.ARG_PARAM1, dataList).putExtra(Constants.ARG_PARAM2, position)));
+        holder.videosContent.setOnClickListener(v ->
+                mActivity.startActivity(new Intent(mActivity, VideoPlayActivity.class)
+                        .putExtra(Constants.ARG_PARAM1, dataList)
+                        .putExtra(Constants.ARG_PARAM2, position)));
         if (dataList.get(position).getUser()!=null){
             holder.userNme.setText(dataList.get(position).getUser().getUsername());
-            holder.userNme.setText(dataList.get(position).getUser().getName());
             Glide
                     .with(mActivity)
                     .load(AppURL.STORAGE_BASEURL + dataList.get(position).getUser().getProfile_image())
@@ -96,6 +99,7 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
         private int mCurrentPosition;
         CircleImageView userProfileImage;
         LinearLayout profileLayout;
+        RelativeLayout videosContent;
 
         MyViewHolder(View view) {
             super(view);
@@ -105,6 +109,7 @@ public class VideosAdapter extends RecyclerView.Adapter<VideosAdapter.MyViewHold
             this.txtLikedVideo = mView.findViewById(R.id.txtLikedVideo);
             userProfileImage = view.findViewById(R.id.userProfileImage);
             profileLayout = view.findViewById(R.id.profileLayout);
+            videosContent = view.findViewById(R.id.videosContent);
         }
 
         protected abstract void clear();

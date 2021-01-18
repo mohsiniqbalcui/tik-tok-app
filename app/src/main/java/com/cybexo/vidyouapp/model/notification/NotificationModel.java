@@ -12,6 +12,7 @@ public class NotificationModel {
     private Integer is_view;
     private NotificationTypeData Notification_Type_Data;
     private User sender;
+    private String thumbnail;
 
     public Integer getId() {
         return id;
@@ -76,5 +77,13 @@ public class NotificationModel {
 
     public void setSender(User sender) {
         this.sender = sender;
+    }
+
+    public String getThumbnail() {
+        return thumbnail;
+    }
+
+    public void setThumbnail(String thumbnail) {
+        this.thumbnail = thumbnail;
     }
 }

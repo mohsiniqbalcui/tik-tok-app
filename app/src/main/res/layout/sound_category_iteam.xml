@@ -2,9 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/_16sdp"
     android:layout_marginTop="@dimen/_10sdp"
-    android:layout_marginEnd="@dimen/_16sdp"
     android:gravity="center"
     android:orientation="vertical">
 
@@ -13,7 +11,9 @@
         android:id="@+id/category_Layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/_10sdp">
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_8sdp">
 
         <TextView
             android:id="@+id/txtSoundCategoryType"
@@ -43,5 +43,5 @@
         android:layout_width="match_parent"
         android:layout_height="1px"
         android:layout_marginTop="5dp"
-        android:background="@color/divider_line_gray" />
+        android:background="@color/gray" />
 </LinearLayout>

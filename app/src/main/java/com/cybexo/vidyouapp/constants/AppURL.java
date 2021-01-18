@@ -74,5 +74,6 @@ public class AppURL {
     public static final String SAVED_UNSAVED_VIDEO = BASEURL + "user/video-save-unsave";
     public static final String REPORT = BASEURL + "user/report";
     public static final String FRO_YOU = BASEURL + "user/for_you";
+    public static final String LOG_OUT = BASEURL + "user/logout";
 
 }

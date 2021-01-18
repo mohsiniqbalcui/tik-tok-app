@@ -56,7 +56,8 @@
             android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity android:name="com.cybexo.vidyouapp.activity.auth.SocialLoginActivity" />
         <activity android:name="com.cybexo.vidyouapp.activity.VideoCommentsActivity" />
-        <activity android:name="com.cybexo.vidyouapp.activity.OtherUserProfileActivity" />
+        <activity android:name="com.cybexo.vidyouapp.activity.OtherUserProfileActivity"
+            android:screenOrientation="portrait"/>
         <activity android:name="com.cybexo.vidyouapp.downloadMusic.MainActivity" />
         <activity
             android:name="com.cybexo.vidyouapp.activity.search.SpecificCategoryMusicListActivity"
@@ -181,7 +182,7 @@
             android:name="com.cybexo.vidyouapp.activity.auth.SignUpActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity android:name="com.cybexo.vidyouapp.videoEditingModule.previewAndEditVideoModule.videoTrimmer.VideoTrimmerActivity" />
         <activity android:name="org.buffer.android.thumby.ThumbyActivity" />
 

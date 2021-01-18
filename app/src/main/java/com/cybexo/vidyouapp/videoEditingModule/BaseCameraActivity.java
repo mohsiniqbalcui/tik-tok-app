@@ -285,13 +285,19 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
         });
 
         btn_Done.setOnClickListener(view -> {
-            progressBar.setVisibility(View.VISIBLE);
-            appendTwoVideos();
-            GPUCameraRecorder.stop();
-            GPUCameraRecorder.notifyOnDone();
-            checkBackAndDoneButtonStatus(false, false);
-            videoSpeedTimeLayout.setVisibility(View.GONE);
-            btn_animated_video_record.setVisibility(View.GONE);
+
+            if(TimeUnit.MILLISECONDS.toSeconds(remainingTime)<=11){
+                progressBar.setVisibility(View.VISIBLE);
+                appendTwoVideos();
+                GPUCameraRecorder.stop();
+                GPUCameraRecorder.notifyOnDone();
+                checkBackAndDoneButtonStatus(false, false);
+                videoSpeedTimeLayout.setVisibility(View.GONE);
+                btn_animated_video_record.setVisibility(View.GONE);
+            }else {
+                Utils.showToast(this,"Video must be grater then 4 second .");
+            }
+
         });
 
         findViewById(R.id.btn_Effect).setOnClickListener(v -> {
@@ -528,7 +534,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 btn_video_back.setVisibility(View.GONE);
             } else {
                 btn_Done.setVisibility(View.VISIBLE);
-                progressBar.setVisibility(View.VISIBLE);
+//                progressBar.setVisibility(View.VISIBLE);
                 btn_video_back.setVisibility(View.VISIBLE);
             }
             btn_animated_video_record.setVisibility(View.VISIBLE);
@@ -735,6 +741,7 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
                 Utils.showLoger("BaseCameraActivity ARG_PARAM1 " + data.getParcelableExtra(Constants.ARG_PARAM1));
                 Utils.showLoger("BaseCameraActivity ARG_PARAM2 " + data.getStringExtra(Constants.ARG_PARAM2));
                 musicURI = Uri.parse(data.getStringExtra(Constants.ARG_PARAM1));
+                txtSound.setText("" + data.getStringExtra(Constants.ARG_PARAM2));
                 if (musicURI != null && mPlayer != null) {
                     mPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
                     playMusic();
@@ -967,7 +974,10 @@ public class BaseCameraActivity extends BaseActivity implements View.OnClickList
             }
             Movie[] inMovies = new Movie[videoPartsPathList.size()];
             for (int i = 0; i < videoPartsPathList.size(); i++) {
-                inMovies[i] = MovieCreator.build(videoPartsPathList.get(i).getVideoPath());
+                if (videoPartsPathList !=null && videoPartsPathList.get(i).getVideoPath()!=null){
+
+                    inMovies[i] = MovieCreator.build(videoPartsPathList.get(i).getVideoPath());
+                }
             }
 
             List<Track> videoTracks = new LinkedList<>();

@@ -17,10 +17,11 @@ public class VideoModel implements Serializable {
     private Integer privacy;
     private Integer allow_comments;
     private Integer allow_duet_and_read;
-    private Integer is_like_by_user =0;
-    private Integer total_likes=0;
+    private Integer is_like_by_user ;
+    private Integer is_like ;
+    private Integer total_likes;
     private Integer total_shares=0;
-    private Integer total_comments=0;
+    private Integer total_comments;
     private User user;
 
     public Integer getTotal_shares() {
@@ -144,4 +145,11 @@ public class VideoModel implements Serializable {
         this.video_thumbnail = video_thumbnail;
     }
 
+    public Integer getIs_like() {
+        return is_like;
+    }
+
+    public void setIs_like(Integer is_like) {
+        this.is_like = is_like;
+    }
 }
