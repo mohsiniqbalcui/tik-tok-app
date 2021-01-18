@@ -138,13 +138,13 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
                     followAndUnfollowUser(0);
 //                    user.setTotal_followers(user.getTotal_followers() - 1);
 //                    txtFollowerCount.setText(user.getTotal_followers() + "");
-                    imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+                    imgFollowStatus.setImageResource(R.drawable.ic_follow_user);
 //                    user.setIs_follow(0);
                 } else {
                     followAndUnfollowUser(1);
 //                    user.setTotal_followers(user.getTotal_followers() + 1);
 //                    txtFollowerCount.setText(user.getTotal_followers() + "");
-                    imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+                    imgFollowStatus.setImageResource(R.drawable.ic_unfollow_user);
 //                    user.setIs_follow(1);
                 }
 
@@ -224,9 +224,9 @@ public class OtherUserProfileActivity extends BaseActivity implements View.OnCli
             txtUserName.setText("@" + user.getUsername());
         }
         if (user.getIs_follow() == 0) {
-            imgFollowStatus.setImageResource(R.drawable.ic_add_circle);
+            imgFollowStatus.setImageResource(R.drawable.ic_follow_user);
         } else {
-            imgFollowStatus.setImageResource(R.drawable.ic_tick_circle);
+            imgFollowStatus.setImageResource(R.drawable.ic_unfollow_user);
 
         }
         Utils.showLoger("userID "+userID);

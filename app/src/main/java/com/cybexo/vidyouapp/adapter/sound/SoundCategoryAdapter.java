@@ -263,7 +263,6 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
 
                 prePosition = position;
 
-
             }
             else {
                 if (mPlayer != null && mPlayer.isPlaying()) {
@@ -277,6 +276,8 @@ public class SoundCategoryAdapter extends RecyclerView.Adapter<SoundCategoryAdap
         holder.dotMenu.setOnClickListener(v -> showDotMenuBottomSheet(position));
 
         holder.btn_Done.setOnClickListener(view -> {
+            holder.btn_Done.setEnabled(false);
+
             if (mPlayer != null && mPlayer.isPlaying()) {
                 mPlayer.stop();
             }

@@ -148,7 +148,9 @@
     </style>
 
     <style name="authButtonStyle">
-        <item name="android:layout_width">@dimen/_150sdp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginEnd">@dimen/_25sdp</item>
+        <item name="android:layout_marginStart">@dimen/_25sdp</item>
         <item name="android:layout_height">@dimen/_32sdp</item>
         <item name="android:textColor">@color/text_white</item>
         <item name="fontFamily">@font/montserrat_semibold</item>

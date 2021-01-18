@@ -47,7 +47,7 @@
                 android:id="@+id/txtFollowing"
                 style="@style/mediumTextStyle_medium"
                 android:layout_marginBottom="@dimen/_5sdp"
-                android:text="Following" />
+                android:text="Trending" />
 
             <View
         android:id="@+id/txtFollowingView"
